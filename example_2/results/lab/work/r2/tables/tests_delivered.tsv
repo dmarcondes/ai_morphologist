@@ -1,0 +1,11 @@
+set	frames	n_ap	n_at	ap_miss	at_miss	fa	morning_ap_miss	morning_at_miss	morning_fa	noon_ap_miss	noon_at_miss	noon_fa	afternoon_ap_miss	afternoon_at_miss	afternoon_fa	zero_answer_frames	max_s_per_frame	skipped	operator	date
+dev	217	399	1364	149	128	45	23	91	24	82	9	7	44	28	14	5	7.23	0	operators/final	2026-11-28T13:02:26
+therm_arclen	217	399	1364	152	144	45	23	109	25	82	8	8	47	27	12	4	5.4	0	operators/final	2026-11-28T13:07:48
+therm_rank	217	399	1364	153	250	32	23	212	18	82	3	6	48	35	8	5	4.99	0	operators/final	2026-11-28T13:12:04
+therm_gauss	217	399	1364	157	204	43	23	169	20	82	4	11	52	31	12	4	5.44	0	operators/final	2026-11-28T13:26:21
+therm_arclen_inv	217	399	1364	152	144	45	23	109	25	82	8	8	47	27	12	4	5.96	0	operators/final	2026-11-28T13:30:09
+therm_const	217	399	1364	392	1276	3154	46	552	1078	220	425	1208	126	299	868	0	6.02	0	operators/final	2026-11-28T13:32:58
+therm_sat30	217	399	1364	158	258	25	30	222	13	80	4	6	48	32	6	5	4.27	0	operators/final	2026-11-28T13:36:14
+therm_q16	217	399	1364	151	125	47	24	87	24	82	9	8	45	29	15	4	6.92	0	operators/final	2026-11-28T13:40:29
+fewmine	194	93	293	33	31	63	5	17	41	18	3	9	10	11	13	16	4.89	0	operators/final	2026-11-28T13:43:11
+minefree	217	0	0	0	0	81	0	0	52	0	0	9	0	0	20	180	5.51	0	operators/final	2026-11-28T13:47:20

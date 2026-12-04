@@ -1,0 +1,25 @@
+{
+ "rule": "highest threshold missing no training woman with a lesion",
+ "training_women_scored": 19,
+ "training_women_with_lesion_without_any_cluster": [],
+ "threshold": 0.6697337300679026,
+ "training": {
+  "women_missed": 0,
+  "of_with": 19,
+  "women_false": 0,
+  "of_without": 0,
+  "target_regions_missed": 9,
+  "of_target_regions": 39,
+  "false_regions_per_recent_image": 1.4210526315789473
+ },
+ "test": {
+  "women_missed": 0,
+  "of_with": 30,
+  "women_false": 15,
+  "of_without": 30,
+  "target_regions_missed": 18,
+  "of_target_regions": 64,
+  "false_regions_per_recent_image": 1.6083333333333334
+ },
+ "training_auc": null
+}

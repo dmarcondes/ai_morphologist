@@ -1,0 +1,11 @@
+best sensor log-odds of a frame: lab min -9.1, 5% 5.7, median 18.4 | writer min -1.5, 5% 6.6, median 18.3
+frames whose best object is below 0: lab 3, writer 2; frames in which the best object of the lab run lies on a box: 214 of 217
+frames with the lowest best score under the lab operator:
+  f0195 boxes  3  best score lab  -9.08  writer  -1.54  best on a box: False  answers lab 0 writer 0  fitted mines lab 0.00
+  f0191 boxes  2  best score lab  -7.72  writer   0.17  best on a box: True  answers lab 0 writer 1  fitted mines lab 0.00
+  f0164 boxes  2  best score lab  -0.59  writer   1.11  best on a box: True  answers lab 0 writer 1  fitted mines lab 0.52
+  f0192 boxes  1  best score lab   1.72  writer   2.58  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.65
+  f0194 boxes  5  best score lab   2.12  writer  -1.38  best on a box: True  answers lab 1 writer 0  fitted mines lab 1.65
+  f0197 boxes  4  best score lab   4.21  writer   4.22  best on a box: False  answers lab 2 writer 7  fitted mines lab 3.11
+  f0083 boxes  1  best score lab   4.49  writer   4.90  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.51
+  f0085 boxes  1  best score lab   5.19  writer   5.27  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.58

@@ -1,0 +1,7 @@
+imp_th_0               frames  73 skipped 0  median 6.2 s/frame  [198 s elapsed]
+imp_th_at_+4           frames  73 skipped 0  median 6.3 s/frame  [394 s elapsed]
+imp_th_at_+8           frames  73 skipped 0  median 6.2 s/frame  [599 s elapsed]
+imp_th_at_+16          frames  73 skipped 0  median 6.2 s/frame  [803 s elapsed]
+imp_th_at_+32          frames  73 skipped 0  median 6.3 s/frame  [1001 s elapsed]
+imp_th_at_-8           frames  73 skipped 0  median 6.4 s/frame  [1206 s elapsed]
+imp_th_at_-16          frames  73 skipped 0  median 6.4 s/frame  [1406 s elapsed]

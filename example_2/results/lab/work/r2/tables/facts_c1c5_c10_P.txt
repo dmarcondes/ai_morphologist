@@ -1,0 +1,5 @@
+candidates with positive evidence per frame and sensor: min 1783 median 1941 ; sum of posteriors over them: median 29.6 max 74.2
+spacing law applied in 176 frames
+spacing evidence of objects the sensors answer (n=1488): min -2.28, quantiles 5/25/50/75/95 [-2.27, 0.79, 1.92, 2.54, 3.11], max 3.54
+spacing evidence of objects they do not answer, sensor log-odds > -6 (n=41714): min -4.17, quantiles 5/25/50/75/95 [-4.17, -4.17, -3.51, 0.15, 1.67], max 3.05
+objects admitted by the pattern: 151, sensor log-odds min -2.79 median -0.90 ; answers removed by the pattern: 42, sensor log-odds median 0.56 max 2.10

@@ -1,0 +1,3 @@
+final_r3: sensors only 117 / 98 / 114 (329) [morning 22/77/56  noon 62/2/29  afternoon 33/19/29]
+final_r3: final 89 / 63 / 146 (298) [morning 19/44/65  noon 50/2/29  afternoon 20/17/52]; frames with a main group of anchors 189, of which P(pattern) > 1/2 in 137
+seconds per frame (with 3 processes): median 5.3, max 6.5

@@ -1,0 +1,8 @@
+targets 39 | regions missed 4 | false regions 18 | women missed 0 [] | false women 4 ['w10', 'w12', 'w30', 'w38']
+details: w02:MLO:FALSE1 w03:MLO:MISS1 w09:CC_:MISS1 w09:CC_:FALSE1 w10:MLO:FALSE1 w11:MLO:MISS1 w12:CC_:FALSE1 w14:MLO:FALSE1 w17:MLO:FALSE1 w18:CC_:MISS1 w18:MLO:FALSE1 w21:MLO:FALSE1 w23:MLO:FALSE1 w28:CC_:FALSE1 w30:CC_:FALSE1 w30:MLO:FALSE1 w31:MLO:FALSE1 w34:CC_:FALSE3 w38:CC_:FALSE2
+regions on prior images: 34 on 26 of 76 images; women with a region on a prior: 17
+time per woman (s): median 34 max 71 | peak memory (GB): median 0.79 max 1.17
+agreement with the cached pipeline (tv8.answers) on the 76 recent images: images with a different number of regions 0 | largest centroid difference (px) 0.07
+women without any paint: ['w04', 'w06', 'w13', 'w29']
+mc threshold 2.48 | strokes of paint 1330 found 466 (0.350) | answers in paint 531 outside 699 | answers per image: median 6 mean 8.1 | in women without paint: mean 2.0 max 9
+mc threshold 5.0 | strokes of paint 1330 found 364 (0.274) | answers in paint 408 outside 364 | answers per image: median 4 mean 5.1 | in women without paint: mean 1.1 max 7

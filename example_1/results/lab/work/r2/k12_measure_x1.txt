@@ -1,0 +1,53 @@
+groups (NFA <= 1) per image: 0.69; cache x1
+pairs in the band: design-same (priors, both on paint) 6 | recent both on paint outside targets 1 | both in target regions 16 | both off paint 6 | chance (other woman) 380
+  dk = |ln k_A/k_B|
+    design        n   6  quartiles 0.35 0.42 0.49  q90 0.54
+    paint_recent  n   1  quartiles 0.00 0.00 0.00  q90 0.00
+    target        n  16  quartiles 0.00 0.21 0.25  q90 0.31
+    offpaint      n   6  quartiles 0.19 0.37 0.51  q90 0.68
+    chance        n 380  quartiles 0.22 0.51 0.96  q90 1.39
+    share of chance pairs within the 0.9 quantile of design-same (0.54): 0.51   [rule: adopted if <= 0.5]
+    (reported only) share of target pairs within it: 1.00
+  dr = |ln reach_A/reach_B|
+    design        n   6  quartiles 0.21 0.31 0.68  q90 0.95
+    paint_recent  n   1  quartiles 0.05 0.05 0.05  q90 0.05
+    target        n  16  quartiles 0.11 0.43 0.64  q90 0.82
+    offpaint      n   6  quartiles 0.33 0.91 1.12  q90 1.57
+    chance        n 380  quartiles 0.38 0.77 1.31  q90 1.83
+    share of chance pairs within the 0.9 quantile of design-same (0.95): 0.59   [rule: adopted if <= 0.5]
+    (reported only) share of target pairs within it: 0.94
+  da = |ln area_A/area_B|
+    design        n   6  quartiles 0.16 0.56 0.67  q90 0.78
+    paint_recent  n   1  quartiles 0.69 0.69 0.69  q90 0.69
+    target        n  16  quartiles 0.47 0.81 1.06  q90 1.78
+    offpaint      n   6  quartiles 0.37 1.07 1.49  q90 1.59
+    chance        n 380  quartiles 0.48 1.04 1.98  q90 3.07
+    share of chance pairs within the 0.9 quantile of design-same (0.78): 0.35   [rule: adopted if <= 0.5]
+    (reported only) share of target pairs within it: 0.50
+the answered regions of the final run, their group and their partner in the band (best pair score):
+  w02 CC (1520,625) final 5.87 alone 0.56 TARGET | k 9 reach 5.8 mm bodies 0.92 mm2 <-> MLO (1956,524) k 9 reach 2.8 bodies 0.00 TARGET | dk 0.00 dr 0.74 da 2.32
+  w02 MLO (1956,524) final 5.87 alone 5.31 TARGET | k 9 reach 2.8 mm bodies 0.00 mm2 <-> CC (1520,625) k 9 reach 5.8 bodies 0.92 TARGET | dk 0.00 dr 0.74 da 2.32
+  w12 CC (1332,2607) final 0.63 alone 0.19 not target | k 5 reach 2.2 mm bodies 0.02 mm2 <-> MLO (2566,2646) k 3 reach 0.8 bodies 0.00 not target | dk 0.51 dr 1.06 da 0.19
+  w12 MLO (2566,2646) final 0.63 alone -0.33 not target | k 3 reach 0.8 mm bodies 0.00 mm2 <-> CC (1332,2607) k 5 reach 2.2 bodies 0.02 not target | dk 0.51 dr 1.06 da 0.19
+  w14 CC (1964,439) final 17.72 alone 10.67 TARGET | k 13 reach 4.1 mm bodies 0.32 mm2 <-> MLO (2675,360) k 16 reach 6.0 bodies 0.17 TARGET | dk 0.21 dr 0.40 da 0.43
+  w14 MLO (2675,360) final 17.72 alone 7.46 TARGET | k 16 reach 6.0 mm bodies 0.17 mm2 <-> CC (1964,439) k 13 reach 4.1 bodies 0.32 TARGET | dk 0.21 dr 0.40 da 0.43
+  w17 CC (1692,1508) final 5.96 alone 2.33 TARGET | k 7 reach 2.1 mm bodies 0.47 mm2 <-> MLO (2523,1456) k 7 reach 1.1 bodies 0.14 TARGET | dk 0.00 dr 0.62 da 0.88
+  w17 MLO (2523,1456) final 5.96 alone 2.88 TARGET | k 7 reach 1.1 mm bodies 0.14 mm2 <-> CC (1692,1508) k 7 reach 2.1 bodies 0.47 TARGET | dk 0.00 dr 0.62 da 0.88
+  w21 CC (1244,514) final 8.03 alone 2.53 TARGET | k 11 reach 7.3 mm bodies 0.29 mm2 <-> MLO (1936,455) k 14 reach 3.9 bodies 0.50 TARGET | dk 0.24 dr 0.64 da 0.44
+  w21 MLO (1936,455) final 8.03 alone 5.58 TARGET | k 14 reach 3.9 mm bodies 0.50 mm2 <-> CC (1244,514) k 11 reach 7.3 bodies 0.29 TARGET | dk 0.24 dr 0.64 da 0.44
+  w23 CC (1386,2475) final 15.17 alone 6.58 TARGET | k 11 reach 5.5 mm bodies 8.61 mm2 <-> MLO (1829,2114) k 14 reach 5.0 bodies 23.23 TARGET | dk 0.24 dr 0.10 da 0.99
+  w23 CC (1987,1229) final 1.35 alone -0.32 not target | k 10 reach 7.5 mm bodies 0.00 mm2 <-> MLO (2616,951) k 6 reach 8.0 bodies 8.51 not target | dk 0.51 dr 0.06 da 4.46
+  w23 MLO (1829,2114) final 15.17 alone 8.73 TARGET | k 14 reach 5.0 mm bodies 23.23 mm2 <-> CC (1386,2475) k 11 reach 5.5 bodies 8.61 TARGET | dk 0.24 dr 0.10 da 0.99
+  w23 MLO (2616,951) final 1.35 alone -0.09 not target | k 6 reach 8.0 mm bodies 8.51 mm2 <-> CC (1987,1229) k 10 reach 7.5 bodies 0.00 not target | dk 0.51 dr 0.06 da 4.46
+  w25 CC (1925,876) final 19.19 alone 12.61 TARGET | k 16 reach 3.4 mm bodies 0.35 mm2 <-> MLO (2227,876) k 18 reach 10.4 bodies 0.72 TARGET | dk 0.12 dr 1.12 da 0.59
+  w25 CC (2317,1072) final 5.32 alone 3.70 TARGET | k 13 reach 5.3 mm bodies 2.17 mm2 <-> MLO (2227,876) k 18 reach 10.4 bodies 0.72 TARGET | dk 0.33 dr 0.67 da 1.02
+  w25 MLO (2227,876) final 19.19 alone 6.85 TARGET | k 18 reach 10.4 mm bodies 0.72 mm2 <-> CC (1925,876) k 16 reach 3.4 bodies 0.35 TARGET | dk 0.12 dr 1.12 da 0.59
+  w25 MLO (2536,887) final 5.32 alone 1.40 TARGET | k 13 reach 5.1 mm bodies 0.95 mm2 <-> CC (1925,876) k 16 reach 3.4 bodies 0.35 TARGET | dk 0.21 dr 0.41 da 0.84
+  w27 CC (1804,1790) final 3.37 alone 1.91 TARGET | k 6 reach 2.2 mm bodies 0.42 mm2 <-> MLO (2187,1477) k 5 reach 1.9 bodies 0.05 TARGET | dk 0.18 dr 0.11 da 1.24
+  w27 MLO (2187,1477) final 3.37 alone 0.87 TARGET | k 5 reach 1.9 mm bodies 0.05 mm2 <-> CC (1804,1790) k 6 reach 2.2 bodies 0.42 TARGET | dk 0.18 dr 0.11 da 1.24
+  w28 CC (2159,631) final 5.48 alone 4.29 TARGET | k 7 reach 3.4 mm bodies 1.38 mm2 <-> MLO (2230,862) k 5 reach 2.1 bodies 0.81 TARGET | dk 0.34 dr 0.51 da 0.48
+  w28 MLO (2230,862) final 5.48 alone 0.99 TARGET | k 5 reach 2.1 mm bodies 0.81 mm2 <-> CC (2159,631) k 7 reach 3.4 bodies 1.38 TARGET | dk 0.34 dr 0.51 da 0.48
+  w31 CC (1646,2659) final 0.42 alone -0.17 TARGET | k 3 reach 2.9 mm bodies 2.01 mm2 <-> MLO (2655,2565) k 3 reach 2.6 bodies 1.10 TARGET | dk 0.00 dr 0.12 da 0.56
+  w31 MLO (2655,2565) final 0.42 alone -0.29 TARGET | k 3 reach 2.6 mm bodies 1.10 mm2 <-> CC (1646,2659) k 3 reach 2.9 bodies 2.01 TARGET | dk 0.00 dr 0.12 da 0.56
+  w34 CC (2069,1566) final 3.09 alone -0.01 not target | k 4 reach 1.1 mm bodies 0.24 mm2 <-> MLO (2180,1460) k 4 reach 1.5 bodies 1.25 TARGET | dk 0.00 dr 0.35 da 1.38
+  w34 MLO (2180,1460) final 3.09 alone 2.43 TARGET | k 4 reach 1.5 mm bodies 1.25 mm2 <-> CC (1767,1648) k 3 reach 1.2 bodies 1.14 not target | dk 0.29 dr 0.27 da 0.08

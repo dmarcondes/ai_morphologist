@@ -1,0 +1,2 @@
+frames 109; recomputed against stored sensor log-odds: max difference 1.06e-04
+400 against 3200 quadrature points, objects with |log-odds| < 5: largest difference 0.0000 nats (median over frames 0.00000)

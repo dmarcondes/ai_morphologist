@@ -1,0 +1,44 @@
+final configuration                                            sensors 116 / 98 / 114 | final 90 / 61 / 142 (293)
+tail = top 20% of the list                                     sensors 122 / 100 / 107 | final 91 / 66 / 140 (297) | difference +4 +- 9.7 ; misses at 138: +3.7 +- 6.9
+tail = top 40%                                                 sensors 117 / 104 / 110 | final 85 / 60 / 147 (292) | difference -1 +- 10.4 ; misses at 138: -1.0 +- 5.3
+tail at least 25 values                                        sensors 116 / 98 / 114 | final 90 / 61 / 142 (293) | difference +0 +- 0.0 ; misses at 138: +0.0 +- 0.0
+tail at least 60 values                                        sensors 116 / 98 / 114 | final 90 / 61 / 142 (293) | difference +0 +- 0.0 ; misses at 138: +0.0 +- 0.0
+largest 50% of the excesses censored                           sensors 113 / 96 / 147 | final 88 / 65 / 177 (330) | difference +37 +- 9.4 ; misses at 138: +11.8 +- 6.9
+largest 10% censored                                           sensors 130 / 119 / 71 | final 101 / 70 / 114 (285) | difference -8 +- 4.8 ; misses at 138: +5.5 +- 4.4
+tail shape 1 in every list (exponential excesses)              sensors 125 / 105 / 92 | final 88 / 67 / 129 (284) | difference -9 +- 5.8 ; misses at 138: +0.6 +- 4.4
+tail shapes moved by -0.03                                     sensors 127 / 104 / 93 | final 93 / 69 / 129 (291) | difference -2 +- 6.1 ; misses at 138: +5.3 +- 5.1
+tail shapes moved by +0.03                                     sensors 105 / 92 / 142 | final 76 / 57 / 166 (299) | difference +6 +- 7.6 ; misses at 138: -5.8 +- 4.5
+s_ref = 1.5                                                    sensors 116 / 99 / 111 | final 88 / 63 / 143 (294) | difference +1 +- 4.1 ; misses at 138: +1.8 +- 2.8
+s_ref = 3                                                      sensors 116 / 100 / 106 | final 92 / 63 / 144 (299) | difference +6 +- 4.8 ; misses at 138: +1.2 +- 2.8
+link at log-odds -1                                            sensors 116 / 98 / 113 | final 90 / 61 / 140 (291) | difference -2 +- 1.9 ; misses at 138: +0.8 +- 1.7
+link at log-odds -3                                            sensors 114 / 97 / 114 | final 87 / 59 / 146 (292) | difference -1 +- 2.9 ; misses at 138: -1.3 +- 2.6
+band pseudo-count 0.1                                          sensors 117 / 98 / 112 | final 89 / 61 / 139 (289) | difference -4 +- 3.7 ; misses at 138: -0.2 +- 2.5
+band pseudo-count 1                                            sensors 112 / 103 / 114 | final 79 / 67 / 149 (295) | difference +2 +- 6.9 ; misses at 138: +0.2 +- 4.1
+candidate priors of a, q at half weight                        sensors 120 / 98 / 105 | final 94 / 60 / 141 (295) | difference +2 +- 4.4 ; misses at 138: +0.7 +- 3.8
+candidate priors of a, q at double weight                      sensors 112 / 96 / 117 | final 83 / 61 / 145 (289) | difference -4 +- 4.9 ; misses at 138: -0.2 +- 3.4
+candidate priors at one tenth                                  sensors 121 / 105 / 100 | final 87 / 64 / 147 (298) | difference +5 +- 9.2 ; misses at 138: +5.4 +- 6.0
+visible q: flat prior, predictive form Beta(2, 2) (referee M)  sensors 97 / 76 / 203 | final 80 / 49 / 248 (377) | difference +84 +- 17.7 ; misses at 138: +10.3 +- 9.7
+candidates per mine c = 2.5                                    sensors 119 / 97 / 109 | final 93 / 61 / 145 (299) | difference +6 +- 4.2 ; misses at 138: +1.0 +- 3.5
+c = 4.5                                                        sensors 113 / 97 / 115 | final 83 / 62 / 143 (288) | difference -5 +- 3.8 ; misses at 138: -2.6 +- 2.4
+c = 1 (candidates counted as mines)                            sensors 123 / 99 / 102 | final 95 / 62 / 140 (297) | difference +4 +- 7.4 ; misses at 138: +3.6 +- 4.5
+mean number of mines in view 5.8 (half)                        sensors 120 / 102 / 97 | final 95 / 65 / 126 (286) | difference -7 +- 5.2 ; misses at 138: +0.6 +- 2.6
+mean number of mines 23 (double)                               sensors 113 / 95 / 123 | final 85 / 57 / 157 (299) | difference +6 +- 6.0 ; misses at 138: -3.4 +- 2.7
+object priors of a, q at half weight                           sensors 115 / 95 / 117 | final 85 / 58 / 147 (290) | difference -3 +- 2.4 ; misses at 138: -2.1 +- 2.7
+object priors at double weight                                 sensors 117 / 98 / 109 | final 88 / 64 / 135 (287) | difference -6 +- 3.9 ; misses at 138: -1.0 +- 2.6
+object priors at one tenth                                     sensors 111 / 93 / 124 | final 85 / 56 / 158 (299) | difference +6 +- 6.2 ; misses at 138: -2.3 +- 4.3
+object law: no second pass (law of all objects)                sensors 136 / 111 / 67 | final 104 / 76 / 92 (272) | difference -21 +- 10.1 ; misses at 138: -7.1 +- 5.0
+object law: a second pass                                      sensors 113 / 94 / 125 | final 85 / 58 / 164 (307) | difference +14 +- 7.8 ; misses at 138: +3.0 +- 3.6
+object placed at its best visible member (R8)                  sensors 116 / 98 / 114 | final 87 / 63 / 144 (294) | difference +1 +- 3.8 ; misses at 138: +1.8 +- 1.8
+thermal q free across bands                                    sensors 129 / 100 / 98 | final 100 / 63 / 139 (302) | difference +9 +- 4.9 ; misses at 138: +4.7 +- 4.2
+spacing: at least 3 hanging anchors                            sensors 116 / 98 / 114 | final 90 / 61 / 142 (293) | difference +0 +- 0.0 ; misses at 138: +0.0 +- 0.2
+spacing: at least 6                                            sensors 116 / 98 / 114 | final 91 / 64 / 143 (298) | difference +5 +- 2.2 ; misses at 138: +4.2 +- 2.5
+spacing: prior probability of a pattern 0.1                    sensors 116 / 98 / 114 | final 91 / 71 / 137 (299) | difference +6 +- 6.4 ; misses at 138: +11.5 +- 4.9
+spacing: prior 0.25                                            sensors 116 / 98 / 114 | final 91 / 65 / 143 (299) | difference +6 +- 3.8 ; misses at 138: +2.2 +- 3.3
+spacing: prior 0.75                                            sensors 116 / 98 / 114 | final 83 / 61 / 141 (285) | difference -8 +- 5.9 ; misses at 138: -5.2 +- 3.5
+spacing: likelihood ratio of the pattern capped at 20          sensors 116 / 98 / 114 | final 89 / 61 / 141 (291) | difference -2 +- 1.9 ; misses at 138: -0.3 +- 1.3
+spacing: the test at the 5% level in place of the posterior probability (same laws) sensors 116 / 98 / 114 | final 91 / 64 / 141 (296) | difference +3 +- 8.4 ; misses at 138: +4.2 +- 5.3
+spacing: groups linked at 2 spacings                           sensors 116 / 98 / 114 | final 89 / 62 / 138 (289) | difference -4 +- 3.0 ; misses at 138: -1.5 +- 2.6
+spacing: linked at 4 spacings                                  sensors 116 / 98 / 114 | final 92 / 61 / 145 (298) | difference +5 +- 3.2 ; misses at 138: +3.3 +- 2.7
+spacing: one pass (no growth)                                  sensors 116 / 98 / 114 | final 88 / 62 / 148 (298) | difference +5 +- 3.4 ; misses at 138: -0.3 +- 2.7
+spacing: one law for all objects (that of answered mines)      sensors 116 / 98 / 114 | final 99 / 71 / 157 (327) | difference +34 +- 9.3 ; misses at 138: +23.8 +- 6.8
+no spacing law                                                 sensors 116 / 98 / 114 | final 116 / 98 / 114 (328) | difference +35 +- 15.4 ; misses at 138: +47.9 +- 11.7

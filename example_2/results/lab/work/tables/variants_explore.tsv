@@ -1,0 +1,8 @@
+L_sl0.7	{"line_v": true, "sigma_l": 0.7}	thermal=1 context=1 tf=None	310	150	118	42	131	101	78	6.6
+L_sl1.5	{"line_v": true, "sigma_l": 1.5}	thermal=1 context=1 tf=None	363	154	160	49	161	109	93	6.9
+L_wt2	{"line_v": true, "line_wt": 2.0}	thermal=1 context=1 tf=None	305	141	130	34	136	92	77	6.9
+L_only	{"line_v": true, "line_wt": 50.0}	thermal=1 context=1 tf=None	411	213	162	36	154	141	116	7.0
+L_ms3	{"line_v": true, "sigmas_v": [0.7, 1.0, 1.4]}	thermal=1 context=1 tf=None	315	140	128	47	140	96	79	7.0
+L_ms2	{"line_v": true, "sigmas_v": [0.7, 1.0]}	thermal=1 context=1 tf=None	314	152	122	40	135	100	79	7.6
+L_ms4	{"line_v": true, "sigmas_v": [0.7, 1.0, 1.4, 2.0]}	thermal=1 context=1 tf=None	338	140	125	73	142	103	93	8.9
+E_ms3	{"sigmas_v": [0.7, 1.0, 1.4]}	thermal=1 context=1 tf=None	433	188	173	72	155	147	131	7.8

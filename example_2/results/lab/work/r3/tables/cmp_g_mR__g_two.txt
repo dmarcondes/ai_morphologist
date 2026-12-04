@@ -1,0 +1,4 @@
+g_mR: 96 / 75 / 133 (304) [morning 20/45/56  noon 48/3/36  afternoon 28/27/41]
+g_two: 89 / 75 / 145 (309) [morning 13/46/66  noon 49/3/38  afternoon 27/26/41]
+difference g_two - g_mR at the threshold: sum +5 +- 10.4 ; AP -7 +- 4.7, AT +0 +- 7.2, no box +12 +- 4.6 ; by session +4 +- 9.8 / +3 +- 2.4 / -2 +- 2.3
+difference of misses at 138 answers on no box: -3.1 +- 9.6 (share of draws below 0: 0.67)

@@ -1,0 +1,22 @@
+f0005 answers 4 of 607 rows, 2.1 s
+f0040 answers 10 of 774 rows, 1.8 s
+f0100 answers 9 of 697 rows, 1.8 s
+f0150 answers 13 of 768 rows, 1.8 s
+f0165 answers 7 of 654 rows, 1.8 s
+f0195 answers 0 of 705 rows, 1.8 s
+f0210 answers 16 of 832 rows, 1.9 s
+time per frame: median 1.8 s, max 2.1 s; peak memory 0.37 GB
+constant visible   rows 413, answers 0, max score -9.3
+constant thermal   rows 695, answers 9, max score 18.3
+both constant      rows 0, answers 0, max score -
+noise in both      rows 814, answers 0, max score -10.2
+saturated visible  rows 413, answers 0, max score -9.3
+grey thermal       rows 653, answers 9, max score 16.8
+thermal as float   rows 697, answers 9, max score 18.7
+constant visible   no exception
+constant thermal   no exception
+both constant      no exception
+noise in both      no exception
+saturated visible  no exception
+grey thermal       no exception
+thermal as float   no exception

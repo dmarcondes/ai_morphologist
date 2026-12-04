@@ -1,0 +1,83 @@
+w01 CC_recent  region (2135,2955) found  | U1 best disc 0.550 (median of discs 0.421) | rank in image   4 of 248 (discs above holding paint 0) | rank in band   1 of 118
+w01 CC_recent  region (2135,2955) found  | U2 best disc 0.971 (median of discs 0.761) | rank in image   4 of 269 (discs above holding paint 0) | rank in band   2 of 130
+w01 MLO_recent region (1446,2737) MISSED | U1 best disc 0.523 (median of discs 0.387) | rank in image   4 of 277 (discs above holding paint 0) | rank in band   2 of 103
+w01 MLO_recent region (1446,2737) MISSED | U2 best disc 0.858 (median of discs 0.725) | rank in image  28 of 250 (discs above holding paint 0) | rank in band  15 of  95
+w02 CC_recent  region (1548, 583) found  | U1 best disc 0.491 (median of discs 0.348) | rank in image   2 of 178 (discs above holding paint 0) | rank in band   1 of  91
+w02 CC_recent  region (1548, 583) found  | U2 best disc 1.074 (median of discs 0.675) | rank in image   2 of 158 (discs above holding paint 0) | rank in band   2 of  80
+w02 MLO_recent region (1952, 514) found  | U1 best disc 0.654 (median of discs 0.349) | rank in image   1 of 239 (discs above holding paint 0) | rank in band   1 of  75
+w02 MLO_recent region (1952, 514) found  | U2 best disc 0.887 (median of discs 0.671) | rank in image  26 of 227 (discs above holding paint 0) | rank in band   3 of  84
+w03 CC_recent  region (1222, 296) found  | U1 best disc 0.535 (median of discs 0.423) | rank in image  10 of 283 (discs above holding paint 0) | rank in band   6 of 121
+w03 CC_recent  region (1222, 296) found  | U2 best disc 1.271 (median of discs 0.774) | rank in image   1 of 268 (discs above holding paint 0) | rank in band   1 of 112
+w03 MLO_recent region (1826,1086) MISSED | U1 best disc 0.442 (median of discs 0.406) | rank in image 133 of 440 (discs above holding paint 0) | rank in band  24 of 119
+w03 MLO_recent region (1826,1086) MISSED | U2 best disc 0.701 (median of discs 0.757) | rank in image 317 of 404 (discs above holding paint 0) | rank in band  65 of  95
+w07 CC_recent  region (1656, 244) found  | U1 best disc 0.581 (median of discs 0.355) | rank in image   1 of 213 (discs above holding paint 0) | rank in band   1 of 110
+w07 CC_recent  region (1656, 244) found  | U2 best disc 0.938 (median of discs 0.693) | rank in image   8 of 212 (discs above holding paint 0) | rank in band   4 of 115
+w07 MLO_recent region (2607, 106) found  | U1 best disc 0.938 (median of discs 0.394) | rank in image   1 of 370 (discs above holding paint 0) | rank in band   1 of 139
+w07 MLO_recent region (2607, 106) found  | U2 best disc 1.656 (median of discs 0.722) | rank in image   1 of 341 (discs above holding paint 0) | rank in band   1 of 124
+w08 CC_recent  region (2801,1233) MISSED | U1 best disc 0.511 (median of discs 0.390) | rank in image  22 of 713 (discs above holding paint 1) | rank in band   5 of 157
+w08 CC_recent  region (2801,1233) MISSED | U2 best disc 0.917 (median of discs 0.731) | rank in image  17 of 697 (discs above holding paint 1) | rank in band   7 of 163
+w08 MLO_recent region (2645,1338) found  | U1 best disc 0.495 (median of discs 0.384) | rank in image  26 of 846 (discs above holding paint 1) | rank in band   7 of 159
+w08 MLO_recent region (2645,1338) found  | U2 best disc 0.879 (median of discs 0.731) | rank in image  72 of 831 (discs above holding paint 0) | rank in band  20 of 150
+w09 CC_recent  region ( 887, 233) MISSED | U1 best disc 0.486 (median of discs 0.412) | rank in image  50 of 333 (discs above holding paint 0) | rank in band  12 of  90
+w09 CC_recent  region ( 887, 233) MISSED | U2 best disc 0.770 (median of discs 0.751) | rank in image 138 of 322 (discs above holding paint 0) | rank in band  31 of  93
+w09 MLO_recent region (2046, 450) found  | U1 best disc 0.544 (median of discs 0.419) | rank in image  12 of 496 (discs above holding paint 0) | rank in band   4 of 170
+w09 MLO_recent region (2046, 450) found  | U2 best disc 0.854 (median of discs 0.775) | rank in image 100 of 481 (discs above holding paint 0) | rank in band  29 of 160
+w11 CC_recent  region (2524, 827) found  | U1 best disc 0.491 (median of discs 0.372) | rank in image   3 of 205 (discs above holding paint 0) | rank in band   1 of  72
+w11 CC_recent  region (2524, 827) found  | U2 best disc 0.950 (median of discs 0.685) | rank in image   1 of 216 (discs above holding paint 0) | rank in band   1 of  74
+w11 MLO_recent region (2024, 971) MISSED | U1 best disc 0.476 (median of discs 0.391) | rank in image  13 of 284 (discs above holding paint 0) | rank in band   3 of  55
+w11 MLO_recent region (2024, 971) MISSED | U2 best disc 0.776 (median of discs 0.711) | rank in image  52 of 280 (discs above holding paint 0) | rank in band  11 of  59
+w14 CC_recent  region (1961, 424) found  | U1 best disc 0.951 (median of discs 0.362) | rank in image   1 of 242 (discs above holding paint 0) | rank in band   1 of 109
+w14 CC_recent  region (1961, 424) found  | U2 best disc 1.247 (median of discs 0.699) | rank in image   1 of 235 (discs above holding paint 0) | rank in band   1 of 106
+w14 MLO_recent region (2674, 333) found  | U1 best disc 0.771 (median of discs 0.370) | rank in image   1 of 325 (discs above holding paint 0) | rank in band   1 of 122
+w14 MLO_recent region (2674, 333) found  | U2 best disc 1.111 (median of discs 0.701) | rank in image   3 of 299 (discs above holding paint 0) | rank in band   2 of 107
+w15 CC_recent  region (1410,2453) found  | U1 best disc 0.919 (median of discs 0.402) | rank in image   1 of 333 (discs above holding paint 0) | rank in band   1 of 129
+w15 CC_recent  region (1410,2453) found  | U2 best disc 1.484 (median of discs 0.800) | rank in image   2 of 302 (discs above holding paint 0) | rank in band   1 of 108
+w15 MLO_recent region (1748,2278) found  | U1 best disc 0.670 (median of discs 0.389) | rank in image   2 of 424 (discs above holding paint 1) | rank in band   1 of  98
+w15 MLO_recent region (1748,2278) found  | U2 best disc 1.127 (median of discs 0.785) | rank in image  16 of 372 (discs above holding paint 1) | rank in band   3 of  79
+w17 CC_recent  region (1650,1460) found  | U1 best disc 0.688 (median of discs 0.400) | rank in image   1 of 392 (discs above holding paint 0) | rank in band   1 of  27
+w17 CC_recent  region (1650,1460) found  | U2 best disc 1.350 (median of discs 0.770) | rank in image   4 of 384 (discs above holding paint 0) | rank in band   3 of  34
+w17 MLO_recent region (2508,1362) found  | U1 best disc 0.901 (median of discs 0.391) | rank in image   1 of 491 (discs above holding paint 0) | rank in band   1 of  39
+w17 MLO_recent region (2508,1362) found  | U2 best disc 1.254 (median of discs 0.773) | rank in image   6 of 437 (discs above holding paint 0) | rank in band   2 of  33
+w18 CC_recent  region (1439,2030) found  | U1 best disc 0.601 (median of discs 0.420) | rank in image   1 of 191 (discs above holding paint 0) | rank in band   1 of  95
+w18 CC_recent  region (1439,2030) found  | U2 best disc 0.962 (median of discs 0.778) | rank in image  15 of 186 (discs above holding paint 2) | rank in band   7 of  97
+w18 MLO_recent region (1982,2218) found  | U1 best disc 0.487 (median of discs 0.419) | rank in image  30 of 253 (discs above holding paint 3) | rank in band  14 of 106
+w18 MLO_recent region (1982,2218) found  | U2 best disc 1.911 (median of discs 0.774) | rank in image   3 of 235 (discs above holding paint 2) | rank in band   2 of  94
+w19 CC_recent  region ( 995,3284) found  | U1 best disc 0.685 (median of discs 0.398) | rank in image   1 of 128 (discs above holding paint 0) | rank in band   1 of  31
+w19 CC_recent  region ( 995,3284) found  | U2 best disc 1.279 (median of discs 0.734) | rank in image   2 of 128 (discs above holding paint 0) | rank in band   2 of  32
+w19 MLO_recent region (1284,3010) found  | U1 best disc 0.946 (median of discs 0.406) | rank in image   1 of 206 (discs above holding paint 0) | rank in band   1 of  71
+w19 MLO_recent region (1284,3010) found  | U2 best disc 1.582 (median of discs 0.744) | rank in image   1 of 211 (discs above holding paint 0) | rank in band   1 of  85
+w21 CC_recent  region (1266, 495) found  | U1 best disc 0.606 (median of discs 0.355) | rank in image   1 of 316 (discs above holding paint 0) | rank in band   1 of 126
+w21 CC_recent  region (1266, 495) found  | U2 best disc 1.010 (median of discs 0.666) | rank in image   6 of 325 (discs above holding paint 0) | rank in band   5 of 136
+w21 MLO_recent region (1945, 436) found  | U1 best disc 0.877 (median of discs 0.360) | rank in image   1 of 436 (discs above holding paint 0) | rank in band   1 of 157
+w21 MLO_recent region (1945, 436) found  | U2 best disc 1.109 (median of discs 0.682) | rank in image   1 of 400 (discs above holding paint 0) | rank in band   1 of 136
+w23 CC_recent  region (1357,2462) found  | U1 best disc 0.778 (median of discs 0.452) | rank in image   1 of 619 (discs above holding paint 0) | rank in band   1 of 176
+w23 CC_recent  region (1357,2462) found  | U2 best disc 1.098 (median of discs 0.812) | rank in image   7 of 591 (discs above holding paint 2) | rank in band   1 of 157
+w23 MLO_recent region (1804,2142) found  | U1 best disc 1.465 (median of discs 0.434) | rank in image   1 of 743 (discs above holding paint 0) | rank in band   1 of 178
+w23 MLO_recent region (1804,2142) found  | U2 best disc 2.529 (median of discs 0.789) | rank in image   2 of 681 (discs above holding paint 1) | rank in band   1 of 153
+w25 CC_recent  region (1928, 805) found  | U1 best disc 0.966 (median of discs 0.436) | rank in image   1 of 442 (discs above holding paint 0) | rank in band   1 of 111
+w25 CC_recent  region (1928, 805) found  | U2 best disc 1.306 (median of discs 0.809) | rank in image   5 of 408 (discs above holding paint 0) | rank in band   4 of 108
+w25 CC_recent  region (2365,1100) found  | U1 best disc 0.711 (median of discs 0.436) | rank in image   2 of 442 (discs above holding paint 1) | rank in band   2 of 110
+w25 CC_recent  region (2365,1100) found  | U2 best disc 1.344 (median of discs 0.809) | rank in image   3 of 408 (discs above holding paint 0) | rank in band   2 of  98
+w25 MLO_recent region (2257, 891) found  | U1 best disc 0.884 (median of discs 0.424) | rank in image   1 of 488 (discs above holding paint 0) | rank in band   1 of 118
+w25 MLO_recent region (2257, 891) found  | U2 best disc 1.200 (median of discs 0.790) | rank in image   4 of 450 (discs above holding paint 1) | rank in band   2 of 101
+w25 MLO_recent region (2586, 985) found  | U1 best disc 0.581 (median of discs 0.424) | rank in image   5 of 488 (discs above holding paint 1) | rank in band   2 of 118
+w25 MLO_recent region (2586, 985) found  | U2 best disc 1.153 (median of discs 0.790) | rank in image   4 of 450 (discs above holding paint 1) | rank in band   2 of 107
+w27 CC_recent  region (1799,1799) found  | U1 best disc 0.733 (median of discs 0.396) | rank in image   1 of 169 (discs above holding paint 0) | rank in band   1 of  40
+w27 CC_recent  region (1799,1799) found  | U2 best disc 1.039 (median of discs 0.768) | rank in image   5 of 153 (discs above holding paint 1) | rank in band   2 of  43
+w27 MLO_recent region (2176,1499) found  | U1 best disc 0.598 (median of discs 0.392) | rank in image   2 of 292 (discs above holding paint 0) | rank in band   1 of  35
+w27 MLO_recent region (2176,1499) found  | U2 best disc 0.847 (median of discs 0.762) | rank in image  58 of 298 (discs above holding paint 1) | rank in band   5 of  34
+w28 CC_recent  region (2140, 606) found  | U1 best disc 0.614 (median of discs 0.397) | rank in image   2 of 395 (discs above holding paint 0) | rank in band   1 of 147
+w28 CC_recent  region (2140, 606) found  | U2 best disc 0.949 (median of discs 0.754) | rank in image  33 of 380 (discs above holding paint 0) | rank in band  11 of 131
+w28 MLO_recent region (2229, 876) found  | U1 best disc 0.496 (median of discs 0.410) | rank in image  38 of 510 (discs above holding paint 1) | rank in band   9 of 129
+w28 MLO_recent region (2229, 876) found  | U2 best disc 0.921 (median of discs 0.768) | rank in image  26 of 503 (discs above holding paint 1) | rank in band  10 of 135
+w31 CC_recent  region (1633,2671) found  | U1 best disc 0.530 (median of discs 0.442) | rank in image  14 of 245 (discs above holding paint 0) | rank in band   7 of  91
+w31 CC_recent  region (1633,2671) found  | U2 best disc 1.021 (median of discs 0.798) | rank in image  10 of 233 (discs above holding paint 0) | rank in band   6 of  86
+w31 MLO_recent region (2651,2577) found  | U1 best disc 0.696 (median of discs 0.429) | rank in image   1 of 359 (discs above holding paint 0) | rank in band   1 of  91
+w31 MLO_recent region (2651,2577) found  | U2 best disc 1.205 (median of discs 0.802) | rank in image   2 of 346 (discs above holding paint 0) | rank in band   1 of  82
+w34 MLO_recent region (2182,1476) found  | U1 best disc 0.918 (median of discs 0.396) | rank in image   1 of 585 (discs above holding paint 0) | rank in band   1 of  88
+w34 MLO_recent region (2182,1476) found  | U2 best disc 1.285 (median of discs 0.740) | rank in image   2 of 552 (discs above holding paint 1) | rank in band   2 of  82
+--- summary (39 target regions of the recent images) ---
+U1 found  n 34 | first in its band 26 | among the first 3 of its band 28 | first in its image 20 | median rank in band 1, in image 1 | median number of discs in a band 110
+U1 MISSED n  5 | first in its band  0 | among the first 3 of its band  2 | first in its image  0 | median rank in band 5, in image 22 | median number of discs in a band 103
+U2 found  n 34 | first in its band 10 | among the first 3 of its band 24 | first in its image  6 | median rank in band 2, in image 4 | median number of discs in a band 106
+U2 MISSED n  5 | first in its band  0 | among the first 3 of its band  0 | first in its image  0 | median rank in band 15, in image 52 | median number of discs in a band 95

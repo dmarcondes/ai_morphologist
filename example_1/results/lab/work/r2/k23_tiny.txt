@@ -1,0 +1,4 @@
+recent, inside target regions: 387 strokes, 119 under 0.2 mm (0.31)
+recent, outside: 420 strokes, 150 under 0.2 mm (0.36)
+prior: 523 strokes, 200 under 0.2 mm (0.38)
+all: 1330 strokes, 469 under 0.2 mm

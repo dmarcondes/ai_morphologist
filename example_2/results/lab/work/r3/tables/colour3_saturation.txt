@@ -1,0 +1,5 @@
+session by frame number agrees with frame.json time_of_day: True
+session    frames | pixels with a channel at 0/255: median %, mean %, max % ; at 255 mean % ; at 0 mean % | frames with any | boxes containing one | A2 zero-vote pixels mean % | sd of weakest colour direction (mean, grey levels)
+morning     75 | 1.2198 1.4481 3.437 ; 1.1365 ; 0.3117 | 75 | 598/626 (95.5%) | 14.70 | 2.89
+noon        83 | 0.0186 0.0292 0.131 ; 0.0257 ; 0.0036 | 81 | 314/706 (44.5%) | 0.23 | 2.35
+afternoon   59 | 0.0037 0.0318 0.243 ; 0.0131 ; 0.0187 | 46 | 137/431 (31.8%) | 0.41 | 2.18

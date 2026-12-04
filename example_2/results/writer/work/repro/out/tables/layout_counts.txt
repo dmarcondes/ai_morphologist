@@ -1,0 +1,21 @@
+layout file /lab_writer/lab/work/r3/layout/layouts.pkl: 217 frames, 185 registered; 60 sites (boxed 58, probable_unboxed 2)
+  morning: frames 75, registered 68
+  noon: frames 83, registered 70
+  afternoon: frames 59, registered 47
+
+margin = 0.0 x frame AT size (in view: predicted centre in [-0.5+m, W-0.5-m] x [-0.5+m, H-0.5-m])
+  kind 'boxed' only (lab's mines-in-view count): all mean 11.535 sd 4.648 (ddof1 4.660) min 4 med 11.0 max 21
+     by session: morning mean 11.809 sd 4.403 (ddof1 4.436) min 4 med 12.5 max 17 | noon mean 11.286 sd 4.283 (ddof1 4.314) min 4 med 11.0 max 20 | afternoon mean 11.511 sd 5.426 (ddof1 5.485) min 4 med 11.0 max 21
+  all kinds (boxed + probable 190, 191; what hyper.site_points uses): all mean 11.962 sd 4.935 (ddof1 4.948) min 4 med 11.0 max 21
+     by session: morning mean 12.971 sd 5.038 (ddof1 5.075) min 4 med 13.0 max 19 | noon mean 11.286 sd 4.283 (ddof1 4.314) min 4 med 11.0 max 20 | afternoon mean 11.511 sd 5.426 (ddof1 5.485) min 4 med 11.0 max 21
+  sites with a box in this frame: all mean 8.897 sd 3.182 (ddof1 3.191) min 4 med 9.0 max 16
+     by session: morning mean 8.706 sd 2.849 (ddof1 2.871) min 4 med 9.0 max 13 | noon mean 9.500 sd 2.970 (ddof1 2.992) min 4 med 9.0 max 16 | afternoon mean 8.277 sd 3.740 (ddof1 3.780) min 4 med 7.0 max 16
+  1/mean (boxed) = 0.08669  (PARAMS mines rate 0.0867)
+
+margin = 0.5 x frame AT size (in view: predicted centre in [-0.5+m, W-0.5-m] x [-0.5+m, H-0.5-m])
+  kind 'boxed' only (lab's mines-in-view count): all mean 11.005 sd 4.939 (ddof1 4.952) min 2 med 11.0 max 21
+     by session: morning mean 11.294 sd 4.799 (ddof1 4.835) min 3 med 12.5 max 17 | noon mean 10.814 sd 4.483 (ddof1 4.515) min 2 med 10.0 max 20 | afternoon mean 10.872 sd 5.708 (ddof1 5.770) min 2 med 10.0 max 21
+  all kinds (boxed + probable 190, 191; what hyper.site_points uses): all mean 11.416 sd 5.224 (ddof1 5.238) min 2 med 11.0 max 21
+     by session: morning mean 12.412 sd 5.429 (ddof1 5.470) min 3 med 13.0 max 19 | noon mean 10.814 sd 4.483 (ddof1 4.515) min 2 med 10.0 max 20 | afternoon mean 10.872 sd 5.708 (ddof1 5.770) min 2 med 10.0 max 21
+  sites with a box in this frame: all mean 8.465 sd 3.403 (ddof1 3.412) min 2 med 8.0 max 16
+     by session: morning mean 8.294 sd 3.111 (ddof1 3.134) min 3 med 9.0 max 13 | noon mean 9.086 sd 3.188 (ddof1 3.211) min 2 med 9.0 max 16 | afternoon mean 7.787 sd 3.919 (ddof1 3.961) min 2 med 7.0 max 16

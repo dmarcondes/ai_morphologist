@@ -1,0 +1,12 @@
+every third dev frame (73 frames: f0001, f0004, ..., f0217); configuration of the dev run (cfg_RUN.pkl), fixed; AP missed / AT missed / answers on no box [morning | noon | afternoon]
+base  (ref3)  dev 30 / 21 / 43 [6/16/20 | 17/2/7 | 7/3/16] ; therm_arclen 33 / 26 / 40 [6/21/12 | 21/2/10 | 6/3/18] ; therm_gauss 33 / 49 / 35 [7/42/14 | 21/2/4 | 5/5/17]
+reg   (th_reg)  dev 34 / 18 / 46 [8/13/19 | 18/2/6 | 8/3/21] ; therm_arclen 30 / 23 / 40 [6/18/15 | 16/2/5 | 8/3/20] ; therm_gauss 34 / 47 / 37 [6/40/11 | 19/2/8 | 9/5/18]
+wc    (th_wc)  dev 46 / 38 / 28 [7/25/18 | 22/3/1 | 17/10/9] ; therm_arclen 50 / 51 / 20 [7/37/10 | 24/4/1 | 19/10/9] ; therm_gauss 56 / 78 / 18 [8/59/4 | 26/4/4 | 22/15/10]
+wc_alt (th_wc_alt)  dev 30 / 20 / 50 [6/16/24 | 16/2/7 | 8/2/19] ; therm_arclen 29 / 29 / 40 [7/24/16 | 15/2/6 | 7/3/18] ; therm_gauss 35 / 57 / 34 [7/50/12 | 19/2/7 | 9/5/15]
+paired block bootstrap (lab.boot, frames outside the subset count 0) of VARIANT - base on the same rendering: sum, AT (all), AT morning
+  reg    therm_arclen sum -6 +- 6.3 ; AT -3 +- 2.7 ; morning AT -3 +- 2.7
+  reg    therm_gauss  sum +1 +- 5.8 ; AT -2 +- 2.7 ; morning AT -2 +- 2.3
+  wc     therm_arclen sum +22 +- 10.2 ; AT +25 +- 8.3 ; morning AT +16 +- 7.8
+  wc     therm_gauss  sum +35 +- 8.6 ; AT +29 +- 6.9 ; morning AT +17 +- 5.9
+  wc_alt therm_arclen sum -1 +- 7.1 ; AT +3 +- 3.7 ; morning AT +3 +- 3.7
+  wc_alt therm_gauss  sum +9 +- 5.2 ; AT +8 +- 4.1 ; morning AT +8 +- 3.8

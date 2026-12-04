@@ -1,0 +1,65 @@
+sess	site	label	kind	cls	n_boxes	n_missed	cum_share	half_missed_med	half_found_med	n_view	n_displaced	n_displaced_missed	missed_frames
+morning	110	morning:10	boxed	at_metal	50	27	0.181	7.746	11.990	51	0	0	f0026 f0031 f0034 f0035 f0036 f0040 f0041 f0042 f0044 f0045 f0046 f0047 f0048 f0049 f0050 f0051 f0053 f0054 f0055 f0057 f0061 f0064 f0066 f0067 f0068 f0069 f0070
+noon	201	noon:1	boxed	ap_plastic	39	15	0.282	2.739	6.084	42	0	0	f0117 f0118 f0125 f0126 f0132 f0133 f0135 f0136 f0138 f0144 f0145 f0146 f0149 f0150 f0151
+noon	215	noon:15	boxed	ap_metal	27	15	0.383	5.477	4.717	36	0	0	f0077 f0089 f0091 f0106 f0107 f0108 f0112 f0119 f0120 f0134 f0140 f0146 f0151 f0154 f0155
+morning	109	morning:9	boxed	at_plastic	52	6	0.423	7.373	12.718	52	1	1	f0008 f0026 f0043 f0051 f0052 f0053
+noon	202	noon:2	boxed	ap_plastic	30	5	0.456	2.500	5.477	47	0	0	f0118 f0125 f0126 f0140 f0142
+morning	121	morning:21	boxed	ap_metal	6	4	0.483	8.291	8.873	50	0	0	f0007 f0071 f0073 f0074
+noon	200	noon:0	boxed	ap_metal	27	4	0.510	2.475	5.500	40	0	0	f0118 f0125 f0126 f0144
+noon	203	noon:3	boxed	ap_plastic	39	4	0.537	3.491	5.979	40	0	0	f0133 f0138 f0146 f0150
+afternoon	314	afternoon:14	boxed	ap_plastic	29	4	0.564	5.489	12.550	34	0	0	f0183 f0184 f0186 f0190
+morning	108	morning:8	boxed	at_plastic	52	3	0.584	8.216	10.223	51	1	1	f0026 f0043 f0044
+morning	118	morning:18	boxed	ap_metal	9	3	0.604	6.745	9.709	49	0	0	f0001 f0024 f0025
+afternoon	302	afternoon:2	boxed	ap_plastic	20	3	0.624	2.500	5.196	22	0	0	f0184 f0187 f0188
+morning	106	morning:6	boxed	at_plastic	45	2	0.638	7.615	10.247	48	0	0	f0043 f0044
+morning	111	morning:11	boxed	at_metal	48	2	0.651	8.464	10.494	47	0	0	f0043 f0044
+noon	204	noon:4	boxed	ap_plastic	39	2	0.664	4.737	6.982	39	0	0	f0133 f0150
+noon	218	noon:18	boxed	ap_plastic	2	2	0.678	3.514		40	0	0	f0152 f0153
+noon	220	noon:20	boxed	ap_metal	2	2	0.691	1.984		45	0	0	f0125 f0126
+afternoon	300	afternoon:0	boxed	ap_plastic	13	2	0.705	4.987	5.477	16	0	0	f0200 f0209
+afternoon	303	afternoon:3	boxed	at_plastic	14	2	0.718	7.932	10.986	16	0	0	f0208 f0211
+afternoon	308	afternoon:8	boxed	ap_metal	14	2	0.732	4.608	5.000	18	0	0	f0206 f0208
+afternoon	309	afternoon:9	boxed	at_plastic	28	2	0.745	3.921	7.123	28	0	0	f0194 f0197
+afternoon	310	afternoon:10	boxed	at_plastic	22	2	0.758	4.123	6.925	22	0	0	f0194 f0197
+afternoon	311	afternoon:11	boxed	at_plastic	31	2	0.772	4.077	8.660	31	0	0	f0194 f0197
+afternoon	313	afternoon:13	boxed	at_plastic	31	2	0.785	4.282	8.944	31	0	0	f0194 f0197
+afternoon	320	afternoon:20	boxed	ap_metal	7	2	0.799	4.722	5.408	34	0	0	f0160 f0180
+morning	102	morning:2	boxed	at_plastic	47	1	0.805	4.873	10.886	46	3	1	f0042
+morning	107	morning:7	boxed	at_plastic	45	1	0.812	8.485	9.082	44	0	0	f0043
+morning	112	morning:12	boxed	ap_plastic	15	1	0.819	7.348	7.024	44	0	0	f0018
+noon	209	noon:9	boxed	at_plastic	42	1	0.826	5.050	9.487	40	0	0	f0121
+noon	213	noon:13	boxed	at_plastic	41	1	0.832	5.745	10.210	40	0	0	f0112
+afternoon	301	afternoon:1	boxed	ap_plastic	11	1	0.839	4.243	4.872	17	0	0	f0206
+afternoon	315	afternoon:15	boxed	at_metal	32	1	0.846	7.348	7.211	34	0	0	f0172
+afternoon	319	afternoon:19	boxed	ap_plastic	1	1	0.852	6.124		29	0	0	f0213
+morning	100	morning:0	boxed	at_plastic	38	0	0.852		11.357	36	2	0	
+morning	101	morning:1	boxed	at_plastic	45	0	0.852		10.500	45	0	0	
+morning	103	morning:3	boxed	at_plastic	51	0	0.852		8.500	51	0	0	
+morning	104	morning:4	boxed	at_plastic	46	0	0.852		8.306	47	0	0	
+morning	105	morning:5	boxed	at_plastic	44	0	0.852		10.098	50	0	0	
+morning	116	morning:16	boxed	ap_metal	4	0	0.852		7.405	54	0	0	
+morning	122	morning:22	boxed	ap_metal	3	0	0.852		8.746	38	0	0	
+morning	190	morning:90	probable_unboxed	unknown	0	0	0.852			40	0	0	
+morning	191	morning:91	probable_unboxed	unknown	0	0	0.852			39	0	0	
+noon	205	noon:5	boxed	at_plastic	36	0	0.852		12.976	36	0	0	
+noon	206	noon:6	boxed	at_plastic	41	0	0.852		9.887	41	0	0	
+noon	207	noon:7	boxed	at_metal	50	0	0.852		12.460	47	0	0	
+noon	208	noon:8	boxed	at_plastic	47	0	0.852		12.961	46	0	0	
+noon	210	noon:10	boxed	at_plastic	41	0	0.852		8.718	40	0	0	
+noon	211	noon:11	boxed	at_plastic	39	0	0.852		8.500	39	0	0	
+noon	212	noon:12	boxed	at_plastic	38	0	0.852		9.721	37	1	0	
+noon	214	noon:14	boxed	at_plastic	36	0	0.852		12.119	35	0	0	
+noon	216	noon:16	boxed	at_plastic	30	0	0.852		10.368	30	0	0	
+noon	217	noon:17	boxed	at_metal	30	0	0.852		8.602	30	0	0	
+afternoon	304	afternoon:4	boxed	at_plastic	21	0	0.852		14.697	21	0	0	
+afternoon	305	afternoon:5	boxed	at_plastic	20	0	0.852		10.484	21	0	0	
+afternoon	306	afternoon:6	boxed	at_plastic	20	0	0.852		7.500	20	0	0	
+afternoon	307	afternoon:7	boxed	at_plastic	22	0	0.852		7.365	21	0	0	
+afternoon	312	afternoon:12	boxed	at_plastic	30	0	0.852		8.463	35	0	0	
+afternoon	316	afternoon:16	boxed	ap_metal	13	0	0.852		6.745	33	0	0	
+afternoon	317	afternoon:17	boxed	ap_plastic	13	0	0.852		6.423	30	0	0	
+afternoon	318	afternoon:18	boxed	ap_plastic	1	0	0.852		4.743	28	0	0	
+morning	-1	morning:NO_SITE	pseudo	-	23	2		6.995	21.500				f0005 f0009
+morning	-1	morning:SLIP	pseudo	-	3	3		8.485					f0014 f0044 f0048
+noon	-1	noon:NO_SITE	pseudo	-	30	3		5.000	9.487				f0098 f0127 f0131
+afternoon	-1	afternoon:NO_SITE	pseudo	-	38	14		4.444	15.163				f0164 f0166 f0167 f0168 f0181 f0191 f0195 f0217

@@ -1,0 +1,4 @@
+g_base: 96 / 66 / 134 (296) [morning 19/46/67  noon 55/2/26  afternoon 22/18/41]
+g_mR: 96 / 75 / 133 (304) [morning 20/45/56  noon 48/3/36  afternoon 28/27/41]
+difference g_mR - g_base at the threshold: sum +8 +- 12.5 ; AP +0 +- 6.0, AT +9 +- 5.2, no box -1 +- 8.5 ; by session -11 +- 8.3 / +4 +- 2.9 / +15 +- 8.7
+difference of misses at 138 answers on no box: +5.5 +- 9.4 (share of draws below 0: 0.28)

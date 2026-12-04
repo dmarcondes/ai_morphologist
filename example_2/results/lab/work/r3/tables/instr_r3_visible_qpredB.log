@@ -1,0 +1,10 @@
+imp_th_0               frames  73 skipped 0  median 5.4 s/frame  [129 s elapsed]
+imp_th_at_+4           frames  73 skipped 0  median 5.6 s/frame  [259 s elapsed]
+imp_th_at_+8           frames  73 skipped 0  median 5.4 s/frame  [382 s elapsed]
+imp_th_at_+16          frames  73 skipped 0  median 5.5 s/frame  [506 s elapsed]
+imp_th_at_+32          frames  73 skipped 0  median 5.4 s/frame  [633 s elapsed]
+imp_th_at_-8           frames  73 skipped 0  median 5.5 s/frame  [758 s elapsed]
+imp_th_at_-16          frames  73 skipped 0  median 5.4 s/frame  [883 s elapsed]
+imp_th_at_+4_slot      frames  70 skipped 3  median 5.4 s/frame  [1002 s elapsed]
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-zqwgnssr', '/mp-hyiwk04y', '/mp-mgt7x4_7', '/mp-cc3c0m_q', '/mp-cp1s1cfh', '/mp-orrfgko2'}
+  warnings.warn(

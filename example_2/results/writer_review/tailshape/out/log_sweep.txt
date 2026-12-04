@@ -1,0 +1,6 @@
+c_in 2.500 | frames 217 | sum sg(Lc) 7823.26 | sum sg(L_sensor) 2766.46 | ratio 2.8279
+c_in 2.700 | frames 217 | sum sg(Lc) 7823.81 | sum sg(L_sensor) 2767.99 | ratio 2.8265
+c_in 2.830 | frames 217 | sum sg(Lc) 7823.98 | sum sg(L_sensor) 2768.62 | ratio 2.8259 | infer reproduces stored mines exactly in 217/217 frames, max abs diff 0
+c_in 2.950 | frames 217 | sum sg(Lc) 7824.06 | sum sg(L_sensor) 2768.57 | ratio 2.8260
+c_in 3.200 | frames 217 | sum sg(Lc) 7823.93 | sum sg(L_sensor) 2768.48 | ratio 2.8261
+c_in 3.480 | frames 217 | sum sg(Lc) 7823.57 | sum sg(L_sensor) 2770.17 | ratio 2.8242

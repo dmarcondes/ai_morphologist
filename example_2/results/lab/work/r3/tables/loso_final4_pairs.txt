@@ -1,0 +1,12 @@
+final operator, all-frames estimates: 89 / 63 / 146 (298) [morning 19/44/65  noon 50/2/29  afternoon 20/17/52]
+final operator held out: 92 / 68 / 154 (314) [morning 20/49/68  noon 53/2/33  afternoon 19/17/53]
+difference final operator held out - final operator, all-frames estimates at the threshold: sum +16 +- 8.5 ; AP +3 +- 3.4, AT +5 +- 2.5, no box +8 +- 7.0 ; by session +9 +- 7.5 / +7 +- 3.9 / +0 +- 0.0
+difference of misses at 138 answers on no box: +12.0 +- 5.1 (share of draws below 0: 0.01)
+round 2 held out (re-run): 108 / 76 / 116 (300) [morning 21/56/55  noon 61/3/13  afternoon 26/17/48]
+final operator held out: 92 / 68 / 154 (314) [morning 20/49/68  noon 53/2/33  afternoon 19/17/53]
+difference final operator held out - round 2 held out (re-run) at the threshold: sum +14 +- 13.0 ; AP -16 +- 9.5, AT -8 +- 4.9, no box +38 +- 12.8 ; by session +5 +- 8.3 / +11 +- 8.5 / -2 +- 6.3
+difference of misses at 138 answers on no box: -2.6 +- 12.0 (share of draws below 0: 0.58)
+held out with the test at 5%: 98 / 73 / 156 (327) [morning 20/52/72  noon 55/2/36  afternoon 23/19/48]
+final operator held out: 92 / 68 / 154 (314) [morning 20/49/68  noon 53/2/33  afternoon 19/17/53]
+difference final operator held out - held out with the test at 5% at the threshold: sum -13 +- 7.5 ; AP -6 +- 3.6, AT -5 +- 2.7, no box -2 +- 5.9 ; by session -7 +- 5.3 / -5 +- 3.5 / -1 +- 3.9
+difference of misses at 138 answers on no box: -13.1 +- 4.3 (share of draws below 0: 1.00)

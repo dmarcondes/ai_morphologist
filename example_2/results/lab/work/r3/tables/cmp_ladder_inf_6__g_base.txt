@@ -1,0 +1,4 @@
+ladder_inf_6: 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54]
+g_base: 96 / 66 / 134 (296) [morning 19/46/67  noon 55/2/26  afternoon 22/18/41]
+difference g_base - ladder_inf_6 at the threshold: sum -2 +- 8.6 ; AP +3 +- 2.6, AT +2 +- 5.4, no box -7 +- 13.4 ; by session +4 +- 3.5 / +2 +- 2.8 / -8 +- 7.4
+difference of misses at 138 answers on no box: +6.0 +- 4.4 (share of draws below 0: 0.12)

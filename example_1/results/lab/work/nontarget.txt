@@ -1,0 +1,4 @@
+women without target regions: 19
+pairs, no time rule: regions 7 on 5 women {'w10': 1, 'w12': 1, 'w30': 2, 'w35': 1, 'w38': 2}
+pairs + stable by score: regions 6 on 4 women {'w10': 1, 'w12': 1, 'w30': 2, 'w38': 2}
+pairs + stable by score + constellation (delivered): regions 3 on 3 women {'w10': 1, 'w12': 1, 'w38': 1}

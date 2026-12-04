@@ -1,0 +1,30 @@
+f_base  reference: round-2 statistics (no registration)
+        96 / 66 / 135 (297) [morning 19/46/68  noon 55/2/26  afternoon 22/18/41]; misses at 138: 162
+f_dot   R10: lightness extremum as a third sensor in the two smallest bands
+        78 / 72 / 204 (354) [morning 19/49/82  noon 42/3/65  afternoon 17/20/57]; misses at 138: 190
+        difference f_dot - f_base at the threshold: sum +57 +- 15.6 ; AP -18 +- 7.0, AT +6 +- 7.8, no box +69 +- 15.3 ; by session +17 +- 8.6 / +27 +- 6.4 / +13 +- 11.0
+        difference of misses at 138 answers on no box: +27.7 +- 12.6 (share of draws below 0: 0.01)
+f_dome  R9: dome read at the frame's scale as a second visible evidence
+        114 / 91 / 111 (316) [morning 18/64/55  noon 62/2/26  afternoon 34/25/30]; misses at 138: 187
+        difference f_dome - f_base at the threshold: sum +19 +- 15.0 ; AP +18 +- 5.6, AT +25 +- 16.3, no box -24 +- 7.5 ; by session +4 +- 12.8 / +7 +- 2.4 / +8 +- 7.3
+        difference of misses at 138 answers on no box: +22.5 +- 14.2 (share of draws below 0: 0.02)
+f_c3D   reference of the colour variants (helper's build of the delivered colours)
+        96 / 66 / 135 (297) [morning 19/46/68  noon 55/2/26  afternoon 22/18/41]; misses at 138: 162
+f_c3B1  R5 b: whitened deviation Winsorised at the level of the frame
+        97 / 69 / 136 (302) [morning 19/47/67  noon 56/2/27  afternoon 22/20/42]; misses at 138: 166
+        difference f_c3B1 - f_c3D at the threshold: sum +5 +- 3.3 ; AP +1 +- 1.7, AT +3 +- 1.5, no box +1 +- 2.9 ; by session +0 +- 1.4 / +2 +- 1.9 / +3 +- 2.3
+        difference of misses at 138 answers on no box: +2.3 +- 2.3 (share of draws below 0: 0.21)
+f_c3A1  R5 a: pixels at the rails left out of the moments
+        97 / 67 / 138 (302) [morning 20/47/70  noon 56/2/27  afternoon 21/18/41]; misses at 138: 164
+        difference f_c3A1 - f_c3D at the threshold: sum +5 +- 4.6 ; AP +1 +- 1.6, AT +1 +- 3.6, no box +3 +- 3.9 ; by session +4 +- 3.5 / +2 +- 2.7 / -1 +- 0.9
+        difference of misses at 138 answers on no box: +3.3 +- 2.4 (share of draws below 0: 0.10)
+f_reg   reference of the thermal variants (delivered statistic, registered)
+        92 / 62 / 149 (303) [morning 20/45/68  noon 50/2/30  afternoon 22/15/51]; misses at 138: 160
+f_wc    R7 b: warm and cold as exclusive states
+        134 / 121 / 111 (366) [morning 19/73/69  noon 70/10/14  afternoon 45/38/28]; misses at 138: 229
+        difference f_wc - f_reg at the threshold: sum +63 +- 19.1 ; AP +42 +- 7.6, AT +59 +- 18.3, no box -38 +- 13.7 ; by session +28 +- 11.3 / +12 +- 9.2 / +23 +- 12.4
+        difference of misses at 138 answers on no box: +69.2 +- 14.0 (share of draws below 0: 0.00)
+f_pal   R7 c: palette position, exclusive states
+        146 / 147 / 72 (365) [morning 20/107/36  noon 70/8/10  afternoon 56/32/26]; misses at 138: 231
+        difference f_pal - f_reg at the threshold: sum +62 +- 20.5 ; AP +54 +- 9.6, AT +85 +- 19.1, no box -77 +- 13.6 ; by session +30 +- 15.0 / +6 +- 10.4 / +26 +- 8.9
+        difference of misses at 138 answers on no box: +69.4 +- 16.9 (share of draws below 0: 0.00)

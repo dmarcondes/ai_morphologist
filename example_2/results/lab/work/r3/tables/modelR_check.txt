@@ -1,0 +1,14 @@
+frames whose frame.json time_of_day differs from the lab session: 0 []
+f0001: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0021: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0041: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0061: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0081: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0101: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0121: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0141: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0161: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0181: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+f0201: max |V(modelR, c1=min(w,5), 4096-bin ranks) - V(model.statistics)| = 0.00e+00
+over 11 frames: max abs difference 0.00e+00 (relative to max |V| 0.00e+00)
+seconds per frame (one process, median): model.statistics (V + Th) 3.19; new V alone (exact ranks, c1) 1.55; new V + En 2.52

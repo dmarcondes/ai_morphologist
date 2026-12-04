@@ -1,0 +1,5 @@
+dev                    frames  73 skipped 0  median 5.4 s/frame  [134 s elapsed]
+cover_25               frames  73 skipped 0  median 4.6 s/frame  [188 s elapsed]
+cover_50               frames  73 skipped 0  median 5.4 s/frame  [292 s elapsed]
+cover_75               frames  73 skipped 0  median 5.7 s/frame  [395 s elapsed]
+cover_100              frames  73 skipped 0  median 6.2 s/frame  [511 s elapsed]

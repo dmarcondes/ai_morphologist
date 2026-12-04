@@ -1,0 +1,5 @@
+column used: n_sites_in_view | registered frames 185 | mean 11.535 sd 4.648 min 4 max 21
+log-likelihood: exponential -637.4, Gamma(shape 5.71, rate 0.495) -542.5, difference 94.9 nats
+share of frames with at most 3 mines under the exponential law: 0.26; observed: 0.00
+boxes per frame: min 1, mean 8.12, max 16; frames with no box: 0; with at most 3: 23
+share of the pixels of the training frames inside a box: 0.0142

@@ -1,0 +1,12 @@
+{
+ "model": "yolo",
+ "input": "rgb",
+ "weights": "yolo_rgb/train/weights/last.pt",
+ "threshold": 0.25,
+ "epochs": 200,
+ "imgsz": 1280,
+ "train_frames": 217,
+ "test_frames": 880,
+ "train_seconds": 931,
+ "predict_seconds": 17
+}

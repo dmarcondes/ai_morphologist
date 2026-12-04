@@ -1,0 +1,13 @@
+run X1d, cache x1; calcification answers 1306: by their own score 972, promoted members 334
+  recent, in target regions: own 155, on paint 125 | promoted 156, on paint 109
+  recent, outside: own 398, on paint 190 | promoted 69, on paint 4
+  prior: own 419, on paint 176 | promoted 109, on paint 43
+strokes found (answer within 4 px): diameter mm | n | objects alone | with promoted members
+  0-0.2 | 469 | 2 | 5
+  0.2-0.3 | 49 | 3 | 9
+  0.3-0.5 | 192 | 64 | 109
+  0.5-1 | 344 | 169 | 215
+  1-1.5 | 118 | 82 | 88
+  1.5-99 | 158 | 143 | 148
+  inside target regions: n 387 | objects alone 114 | with promoted members 192
+  outside: n 943 | objects alone 349 | with promoted members 382

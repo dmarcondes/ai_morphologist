@@ -1,0 +1,6 @@
+women without paint: ['w04', 'w06', 'w13', 'w29']
+cells: octave x length; grains with -ln NFA_cell >= 0 per image: median [5, 5, 6, 4, 4, 4, 3, 3, 3, 2, 2, 2] mean [6.3, 7.1, 7.6, 5.2, 5.2, 4.8, 3.5, 3.5, 2.8, 2.5, 2.8, 2.4]
+grains with S >= 0 per image: women without paint mean 15.8 median 14 | all images mean 28.6 median 26
+grains with S >= ln 12 per image: women without paint mean 3.5 median 2 | all images mean 13.1 median 11
+tail ratio N(e>=2m)/N(e>=m) (model 0.5): median over images per cell [0.49, 0.48, 0.48, 0.5, 0.5, 0.49, 0.52, 0.5, 0.48, 0.5, 0.51, 0.48]
+tail ratio N(e>=3m)/N(e>=2m) (model 0.5): median over images per cell [0.48, 0.47, 0.48, 0.55, 0.52, 0.5, 0.57, 0.52, 0.5, 0.58, 0.56, 0.52]

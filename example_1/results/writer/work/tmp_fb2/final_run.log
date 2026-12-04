@@ -1,0 +1,94 @@
+fig_back2.py: operator work/tmp_fb2/op, runs work/runs/final, data ../data, figures figs
+== f_newbody.png: answer regions of the new-body rule (run work/runs/final)
+Q_NEW = 0.023077, E_NEW = 0.5, EPS_NEW = 0.01, A_NEW = 1 mm2, RES = 2 mm, T_MAX = 15 mm, FAC = 3
+new body w18 CC_recent: place (y, x) = (1437.0, 2045.5) px, area 7.96 mm2, S = 7.34, NFA_reg = 0.000133, nt = 8, score = -log10(nt Q_NEW / (E_NEW/2)) = 0.132, within 15 mm of an answer group: False, answer region: True, found a target: yes (target 1)
+new body w18 MLO_recent: place (y, x) = (1980.5, 2207.5) px, area 9.09 mm2, S = 17.49, NFA_reg = 2.31e-08, nt = 8, score = -log10(nt Q_NEW / (E_NEW/2)) = 0.132, within 15 mm of an answer group: False, answer region: True, found a target: yes (target 1)
+new body w25 CC_recent: place (y, x) = (2347.0, 1135.0) px, area 1.11 mm2, S = 6.76, NFA_reg = 0.00842, nt = 3, score = -log10(nt Q_NEW / (E_NEW/2)) = 0.558, within 15 mm of an answer group: True, answer region: False, found a target: n/a
+new-body answer regions: 2, of which found a target: 2
+figure case: w18 CC_recent, object 8
+extent drawn: 1625 px = 7.96 mm2 (table Aef = 1625 px = 7.96 mm2); body (core) area Af = 7.96 mm2; S_G of the body = 7.34; object S = 7.34; lucent-centred False
+place carried to the prior image: (y, x) = (1663.5, 2860.3) px; registration alpha = 1.0 deg, t = (2.78, 0.00) mm, m = 5
+prior traces (S >= -3): 92; nearest place 8.49 mm; smallest (distance - larger radius) = 6.90 mm (a trace occupies the place when <= RES = 2.0 mm); body radius 1.59 mm
+prior bodies of like size (factor 3) within T_MAX: 1 (each at the place of another recent body of like size, so not counted)
+prior objects with S >= -3 in panel (b): 0 (classes >= ln7 / 0..ln7 / -3..0: [0, 0, 0])
+wrote figs/f_newbody.png
+quote: body (filled extent) area = 7.96 mm2, S = 7.34, NFA_reg = 0.000133, nt = 8, score = -log10(8 x 0.02308 / 0.25) = 0.132
+== f_views.png: the two-view pairing (run work/runs/final); TOL_V = 20 mm, E_PAIR = 0.5, E_SINGLE = 0.5
+pair w02 CC_recent#0 - MLO_recent#0: single finals 0.56 / 5.31, pair final 5.87, pair makes it pass: [False, False], targets found: [1, 1]
+pair w12 CC_recent#0 - MLO_recent#0: single finals 0.19 / -0.33, pair final 0.63, pair makes it pass: [False, True], targets found: [0, 0]
+pair w14 CC_recent#0 - MLO_recent#0: single finals 10.67 / 7.46, pair final 17.72, pair makes it pass: [False, False], targets found: [1, 1]
+pair w17 CC_recent#0 - MLO_recent#0: single finals 2.33 / 2.88, pair final 5.96, pair makes it pass: [False, False], targets found: [1, 1]
+pair w21 CC_recent#0 - MLO_recent#0: single finals 2.53 / 5.58, pair final 8.03, pair makes it pass: [False, False], targets found: [1, 1]
+pair w23 CC_recent#0 - MLO_recent#0: single finals 6.58 / 8.73, pair final 15.17, pair makes it pass: [False, False], targets found: [1, 1]
+pair w23 CC_recent#2 - MLO_recent#1: single finals -0.32 / -0.09, pair final 1.35, pair makes it pass: [True, True], targets found: [0, 0]
+pair w25 CC_recent#0 - MLO_recent#0: single finals 12.61 / 6.85, pair final 19.19, pair makes it pass: [False, False], targets found: [1, 1]
+pair w25 CC_recent#1 - MLO_recent#1: single finals 3.70 / 1.40, pair final 5.32, pair makes it pass: [False, False], targets found: [2, 2]
+pair w27 CC_recent#0 - MLO_recent#0: single finals 1.91 / 0.87, pair final 3.37, pair makes it pass: [False, False], targets found: [1, 1]
+pair w28 CC_recent#0 - MLO_recent#0: single finals 4.29 / 0.99, pair final 5.48, pair makes it pass: [False, False], targets found: [1, 1]
+pair w31 CC_recent#0 - MLO_recent#0: single finals -0.17 / -0.29, pair final 0.42, pair makes it pass: [True, True], targets found: [1, 1]
+pair w34 CC_recent#1 - MLO_recent#0: single finals -0.01 / 2.43, pair final 3.09, pair makes it pass: [True, False], targets found: [0, 1]
+pair w38 CC_recent#0 - MLO_recent#0: single finals 0.36 / -0.08, pair final 0.86, pair makes it pass: [False, True], targets found: [0, 0]
+figure case: w31: CC_recent group 0 and MLO_recent group 0 (criterion: the pair score makes both regions pass and both found a target: True)
+nipple distances: CC_recent 59.67 mm, MLO_recent 59.70 mm, |difference| = 0.02 mm (TOL_V = 20)
+band fractions: of the zone of MLO_recent within TOL_V of 59.7 mm: 0.2736; of the zone of CC_recent within TOL_V of 59.7 mm: 0.3875; f = 0.3875
+single-image scores (-log10 NFA): a = 0.432 (k 3), b = 0.307 (k 3); single finals a - log10 4 = -0.170, -0.295
+pair score a + b - log10 f - log10(1 + (a+b) ln 10) = 0.719; minus log10(1/E_PAIR) = 0.418
+final scores of the answer regions of w31 CC_recent: [np.float64(0.418)]
+final scores of the answer regions of w31 MLO_recent: [np.float64(0.418)]
+groups alive at the two-view stage, CC_recent: #0 (y, x) = (1646, 2659) score 0.43 k 3 single final -0.17
+groups alive at the two-view stage, MLO_recent: #0 (y, x) = (2655, 2565) score 0.31 k 3 single final -0.29; #1 (y, x) = (672, 2494) score 0.08 k 4 single final -0.52
+  pair tested: CC_recent#0 - MLO_recent#0 score 0.719
+wrote figs/f_views.png
+== f_missed.png: target regions not found (run work/runs/final)
+object classes: red S >= ln 7, yellow 0 <= S < ln 7, cyan -3 <= S < 0; green = target region, magenta = paint, white dashed = single-image groups
+target regions not found: 5: w01 MLO (target 1), w03 MLO (target 1), w08 CC (target 1), w09 CC (target 1), w11 MLO (target 1)
+-- w01 MLO_recent target 1: window y 1283..1612, x 2572..2896 px (23.0 x 22.7 mm), region area 228.0 mm2, equivalent diameter 17.0 mm
+   strokes: 3 paint components touching the region (3 rows of the target mc inside it); objects S >= -3 inside the region (>= ln7 / 0..ln7 / -3..0): [2, 0, 0]; inside or within 2 mm: [2, 0, 0]; in the window: [2, 0, 2]
+   single-image groups within 15 mm of the region: 0
+   registration of MLO_recent with its prior: NFA_reg 21.6, m 3
+   panel (b): zoom x3 on (1427, 2727) px (maximum of the paint density in the region, Gaussian 1 mm), objects S >= -3 in it: [2, 0, 0]
+-- w03 MLO_recent target 1: window y 1686..1960, x 949..1222 px (19.2 x 19.1 mm), region area 147.1 mm2, equivalent diameter 13.7 mm
+   strokes: 3 paint components touching the region (3 rows of the target mc inside it); objects S >= -3 inside the region (>= ln7 / 0..ln7 / -3..0): [1, 0, 1]; inside or within 2 mm: [1, 0, 2]; in the window: [1, 1, 3]
+   single-image groups within 15 mm of the region: 0
+   registration of MLO_recent with its prior: NFA_reg 0.0107, m 5
+   panel (b): zoom x3 on (1823, 1074) px (maximum of the paint density in the region, Gaussian 1 mm), objects S >= -3 in it: [1, 0, 1]
+-- w08 CC_recent target 1: window y 2636..2961, x 1062..1417 px (22.8 x 24.9 mm), region area 242.4 mm2, equivalent diameter 17.6 mm
+   strokes: 5 paint components touching the region (2 rows of the target mc inside it); objects S >= -3 inside the region (>= ln7 / 0..ln7 / -3..0): [2, 1, 0]; inside or within 2 mm: [2, 1, 0]; in the window: [2, 1, 0]
+   single-image groups within 15 mm of the region: 1
+     group #0: (y, x) = (2806, 1210), distance to the region 0.0 mm, score 1.62, k 3, s 0, r 1.4 mm: dismissed by the frame rule "old" (exams not registered)
+   registration of CC_recent with its prior: NFA_reg 1.5, m 4
+   panel (b): prior image CC_prior, window centred on (2441, 1057) px, carried in the nipple frame (exams not registered); prior objects S >= -3 in the window (>= ln7 / 0..ln7 / -3..0): [0, 0, 1]; prior paint components in the window: 0
+-- w09 CC_recent target 1: window y 670..1103, x 51..423 px (30.3 x 26.0 mm), region area 375.8 mm2, equivalent diameter 21.9 mm
+   strokes: 4 paint components touching the region (3 rows of the target mc inside it); objects S >= -3 inside the region (>= ln7 / 0..ln7 / -3..0): [2, 1, 1]; inside or within 2 mm: [2, 1, 1]; in the window: [2, 1, 1]
+   single-image groups within 15 mm of the region: 1
+     group #0: (y, x) = (900, 194), distance to the region 0.0 mm, score 1.87, k 4, s -1.5, r 2.8 mm: dismissed as unchanged under the registration (k 4, n_old 4, nu 4, P_A 0.000117, P_B 1, P_e 0.000233 <= 0.01, n_new 0, n_gone 0, pi 0.477, P_c 1.000 > 0.5)
+   registration of CC_recent with its prior: NFA_reg 0.0422, m 3
+   panel (b): prior image CC_prior, window centred on (1070, 315) px, carried under the registration; prior objects S >= -3 in the window (>= ln7 / 0..ln7 / -3..0): [3, 1, 2]; prior paint components in the window: 3
+-- w11 MLO_recent target 1: window y 1853..2186, x 805..1138 px (21.7 x 21.7 mm), region area 205.3 mm2, equivalent diameter 16.2 mm
+   strokes: 3 paint components touching the region (3 rows of the target mc inside it); objects S >= -3 inside the region (>= ln7 / 0..ln7 / -3..0): [1, 0, 2]; inside or within 2 mm: [1, 0, 2]; in the window: [1, 0, 2]
+   single-image groups within 15 mm of the region: 0
+   registration of MLO_recent with its prior: NFA_reg 100, m 3
+   panel (b): zoom x3 on (2011, 987) px (maximum of the paint density in the region, Gaussian 1 mm), objects S >= -3 in it: [1, 0, 2]
+wrote figs/f_missed.png
+writer/work/m_errors.txt exists: compare by hand (see notes)
+== f_false.png: answer regions that found no target (run work/runs/final); tile 15 mm about the centroid of the drawn region
+colours: cyan + = members of the answered group (new body: its place), magenta = paint, green = target region
+answer regions that found no target: 16
+false w02 MLO_recent region 2: centroid (225, 481) px, final 0.659, score 1.261, rule single, k 7, members drawn 7, paint components in the tile 0, target pixels in the tile 0, distance to the nearest target 114.2 mm
+false w09 CC_recent region 1: centroid (1812, 1464) px, final 0.899, score 1.501, rule single, k 6, members drawn 6, paint components in the tile 0, target pixels in the tile 0, distance to the nearest target 97.7 mm
+false w12 CC_recent region 1: centroid (1332, 2607) px, final 0.629, score 0.795, rule pair, k 5, members drawn 5, paint components in the tile 8, target pixels in the tile 0, no target in the image
+false w12 CC_recent region 2: centroid (3320, 2846) px, final 0.132, score 0.734, rule single, k 3, members drawn 3, paint components in the tile 0, target pixels in the tile 0, no target in the image
+false w12 MLO_recent region 1: centroid (2566, 2646) px, final 0.629, score 0.273, rule pair, k 3, members drawn 3, paint components in the tile 0, target pixels in the tile 0, no target in the image
+false w13 CC_recent region 1: centroid (3089, 56) px, final 2.050, score 2.652, rule single, k 9, members drawn 9, paint components in the tile 0, target pixels in the tile 0, no target in the image
+false w14 MLO_recent region 2: centroid (2759, 1058) px, final 0.626, score 1.228, rule single, k 4, members drawn 4, paint components in the tile 4, target pixels in the tile 0, distance to the nearest target 39.3 mm
+false w17 MLO_recent region 2: centroid (1501, 1854) px, final 0.178, score 0.780, rule single, k 7, members drawn 7, paint components in the tile 1, target pixels in the tile 0, distance to the nearest target 66.2 mm
+wrote figs/f_false_1.png
+false w23 CC_recent region 2: centroid (2466, 1165) px, final 0.885, score 1.487, rule single, k 11, members drawn 11, paint components in the tile 3, target pixels in the tile 0, distance to the nearest target 107.7 mm
+false w23 CC_recent region 3: centroid (1987, 1229) px, final 1.350, score 0.282, rule pair, k 10, members drawn 10, paint components in the tile 0, target pixels in the tile 0, distance to the nearest target 84.9 mm
+false w23 MLO_recent region 2: centroid (2616, 951) px, final 1.350, score 0.517, rule pair, k 6, members drawn 6, paint components in the tile 5, target pixels in the tile 0, distance to the nearest target 88.2 mm
+false w25 MLO_recent region 3: centroid (2599, 1100) px, final 1.250, score 1.852, rule single, k 13, members drawn 13, paint components in the tile 15, target pixels in the tile 27854, distance to the nearest target 0.0 mm
+false w28 CC_recent region 2: centroid (2184, 128) px, final 0.652, score 1.254, rule single, k 12, members drawn 12, paint components in the tile 0, target pixels in the tile 0, distance to the nearest target 24.7 mm
+false w34 CC_recent region 1: centroid (2069, 1566) px, final 3.090, score 0.591, rule pair, k 4, members drawn 4, paint components in the tile 0, target pixels in the tile 0, no target in the image
+false w38 CC_recent region 1: centroid (1855, 2886) px, final 0.865, score 0.958, rule pair, k 3, members drawn 3, paint components in the tile 1, target pixels in the tile 0, no target in the image
+false w38 MLO_recent region 1: centroid (2303, 2667) px, final 0.865, score 0.525, rule pair, k 3, members drawn 3, paint components in the tile 1, target pixels in the tile 0, no target in the image
+wrote figs/f_false_2.png

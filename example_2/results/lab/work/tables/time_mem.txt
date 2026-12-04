@@ -1,0 +1,8 @@
+f0001: 1.9 s, 530 rows, 4 answers, peak RSS 330 MB
+f0050: 1.7 s, 879 rows, 8 answers, peak RSS 330 MB
+f0090: 1.7 s, 599 rows, 2 answers, peak RSS 330 MB
+f0141: 1.7 s, 605 rows, 10 answers, peak RSS 330 MB
+f0206: 1.7 s, 711 rows, 12 answers, peak RSS 330 MB
+f0195: 1.6 s, 555 rows, 0 answers, peak RSS 330 MB
+all-zero frame: 30 rows, 0 answers
+white-noise frame: 597 rows, 0 answers

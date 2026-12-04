@@ -1,0 +1,76 @@
+w01 CC recent nip y= 127.9 x= 136.8 mm | prior y= 144.2 x= 141.5 mm
+w01 MLO recent nip y= 110.5 x= 134.6 mm | prior y= 153.9 x= 133.3 mm  <-- 
+w02 CC recent nip y= 143.0 x=  72.7 mm | prior y= 112.0 x=  77.2 mm  <-- 
+w02 MLO recent nip y= 150.7 x=  74.9 mm | prior y= 125.3 x=  85.0 mm  <-- 
+w03 CC recent nip y= 119.9 x= 113.0 mm | prior y= 122.6 x= 120.9 mm
+w03 MLO recent nip y= 159.4 x= 122.0 mm | prior y= 162.0 x= 115.2 mm
+w04 CC recent nip y= 142.4 x= 109.2 mm | prior y= 151.0 x= 109.1 mm
+w04 MLO recent nip y= 168.2 x= 100.6 mm | prior y= 160.9 x=  99.5 mm
+w05 CC recent nip y= 152.3 x= 116.4 mm | prior y= 143.4 x= 120.9 mm
+w05 MLO recent nip y= 178.0 x= 135.4 mm | prior y= 161.0 x= 131.0 mm
+w06 CC recent nip y= 146.9 x=  85.9 mm | prior y= 141.0 x=  91.1 mm
+w06 MLO recent nip y= 171.5 x=  75.7 mm | prior y= 155.7 x=  66.5 mm
+w07 CC recent nip y= 141.3 x=  87.2 mm | prior y= 142.3 x=  80.3 mm
+w07 MLO recent nip y= 164.4 x= 100.7 mm | prior y= 142.6 x=  91.7 mm
+w08 CC recent nip y= 152.6 x= 174.6 mm | prior y= 126.5 x= 162.3 mm  <-- 
+w08 MLO recent nip y= 174.3 x= 195.9 mm | prior y= 163.2 x= 197.0 mm
+w09 CC recent nip y= 135.8 x= 117.5 mm | prior y= 144.8 x= 119.7 mm
+w09 MLO recent nip y= 176.9 x= 134.3 mm | prior y= 177.5 x= 129.8 mm
+w10 CC recent nip y= 152.2 x=  69.8 mm | prior y= 142.7 x=  69.8 mm
+w10 MLO recent nip y= 180.3 x=  65.3 mm | prior y= 177.1 x=  65.8 mm
+w11 CC recent nip y= 150.3 x=  96.0 mm | prior y= 158.3 x= 101.1 mm
+w11 MLO recent nip y= 128.8 x=  99.0 mm | prior y= 136.4 x= 104.3 mm
+w12 CC recent nip y= 135.1 x= 108.1 mm | prior y= 126.1 x= 106.3 mm
+w12 MLO recent nip y= 150.9 x= 104.3 mm | prior y= 149.5 x= 109.9 mm
+w13 CC recent nip y= 142.9 x=  81.7 mm | prior y= 136.6 x=  76.1 mm
+w13 MLO recent nip y= 153.0 x=  90.6 mm | prior y= 126.4 x=  89.2 mm  <-- 
+w14 CC recent nip y= 164.3 x= 107.4 mm | prior y= 139.4 x= 104.3 mm
+w14 MLO recent nip y= 159.0 x= 102.1 mm | prior y= 120.6 x= 108.4 mm  <-- 
+w15 CC recent nip y= 147.2 x= 109.6 mm | prior y= 144.8 x= 112.8 mm
+w15 MLO recent nip y= 148.6 x= 111.1 mm | prior y= 174.9 x= 104.3 mm  <-- 
+w16 CC recent nip y= 149.3 x= 118.9 mm | prior y= 138.2 x= 129.9 mm
+w16 MLO recent nip y= 172.2 x= 102.3 mm | prior y= 142.9 x= 115.4 mm  <-- 
+w17 CC recent nip y= 115.9 x=  75.8 mm | prior y= 124.6 x=  72.2 mm
+w17 MLO recent nip y= 150.2 x=  78.1 mm | prior y= 133.7 x=  69.5 mm
+w18 CC recent nip y= 137.7 x=  78.6 mm | prior y= 155.2 x= 135.5 mm
+w18 MLO recent nip y= 155.9 x=  85.2 mm | prior y= 158.5 x= 141.5 mm
+w19 CC recent nip y= 133.6 x= 173.1 mm | prior y= 147.5 x= 180.8 mm
+w19 MLO recent nip y=   6.4 x= 160.4 mm | prior y=   6.0 x= 153.1 mm  <-- 
+w20 CC recent nip y= 161.0 x=  81.5 mm | prior y= 153.7 x=  93.5 mm
+w20 MLO recent nip y= 191.8 x=  79.5 mm | prior y= 188.3 x=  83.2 mm
+w21 CC recent nip y= 166.1 x= 119.8 mm | prior y= 157.7 x= 117.5 mm
+w21 MLO recent nip y= 178.8 x= 125.2 mm | prior y=   1.3 x= 168.9 mm  <-- 
+w22 CC recent nip y= 129.7 x= 123.1 mm | prior y= 156.4 x= 108.4 mm  <-- 
+w22 MLO recent nip y= 165.0 x= 129.8 mm | prior y= 158.7 x= 120.8 mm
+w23 CC recent nip y= 138.2 x=  67.5 mm | prior y= 147.1 x=  66.5 mm
+w23 MLO recent nip y= 183.4 x=  51.4 mm | prior y= 145.8 x=  55.6 mm  <-- 
+w24 CC recent nip y= 127.7 x= 101.9 mm | prior y= 137.8 x= 100.1 mm
+w24 MLO recent nip y= 144.6 x=  97.2 mm | prior y= 123.4 x=  96.2 mm
+w25 CC recent nip y= 119.4 x= 136.5 mm | prior y= 146.2 x= 145.5 mm  <-- 
+w25 MLO recent nip y= 155.0 x= 139.9 mm | prior y= 179.1 x= 142.1 mm
+w26 CC recent nip y= 127.4 x= 140.9 mm | prior y= 152.4 x= 152.1 mm
+w26 MLO recent nip y= 173.5 x= 154.5 mm | prior y= 164.3 x= 156.7 mm
+w27 CC recent nip y= 120.0 x=  95.5 mm | prior y= 138.4 x= 154.4 mm
+w27 MLO recent nip y= 160.7 x=  79.6 mm | prior y= 168.8 x= 132.5 mm
+w28 CC recent nip y= 151.4 x= 142.2 mm | prior y= 140.6 x= 142.2 mm
+w28 MLO recent nip y= 182.5 x= 139.9 mm | prior y= 180.0 x= 150.9 mm
+w29 CC recent nip y= 162.9 x=  98.0 mm | prior y= 155.8 x= 102.3 mm
+w29 MLO recent nip y= 145.5 x=  88.0 mm | prior y= 176.8 x=  96.0 mm  <-- 
+w30 CC recent nip y= 129.3 x= 102.2 mm | prior y= 137.7 x= 103.2 mm
+w30 MLO recent nip y= 146.4 x= 105.3 mm | prior y= 156.7 x= 105.3 mm
+w31 CC recent nip y= 138.5 x= 129.6 mm | prior y= 147.1 x= 131.2 mm
+w31 MLO recent nip y= 153.6 x= 124.5 mm | prior y= 158.6 x= 128.1 mm
+w32 CC recent nip y= 135.0 x= 135.8 mm | prior y= 171.5 x= 132.1 mm  <-- 
+w32 MLO recent nip y= 144.1 x= 132.3 mm | prior y= 175.8 x= 129.8 mm  <-- 
+w33 CC recent nip y= 148.1 x= 103.4 mm | prior y= 138.2 x= 108.5 mm
+w33 MLO recent nip y= 185.0 x= 104.9 mm | prior y= 177.8 x= 103.6 mm
+w34 CC recent nip y= 156.7 x=  85.5 mm | prior y= 157.1 x=  77.8 mm
+w34 MLO recent nip y= 189.4 x=  78.0 mm | prior y= 177.1 x=  71.4 mm
+w35 CC recent nip y= 164.9 x= 113.3 mm | prior y= 153.1 x= 126.6 mm
+w35 MLO recent nip y= 187.3 x= 100.8 mm | prior y= 184.7 x= 111.1 mm
+w36 CC recent nip y= 133.2 x=  77.2 mm | prior y= 148.9 x=  78.3 mm
+w36 MLO recent nip y= 154.4 x=  91.7 mm | prior y= 160.8 x=  89.5 mm
+w37 CC recent nip y= 175.4 x=  17.8 mm | prior y= 182.0 x=   1.2 mm
+w37 MLO recent nip y= 154.5 x=   1.1 mm | prior y= 168.0 x=   9.2 mm
+w38 CC recent nip y= 138.0 x= 143.3 mm | prior y= 146.1 x= 135.3 mm
+w38 MLO recent nip y= 161.7 x= 128.0 mm | prior y= 169.3 x= 127.0 mm

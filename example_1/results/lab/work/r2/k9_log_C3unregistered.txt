@@ -1,0 +1,52 @@
+w01 CC_recent  registration NFA 2.5e-01 m 5 alpha -12 deg shift (13.8, 11.4)
+    group (2127,2962) score  2.67 TARGET | k  4 old  0 P_e 1.0e+00 | new  4 gone  0 pi 0.70 P_c 0.24 -> kept
+w03 CC_recent  registration NFA 2.8e-01 m 3 alpha 2 deg shift (-12.7, 6.5)
+    group (1221, 286) score  1.60 TARGET | k  6 old  1 P_e 3.5e-01 | new  5 gone  0 pi 0.50 P_c 0.03 -> kept
+w08 CC_recent  registration NFA 6.0e-01 m 3 alpha -17 deg shift (-6.8, -12.8)
+    group (2806,1210) score  1.73 TARGET | k  3 old  0 P_e 1.0e+00 | new  3 gone  0 pi 0.20 P_c 0.01 -> kept
+w09 CC_recent  registration NFA 1.0e-03 m 4 alpha -2 deg shift (-9.1, -1.2)
+    group ( 900, 194) score  1.82 TARGET | k  4 old  4 P_e 7.0e-05 | new  0 gone  0 pi 0.54 P_c 1.00 -> UNCHANGED: no answer
+    group (1806,1467) score  0.53        | k  6 old  1 P_e 6.9e-01 | new  5 gone  1 pi 0.45 P_c 0.07 -> kept
+w09 MLO_recent registration NFA 5.8e-01 m 5 alpha 7 deg shift (-5.6, -6.5)
+    group (2023, 428) score  0.75 TARGET | k  3 old  0 P_e 1.0e+00 | new  3 gone  0 pi 0.32 P_c 0.03 -> kept
+w12 CC_recent  registration NFA 2.2e-04 m 8 alpha 1 deg shift (-3.7, 2.5)
+    group (3320,2845) score  1.23        | k  3 old  2 P_e 1.1e-01 | new  1 gone  0 pi 0.29 P_c 0.29 -> kept
+    group (1322,2587) score  0.09        | k  7 old  0 P_e 1.0e+00 | new  7 gone  1 pi 0.43 P_c 0.01 -> kept
+w14 CC_recent  registration NFA 2.0e-01 m 3 alpha -14 deg shift (-13.6, -3.1)
+    group (1961, 436) score 12.30 TARGET | k 15 old  0 P_e 1.0e+00 | new 15 gone  0 pi 0.47 P_c 0.00 -> kept
+w15 MLO_recent registration NFA 4.6e-01 m 3 alpha -3 deg shift (6.5, 3.0)
+    group (1766,2263) score  8.21 TARGET | k 13 old  9 P_e 1.7e-05 | new  4 gone  0 pi 0.53 P_c 0.08 -> kept
+w17 CC_recent  registration NFA 5.8e-07 m 6 alpha -3 deg shift (-4.4, 1.5)
+    group (1702,1501) score  2.50 TARGET | k 10 old  0 P_e 1.0e+00 | new 10 gone  0 pi 0.52 P_c 0.00 -> kept
+w17 MLO_recent registration NFA 3.8e-06 m 12 alpha 2 deg shift (4.1, -0.0)
+    group (2522,1456) score  3.70 TARGET | k  7 old  1 P_e 9.4e-01 | new  6 gone  0 pi 0.50 P_c 0.02 -> kept
+    group (3034,1649) score  2.00        | k  6 old  2 P_e 5.0e-01 | new  4 gone  0 pi 0.47 P_c 0.05 -> kept
+w18 CC_recent  registration NFA 8.4e-04 m 5 alpha 1 deg shift (2.8, 0.0)
+    NEW BODY (1437,2045) 7.96 mm2 score 0.13 TARGET
+w18 MLO_recent registration NFA 5.4e-08 m 7 alpha 3 deg shift (0.1, -0.3)
+    NEW BODY (1980,2207) 9.09 mm2 score 0.13 TARGET
+w25 CC_recent  registration NFA 2.3e-02 m 4 alpha 2 deg shift (5.4, -0.6)
+    group (1924, 876) score 13.87 TARGET | k 17 old  1 P_e 9.2e-01 | new 16 gone  0 pi 0.51 P_c 0.00 -> kept
+    group (2321,1073) score  4.21 TARGET | k 14 old  6 P_e 8.8e-02 | new  8 gone  0 pi 0.55 P_c 0.01 -> kept
+    group (2112,1230) score  3.74        | k  5 old  5 P_e 1.9e-03 | new  0 gone  0 pi 0.62 P_c 1.00 -> UNCHANGED: no answer
+w25 MLO_recent registration NFA 7.7e-03 m 4 alpha -9 deg shift (-1.0, -6.5)
+    group (2245, 878) score  7.17 TARGET | k 15 old  0 P_e 1.0e+00 | new 15 gone  0 pi 0.57 P_c 0.00 -> kept
+    group (2559, 936) score  3.98 TARGET | k 21 old  1 P_e 9.6e-01 | new 20 gone  0 pi 0.55 P_c 0.00 -> kept
+    group (2533,1151) score  1.40        | k  4 old  2 P_e 6.3e-02 | new  2 gone  0 pi 0.70 P_c 0.50 -> kept
+    NEW BODY (2602, 979) 1.19 mm2 score 0.56 TARGET (within 15 mm of an answered group: no region)
+w27 MLO_recent registration NFA 6.3e-01 m 5 alpha -13 deg shift (-6.9, 3.5)
+    group (2188,1466) score  1.25 TARGET | k  3 old  2 P_e 1.4e-02 | new  1 gone  0 pi 0.56 P_c 0.56 -> kept
+w28 CC_recent  registration NFA 2.3e-02 m 4 alpha 3 deg shift (-0.4, 2.6)
+    group (2159, 631) score  4.88 TARGET | k  7 old  1 P_e 3.3e-01 | new  6 gone  0 pi 0.52 P_c 0.02 -> kept
+    group (2186,  99) score  0.99        | k  8 old  1 P_e 3.3e-01 | new  7 gone  0 pi 0.51 P_c 0.01 -> kept
+w32 CC_recent  registration NFA 1.0e-01 m 5 alpha -11 deg shift (-0.2, 0.3)
+    group (2298,2189) score  0.68        | k  4 old  0 P_e 1.0e+00 | new  4 gone  0 pi 0.55 P_c 0.09 -> kept
+w34 MLO_recent registration NFA 1.2e-02 m 4 alpha 8 deg shift (12.9, 0.0)
+    group (2180,1460) score  2.98 TARGET | k  4 old  0 P_e 1.0e+00 | new  4 gone  0 pi 0.35 P_c 0.02 -> kept
+w35 CC_recent  registration NFA 1.2e-01 m 3 alpha -1 deg shift (-0.7, 1.9)
+    group (3390,2332) score  0.42        | k  5 old  1 P_e 4.9e-01 | new  4 gone  0 pi 0.43 P_c 0.03 -> kept
+w38 CC_recent  registration NFA 1.2e-09 m 7 alpha -7 deg shift (-6.9, 0.0)
+    group (1855,2885) score  1.00        | k  3 old  3 P_e 7.8e-04 | new  0 gone  0 pi 0.50 P_c 1.00 -> UNCHANGED: no answer
+w38 MLO_recent registration NFA 3.0e-09 m 7 alpha 5 deg shift (6.7, -0.6)
+    group (2302,2666) score  0.44        | k  3 old  3 P_e 3.8e-04 | new  0 gone  0 pi 0.46 P_c 1.00 -> UNCHANGED: no answer
+groups that reached the registered rule: outside target regions 11, dismissed 3; in target regions 16, dismissed 1

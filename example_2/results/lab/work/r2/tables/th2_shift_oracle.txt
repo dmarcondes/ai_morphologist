@@ -1,0 +1,15 @@
+shift log work/r2/tables/th2_shifts_V5.log vs box-based t* (V5 thermal group field)
+  morning   n= 73 |t*| median 2.2 (quartiles 2.0-4.1); applied estimate within 2 px of t*: 21/30; |t_hat - t*| median 2.0 (zero shift: 2.2); ungated argmax within 2 px of t*: 49/73
+  noon      n= 75 |t*| median 4.5 (quartiles 3.0-6.2); applied estimate within 2 px of t*: 26/34; |t_hat - t*| median 2.2 (zero shift: 4.5); ungated argmax within 2 px of t*: 49/75
+  afternoon n= 54 |t*| median 5.4 (quartiles 3.7-7.2); applied estimate within 2 px of t*: 32/34; |t_hat - t*| median 1.4 (zero shift: 5.4); ungated argmax within 2 px of t*: 44/54
+  all       n=202 |t*| median 4.1 (quartiles 2.2-5.8); applied estimate within 2 px of t*: 79/98; |t_hat - t*| median 2.0 (zero shift: 4.1); ungated argmax within 2 px of t*: 142/202
+shift log work/r2/tables/th2_shifts_V6.log vs box-based t* (V5 thermal group field)
+  morning   n= 73 |t*| median 2.2 (quartiles 2.0-4.1); applied estimate within 2 px of t*: 22/30; |t_hat - t*| median 2.0 (zero shift: 2.2); ungated argmax within 2 px of t*: 50/73
+  noon      n= 75 |t*| median 4.5 (quartiles 3.0-6.2); applied estimate within 2 px of t*: 27/34; |t_hat - t*| median 2.2 (zero shift: 4.5); ungated argmax within 2 px of t*: 50/75
+  afternoon n= 54 |t*| median 5.4 (quartiles 3.7-7.2); applied estimate within 2 px of t*: 33/34; |t_hat - t*| median 1.4 (zero shift: 5.4); ungated argmax within 2 px of t*: 43/54
+  all       n=202 |t*| median 4.1 (quartiles 2.2-5.8); applied estimate within 2 px of t*: 82/98; |t_hat - t*| median 2.0 (zero shift: 4.1); ungated argmax within 2 px of t*: 143/202
+shift log work/r2/tables/th2_shifts_V7.log vs box-based t* (V5 thermal group field)
+  morning   n= 73 |t*| median 2.2 (quartiles 2.0-4.1); applied estimate within 2 px of t*: 22/31; |t_hat - t*| median 2.0 (zero shift: 2.2); ungated argmax within 2 px of t*: 49/73
+  noon      n= 75 |t*| median 4.5 (quartiles 3.0-6.2); applied estimate within 2 px of t*: 25/36; |t_hat - t*| median 2.2 (zero shift: 4.5); ungated argmax within 2 px of t*: 48/75
+  afternoon n= 54 |t*| median 5.4 (quartiles 3.7-7.2); applied estimate within 2 px of t*: 29/32; |t_hat - t*| median 1.4 (zero shift: 5.4); ungated argmax within 2 px of t*: 40/54
+  all       n=202 |t*| median 4.1 (quartiles 2.2-5.8); applied estimate within 2 px of t*: 76/99; |t_hat - t*| median 2.0 (zero shift: 4.1); ungated argmax within 2 px of t*: 137/202

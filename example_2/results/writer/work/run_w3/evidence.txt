@@ -1,0 +1,37 @@
+candidates per frame: mean 3076
+(1) level 1: background peaks in their own list; share with u > t divided by exp(-t)
+    statistic band      n     t=2    t=4    t=6
+    V         0    81388   0.92   0.79   0.67
+    V         1    80326   0.87   0.65   0.54
+    V         2    82185   0.86   0.62   0.44
+    V         3    59221   0.88   0.66   0.33
+    Th        0    78684   0.91   0.84   0.31
+    Th        1    79398   0.91   0.76   0.34
+    Th        2    81832   0.91   0.79   0.56
+    Th        3    82808   0.93   0.78   0.60
+(2) level 2: background candidates; share with v > t divided by exp(-t)   [t = 2, 4, 6, 8]
+    visible  n 625842  share of zeros 0.39   0.89  0.68  0.53  0.42
+    thermal  n 625842  share of zeros 0.35   0.89  0.77  0.57  0.44
+(3) the two sensors on background candidates (n = 625842)
+    t = 1: P(v_V > t) 0.3570  P(v_Th > t) 0.3527  joint 0.05767  product 0.12593  ratio 0.46
+    t = 2: P(v_V > t) 0.1205  P(v_Th > t) 0.1205  joint 0.00723  product 0.01451  ratio 0.50
+    t = 3: P(v_V > t) 0.0380  P(v_Th > t) 0.0402  joint 0.00105  product 0.00153  ratio 0.69
+    t = 4: P(v_V > t) 0.0124  P(v_Th > t) 0.0141  joint 0.00018  product 0.00018  ratio 1.02
+    rank correlation where both are positive (n = 161921): 0.127
+(4) boxes with a candidate: 1763; evidence of the candidate of largest log-odds in the box
+    half-size     n    visible: zero  median  cv(positive)    thermal: zero  median  cv(positive)
+     0- 4 px     46        0.00     7.3    0.36               0.76     0.0    0.64       
+     4- 6 px    181        0.00    10.3    0.46               0.56     0.0    0.72       
+     6- 9 px    518        0.00    13.3    0.55               0.31     2.7    0.65       
+     9-14 px    651        0.00    15.0    0.54               0.10     6.4    0.62       
+    14-99 px    367        0.00    17.3    0.48               0.02     9.3    0.65       
+(5) objects of all frames: 156843. Reliability of the final posterior: mean stated -> share on a boxed mine / share on a mine (box or unboxed site of the layout)  (n)
+    bins: 0.05-0.20  0.20-0.40  0.40-0.60  0.60-0.80  0.80-0.95  0.95-0.99  0.99-1.01
+    all        0.09->0.01/0.05 (2840)  0.28->0.08/0.20 (392)  0.49->0.29/0.49 (179)  0.70->0.55/0.73 (107)  0.88->0.67/0.90 (109)  0.98->0.92/0.95 (106)  1.00->0.99/1.00 (1382)
+    band 0     0.09->0.03/0.16 (418)  0.28->0.11/0.33 (75)  0.47->0.29/0.62 (34)  0.69->0.52/0.81 (21)  0.89->0.67/0.95 (21)  0.97->0.82/0.91 (11)  1.00->1.00/1.00 (6)
+    band 1     0.09->0.02/0.07 (956)  0.28->0.13/0.32 (143)  0.49->0.39/0.69 (77)  0.70->0.60/0.82 (50)  0.88->0.68/0.94 (47)  0.98->0.96/1.00 (46)  1.00->0.98/0.99 (395)
+    band 2     0.09->0.01/0.01 (967)  0.27->0.04/0.07 (116)  0.51->0.23/0.26 (43)  0.70->0.55/0.62 (29)  0.89->0.65/0.84 (37)  0.98->0.89/0.91 (44)  1.00->0.99/1.00 (758)
+    band 3     0.09->0.00/0.00 (499)  0.27->0.02/0.02 (58)  0.47->0.08/0.08 (25)  0.71->0.29/0.29 (7)  -  0.98->1.00/1.00 (5)  1.00->1.00/1.00 (223)
+(6) answer points that found no mine: 151; on an unboxed site of the layout 71; on no site 80 (frames without layout count here)
+    of which objects the sensors answer: 90 (on unboxed site 46); admitted by the spacing law: 61 (on unboxed site 25)
+    of the points on a site, on one of the two probable sites added by the lab from an earlier operator: 6; of the points on no site, in frames without layout: 4

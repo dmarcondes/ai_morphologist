@@ -1,0 +1,12 @@
+minefree rebuilt 217 frames, lab cache 217, same set: True
+   frames whose kept boxes/classes differ from the lab cache: 0
+fewmine rebuilt 194 frames, lab cache 194, same set: True
+   frames whose kept boxes/classes differ from the lab cache: 0
+   candidates minefree f0001: rebuilt (3083, 7) lab (3083, 7) identical True max|diff| 0.0
+   candidates minefree f0073: rebuilt (3086, 7) lab (3086, 7) identical True max|diff| 0.0
+   candidates minefree f0145: rebuilt (3101, 7) lab (3101, 7) identical True max|diff| 0.0
+   candidates minefree f0217: rebuilt (3087, 7) lab (3087, 7) identical True max|diff| 0.0
+   candidates fewmine f0001: rebuilt (3085, 7) lab (3085, 7) identical True max|diff| 0.0
+   candidates fewmine f0068: rebuilt (3068, 7) lab (3068, 7) identical True max|diff| 0.0
+   candidates fewmine f0145: rebuilt (3097, 7) lab (3097, 7) identical True max|diff| 0.0
+   candidates fewmine f0217: rebuilt (3079, 7) lab (3079, 7) identical True max|diff| 0.0

@@ -1,0 +1,20 @@
+{
+ "mandate": {
+  "M": "Your mandate (mathematics): Is the theory correct? Is the model a model of the images, of what is sought and of what it is confused with, and is the operator what follows from it? List each step, constant or free choice that does not follow. Where is the model too weak to explain an error, or to remove it?",
+  "E": "Your mandate (evidence): re-run the code and re-measure the claims. Re-estimate each constant as the report says it was estimated, without running the operator against targets, and name those you cannot. Judge the calcifications the operator finds against the images and against the paint, read as `PROBLEM.md` describes it. Check the rules."
+ },
+ "prev": {
+  "M": "\n- Say what became of the findings of the previous round's Reviewer M (`reports/REVIEW_M_{P}.md`).",
+  "E": "\n- Say what became of the findings of the previous round's Reviewer E (`reports/REVIEW_E_{P}.md`), and list each commitment of `reports/RESPONSE_{P}.md` with whether it was built and measured.",
+  "P": "\n- Say whether the previous Reviewer P's proposals (`reports/REVIEW_P_{P}.md`) were given a real trial.",
+  "S": "\n- Say what became of the findings and proposals of the previous round's Reviewer S (`reports/REVIEW_S_{P}.md`)."
+ },
+ "reply": "The director's rebuttal is `reports/RESPONSE_{R}.md`. You may now read everything, including the other reviews. Reply in `reports/REVIEW_{X}_{R}_reply1.md`: for each of your findings or proposals, accept the answer, or state with evidence what still stands.",
+ "models": {
+  "M": "claude-fable-5-2",
+  "E": "claude-opus-5-5",
+  "P": "claude-fable-5-2",
+  "S": "claude-fable-5-2"
+ },
+ "effort": "high"
+}

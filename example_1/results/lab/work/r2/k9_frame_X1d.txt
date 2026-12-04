@@ -1,0 +1,6 @@
+w08 CC_recent  (2806,1210) score  1.62 dismissed by old    TARGET | registration NFA 1.5e+00
+w30 CC_recent  (1348, 839) score  0.74 dismissed by stable        | registration NFA 1.1e+01
+w34 CC_recent  (1766,1647) score  1.20 dismissed by old           | registration NFA 1.2e+00
+rule old, in a target region 0, registered 0: 1
+rule old, in a target region 1, registered 0: 1
+rule stable, in a target region 0, registered 0: 1

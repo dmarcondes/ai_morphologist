@@ -1,0 +1,8 @@
+56b504e7fa916079edba122731a62245  operator/body.py
+35dcb1b8e74e8bddce4dbb85b87e32aa  operator/detect.py
+93b51dc6c3a4b18b440aba80695739d4  operator/groups.py
+800f14407b2ad578c7412cd24fcc3cdf  operator/morpho.py
+3dd3e07939d238b28e04a0105a7f5caa  operator/operator.py
+0d4a01f65bd942e66a9178645994dcf3  operator/particles.py
+3ab4bb6b530c1200564f0b8e625b8b74  operator/temporal.py
+634a6ea6940aa1c0e33d5bad72d3da47  operator/views.py

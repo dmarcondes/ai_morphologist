@@ -1,0 +1,24 @@
+objects per frame: median 1067
+	Command being timed: "python3 work/r2/pipe/run3.py build ls_LS1 3 stats="work/r2/stats/thermal_ls.py:fields_ls" groups=[["V"],["Lh","Lc"]]"
+	User time (seconds): 1.09
+	System time (seconds): 0.35
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:40.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 96864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6382
+	Minor (reclaiming a frame) page faults: 35943
+	Voluntary context switches: 8300
+	Involuntary context switches: 396
+	Swaps: 0
+	File system inputs: 137800
+	File system outputs: 105728
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

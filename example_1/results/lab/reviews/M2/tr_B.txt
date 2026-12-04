@@ -1,0 +1,188 @@
+## B.0 Material
+
+NFA_reg <= 1.0: 34 views of 25 women. Forward: 259 recent objects S >= ln 7 in the prior breast, 141 with their own prior trace (34 near a target region, excluded; 107 design side, of which 29 through the extent rule). Reversed: 207 prior objects S >= ln 7 in the recent breast, 120 with their own recent trace (21 with the partner near a target region, excluded; 99 design side, of which 26 through the extent rule).
+
+NFA_reg <= 0.01: 11 views of 8 women. Forward: 130 recent objects S >= ln 7 in the prior breast, 81 with their own prior trace (19 near a target region, excluded; 62 design side, of which 24 through the extent rule). Reversed: 97 prior objects S >= ln 7 in the recent breast, 62 with their own recent trace (11 with the partner near a target region, excluded; 51 design side, of which 21 through the extent rule).
+
+Views not registered at NFA <= 1: w01 CC (24), w01 MLO (21), w02 CC (1.3), w02 MLO (33), w04 MLO (13), w05 MLO (20), w06 CC (1.7), w06 MLO (6.4), w07 CC (64), w07 MLO (10), w08 CC (1.5), w10 MLO (40), w11 CC (3.1), w11 MLO (98), w12 MLO (3.5), w13 CC (1.1e+02), w14 MLO (44), w15 CC (7.5), w15 MLO (1.3), w16 CC (1), w16 MLO (21), w19 CC (8.2), w19 MLO (2.6e+02), w21 CC (3.5), w21 MLO (1.8), w22 CC (43), w23 MLO (1.3), w26 MLO (9.3), w27 CC (1.7), w28 MLO (12), w29 CC (16), w29 MLO (11), w30 CC (11), w31 CC (6.4), w31 MLO (2.3), w32 MLO (88), w33 CC (1), w34 CC (1.2), w36 CC (21), w36 MLO (2.6), w37 CC (6.4), w37 MLO (7.8)
+
+## B.1 Distributions, NFA_reg <= 1.0 (design side; ln ratio = ln(recent / prior) always, so growth is > 0 in both directions)
+
+**ln(A_recent / A_prior), both with a body**
+
+| set | n | 1 % | 5 % | Q1 | median | Q3 | 95 % | 99 % | >= ln3 | >= ln5 | >= ln10 | >= ln16 | <= -ln3 | <= -ln5 | <= -ln10 | <= -ln16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fwd all | 77 | -3.80 | -2.07 | -0.27 | 0.00 | 0.11 | 0.60 | 1.92 | 3 | 1 | 1 | 1 | 7 | 6 | 3 | 3 |
+| fwd painted | 59 | -3.83 | -2.31 | -0.25 | 0.00 | 0.11 | 0.49 | 2.17 | 2 | 1 | 1 | 1 | 7 | 6 | 3 | 3 |
+| fwd unpainted (image painted) | 16 | -0.72 | -0.64 | -0.19 | 0.01 | 0.13 | 0.62 | 1.27 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| fwd image without paint | 2 | -0.33 | -0.29 | -0.08 | 0.18 | 0.43 | 0.64 | 0.68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| rev all | 77 | -3.43 | -1.31 | -0.17 | 0.01 | 0.13 | 1.01 | 1.55 | 4 | 0 | 0 | 0 | 5 | 4 | 2 | 2 |
+| rev painted | 58 | -3.51 | -2.06 | -0.08 | 0.02 | 0.14 | 1.00 | 1.56 | 3 | 0 | 0 | 0 | 4 | 4 | 2 | 2 |
+| rev unpainted (image painted) | 19 | -1.12 | -1.08 | -0.34 | 0.00 | 0.06 | 0.56 | 1.26 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| rev image without paint | 0 | | | | | | | | | | | | | | | | |
+
+**ln(g_recent / g_prior), grain half-contrast area**
+
+| set | n | 1 % | 5 % | Q1 | median | Q3 | 95 % | 99 % | >= ln3 | >= ln5 | >= ln10 | >= ln16 | <= -ln3 | <= -ln5 | <= -ln10 | <= -ln16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fwd all | 107 | -3.97 | -2.81 | -0.25 | 0.00 | 0.29 | 1.53 | 2.22 | 12 | 5 | 1 | 1 | 12 | 8 | 8 | 6 |
+| fwd painted | 69 | -3.87 | -2.24 | -0.15 | 0.08 | 0.36 | 1.67 | 2.10 | 9 | 4 | 0 | 0 | 5 | 4 | 4 | 4 |
+| fwd unpainted (image painted) | 34 | -3.63 | -2.71 | -0.54 | -0.04 | 0.18 | 1.39 | 2.58 | 3 | 1 | 1 | 1 | 7 | 4 | 4 | 2 |
+| fwd image without paint | 4 | -0.57 | -0.53 | -0.33 | -0.00 | 0.32 | 0.47 | 0.50 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| rev all | 99 | -2.92 | -1.47 | -0.11 | 0.09 | 0.31 | 1.39 | 2.02 | 9 | 3 | 1 | 0 | 7 | 5 | 3 | 2 |
+| rev painted | 64 | -3.30 | -1.07 | -0.10 | 0.09 | 0.34 | 1.30 | 1.91 | 6 | 2 | 0 | 0 | 3 | 3 | 2 | 2 |
+| rev unpainted (image painted) | 30 | -2.46 | -1.67 | -0.19 | 0.11 | 0.28 | 1.14 | 2.09 | 2 | 1 | 1 | 0 | 3 | 2 | 1 | 0 |
+| rev image without paint | 5 | -1.35 | -1.12 | 0.00 | 0.00 | 0.22 | 1.15 | 1.34 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+**S_recent - S_prior (score units; thresholds ln3.. applied to the difference as such)**
+
+| set | n | 1 % | 5 % | Q1 | median | Q3 | 95 % | 99 % | >= ln3 | >= ln5 | >= ln10 | >= ln16 | <= -ln3 | <= -ln5 | <= -ln10 | <= -ln16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fwd all | 107 | -13.39 | -11.02 | -2.70 | 0.82 | 5.97 | 16.74 | 35.05 | 51 | 47 | 46 | 41 | 34 | 30 | 28 | 27 |
+| fwd painted | 69 | -14.08 | -12.10 | -5.27 | -0.10 | 6.11 | 19.23 | 31.64 | 25 | 23 | 22 | 21 | 28 | 27 | 25 | 24 |
+| fwd unpainted (image painted) | 34 | -7.08 | -5.19 | -0.06 | 2.88 | 5.49 | 10.58 | 12.36 | 22 | 20 | 20 | 17 | 6 | 3 | 3 | 3 |
+| fwd image without paint | 4 | 2.79 | 2.89 | 3.37 | 5.23 | 14.70 | 33.44 | 37.19 | 4 | 4 | 4 | 3 | 0 | 0 | 0 | 0 |
+| rev all | 99 | -17.71 | -12.30 | -5.10 | -1.28 | 1.12 | 9.98 | 13.32 | 25 | 21 | 20 | 18 | 51 | 47 | 42 | 38 |
+| rev painted | 64 | -19.74 | -12.57 | -6.36 | -0.58 | 1.88 | 9.89 | 15.55 | 19 | 17 | 16 | 15 | 31 | 30 | 28 | 26 |
+| rev unpainted (image painted) | 30 | -13.43 | -9.86 | -4.60 | -1.45 | 0.08 | 8.65 | 12.46 | 6 | 4 | 4 | 3 | 17 | 14 | 12 | 11 |
+| rev image without paint | 5 | -4.81 | -4.40 | -2.37 | -1.96 | -0.24 | -0.09 | -0.05 | 0 | 0 | 0 | 0 | 3 | 3 | 2 | 1 |
+
+Body presence among the design-side pairs (recent body / prior body):
+
+| direction | n | both | recent only | prior only | neither | g = 0 on either side |
+|---|---|---|---|---|---|---|
+| fwd | 107 | 77 | 20 | 3 | 7 | 0 |
+| rev | 99 | 77 | 3 | 15 | 4 | 0 |
+
+## B.1 Distributions, NFA_reg <= 0.01 (design side; ln ratio = ln(recent / prior) always, so growth is > 0 in both directions)
+
+**ln(A_recent / A_prior), both with a body**
+
+| set | n | 1 % | 5 % | Q1 | median | Q3 | 95 % | 99 % | >= ln3 | >= ln5 | >= ln10 | >= ln16 | <= -ln3 | <= -ln5 | <= -ln10 | <= -ln16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fwd all | 48 | -3.85 | -2.93 | -0.22 | -0.01 | 0.06 | 0.54 | 1.51 | 2 | 0 | 0 | 0 | 6 | 5 | 3 | 3 |
+| fwd painted | 45 | -3.85 | -3.10 | -0.23 | -0.01 | 0.06 | 0.44 | 1.14 | 1 | 0 | 0 | 0 | 6 | 5 | 3 | 3 |
+| fwd unpainted (image painted) | 3 | -0.16 | -0.15 | -0.08 | 0.00 | 0.72 | 1.29 | 1.41 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| fwd image without paint | 0 | | | | | | | | | | | | | | | | |
+| rev all | 49 | -3.55 | -1.77 | -0.10 | 0.00 | 0.07 | 1.09 | 1.56 | 3 | 0 | 0 | 0 | 4 | 3 | 2 | 2 |
+| rev painted | 41 | -3.58 | -2.20 | -0.08 | 0.01 | 0.10 | 0.57 | 1.57 | 2 | 0 | 0 | 0 | 3 | 3 | 2 | 2 |
+| rev unpainted (image painted) | 8 | -1.13 | -1.11 | -0.58 | -0.08 | 0.00 | 0.93 | 1.33 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| rev image without paint | 0 | | | | | | | | | | | | | | | | |
+
+**ln(g_recent / g_prior), grain half-contrast area**
+
+| set | n | 1 % | 5 % | Q1 | median | Q3 | 95 % | 99 % | >= ln3 | >= ln5 | >= ln10 | >= ln16 | <= -ln3 | <= -ln5 | <= -ln10 | <= -ln16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fwd all | 62 | -3.88 | -2.81 | -0.20 | 0.04 | 0.35 | 1.58 | 2.47 | 8 | 3 | 1 | 1 | 6 | 4 | 4 | 4 |
+| fwd painted | 50 | -3.90 | -3.31 | -0.20 | 0.08 | 0.35 | 1.46 | 1.94 | 6 | 2 | 0 | 0 | 4 | 4 | 4 | 4 |
+| fwd unpainted (image painted) | 12 | -1.16 | -1.15 | -0.19 | 0.00 | 0.48 | 2.19 | 2.97 | 2 | 1 | 1 | 1 | 2 | 0 | 0 | 0 |
+| fwd image without paint | 0 | | | | | | | | | | | | | | | | |
+| rev all | 51 | -3.44 | -0.84 | -0.11 | 0.09 | 0.36 | 1.45 | 1.93 | 6 | 2 | 0 | 0 | 3 | 2 | 2 | 2 |
+| rev painted | 41 | -3.55 | -0.59 | -0.11 | 0.09 | 0.37 | 1.59 | 1.95 | 6 | 2 | 0 | 0 | 2 | 2 | 2 | 2 |
+| rev unpainted (image painted) | 10 | -1.02 | -0.69 | -0.15 | 0.00 | 0.24 | 0.76 | 0.83 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| rev image without paint | 0 | | | | | | | | | | | | | | | | |
+
+**S_recent - S_prior (score units; thresholds ln3.. applied to the difference as such)**
+
+| set | n | 1 % | 5 % | Q1 | median | Q3 | 95 % | 99 % | >= ln3 | >= ln5 | >= ln10 | >= ln16 | <= -ln3 | <= -ln5 | <= -ln10 | <= -ln16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fwd all | 62 | -12.79 | -11.04 | -2.83 | 0.37 | 5.82 | 17.38 | 28.32 | 27 | 24 | 23 | 21 | 23 | 20 | 19 | 18 |
+| fwd painted | 50 | -12.91 | -11.40 | -5.03 | -0.07 | 4.68 | 19.09 | 28.63 | 18 | 16 | 15 | 14 | 21 | 20 | 19 | 18 |
+| fwd unpainted (image painted) | 12 | -1.35 | -1.32 | 0.82 | 4.81 | 6.04 | 9.28 | 10.27 | 9 | 8 | 8 | 7 | 2 | 0 | 0 | 0 |
+| fwd image without paint | 0 | | | | | | | | | | | | | | | | |
+| rev all | 51 | -13.67 | -11.37 | -2.98 | -0.48 | 2.24 | 10.23 | 16.53 | 17 | 14 | 13 | 12 | 23 | 20 | 17 | 16 |
+| rev painted | 41 | -12.74 | -11.04 | -3.14 | 0.01 | 3.74 | 11.12 | 17.28 | 15 | 13 | 12 | 12 | 17 | 16 | 15 | 14 |
+| rev unpainted (image painted) | 10 | -13.28 | -10.78 | -1.97 | -1.36 | -0.24 | 2.09 | 2.63 | 2 | 1 | 1 | 0 | 6 | 4 | 2 | 2 |
+| rev image without paint | 0 | | | | | | | | | | | | | | | | |
+
+Body presence among the design-side pairs (recent body / prior body):
+
+| direction | n | both | recent only | prior only | neither | g = 0 on either side |
+|---|---|---|---|---|---|---|
+| fwd | 62 | 48 | 9 | 1 | 4 | 0 |
+| rev | 51 | 49 | 0 | 1 | 1 | 0 |
+
+## B.2 w09 CC_recent, member near pixel (865,176)
+
+recent object 1: place (px) (866,176), seed (874,180), S 10.48, A 1.294 mm2, g 0.706 mm2, registration NFA 0.042
+
+prior objects (S >= -3) whose place lies within 40 px of (1056,268) in CC_prior, and their distance to the recent object after registration:
+
+| prior obj | place px | seed px | S | A mm2 | g mm2 | r mm | distance to recent obj (mm) | minus larger radius |
+|---|---|---|---|---|---|---|---|---|
+| 2 | (1056,268) | (1056,268) | 2.99 | 0.083 | 0.044 | 0.16 | 0.92 | 0.28 |
+| 29 | (1070,289) | (1070,289) | -1.33 | 0.000 | 3.704 | 0.00 | 2.63 | 1.99 |
+| 31 | (1079,294) | (1079,294) | -2.50 | 0.000 | 0.054 | 0.00 | 3.31 | 2.67 |
+
+forward pair (image-wide matching): prior obj 2 (pair), raw distance 0.92 mm, near target True. ln(A ratio) = 2.743 (ratio 15.5), ln(g ratio) = 2.773 (ratio 16.0), S difference = 7.49
+
+| reference set | measure | n | pairs with growth >= this (fwd) | n rev | reversed pairs with shrinkage >= this |
+|---|---|---|---|---|---|
+| NFA <= 1.0, design side | ln A ratio | 77 | 1 | 77 | 2 |
+| NFA <= 1.0, design side | ln g ratio | 107 | 1 | 99 | 2 |
+| NFA <= 1.0, design side | S diff | 107 | 19 | 99 | 16 |
+| NFA <= 0.01, design side | ln A ratio | 48 | 0 | 49 | 2 |
+| NFA <= 0.01, design side | ln g ratio | 62 | 1 | 51 | 2 |
+| NFA <= 0.01, design side | S diff | 62 | 10 | 51 | 6 |
+
+## B.2b Design-side pairs (NFA_reg <= 1) with |ln A ratio| >= ln 5 or |ln g ratio| >= ln 5
+
+| dir | w view | NFA_reg | recent obj (px) | prior obj (px) | kind | raw mm | paint | A_r | A_q | g_r | g_q | S_r | S_q | ln A ratio | ln g ratio |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fwd | w03 CC | 0.09 | 4 (1467,864) | 66 (1219,1107) | pair | 0.90 | 0 | 0.049 | 0.000 | 0.044 | 2.352 | 2.23 | -2.86 | nan | -3.98 |
+| fwd | w03 MLO | 0.01 | 7 (2848,1471) | 239 (2793,1332) | pair | 1.26 | 0 | 0.049 | 0.000 | 0.044 | 0.823 | 3.74 | -0.24 | nan | -2.93 |
+| fwd | w09 CC | 0.04 | 151 (2236,778) | 173 (2446,800) | pair | 1.11 | 0 | 0.000 | 0.000 | 0.235 | 3.023 | 2.35 | -2.67 | nan | -2.55 |
+| fwd | w09 MLO | 0.9 | 2 (2624,1719) | 2 (2694,1556) | pair | 0.41 | 0 | 0.294 | 0.221 | 0.196 | 2.607 | 14.28 | 8.14 | 0.29 | -2.59 |
+| rev | w09 MLO | 0.9 | 2 (2624,1719) | 2 (2694,1556) | pair | 0.41 | 0 | 0.294 | 0.221 | 0.196 | 2.607 | 14.28 | 8.14 | 0.29 | -2.59 |
+| fwd | w17 MLO | 0.007 | 0 (2444,1544) | 0 (2110,1418) | ext | 0.18 | 1 | 11.717 | 2.400 | 5.175 | 0.817 | 30.18 | 29.98 | 1.59 | 1.85 |
+| fwd | w17 MLO | 0.007 | 220 (2689,1702) | 182 (2330,1587) | pair | 0.99 | 0 | 0.000 | 0.000 | 1.515 | 0.064 | 2.57 | -2.25 | nan | 3.17 |
+| rev | w17 MLO | 0.007 | 0 (2444,1544) | 0 (2110,1418) | ext | 0.18 | 1 | 11.717 | 2.400 | 5.175 | 0.817 | 30.18 | 29.98 | 1.59 | 1.85 |
+| fwd | w18 CC | 0.0001 | 4 (1684,1684) | 103 (1916,2503) | pair | 0.99 | 1 | 2.097 | 0.000 | 0.784 | 29.772 | 14.90 | -2.73 | nan | -3.64 |
+| fwd | w22 MLO | 0.8 | 2 (2283,1621) | 0 (2225,1488) | pair | 1.05 | 1 | 0.049 | 0.377 | 0.162 | 0.176 | 7.17 | 7.13 | -2.04 | -0.09 |
+| rev | w22 MLO | 0.8 | 2 (2283,1621) | 0 (2225,1488) | pair | 1.05 | 1 | 0.049 | 0.377 | 0.162 | 0.176 | 7.17 | 7.13 | -2.04 | -0.09 |
+| fwd | w23 CC | 0.6 | 12 (2472,1164) | 0 (2402,1224) | pair | 0.84 | 1 | 0.921 | 1.740 | 1.176 | 0.211 | 4.23 | 9.51 | -0.64 | 1.72 |
+| fwd | w25 CC | 0.008 | 13 (2107,1222) | 4 (2441,1365) | pair | 0.55 | 1 | 0.025 | 0.221 | 0.044 | 0.059 | 4.29 | 6.88 | -2.20 | -0.29 |
+| rev | w25 CC | 0.008 | 13 (2107,1222) | 4 (2441,1365) | pair | 0.55 | 1 | 0.025 | 0.221 | 0.044 | 0.059 | 4.29 | 6.88 | -2.20 | -0.29 |
+| fwd | w28 CC | 0.005 | 0 (2274,1769) | 112 (2150,1764) | pair | 2.33 | 1 | 1.911 | 0.000 | 0.784 | 0.103 | 24.68 | -2.63 | nan | 2.03 |
+| rev | w30 MLO | 0.3 | 34 (575,418) | 1 (651,403) | pair | 1.48 | 0 | 0.000 | 0.277 | 0.034 | 0.289 | -1.83 | 2.38 | nan | -2.14 |
+| fwd | w33 MLO | 0.3 | 0 (2582,2880) | 139 (2213,2948) | pair | 0.63 | 1 | 1.024 | 0.000 | 0.549 | 0.059 | 14.88 | 0.22 | nan | 2.23 |
+| fwd | w33 MLO | 0.3 | 3 (1970,1944) | 6 (1502,2052) | pair | 1.93 | 1 | 0.480 | 0.025 | 0.137 | 0.054 | 13.80 | 0.44 | 2.98 | 0.93 |
+| rev | w33 MLO | 0.3 | 229 (3261,2729) | 3 (2864,2766) | pair | 1.43 | 1 | 0.000 | 1.671 | 0.078 | 0.627 | -0.84 | 16.75 | nan | -2.08 |
+| rev | w35 CC | 0.08 | 11 (766,3097) | 2 (573,3268) | pair | 1.39 | 0 | 0.000 | 1.215 | 3.180 | 0.294 | 0.26 | 3.90 | nan | 2.38 |
+| fwd | w38 CC | 4e-10 | 6 (1857,2881) | 3 (1984,2762) | ext | 0.54 | 1 | 0.162 | 4.484 | 0.059 | 3.136 | 8.92 | 10.15 | -3.32 | -3.98 |
+| fwd | w38 CC | 4e-10 | 8 (1866,2894) | 3 (1984,2762) | ext | 0.66 | 1 | 0.088 | 4.484 | 0.069 | 3.136 | 2.83 | 10.15 | -3.93 | -3.82 |
+| rev | w38 CC | 4e-10 | 6 (1857,2881) | 3 (1984,2762) | pair | 0.54 | 1 | 0.162 | 4.484 | 0.059 | 3.136 | 8.92 | 10.15 | -3.32 | -3.98 |
+| fwd | w38 MLO | 2e-10 | 6 (2310,2667) | 7 (2398,2648) | ext | 0.47 | 1 | 0.103 | 4.410 | 0.054 | 0.980 | 11.29 | 19.06 | -3.76 | -2.90 |
+| fwd | w38 MLO | 2e-10 | 7 (2298,2674) | 7 (2398,2648) | pair | 1.52 | 1 | 0.671 | 4.410 | 0.338 | 0.980 | 6.68 | 19.06 | -1.88 | -1.06 |
+| rev | w38 MLO | 2e-10 | 4 (2744,2298) | 6 (2790,2240) | ext | 0.38 | 1 | 5.777 | 5.204 | 0.588 | 0.078 | 20.70 | 17.29 | 0.10 | 2.01 |
+| rev | w38 MLO | 2e-10 | 6 (2310,2667) | 7 (2398,2648) | pair | 0.47 | 1 | 0.103 | 4.410 | 0.054 | 0.980 | 11.29 | 19.06 | -3.76 | -2.90 |
+
+## B.3 Members of three groups
+
+Members as Pair.group counts them: recent objects of score >= s, place in the prior breast, within D(c, r), c = group centroid, r = max(r of the test, reach of the test members from c) (operator.answer); prior traces S >= -3, matched to the members only (temporal.matched, the partner reconstructed). For a view whose registration has NFA > 1 the operator does not apply the rule; the matching shown there uses the rejected registration and is information only.
+
+**w09 CC_recent group (900,194)** (asked (900,194)): test k 4, test members [1, 3, 24, 26], r 2.80 mm, s -1.5, score 1.87; registration NFA 0.042 -> registers (<= 1): the registered rule applies
+
+| member obj | place px | S | A mm2 | g mm2 | prior trace (obj, place px, kind) | prior S | prior A mm2 | prior g mm2 | raw mm | raw - larger radius |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | (866,176) | 10.48 | 1.294 | 0.706 | 2, (1056,268), pair | 2.99 | 0.083 | 0.044 | 0.92 | 0.28 |
+| 3 | (916,200) | 1.08 | 2.200 | 0.941 | 4, (1099,285), ext | 0.87 | 1.514 | 0.784 | 0.30 | -0.54 |
+| 24 | (890,213) | -0.90 | 0.000 | 0.074 | 4, (1099,285), pair | 0.87 | 1.514 | 0.784 | 2.02 | 1.33 |
+| 26 | (930,183) | 3.36 | 0.000 | 0.078 | 3, (1111,264), ext | 5.40 | 0.049 | 0.069 | 0.00 | -0.12 |
+
+**w08 CC_recent group (2806,1210)** (asked (2806,1210)): test k 3, test members [7, 8, 176], r 1.40 mm, s 0.0, score 1.62; registration NFA 1.5 -> does NOT register at NFA <= 1 (the frame rules apply instead); matching below under the rejected registration
+
+| member obj | place px | S | A mm2 | g mm2 | prior trace (obj, place px, kind) | prior S | prior A mm2 | prior g mm2 | raw mm | raw - larger radius |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | (2808,1216) | 3.40 | 0.049 | 0.069 | none (new) | | | | | |
+| 8 | (2795,1208) | 2.49 | 0.921 | 0.862 | none (new) | | | | | |
+| 176 | (2810,1200) | 0.97 | 0.000 | 0.044 | none (new) | | | | | |
+
+**w34 CC_recent group (1767,1648)** (asked (1767,1648)): test k 3, test members [2, 4, 62], r 2.00 mm, s 1.5, score 1.20; registration NFA 1.2 -> does NOT register at NFA <= 1 (the frame rules apply instead); matching below under the rejected registration
+
+| member obj | place px | S | A mm2 | g mm2 | prior trace (obj, place px, kind) | prior S | prior A mm2 | prior g mm2 | raw mm | raw - larger radius |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | (1766,1630) | 7.32 | 0.397 | 0.176 | 2, (1710,1468), ext | 7.53 | 0.255 | 0.142 | 0.15 | -0.21 |
+| 4 | (1762,1656) | 4.87 | 0.745 | 0.255 | 2, (1710,1468), pair | 7.53 | 0.255 | 0.142 | 1.72 | 1.23 |
+| 62 | (1774,1652) | 1.75 | 0.000 | 0.039 | 3, (1722,1460), pair | 7.00 | 0.191 | 0.225 | 2.10 | 1.85 |
+

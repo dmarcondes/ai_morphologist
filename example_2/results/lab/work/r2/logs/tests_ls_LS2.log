@@ -1,0 +1,5 @@
+dev              frames 217  AP 134/399  AT 118/1364  FA 91  zero-answer frames 0  max 11.3s   [675 s elapsed]
+therm_arclen     frames 217  AP 132/399  AT 135/1364  FA 70  zero-answer frames 0  max 10.7s   [1395 s elapsed]
+therm_rank       frames 217  AP 139/399  AT 233/1364  FA 53  zero-answer frames 1  max 10.5s   [2082 s elapsed]
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-x95tux_u', '/mp-waylsigz', '/mp-4r_vl3sd', '/mp-tu_tr7uk', '/mp-5hmvv299', '/mp-dwt1i4e1'}
+  warnings.warn(

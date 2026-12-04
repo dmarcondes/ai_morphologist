@@ -1,0 +1,78 @@
+== 1. result at the model threshold (log-odds 0)
+sensors only (before the spacing law): 118 AP / 107 AT missed, 101 answers on no box [on a physical mine without a box 40, on no mine 50, frame not registered 9, second answer in a box 2]
+   morning 21/85/49  noon 70/4/23  afternoon 27/18/29
+final: 91 AP / 62 AT missed, 138 answers on no box [on a physical mine without a box 62, on no mine 65, frame not registered 9, second answer in a box 2]
+   morning 21/44/67  noon 48/3/18  afternoon 22/15/53
+== 2. the triple along the threshold (final score)
+threshold (log-odds) | posterior | AP missed | AT missed | answers on no box | of which: unboxed physical mine / no mine / unregistered / second in box | sum
+  +4.0 | 0.98 | 194 | 204 | 17 | 11 / 2 / 3 / 1 | 415
+  +3.0 | 0.95 | 172 | 156 | 20 | 12 / 4 / 3 / 1 | 348
+  +2.0 | 0.88 | 157 | 129 | 35 | 20 / 11 / 3 / 1 | 321
+  +1.5 | 0.82 | 141 | 109 | 50 | 29 / 16 / 4 / 1 | 300
+  +1.0 | 0.73 | 130 | 94 | 63 | 35 / 22 / 4 / 2 | 287
+  +0.5 | 0.62 | 113 | 77 | 92 | 48 / 37 / 5 / 2 | 282
+  +0.0 | 0.50 | 91 | 62 | 138 | 62 / 65 / 9 / 2 | 291
+  -0.5 | 0.38 | 77 | 53 | 212 | 83 / 113 / 14 / 2 | 342
+  -1.0 | 0.27 | 60 | 49 | 322 | 94 / 208 / 18 / 2 | 431
+  -1.5 | 0.18 | 46 | 42 | 527 | 111 / 393 / 21 / 2 | 615
+  -2.0 | 0.12 | 32 | 37 | 935 | 136 / 752 / 44 / 3 | 1004
+  -3.0 | 0.05 | 22 | 25 | 2545 | 195 / 2187 / 158 / 5 | 2592
+== 3. recall by class and session, and by box half-size (final, threshold 0)
+  at_plastic morning 467/480 (0.97)  noon 422/425 (0.99)  afternoon 260/275 (0.95)   all 0.97
+  at_metal   morning 68/99 (0.69)  noon 58/58 (1.00)  afternoon 27/27 (1.00)   all 0.83
+  ap_plastic morning 14/25 (0.56)  noon 140/168 (0.83)  afternoon 72/83 (0.87)   all 0.82
+  ap_metal   morning 12/22 (0.55)  noon 35/55 (0.64)  afternoon 35/46 (0.76)   all 0.67
+  half-size [0, 4) px: 85 boxes, recall 0.51
+  half-size [4, 6) px: 239 boxes, recall 0.85
+  half-size [6, 8) px: 354 boxes, recall 0.89
+  half-size [8, 11) px: 516 boxes, recall 0.94
+  half-size [11, 14) px: 246 boxes, recall 0.98
+  half-size [14, 20) px: 197 boxes, recall 1.00
+  half-size [20, 99) px: 126 boxes, recall 0.99
+  boxes touching the frame border: 93, recall 0.78 ; others: recall 0.92
+== 4. reliability of the posterior against physical mines (objects of registered frames)
+  sensors only: bin | objects | mean posterior | boxed target | physical mine without box | second object in a box | no mine
+    [0.05, 0.20) | 1429 | 0.09 | 0.05 | 0.04 | 0.00 | 0.91
+    [0.20, 0.40) | 251 | 0.28 | 0.23 | 0.14 | 0.00 | 0.63
+    [0.40, 0.60) | 117 | 0.49 | 0.39 | 0.16 | 0.00 | 0.44
+    [0.60, 0.80) | 87 | 0.70 | 0.66 | 0.09 | 0.01 | 0.24
+    [0.80, 0.95) | 117 | 0.89 | 0.83 | 0.09 | 0.01 | 0.07
+    [0.95, 0.99) | 139 | 0.98 | 0.96 | 0.03 | 0.00 | 0.01
+    [0.99, 1.01) | 1239 | 1.00 | 0.99 | 0.01 | 0.00 | 0.00
+  final: bin | objects | mean posterior | boxed target | physical mine without box | second object in a box | no mine
+    [0.05, 0.20) | 1874 | 0.09 | 0.02 | 0.04 | 0.00 | 0.93
+    [0.20, 0.40) | 297 | 0.28 | 0.14 | 0.08 | 0.00 | 0.77
+    [0.40, 0.60) | 140 | 0.50 | 0.34 | 0.22 | 0.00 | 0.44
+    [0.60, 0.80) | 106 | 0.69 | 0.58 | 0.19 | 0.01 | 0.23
+    [0.80, 0.95) | 114 | 0.88 | 0.73 | 0.16 | 0.00 | 0.11
+    [0.95, 0.99) | 119 | 0.98 | 0.97 | 0.01 | 0.00 | 0.02
+    [0.99, 1.01) | 1335 | 1.00 | 0.99 | 0.01 | 0.00 | 0.00
+== 5. answers (final log-odds >= 0) by the sensor that made them, per session: boxed target / unboxed physical mine / no mine / unknown
+  visible alone (v_V >= 6, v_Th < 2)                      morning     39 /   7 /  12 /   1
+  visible alone (v_V >= 6, v_Th < 2)                      noon       360 /   5 /   7 /   0
+  visible alone (v_V >= 6, v_Th < 2)                      afternoon  189 /  11 /  12 /   2
+  thermal alone (v_V < 2, v_Th >= 6)                      morning     18 /   8 /   0 /   1
+  thermal alone (v_V < 2, v_Th >= 6)                      noon         0 /   0 /   1 /   0
+  thermal alone (v_V < 2, v_Th >= 6)                      afternoon    0 /   0 /   5 /   0
+  both (>= 4 each)                                        morning    399 /   9 /   4 /   1
+  both (>= 4 each)                                        noon       198 /   0 /   2 /   1
+  both (>= 4 each)                                        afternoon  145 /   0 /   0 /   3
+  neither above 4 (admitted by the pattern or weak pair)  morning      2 /   0 /   1 /   0
+  neither above 4 (admitted by the pattern or weak pair)  noon         2 /   0 /   0 /   0
+  neither above 4 (admitted by the pattern or weak pair)  afternoon    0 /   0 /   0 /   0
+== 6. fitted parameters per session (median, quartiles)
+  morning   a_V 0.119 (0.108-0.128)  a_Th 0.147 (0.133-0.159)  q_V 1.00  q_Th by band [0.39, 0.82, 0.92, 0.92]  lambda 37.8 (27.8-43.3)  spacing law applied in 65 of 75 frames
+  noon      a_V 0.087 (0.079-0.096)  a_Th 0.230 (0.175-0.297)  q_V 1.00  q_Th by band [0.33, 0.36, 0.58, 0.69]  lambda 37.9 (23.0-42.9)  spacing law applied in 68 of 83 frames
+  afternoon a_V 0.103 (0.091-0.110)  a_Th 0.170 (0.140-0.243)  q_V 1.00  q_Th by band [0.27, 0.35, 0.78, 0.87]  lambda 29.3 (18.4-36.4)  spacing law applied in 43 of 59 frames
+  all: a_V max 0.157, a_Th max 0.711; iterations of the kept fit: median 21, max 77; frames with no answer: 0
+== 7. time per frame (one process among several): median 4.8 s, max 10.4 s
+== 8. named frames: boxes / answered targets / other answers
+  f0164: 2 / 1 / 0
+  f0191: 2 / 1 / 0
+  f0192: 1 / 1 / 1
+  f0193: 4 / 4 / 2
+  f0194: 5 / 2 / 0
+  f0195: 3 / 1 / 1
+  f0196: 4 / 4 / 3
+  f0197: 4 / 0 / 2
+== 9. the equipment of f0043 (referee E: F008): object at (30, 482): sensor log-odds 13.33, final 11.06, v_V 16.4, v_Th 8.9

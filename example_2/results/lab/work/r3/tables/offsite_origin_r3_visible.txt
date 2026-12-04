@@ -1,0 +1,4 @@
+answers on no site of the layout (final_r3), by session: number; made by the sensors alone (sensor log-odds >= 0); in frames where P(pattern) > 1/2; answered by round 2 too
+morning: 19; 7; 15; 3
+noon: 20; 15; 4; 4
+afternoon: 28; 13; 20; 14

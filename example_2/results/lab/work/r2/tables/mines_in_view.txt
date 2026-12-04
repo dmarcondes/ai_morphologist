@@ -1,0 +1,3 @@
+sites in view per registered frame (n=185): mean 13.5 sd 5.8 quantiles 5/25/50/75/95/max [5.0, 9.0, 12.0, 19.0, 24.0, 24.0]
+boxes per frame (n=217): mean 8.1 sd 3.7 quantiles 5/25/50/75/95/max [2.0, 5.0, 8.0, 11.0, 15.0, 16.0]
+Gamma prior on the number of mines in view from sites: shape 5.39 rate 0.399 ; from boxes: shape 4.82 rate 0.594

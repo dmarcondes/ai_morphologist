@@ -1,0 +1,43 @@
+{
+ "operating_point": {
+  "threshold_log_odds": 0.0,
+  "errors": {
+   "regions_not_found": 28,
+   "false_regions": 131,
+   "women_missed": 7,
+   "women_false": 3,
+   "women_wrong": 10,
+   "total": 169,
+   "n_target_regions": 64,
+   "n_women": 60,
+   "n_women_with_region": 30
+  }
+ },
+ "women_auc": 0.835,
+ "n_images": 120,
+ "women_with_p1_exactly_1": 0,
+ "n_candidates": 238,
+ "froc_ceiling_sensitivity": 0.609375,
+ "froc_sensitivity_at (sensitivity, curve reaches rate)": {
+  "0.05": [
+   0.5,
+   true
+  ],
+  "0.1": [
+   0.5625,
+   true
+  ],
+  "0.25": [
+   0.59375,
+   true
+  ],
+  "0.5": [
+   0.609375,
+   true
+  ],
+  "1.0": [
+   0.609375,
+   true
+  ]
+ }
+}

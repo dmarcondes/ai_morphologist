@@ -1,0 +1,27 @@
+1. sites in view, centre anywhere in the frame (registered frames)
+   morning n 68 all sites mean 16.6 sd 6.1 | ghosts removed mean 11.8 sd 4.4
+   noon n 70 all sites mean 11.8 sd 4.4 | ghosts removed mean 11.3 sd 4.3
+   afternoon n 47 all sites mean 11.5 sd 5.4 | ghosts removed mean 11.5 sd 5.4
+   all: all sites mean 13.49 sd 5.81 | ghosts removed mean 11.54 sd 4.65
+2. frames where a spacing law would apply (>=4 anchors, cv<0.5): 176
+   anchors in a box: n 1414, rho percentiles 50/95/99/99.9/max: [1.   1.42 1.84 2.21 2.35] ; share >2: 0.0042 (6), >2.5: 0.0000 (0), >3: 0.0000 (0), >4: 0.0000 (0)
+   anchors on no box: n 74, share >2: 0.054 (4), >3: 0.000 (0), >4: 0.000 (0)
+3. P(box | real AP site in view): boxed/n; thermal quiet (|zth|<2) | thermal loud (|zth|>=2)   [zth unshifted, at the predicted centre]
+   morning size 0-9 px: thermal quiet 1/87 | loud 0/64 || visible contrast below the cell median 0/75 | above 1/76
+   morning size 9-99 px: thermal quiet 18/39 | loud 10/33 || visible contrast below the cell median 12/36 | above 16/36
+   noon size 0-9 px: thermal quiet 51/93 | loud 39/82 || visible contrast below the cell median 47/87 | above 43/88
+   noon size 9-99 px: thermal quiet 49/74 | loud 55/66 || visible contrast below the cell median 41/70 | above 63/70
+   afternoon size 0-9 px: thermal quiet 27/117 | loud 4/47 || visible contrast below the cell median 11/82 | above 20/82
+   afternoon size 9-99 px: thermal quiet 42/44 | loud 34/34 || visible contrast below the cell median 37/38 | above 39/40
+4. anchors outside the largest single-linkage component of the frame (frames where the law applies)
+   linkage 2.0 d0: in a box: 8 of 1414 outside | on no box: 7 of 74 outside | frames with tied largest components: 0
+   linkage 2.5 d0: in a box: 4 of 1414 outside | on no box: 3 of 74 outside | frames with tied largest components: 1
+       ('f0043', 30, 482, 13.3, 0, 3, 5)
+       ('f0043', 37, 437, 1.4, 0, 3, 5)
+       ('f0078', 361, 194, 15.1, 1, 5, 10)
+       ('f0078', 417, 331, 10.4, 1, 5, 10)
+       ('f0078', 433, 189, 5.6, 1, 5, 10)
+       ('f0078', 506, 260, 8.2, 1, 5, 10)
+       ('f0078', 467, 206, 0.5, 0, 5, 10)
+   linkage 3.0 d0: in a box: 0 of 1414 outside | on no box: 2 of 74 outside | frames with tied largest components: 0
+5. near side: anchors in a box with rho < 0.5: 14 of 1414; < 0.6: 37; anchors on no box with rho < 0.5: 8 of 74

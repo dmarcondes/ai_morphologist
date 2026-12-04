@@ -1,0 +1,46 @@
+# no | woman image (y, x) | S | type | area mm2 | octave | mm from skin | image has paint
+ 1 | w04 CC_prior   (2004,2031) | S   2.2 | fine |  0.00 | 1 |  32.9 | no
+ 2 | w06 MLO_recent (2261,3122) | S   2.1 | fine |  0.00 | 1 | 101.2 | no
+ 3 | w13 CC_recent  (2470, 930) | S   2.3 | fine |  0.00 | 1 |  14.0 | no
+ 4 | w06 CC_prior   (2314,1732) | S   2.1 | fine |  0.00 | 1 |  29.5 | no
+ 5 | w01 MLO_prior  (1438,2260) | S   3.2 | body |  0.33 | 1 |   7.3 | no
+ 6 | w29 MLO_prior  ( 330,2566) | S   2.1 | body |  0.09 | 0 |  14.3 | no
+ 7 | w03 CC_prior   (1412,1104) | S   2.6 | body |  0.05 | 0 |  33.0 | no
+ 8 | w29 CC_recent  (1067,2396) | S   2.4 | body |  0.08 | 0 |  15.5 | no
+ 9 | w06 CC_recent  (2104,1829) | S   4.9 | fine |  0.00 | 1 |  43.3 | no
+10 | w04 CC_prior   (2374,2076) | S   4.1 | fine |  0.00 | 1 |  34.6 | no
+11 | w31 CC_prior   (3222,3285) | S   4.1 | fine |  0.00 | 0 |  13.1 | no
+12 | w06 CC_prior   (1982,1444) | S   4.9 | fine |  0.00 | 0 |   9.9 | no
+13 | w01 CC_prior   (2554,2785) | S   5.3 | body |  0.55 | 0 |  38.4 | no
+14 | w06 CC_prior   (2730,3033) | S   5.2 | body |  0.15 | 0 |  62.8 | no
+15 | w06 CC_recent  (1962,1502) | S   4.2 | body |  0.69 | 1 |  20.0 | no
+16 | w05 MLO_recent ( 114, 916) | S   6.0 | body |  0.19 | 0 |  15.3 | no
+17 | w05 MLO_recent ( 157, 753) | S   8.2 | fine |  0.00 | 1 |  25.4 | no
+18 | w31 MLO_prior  ( 210,2788) | S   8.4 | body |  0.09 | 0 |  13.4 | no
+19 | w05 MLO_recent (2268,1360) | S   8.7 | body |  0.10 | 0 |  34.7 | no
+20 | w31 MLO_prior  ( 204,2793) | S  12.4 | body |  0.14 | 1 |  13.0 | no
+21 | w06 MLO_prior  (1776,1124) | S  11.1 | body |  0.10 | 0 |   7.5 | no
+22 | w14 MLO_recent ( 481, 495) | S   3.4 | fine |  0.00 | 0 |  22.4 | yes
+23 | w18 CC_recent  (1221,1623) | S   2.1 | fine |  0.00 | 0 |   8.4 | yes
+24 | w17 MLO_prior  (1966,1347) | S   2.2 | fine |  0.00 | 0 |  19.1 | yes
+25 | w07 MLO_recent (2985, 779) | S   2.6 | fine |  0.00 | 1 |  21.1 | yes
+26 | w25 CC_recent  (2090,1229) | S   3.3 | body |  0.01 | 0 |  45.8 | yes
+27 | w03 MLO_recent (2587, 992) | S   3.9 | body |  0.05 | 0 |  50.3 | yes
+28 | w08 CC_prior   (2446,1926) | S   3.0 | body |  0.78 | 1 |  23.3 | yes
+29 | w38 CC_recent  (2298,2220) | S   2.2 | body |  0.05 | 0 |   8.6 | yes
+30 | w21 MLO_prior  (2108, 124) | S   5.3 | fine |  0.00 | 0 |  97.5 | yes
+31 | w26 CC_recent  (1845,1917) | S   6.8 | fine |  0.00 | 0 |   7.3 | yes
+32 | w16 MLO_prior  (1830,2918) | S   4.1 | fine |  0.00 | 0 |  87.2 | yes
+33 | w17 MLO_prior  (2603,1471) | S   6.0 | fine |  0.00 | 1 |  18.5 | yes
+34 | w17 MLO_recent (2012,2220) | S   4.0 | body |  0.04 | 0 |  64.2 | yes
+35 | w28 CC_recent  (2178, 617) | S   4.4 | body |  0.05 | 0 |  90.6 | yes
+36 | w36 CC_prior   (1129, 348) | S   4.8 | body |  0.02 | 0 |  18.9 | yes
+37 | w27 CC_recent  (1800,1783) | S   5.1 | body |  0.02 | 0 |  23.2 | yes
+38 | w17 MLO_prior  (1655,1565) | S   9.1 | fine |  0.00 | 0 |  29.4 | yes
+39 | w19 CC_recent  ( 865,3122) | S   8.8 | fine |  0.00 | 1 |   5.3 | yes
+40 | w38 MLO_recent (2889,2264) | S   8.3 | fine |  0.00 | 1 |  13.7 | yes
+41 | w20 CC_prior   ( 882,2577) | S   8.1 | fine |  0.00 | 0 |  12.8 | yes
+42 | w12 MLO_prior  (2586,3089) | S   8.4 | body |  0.02 | 0 |  70.2 | yes
+43 | w14 MLO_prior  (2326,1352) | S   8.1 | body |  0.02 | 0 |  15.5 | yes
+44 | w17 CC_prior   (1861,1328) | S   9.0 | body |  0.09 | 0 |   9.8 | yes
+45 | w17 CC_recent  (1546,1794) | S  16.0 | body |  0.12 | 0 |  31.4 | yes

@@ -1,0 +1,24 @@
+w01 w02 w03 w04 w05 w06 w07 w08 w09 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 
+objects (S >= -3, zone): n | share with p_line <= 0.5, 0.2, 0.1, 0.05, 0.01 (uniform under "placed independently of the lines")
+  recent, in target regions, answers           183 | 0.69 0.37 0.25 0.14 0.03
+  recent, in target regions, below             193 | 0.60 0.33 0.18 0.11 0.02
+  painted outside target regions, answers      397 | 0.56 0.27 0.16 0.10 0.02
+  painted outside target regions, below        148 | 0.64 0.35 0.27 0.09 0.01
+  unpainted, answers                           664 | 0.59 0.33 0.23 0.14 0.05
+  unpainted, below                           10639 | 0.63 0.36 0.23 0.15 0.05
+w23 CC_recent (2462, 1164) objects within 6 mm: 10; p_line: 0.011 0.014 0.021 0.045 0.045 0.055 0.128 0.137 0.149 0.596 | directions 7 7 5 7 7 7 4 7 11 5
+w12 CC_recent (3320, 2846) objects within 6 mm: 5; p_line: 0.086 0.105 0.159 0.428 0.465 | directions 2 2 2 1 8
+w12 CC_prior (3256, 2832) objects within 6 mm: 2; p_line: 0.013 0.027 | directions 2 1
+w36 CC_prior (1728, 944) objects within 6 mm: 1; p_line: 0.753 | directions 14
+w28 CC_recent (2186, 100) objects within 6 mm: 9; p_line: 0.096 0.122 0.219 0.233 0.514 0.526 0.650 0.659 0.661 | directions 0 0 15 15 12 15 2 15 2
+w15 MLO_recent (1767, 2263) objects within 6 mm: 14; p_line: 0.019 0.026 0.038 0.041 0.049 0.052 0.131 0.136 0.164 0.286 0.339 0.387 0.886 0.975 | directions 1 1 1 1 0 2 1 1 1 1 1 1 13 5
+w03 CC_recent (1222, 286) objects within 6 mm: 7; p_line: 0.207 0.313 0.368 0.390 0.472 0.483 0.595 | directions 13 13 15 15 12 12 13
+w02 CC_recent (1548, 583) objects within 6 mm: 6; p_line: 0.612 0.707 0.735 0.883 0.959 0.979 | directions 1 14 1 1 4 4
+w14 MLO_recent (2759, 1058) objects within 6 mm: 6; p_line: 0.005 0.040 0.091 0.123 0.181 0.580 | directions 9 9 8 10 10 3
+w14 MLO_recent (2386, 1298) objects within 6 mm: 6; p_line: 0.058 0.115 0.167 0.243 0.314 0.630 | directions 5 6 0 12 7 9
+w17 MLO_recent (3034, 1649) objects within 6 mm: 10; p_line: 0.001 0.003 0.005 0.024 0.084 0.172 0.218 0.250 0.905 0.970 | directions 12 6 12 7 8 12 12 0 13 1
+w34 CC_recent (2877, 1635) objects within 6 mm: 11; p_line: 0.015 0.086 0.140 0.707 0.933 0.941 0.966 0.984 0.994 0.994 0.999 | directions 5 5 10 7 15 7 9 12 8 3 14
+w10 MLO_recent (756, 2483) objects within 6 mm: 8; p_line: 0.229 0.237 0.630 0.672 0.677 0.974 0.981 0.986 | directions 2 5 3 1 11 8 6 5
+w32 CC_recent (2299, 2189) objects within 6 mm: 4; p_line: 0.196 0.362 0.389 0.519 | directions 0 15 6 6
+w25 MLO_recent (2534, 1151) objects within 6 mm: 6; p_line: 0.043 0.062 0.264 0.331 0.611 0.882 | directions 7 7 11 10 1 2
+w02 MLO_recent (413, 478) objects within 6 mm: 15; p_line: 0.059 0.061 0.074 0.146 0.170 0.175 0.175 0.273 0.306 0.325 0.688 0.753 0.797 0.849 0.928 | directions 2 10 10 2 15 12 0 15 0 11 14 1 9 2 8

@@ -1,0 +1,209 @@
+# h_body_loss: five painted calcifications without an object; operator /lab_writer/writer_review/rerun/op_H3_lab
+
+## w19 CC_recent place (y,x)=(992,3320) px=0.07
+check: replayed grain table == detect.grains: True | objects == saved run: True
+field rows 642..3224 cols 2457..3327 (array (4096, 3328)); pyramid crop rows 642..3217 cols 2457..3320
+distance (px) to field border: top 350 bottom 2232 left 863 right 7; to crop border: top 350 bottom 2225 left 863 right 0
+breast mask at place: True; distance to breast edge (oct 0 map): 20.69 mm
+painted component: 88 px = 0.431 mm2, rows 984..998 cols 3316..3326
+  pixels of it inside the pyramid crop: 53; inside the crop and outside the oct-0 band: 0
+  oct 0: painted pixels in band 1.00; W before band max 20.99; W outside band max nan
+  oct 1: painted pixels in band 1.00; W before band max 20.93; W outside band max nan
+  oct 2: painted pixels in band 1.00; W before band max 5.97; W outside band max nan
+  oct 3: painted pixels in band 1.00; W before band max 2.19; W outside band max nan
+sharpness null of the image: N=269 chains with G*>=G0=3.0, b=0.573, gmin=G0+b lnN=6.206; area cap amax_body=4007 px=19.63 mm2, chain cap 6010 px
+grains within 20 px: 3  (columns: dist oct W dyn T8 T15 T30 dskin_mm S_thin G* S_G body seed in_paint)
+   14.9 oct0 W   3.03 dyn   3.03 T  3.03  3.03  3.03 dskin  20.41 S  -7.77 G*  0.00 S_G    nan body 0 seed (0,0) False
+   17.0 oct0 W   6.35 dyn   2.68 T  0.00  0.62  2.93 dskin  19.54 S  -8.66 G*  4.46 S_G  -3.05 body 0 seed (982,3306) False
+   19.4 oct0 W  10.22 dyn   7.36 T  0.00  4.49  6.80 dskin  19.70 S  -3.19 G*  5.08 S_G  -1.96 body 0 seed (988,3301) False
+  seed (982,3306) J=97.07 in paint False: chain 6010 px (cap reached True); G*=4.460 at ring 11 (area 311-399 px = 1.52-1.96 mm2), edge rings 11-12, h=6.32, e=h/G*=1.42 px; S_G=(G*-G0)/b-lnN=-3.05; paint covered at G* ring 0.87
+     chain leaves the painted set (+2 px) after 0 px, at level 97.07, paint covered 0.00; level at the end of the chain 73.90, paint covered then 0.98; component of {J >= 73.90} holding the seed: 7369 px
+     rings (A, t, G): (1,97.1,0.00) (3,97.1,0.00) (9,97.1,0.00) (19,97.1,0.00) (35,97.1,0.00) (55,97.1,0.35) (85,96.9,4.23) (117,94.3,2.56)
+  seed (988,3301) J=103.00 in paint False: chain 6010 px (cap reached True); G*=5.084 at ring 6 (area 77-108 px = 0.38-0.53 mm2), edge rings 6-9, h=12.52, e=h/G*=2.46 px; S_G=(G*-G0)/b-lnN=-1.96; paint covered at G* ring 0.00
+     chain leaves the painted set (+2 px) after 0 px, at level 103.00, paint covered 0.00; level at the end of the chain 73.90, paint covered then 0.98; component of {J >= 73.90} holding the seed: 7369 px
+     rings (A, t, G): (1,103.0,0.96) (3,102.6,0.09) (8,102.6,3.15) (19,100.9,3.63) (33,98.8,0.00) (50,98.8,1.57) (77,97.8,5.08) (108,94.7,3.12)
+J on the painted set: median 91.77 max 114.07; ring 3-6 px outside median 65.72; |grad J| on its inner boundary median 6.67 max 14.08; grey median in 2502 out 1386
+accepted bodies of the image: 12; median G* 8.04, h 19.86, e 2.47 px
+  owner (body id) at the place: 0
+particles.objects conditions for the grains within 20 px with W >= TB: oct<=1 (else S=-inf), body==0, S>=SMIN, dyn>=W/2
+  grain oct0 W 10.22: oct<=1 True, body==0 True, S=-3.19>=SMIN=-4.0 True, dyn 7.36>=W/2 True -> row True
+  grain oct0 W 6.35: oct<=1 True, body==0 True, S=-8.66>=SMIN=-4.0 False, dyn 2.68>=W/2 False -> row False
+objects within 20 px: 1; nearest object at 19.4 px (988,3301) oct0 S -3.19 ib -1; it lies in painted component 6 (target component 8); distance of target component to it 15.5 px
+
+## w03 MLO_prior place (y,x)=(1968,958) px=0.07
+check: replayed grain table == detect.grains: True | objects == saved run: True
+field rows 12..4083 cols 0..1664 (array (4096, 3328)); pyramid crop rows 12..4075 cols 0..1663
+distance (px) to field border: top 1956 bottom 2115 left 958 right 706; to crop border: top 1956 bottom 2107 left 958 right 705
+breast mask at place: True; distance to breast edge (oct 0 map): 43.82 mm
+painted component: 494 px = 2.421 mm2, rows 1958..1983 cols 947..971
+  pixels of it inside the pyramid crop: 494; inside the crop and outside the oct-0 band: 494
+  oct 0: painted pixels in band 0.00; W before band max 4.22; W outside band max 4.22
+  oct 1: painted pixels in band 0.00; W before band max 4.03; W outside band max 4.03
+  oct 2: painted pixels in band 0.00; W before band max 10.87; W outside band max 10.87
+  oct 3: painted pixels in band 0.00; W before band max 6.07; W outside band max 6.07
+sharpness null of the image: N=940 chains with G*>=G0=3.0, b=0.572, gmin=G0+b lnN=6.916; area cap amax_body=4007 px=19.63 mm2, chain cap 6010 px
+grains within 20 px: 9  (columns: dist oct W dyn T8 T15 T30 dskin_mm S_thin G* S_G body seed in_paint)
+    1.6 oct1 W   4.03 dyn   4.03 T  0.00  4.03  4.03 dskin  43.91 S  -6.64 G*  3.70 S_G  -5.63 body 0 seed (1968,955) True
+    1.6 oct2 W  10.87 dyn  10.87 T  5.23  6.66  7.86 dskin  43.83 S  -2.37 G*  3.70 S_G  -5.63 body 0 seed (1968,955) True
+    8.1 oct0 W   4.22 dyn   4.22 T  0.00  4.22  4.22 dskin  43.25 S  -7.83 G*  3.87 S_G  -5.32 body 0 seed (1965,964) True
+    9.5 oct0 W   4.14 dyn   4.14 T  2.53  2.53  4.14 dskin  44.27 S  -8.31 G*  3.73 S_G  -5.57 body 0 seed (1976,955) True
+   12.2 oct0 W   3.63 dyn   3.63 T  3.63  3.63  3.63 dskin  44.05 S  -7.88 G*  0.00 S_G    nan body 0 seed (0,0) True
+   14.8 oct0 W   2.77 dyn   2.77 T  2.77  2.77  2.77 dskin  44.85 S  -9.50 G*  0.00 S_G    nan body 0 seed (0,0) False
+   17.0 oct0 W   2.53 dyn   2.53 T  2.53  2.53  2.53 dskin  42.63 S  -9.96 G*  0.00 S_G    nan body 0 seed (0,0) False
+   17.9 oct1 W   3.13 dyn   3.13 T  3.13  3.13  3.13 dskin  43.20 S  -6.89 G*  0.00 S_G    nan body 0 seed (0,0) False
+   18.6 oct0 W   4.79 dyn   4.79 T  4.79  4.79  4.79 dskin  43.20 S  -5.63 G*  1.90 S_G  -8.77 body 0 seed (1979,973) False
+  seed (1965,964) J=109.56 in paint True: chain 6010 px (cap reached True); G*=3.872 at ring 11 (area 236-274 px = 1.16-1.34 mm2), edge rings 7-12, h=13.85, e=h/G*=3.58 px; S_G=(G*-G0)/b-lnN=-5.32; paint covered at G* ring 0.55
+     chain leaves the painted set (+2 px) after 325 px, at level 96.76, paint covered 0.62; level at the end of the chain 96.36, paint covered then 0.63; component of {J >= 96.36} holding the seed: 8941 px
+     rings (A, t, G): (1,109.6,0.00) (3,109.6,0.00) (8,109.6,0.80) (16,109.1,1.55) (26,108.3,0.37) (40,108.1,0.00) (66,108.1,0.88) (98,107.6,2.14) (132,106.2,2.44) (164,104.7,3.59) (199,102.5,2.45) (236,100.9,3.87) (274,98.6,2.63) (315,97.0,1.39) (365,96.4,0.00) (445,96.4,0.00) (531,96.4,0.00) (646,96.4,0.00) (765,96.4,0.00) (908,96.4,0.00) (1142,96.4,0.00)
+  seed (1968,955) J=112.34 in paint True: chain 6010 px (cap reached True); G*=3.695 at ring 12 (area 243-281 px = 1.19-1.38 mm2), edge rings 8-13, h=13.87, e=h/G*=3.75 px; S_G=(G*-G0)/b-lnN=-5.63; paint covered at G* ring 0.57
+     chain leaves the painted set (+2 px) after 325 px, at level 96.76, paint covered 0.62; level at the end of the chain 96.36, paint covered then 0.63; component of {J >= 96.36} holding the seed: 8941 px
+     rings (A, t, G): (1,112.3,1.23) (3,111.8,1.44) (7,111.1,1.13) (13,110.5,0.86) (22,110.1,1.95) (35,108.9,1.29) (51,108.2,0.19) (71,108.1,1.38) (103,107.3,2.48) (138,105.6,2.37) (170,104.2,3.09) (205,102.3,2.93) (243,100.4,3.70) (281,98.3,2.61) (326,96.7,0.75) (377,96.4,0.00) (459,96.4,0.00) (544,96.4,0.00) (663,96.4,0.00) (785,96.4,0.00) (938,96.4,0.00) (1174,96.4,0.00)
+  seed (1976,955) J=107.26 in paint True: chain 6010 px (cap reached True); G*=3.727 at ring 10 (area 218-258 px = 1.07-1.26 mm2), edge rings 7-12, h=14.01, e=h/G*=3.76 px; S_G=(G*-G0)/b-lnN=-5.57; paint covered at G* ring 0.52
+     chain leaves the painted set (+2 px) after 325 px, at level 96.76, paint covered 0.62; level at the end of the chain 96.36, paint covered then 0.63; component of {J >= 96.36} holding the seed: 8941 px
+     rings (A, t, G): (1,107.3,0.00) (3,107.3,0.00) (8,107.3,0.00) (19,107.3,0.00) (36,107.3,0.00) (55,107.3,0.00) (78,107.3,0.37) (114,107.0,2.74) (148,105.3,2.94) (184,103.4,3.24) (218,101.5,3.73) (258,99.1,2.60) (298,97.6,2.34) (345,96.4,0.00) (410,96.4,0.00) (494,96.4,0.00) (592,96.4,0.00) (709,96.4,0.00) (827,96.4,0.00) (1010,96.4,0.00)
+  seed (1979,973) J=93.40 in paint False: chain 6010 px (cap reached True); G*=1.900 at ring 1 (area 3-7 px = 0.01-0.03 mm2), edge rings 0-1, h=2.18, e=h/G*=1.15 px; S_G=(G*-G0)/b-lnN=-8.77; paint covered at G* ring 0.00
+     chain leaves the painted set (+2 px) after 0 px, at level 93.40, paint covered 0.00; level at the end of the chain 91.73, paint covered then 0.63; component of {J >= 91.73} holding the seed: 11365 px
+     rings (A, t, G): (1,93.4,1.64) (3,92.7,1.90) (7,91.7,0.03) (13,91.7,0.00) (27,91.7,0.00) (62,91.7,0.00) (108,91.7,0.00) (171,91.7,0.00) (233,91.7,0.00) (296,91.7,0.00) (357,91.7,0.00) (434,91.7,0.00) (533,91.7,0.00) (659,91.7,0.00) (794,91.7,0.00) (964,91.7,0.00) (1216,91.7,0.00)
+J on the painted set: median 100.08 max 112.34; ring 3-6 px outside median 81.49; |grad J| on its inner boundary median 2.32 max 5.32; grey median in 2950 out 2196
+accepted bodies of the image: 14; median G* 8.40, h 16.69, e 1.85 px
+  owner (body id) at the place: 0
+particles.objects conditions for the grains within 20 px with W >= TB: oct<=1 (else S=-inf), body==0, S>=SMIN, dyn>=W/2
+  grain oct0 W 4.79: oct<=1 True, body==0 True, S=-5.63>=SMIN=-4.0 False, dyn 4.79>=W/2 True -> row False
+  grain oct0 W 4.22: oct<=1 True, body==0 True, S=-7.83>=SMIN=-4.0 False, dyn 4.22>=W/2 True -> row False
+  grain oct0 W 4.14: oct<=1 True, body==0 True, S=-8.31>=SMIN=-4.0 False, dyn 4.14>=W/2 True -> row False
+  grain oct1 W 4.03: oct<=1 True, body==0 True, S=-6.64>=SMIN=-4.0 False, dyn 4.03>=W/2 True -> row False
+  grain oct2 W 10.87: oct<=1 False, body==0 True, S=-inf>=SMIN=-4.0 False, dyn 10.87>=W/2 True -> row False
+objects within 20 px: 0; nearest object at 58.7 px (1997,907) oct1 S -3.09 ib -1; it lies in painted component 0 (target component 1); distance of target component to it 46.1 px
+
+## w26 MLO_prior place (y,x)=(1871,1766) px=0.07
+check: replayed grain table == detect.grains: True | objects == saved run: True
+field rows 12..3661 cols 0..2268 (array (4096, 3328)); pyramid crop rows 12..3659 cols 0..2255
+distance (px) to field border: top 1859 bottom 1790 left 1766 right 502; to crop border: top 1859 bottom 1788 left 1766 right 489
+breast mask at place: True; distance to breast edge (oct 0 map): 26.56 mm
+painted component: 723 px = 3.543 mm2, rows 1855..1890 cols 1752..1781
+  pixels of it inside the pyramid crop: 723; inside the crop and outside the oct-0 band: 723
+  oct 0: painted pixels in band 0.00; W before band max 4.35; W outside band max 4.35
+  oct 1: painted pixels in band 0.00; W before band max 6.31; W outside band max 6.31
+  oct 2: painted pixels in band 0.00; W before band max 7.01; W outside band max 7.01
+  oct 3: painted pixels in band 0.00; W before band max 10.03; W outside band max 10.03
+sharpness null of the image: N=981 chains with G*>=G0=3.0, b=0.441, gmin=G0+b lnN=6.041; area cap amax_body=4007 px=19.63 mm2, chain cap 6010 px
+grains within 20 px: 9  (columns: dist oct W dyn T8 T15 T30 dskin_mm S_thin G* S_G body seed in_paint)
+    1.6 oct2 W   7.01 dyn   7.01 T  2.66  7.01  7.01 dskin  26.44 S  -2.44 G*  4.66 S_G  -3.12 body 0 seed (1869,1770) True
+    2.5 oct3 W  10.03 dyn  10.03 T  0.00  2.03  6.70 dskin  26.55 S  -3.30 G*  4.25 S_G  -4.06 body 0 seed (1869,1757) True
+    7.1 oct0 W   3.60 dyn   3.60 T  1.21  3.60  3.60 dskin  26.14 S  -8.98 G*  0.00 S_G    nan body 0 seed (0,0) True
+    7.9 oct1 W   6.21 dyn   4.63 T  0.61  6.21  6.21 dskin  26.95 S  -4.18 G*  4.25 S_G  -4.06 body 0 seed (1869,1757) True
+    8.9 oct0 W   3.80 dyn   3.80 T  3.80  3.80  3.80 dskin  26.07 S  -7.74 G*  0.00 S_G    nan body 0 seed (0,0) True
+    9.2 oct0 W   4.35 dyn   4.35 T  2.19  4.35  4.35 dskin  27.07 S  -7.85 G*  4.25 S_G  -4.06 body 0 seed (1869,1757) True
+   12.7 oct1 W   6.31 dyn   6.31 T  0.58  6.31  6.31 dskin  26.03 S  -4.04 G*  4.58 S_G  -3.31 body 0 seed (1860,1769) True
+   18.4 oct0 W   2.99 dyn   2.99 T  2.99  2.99  2.99 dskin  26.82 S  -9.27 G*  0.00 S_G    nan body 0 seed (0,0) False
+   18.7 oct0 W   3.21 dyn   3.21 T  3.21  3.21  3.21 dskin  26.36 S  -8.84 G*  0.00 S_G    nan body 0 seed (0,0) False
+  seed (1860,1769) J=137.88 in paint True: chain 6010 px (cap reached True); G*=4.580 at ring 15 (area 491-546 px = 2.41-2.68 mm2), edge rings 10-16, h=19.93, e=h/G*=4.35 px; S_G=(G*-G0)/b-lnN=-3.31; paint covered at G* ring 0.75
+     chain leaves the painted set (+2 px) after 570 px, at level 121.28, paint covered 0.78; level at the end of the chain 107.51, paint covered then 0.94; component of {J >= 107.51} holding the seed: 6010 px
+     rings (A, t, G): (1,137.9,0.00) (3,137.9,0.00) (7,137.9,0.00) (14,137.9,0.00) (24,137.9,0.00) (40,137.9,0.00) (62,137.9,0.76) (86,137.4,1.18) (113,136.9,0.00) (160,136.9,1.86) (212,135.7,3.01) (269,133.8,2.97) (327,132.0,2.59) (386,130.2,4.20) (439,127.5,3.76) (491,125.2,4.58) (546,122.4,2.98) (604,120.6,0.00) (669,120.6,0.00) (769,120.6,0.00) (880,120.6,0.55) (987,120.2,2.75) (1099,118.6,1.93) (1222,117.4,1.08) (1358,116.8,0.40) (1528,116.6,0.00) (1742,116.6,0.00)
+  seed (1869,1757) J=143.95 in paint True: chain 6010 px (cap reached True); G*=4.249 at ring 16 (area 514-569 px = 2.52-2.79 mm2), edge rings 11-16, h=17.89, e=h/G*=4.21 px; S_G=(G*-G0)/b-lnN=-4.06; paint covered at G* ring 0.78
+     chain leaves the painted set (+2 px) after 570 px, at level 121.28, paint covered 0.78; level at the end of the chain 107.51, paint covered then 0.94; component of {J >= 107.51} holding the seed: 6010 px
+     rings (A, t, G): (1,144.0,0.89) (3,143.6,1.99) (7,142.6,0.92) (13,142.1,2.83) (21,140.5,2.97) (32,138.8,2.10) (45,137.7,1.74) (63,136.9,0.00) (94,136.9,0.00) (135,136.9,1.02) (185,136.2,2.11) (237,135.0,2.96) (294,133.1,2.93) (352,131.2,3.12) (408,129.1,4.18) (460,126.5,4.03) (514,124.0,4.25) (569,121.3,1.57) (627,120.6,0.00) (721,120.6,0.00) (832,120.6,0.00) (937,120.6,2.02) (1044,119.3,2.28) (1159,118.0,1.91) (1291,116.8,0.10) (1433,116.8,0.37) (1606,116.6,0.00)
+  seed (1869,1770) J=139.44 in paint True: chain 6010 px (cap reached True); G*=4.664 at ring 13 (area 395-448 px = 1.94-2.20 mm2), edge rings 10-16, h=19.48, e=h/G*=4.18 px; S_G=(G*-G0)/b-lnN=-3.12; paint covered at G* ring 0.62
+     chain leaves the painted set (+2 px) after 570 px, at level 121.28, paint covered 0.78; level at the end of the chain 107.51, paint covered then 0.94; component of {J >= 107.51} holding the seed: 6010 px
+     rings (A, t, G): (1,139.4,0.00) (3,139.4,0.00) (8,139.4,0.00) (18,139.4,0.50) (30,139.1,0.24) (44,139.0,1.54) (67,138.1,1.28) (92,137.3,0.96) (120,136.9,0.39) (170,136.6,2.04) (221,135.4,3.00) (278,133.5,2.91) (336,131.7,2.60) (395,129.9,4.66) (448,127.0,3.73) (501,124.6,4.46) (556,121.9,2.43) (614,120.6,0.00) (695,120.6,0.00) (797,120.6,0.00) (900,120.6,1.17) (1007,119.9,2.30) (1119,118.5,2.16) (1250,117.1,0.62) (1383,116.8,0.41) (1557,116.6,0.00) (1784,116.6,0.00)
+J on the painted set: median 130.96 max 143.95; ring 3-6 px outside median 110.65; |grad J| on its inner boundary median 3.44 max 13.31; grey median in 3537 out 2914
+accepted bodies of the image: 3; median G* 7.48, h 24.36, e 3.18 px
+  owner (body id) at the place: 0
+particles.objects conditions for the grains within 20 px with W >= TB: oct<=1 (else S=-inf), body==0, S>=SMIN, dyn>=W/2
+  grain oct0 W 4.35: oct<=1 True, body==0 True, S=-7.85>=SMIN=-4.0 False, dyn 4.35>=W/2 True -> row False
+  grain oct1 W 6.31: oct<=1 True, body==0 True, S=-4.04>=SMIN=-4.0 False, dyn 6.31>=W/2 True -> row False
+  grain oct1 W 6.21: oct<=1 True, body==0 True, S=-4.18>=SMIN=-4.0 False, dyn 4.63>=W/2 True -> row False
+  grain oct2 W 7.01: oct<=1 False, body==0 True, S=-inf>=SMIN=-4.0 False, dyn 7.01>=W/2 True -> row False
+  grain oct3 W 10.03: oct<=1 False, body==0 True, S=-inf>=SMIN=-4.0 False, dyn 10.03>=W/2 True -> row False
+objects within 20 px: 0; nearest object at 37.7 px (1906,1780) oct2 S 0.46 ib 2; it lies in painted component 2 (target component 1); distance of target component to it 23.1 px
+
+## w35 CC_prior place (y,x)=(2584,3199) px=0.07
+check: replayed grain table == detect.grains: True | objects == saved run: True
+field rows 12..3770 cols 1792..3327 (array (4096, 3328)); pyramid crop rows 508..3755 cols 1792..3327
+distance (px) to field border: top 2572 bottom 1186 left 1407 right 128; to crop border: top 2076 bottom 1171 left 1407 right 128
+breast mask at place: True; distance to breast edge (oct 0 map): 78.55 mm
+painted component: 478 px = 2.342 mm2, rows 2570..2598 cols 3189..3211
+  pixels of it inside the pyramid crop: 478; inside the crop and outside the oct-0 band: 478
+  oct 0: painted pixels in band 0.00; W before band max 6.08; W outside band max 6.08
+  oct 1: painted pixels in band 0.00; W before band max 4.74; W outside band max 4.74
+  oct 2: painted pixels in band 0.00; W before band max 8.61; W outside band max 8.61
+  oct 3: painted pixels in band 0.00; W before band max 6.33; W outside band max 6.33
+sharpness null of the image: N=708 chains with G*>=G0=3.0, b=0.495, gmin=G0+b lnN=6.248; area cap amax_body=4007 px=19.63 mm2, chain cap 6010 px
+grains within 20 px: 10  (columns: dist oct W dyn T8 T15 T30 dskin_mm S_thin G* S_G body seed in_paint)
+    5.7 oct2 W   8.61 dyn   8.61 T  8.61  8.61  8.61 dskin  78.07 S   2.23 G*  4.28 S_G  -3.97 body 0 seed (2590,3196) True
+    6.5 oct1 W   4.74 dyn   4.74 T  0.00  4.74  4.74 dskin  78.16 S  -5.37 G*  4.28 S_G  -3.97 body 0 seed (2590,3196) True
+    7.1 oct0 W   6.08 dyn   6.08 T  2.01  1.69  6.08 dskin  78.31 S  -5.26 G*  3.95 S_G  -4.65 body 0 seed (2584,3192) True
+    8.0 oct0 W   3.18 dyn   3.18 T  1.30  3.18  3.18 dskin  78.89 S  -9.38 G*  0.00 S_G    nan body 0 seed (0,0) True
+    8.3 oct3 W   6.33 dyn   6.33 T  6.33  6.33  6.33 dskin  77.73 S  -0.26 G*  4.28 S_G  -3.97 body 0 seed (2590,3196) True
+   13.9 oct0 W   2.82 dyn   2.82 T  2.82  2.82  2.82 dskin  77.72 S  -9.42 G*  0.00 S_G    nan body 0 seed (0,0) False
+   17.0 oct0 W   2.54 dyn   2.54 T  2.54  2.54  2.54 dskin  78.68 S  -9.96 G*  0.00 S_G    nan body 0 seed (0,0) False
+   17.1 oct0 W   2.82 dyn   2.82 T  2.82  2.82  2.82 dskin  79.36 S  -9.41 G*  0.00 S_G    nan body 0 seed (0,0) False
+   18.8 oct0 W   2.71 dyn   2.71 T  2.71  2.71  2.71 dskin  78.24 S  -9.62 G*  0.00 S_G    nan body 0 seed (0,0) False
+   19.1 oct0 W   2.93 dyn   2.93 T  0.85  2.93  2.93 dskin  77.61 S  -9.78 G*  0.00 S_G    nan body 0 seed (0,0) False
+  seed (2584,3192) J=97.57 in paint True: chain 6010 px (cap reached True); G*=3.949 at ring 8 (area 138-171 px = 0.68-0.84 mm2), edge rings 7-15, h=21.72, e=h/G*=5.50 px; S_G=(G*-G0)/b-lnN=-4.65; paint covered at G* ring 0.36
+     chain leaves the painted set (+2 px) after 440 px, at level 81.35, paint covered 0.85; level at the end of the chain 75.98, paint covered then 0.97; component of {J >= 75.98} holding the seed: 48830 px
+     rings (A, t, G): (1,97.6,0.22) (3,97.5,0.00) (7,97.5,0.00) (18,97.5,0.00) (36,97.5,0.00) (57,97.5,0.00) (82,97.5,0.97) (110,96.9,3.01) (138,95.1,3.95) (171,92.7,3.73) (207,90.4,3.46) (245,88.3,3.27) (286,86.3,2.49) (334,84.7,2.69) (381,83.1,2.43) (431,81.7,2.24) (489,80.3,1.08) (556,79.7,1.64) (631,78.8,1.10) (726,78.1,0.15) (841,78.0,1.55) (968,77.1,1.28) (1099,76.3,0.68)
+  seed (2590,3196) J=103.63 in paint True: chain 6010 px (cap reached True); G*=4.283 at ring 11 (area 193-230 px = 0.95-1.13 mm2), edge rings 8-16, h=22.35, e=h/G*=5.22 px; S_G=(G*-G0)/b-lnN=-3.97; paint covered at G* ring 0.48
+     chain leaves the painted set (+2 px) after 440 px, at level 81.35, paint covered 0.85; level at the end of the chain 75.98, paint covered then 0.97; component of {J >= 75.98} holding the seed: 48830 px
+     rings (A, t, G): (1,103.6,0.62) (3,103.4,1.66) (7,102.7,0.79) (15,102.2,0.98) (25,101.7,1.85) (37,100.7,1.40) (55,99.9,1.92) (77,98.7,2.00) (101,97.5,3.47) (127,95.5,3.15) (159,93.6,3.55) (193,91.4,4.28) (230,88.8,3.30) (270,86.8,2.68) (316,85.2,2.68) (367,83.5,2.40) (417,82.1,2.58) (474,80.5,0.91) (536,80.0,1.77) (614,79.0,1.45) (705,78.1,0.00) (818,78.1,1.46) (945,77.2,1.35) (1074,76.5,0.85)
+J on the painted set: median 88.36 max 103.63; ring 3-6 px outside median 73.12; |grad J| on its inner boundary median 4.37 max 6.49; grey median in 2307 out 1575
+accepted bodies of the image: 8; median G* 7.22, h 18.34, e 2.64 px
+  owner (body id) at the place: 0
+particles.objects conditions for the grains within 20 px with W >= TB: oct<=1 (else S=-inf), body==0, S>=SMIN, dyn>=W/2
+  grain oct0 W 6.08: oct<=1 True, body==0 True, S=-5.26>=SMIN=-4.0 False, dyn 6.08>=W/2 True -> row False
+  grain oct1 W 4.74: oct<=1 True, body==0 True, S=-5.37>=SMIN=-4.0 False, dyn 4.74>=W/2 True -> row False
+  grain oct2 W 8.61: oct<=1 False, body==0 True, S=-inf>=SMIN=-4.0 False, dyn 8.61>=W/2 True -> row False
+  grain oct3 W 6.33: oct<=1 False, body==0 True, S=-inf>=SMIN=-4.0 False, dyn 6.33>=W/2 True -> row False
+objects within 20 px: 0; nearest object at 92.6 px (2543,3282) oct1 S -2.97 ib -1; it lies in painted component 0 (target component 5); distance of target component to it 80.1 px
+
+## w35 MLO_prior place (y,x)=(3483,3043) px=0.07
+check: replayed grain table == detect.grains: True | objects == saved run: True
+field rows 12..3937 cols 1571..3327 (array (4096, 3328)); pyramid crop rows 12..3931 cols 1571..3314
+distance (px) to field border: top 3471 bottom 454 left 1472 right 284; to crop border: top 3471 bottom 448 left 1472 right 271
+breast mask at place: True; distance to breast edge (oct 0 map): 31.42 mm
+painted component: 506 px = 2.479 mm2, rows 3468..3497 cols 3033..3054
+  pixels of it inside the pyramid crop: 506; inside the crop and outside the oct-0 band: 506
+  oct 0: painted pixels in band 0.00; W before band max 6.05; W outside band max 6.05
+  oct 1: painted pixels in band 0.00; W before band max 5.11; W outside band max 5.11
+  oct 2: painted pixels in band 0.00; W before band max 6.37; W outside band max 6.37
+  oct 3: painted pixels in band 0.00; W before band max 7.20; W outside band max 7.20
+sharpness null of the image: N=977 chains with G*>=G0=3.0, b=0.489, gmin=G0+b lnN=6.366; area cap amax_body=4007 px=19.63 mm2, chain cap 6010 px
+grains within 20 px: 10  (columns: dist oct W dyn T8 T15 T30 dskin_mm S_thin G* S_G body seed in_paint)
+    6.4 oct3 W   7.20 dyn   7.20 T  3.52  3.52  7.20 dskin  30.88 S  -2.47 G*  4.93 S_G  -2.94 body 0 seed (3487,3036) True
+    6.5 oct1 W   5.11 dyn   3.41 T  0.00  1.71  1.71 dskin  31.17 S  -9.41 G*  4.93 S_G  -2.94 body 0 seed (3487,3036) True
+    7.0 oct2 W   6.37 dyn   6.37 T  2.45  6.37  6.37 dskin  30.88 S  -2.97 G*  4.93 S_G  -2.94 body 0 seed (3488,3037) True
+    7.0 oct0 W   2.68 dyn   2.68 T  2.68  2.68  2.68 dskin  31.37 S -10.04 G*  0.00 S_G    nan body 0 seed (0,0) True
+    8.1 oct0 W   6.05 dyn   6.05 T  1.05  1.16  6.05 dskin  31.18 S  -5.78 G*  4.93 S_G  -2.94 body 0 seed (3487,3036) True
+    9.2 oct0 W   2.61 dyn   2.61 T  2.61  2.61  2.61 dskin  30.89 S -10.18 G*  0.00 S_G    nan body 0 seed (0,0) True
+   10.2 oct0 W   5.23 dyn   2.64 T  0.00  0.05  5.23 dskin  30.74 S  -6.99 G*  4.79 S_G  -3.23 body 0 seed (3493,3040) True
+   15.7 oct0 W   4.39 dyn   4.39 T  2.34  4.39  4.39 dskin  31.99 S  -7.84 G*  1.73 S_G  -9.49 body 0 seed (3476,3029) False
+   17.0 oct0 W   2.54 dyn   2.54 T  2.54  2.54  2.54 dskin  31.46 S -10.31 G*  0.00 S_G    nan body 0 seed (0,0) False
+   20.0 oct0 W   4.19 dyn   4.19 T  4.19  4.19  4.19 dskin  30.38 S  -7.13 G*  1.66 S_G  -9.62 body 0 seed (3498,3032) False
+  seed (3476,3029) J=67.11 in paint False: chain 6010 px (cap reached True); G*=1.728 at ring 18 (area 1096-1239 px = 5.37-6.07 mm2), edge rings 13-18, h=6.32, e=h/G*=3.66 px; S_G=(G*-G0)/b-lnN=-9.49; paint covered at G* ring 1.00
+     chain leaves the painted set (+2 px) after 0 px, at level 67.11, paint covered 0.00; level at the end of the chain 61.51, paint covered then 1.00; component of {J >= 61.51} holding the seed: 1847252 px
+     rings (A, t, G): (1,67.1,0.83) (3,66.8,0.99) (7,66.4,0.00) (16,66.4,0.00) (37,66.4,0.00) (74,66.4,0.00) (119,66.4,0.00) (172,66.4,0.00) (234,66.4,0.00) (306,66.4,0.00) (384,66.4,0.00) (447,66.4,0.00) (505,66.4,0.00) (565,66.4,1.39) (629,65.6,0.86) (708,65.1,1.38) (816,64.3,1.08) (949,63.7,1.59) (1096,62.6,1.73) (1239,61.6,0.10)
+  seed (3487,3036) J=87.63 in paint True: chain 6010 px (cap reached True); G*=4.928 at ring 13 (area 419-467 px = 2.05-2.29 mm2), edge rings 12-15, h=12.10, e=h/G*=2.45 px; S_G=(G*-G0)/b-lnN=-2.94; paint covered at G* ring 0.85
+     chain leaves the painted set (+2 px) after 428 px, at level 73.07, paint covered 0.80; level at the end of the chain 61.51, paint covered then 1.00; component of {J >= 61.51} holding the seed: 1847252 px
+     rings (A, t, G): (1,87.6,1.10) (3,87.2,2.63) (7,85.8,2.73) (13,84.4,1.37) (22,83.8,0.76) (39,83.4,1.40) (62,82.7,1.46) (93,81.9,2.29) (134,80.5,1.88) (178,79.4,2.15) (231,78.1,1.33) (292,77.3,2.46) (362,75.6,2.92) (419,73.6,4.93) (467,70.5,3.75) (518,68.2,3.10) (571,66.4,1.45) (634,65.6,0.92) (717,65.1,1.30) (824,64.3,1.16) (960,63.6,1.59) (1104,62.6,1.72) (1246,61.5,0.01)
+  seed (3488,3037) J=87.16 in paint True: chain 6010 px (cap reached True); G*=4.928 at ring 13 (area 419-467 px = 2.05-2.29 mm2), edge rings 12-15, h=12.10, e=h/G*=2.45 px; S_G=(G*-G0)/b-lnN=-2.94; paint covered at G* ring 0.85
+     chain leaves the painted set (+2 px) after 428 px, at level 73.07, paint covered 0.80; level at the end of the chain 61.51, paint covered then 1.00; component of {J >= 61.51} holding the seed: 1847252 px
+     rings (A, t, G): (1,87.2,0.00) (3,87.2,2.63) (7,85.8,2.73) (13,84.4,1.37) (22,83.8,0.76) (39,83.4,1.40) (62,82.7,1.46) (93,81.9,2.29) (134,80.5,1.88) (178,79.4,2.15) (231,78.1,1.33) (292,77.3,2.46) (362,75.6,2.92) (419,73.6,4.93) (467,70.5,3.75) (518,68.2,3.10) (571,66.4,1.45) (634,65.6,0.92) (717,65.1,1.30) (824,64.3,1.16) (960,63.6,1.59) (1104,62.6,1.72) (1246,61.5,0.01)
+  seed (3493,3040) J=85.74 in paint True: chain 6010 px (cap reached True); G*=4.788 at ring 13 (area 421-469 px = 2.06-2.30 mm2), edge rings 11-15, h=14.27, e=h/G*=2.98 px; S_G=(G*-G0)/b-lnN=-3.23; paint covered at G* ring 0.85
+     chain leaves the painted set (+2 px) after 428 px, at level 73.07, paint covered 0.80; level at the end of the chain 61.51, paint covered then 1.00; component of {J >= 61.51} holding the seed: 1847252 px
+     rings (A, t, G): (1,85.7,0.37) (3,85.6,2.49) (7,84.3,0.52) (13,84.1,0.54) (23,83.8,0.80) (42,83.4,1.55) (68,82.5,1.53) (99,81.7,2.10) (140,80.4,2.09) (185,79.2,2.05) (238,77.9,1.18) (296,77.2,2.46) (364,75.5,3.03) (421,73.4,4.79) (469,70.5,3.83) (520,68.1,2.97) (573,66.4,1.66) (637,65.5,0.83) (722,65.0,1.20) (829,64.3,1.23) (967,63.6,1.62) (1112,62.5,1.69) (1256,61.5,0.00)
+  seed (3498,3032) J=65.60 in paint False: chain 6010 px (cap reached True); G*=1.662 at ring 18 (area 1073-1219 px = 5.26-5.97 mm2), edge rings 15-18, h=4.53, e=h/G*=2.72 px; S_G=(G*-G0)/b-lnN=-9.62; paint covered at G* ring 1.00
+     chain leaves the painted set (+2 px) after 0 px, at level 65.60, paint covered 0.00; level at the end of the chain 61.51, paint covered then 1.00; component of {J >= 61.51} holding the seed: 1847252 px
+     rings (A, t, G): (1,65.6,0.00) (3,65.6,0.00) (7,65.6,0.00) (19,65.6,0.00) (40,65.6,0.00) (74,65.6,0.00) (117,65.6,0.00) (169,65.6,0.00) (229,65.6,0.00) (298,65.6,0.00) (378,65.6,0.00) (440,65.6,0.00) (497,65.6,0.00) (555,65.6,0.00) (617,65.6,0.72) (698,65.2,1.43) (804,64.4,0.84) (925,63.9,1.65) (1073,62.8,1.66) (1219,61.8,0.47)
+J on the painted set: median 77.83 max 87.63; ring 3-6 px outside median 60.62; |grad J| on its inner boundary median 3.51 max 6.41; grey median in 1944 out 1204
+accepted bodies of the image: 7; median G* 8.09, h 26.15, e 3.70 px
+  owner (body id) at the place: 0
+particles.objects conditions for the grains within 20 px with W >= TB: oct<=1 (else S=-inf), body==0, S>=SMIN, dyn>=W/2
+  grain oct0 W 6.05: oct<=1 True, body==0 True, S=-5.78>=SMIN=-4.0 False, dyn 6.05>=W/2 True -> row False
+  grain oct0 W 5.23: oct<=1 True, body==0 True, S=-6.99>=SMIN=-4.0 False, dyn 2.64>=W/2 True -> row False
+  grain oct0 W 4.39: oct<=1 True, body==0 True, S=-7.84>=SMIN=-4.0 False, dyn 4.39>=W/2 True -> row False
+  grain oct0 W 4.19: oct<=1 True, body==0 True, S=-7.13>=SMIN=-4.0 False, dyn 4.19>=W/2 True -> row False
+  grain oct1 W 5.11: oct<=1 True, body==0 True, S=-9.41>=SMIN=-4.0 False, dyn 3.41>=W/2 True -> row False
+  grain oct2 W 6.37: oct<=1 False, body==0 True, S=-inf>=SMIN=-4.0 False, dyn 6.37>=W/2 True -> row False
+  grain oct3 W 7.20: oct<=1 False, body==0 True, S=-inf>=SMIN=-4.0 False, dyn 7.20>=W/2 True -> row False
+objects within 20 px: 0; nearest object at 119.4 px (3536,2936) oct0 S -3.67 ib -1; it lies in painted component 0 (target component 3); distance of target component to it 107.8 px
+exit 0

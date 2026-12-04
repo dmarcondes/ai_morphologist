@@ -1,0 +1,1 @@
+pairs 87 | inside target regions 58 | one to one (recent and prior particle each in one pair only) 43 (inside target regions 17) | pairs sharing a recent particle 29 | sharing a prior particle 36 | 1.4826 MAD on the one-to-one pairs 4.72

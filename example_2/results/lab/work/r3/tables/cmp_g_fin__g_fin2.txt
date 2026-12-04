@@ -1,0 +1,4 @@
+g_fin: 92 / 61 / 140 (293) [morning 20/41/58  noon 44/4/41  afternoon 28/16/41]
+g_fin2: 84 / 63 / 144 (291) [morning 11/43/62  noon 45/4/39  afternoon 28/16/43]
+difference g_fin2 - g_fin at the threshold: sum -2 +- 11.2 ; AP -8 +- 5.2, AT +2 +- 7.7, no box +4 +- 6.5 ; by session -3 +- 10.9 / -1 +- 1.0 / +2 +- 2.3
+difference of misses at 138 answers on no box: -3.7 +- 10.1 (share of draws below 0: 0.62)

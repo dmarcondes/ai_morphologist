@@ -1,0 +1,121 @@
+39 missed / 0 false / 19 women missed ['w01', 'w02', 'w03', 'w07', 'w08', 'w09', 'w11', 'w14', 'w15', 'w17', 'w18', 'w19', 'w21', 'w23', 'w25', 'w27', 'w28', 'w31', 'w34'] / 0 false women [] / 0 regions on priors
+  MISS  w01 CC_recent: 1 of 1 targets
+  MISS  w01 MLO_recent: 1 of 1 targets
+  MISS  w02 CC_recent: 1 of 1 targets
+  MISS  w02 MLO_recent: 1 of 1 targets
+  MISS  w03 CC_recent: 1 of 1 targets
+  MISS  w03 MLO_recent: 1 of 1 targets
+  MISS  w07 CC_recent: 1 of 1 targets
+  MISS  w07 MLO_recent: 1 of 1 targets
+  MISS  w08 CC_recent: 1 of 1 targets
+  MISS  w08 MLO_recent: 1 of 1 targets
+  MISS  w09 CC_recent: 1 of 1 targets
+  MISS  w09 MLO_recent: 1 of 1 targets
+  MISS  w11 CC_recent: 1 of 1 targets
+  MISS  w11 MLO_recent: 1 of 1 targets
+  MISS  w14 CC_recent: 1 of 1 targets
+  MISS  w14 MLO_recent: 1 of 1 targets
+  MISS  w15 CC_recent: 1 of 1 targets
+  MISS  w15 MLO_recent: 1 of 1 targets
+  MISS  w17 CC_recent: 1 of 1 targets
+  MISS  w17 MLO_recent: 1 of 1 targets
+  MISS  w18 CC_recent: 1 of 1 targets
+  MISS  w18 MLO_recent: 1 of 1 targets
+  MISS  w19 CC_recent: 1 of 1 targets
+  MISS  w19 MLO_recent: 1 of 1 targets
+  MISS  w21 CC_recent: 1 of 1 targets
+  MISS  w21 MLO_recent: 1 of 1 targets
+  MISS  w23 CC_recent: 1 of 1 targets
+  MISS  w23 MLO_recent: 1 of 1 targets
+  MISS  w25 CC_recent: 2 of 2 targets
+  MISS  w25 MLO_recent: 2 of 2 targets
+  MISS  w27 CC_recent: 1 of 1 targets
+  MISS  w27 MLO_recent: 1 of 1 targets
+  MISS  w28 CC_recent: 1 of 1 targets
+  MISS  w28 MLO_recent: 1 of 1 targets
+  MISS  w31 CC_recent: 1 of 1 targets
+  MISS  w31 MLO_recent: 1 of 1 targets
+  MISS  w34 MLO_recent: 1 of 1 targets
+time per woman (s): median 0 max 0
+  - w01 CC_recent (2128,2962) 2.07
+  - w02 CC_recent (2139,918) 0.48
+  - w02 CC_recent (1517,580) 1.95
+  - w02 MLO_recent (1956,524) 1.95
+  - w02 MLO_recent (413,478) 1.87
+  - w03 CC_recent (1222,286) 1.00
+  - w06 CC_prior (293,3185) 0.33
+  - w07 CC_recent (1660,256) 5.94
+  - w07 MLO_recent (2612,98) 11.61
+  - w08 CC_recent (2806,1210) 2.18
+  - w08 MLO_recent (2622,1322) 2.18
+  - w09 CC_prior (1091,276) 1.80
+  - w09 MLO_prior (2919,1451) 0.51
+  - w09 MLO_prior (2013,407) 1.80
+  - w09 MLO_recent (2024,428) 0.15
+  - w10 CC_prior (1316,2143) 0.23
+  - w10 MLO_recent (756,2483) 0.22
+  - w11 CC_recent (2514,833) 4.77
+  - w12 CC_recent (3320,2846) 0.63
+  - w14 CC_prior (1348,699) 0.66
+  - w14 CC_prior (1814,1356) 5.55
+  - w14 CC_recent (1962,437) 13.99
+  - w14 MLO_prior (2313,1339) 5.55
+  - w14 MLO_prior (2006,624) 0.66
+  - w14 MLO_recent (2759,1058) 0.63
+  - w14 MLO_recent (2386,1298) 0.55
+  - w14 MLO_recent (2679,389) 13.99
+  - w15 CC_prior (1472,2315) 14.22
+  - w15 CC_recent (1423,2466) 10.58
+  - w15 MLO_prior (1991,2208) 14.22
+  - w15 MLO_recent (1767,2263) 7.61
+  - w16 CC_prior (1846,2211) 0.65
+  - w17 CC_prior (1832,1338) 0.15
+  - w17 CC_recent (1703,1501) 5.77
+  - w17 MLO_prior (2663,1443) 1.06
+  - w17 MLO_recent (2523,1456) 5.77
+  - w17 MLO_recent (3034,1649) 1.40
+  - w18 CC_recent (1437,2046) 0.13
+  - w18 MLO_recent (1980,2208) 0.13
+  - w19 CC_recent (971,3291) 1.28
+  - w19 MLO_prior (1464,2842) 0.12
+  - w19 MLO_recent (1357,2960) 3.08
+  - w21 CC_prior (2248,312) 0.24
+  - w21 CC_prior (2268,1342) 0.85
+  - w21 CC_prior (2723,238) 3.73
+  - w21 CC_recent (1244,514) 7.82
+  - w21 MLO_prior (1910,487) 3.73
+  - w21 MLO_recent (1936,455) 7.82
+  - w23 CC_recent (2462,1164) 0.61
+  - w23 CC_recent (1384,2472) 14.52
+  - w23 MLO_recent (1829,2114) 14.52
+  - w25 CC_prior (2251,924) 1.80
+  - w25 CC_prior (2627,1238) 1.46
+  - w25 CC_prior (2411,1431) 3.59
+  - w25 CC_recent (1924,876) 19.56
+  - w25 CC_recent (2322,1074) 7.11
+  - w25 MLO_prior (2827,1216) 3.59
+  - w25 MLO_recent (2534,1151) 0.80
+  - w25 MLO_recent (2560,937) 7.11
+  - w25 MLO_recent (2245,879) 19.56
+  - w26 CC_prior (1672,1466) 1.68
+  - w27 CC_prior (2155,2930) 0.91
+  - w27 CC_recent (1804,1790) 3.18
+  - w27 MLO_recent (2188,1467) 3.18
+  - w28 CC_recent (2186,100) 0.39
+  - w28 CC_recent (2159,631) 7.01
+  - w28 MLO_recent (2230,864) 7.01
+  - w30 CC_prior (1464,850) 2.46
+  - w30 MLO_prior (2326,684) 2.46
+  - w31 CC_prior (3211,3238) 2.78
+  - w31 CC_recent (1646,2659) 0.50
+  - w31 MLO_prior (919,2830) 2.78
+  - w31 MLO_recent (2655,2565) 0.50
+  - w32 CC_recent (2299,2189) 0.08
+  - w32 MLO_prior (3114,2268) 0.00
+  - w34 CC_recent (1767,1648) 0.72
+  - w34 CC_recent (2069,1566) 0.18
+  - w34 CC_recent (2877,1635) 3.86
+  - w34 MLO_recent (2180,1460) 3.86
+  - w36 CC_prior (2459,904) 1.33
+  - w36 CC_prior (1128,336) 3.28
+  - w36 MLO_prior (1728,944) 0.12

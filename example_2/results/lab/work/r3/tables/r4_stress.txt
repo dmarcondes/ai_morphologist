@@ -1,0 +1,6 @@
+R4 under the visible stress transforms (every third frame, 73 frames; no registration in either; near-final inference with the priors of each statistic): delivered weights | model R weights | paired difference of the equal-cost count (blocks of 4 consecutive sampled frames)
+  as given   32/20/47 | 33/25/45 | +4 +- 7.2
+  vis_lowc   33/24/46 | 37/28/40 | +2 +- 8.6
+  vis_blur   40/28/39 | 43/33/36 | +5 +- 7.8
+  vis_green  41/24/50 | 33/31/50 | -1 +- 5.6
+  vis_jpeg   46/42/29 | 47/53/42 | +25 +- 8.5

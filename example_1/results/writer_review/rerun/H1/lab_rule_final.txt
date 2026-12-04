@@ -1,0 +1,32 @@
+lab_rule: runs = writer/work/runs/final
+woman image          cy     cx  score   k n_old        pe n_new n_gone     pc  dismissed
+w03 CC_recent     1209    288   0.92   6     0         1     6      0  0.003  no
+w08 MLO_recent    2623   1320   3.39   4     0         1     4      0  0.029  no
+w09 CC_recent      900    194   1.87   4     4  0.000233     0      0  1.000  yes
+w09 CC_recent     1812   1464   1.50   6     1         1     5      0  0.014  no
+w09 MLO_recent    2024    428   0.83   3     0         1     3      0  0.016  no
+w12 CC_recent     1332   2607   0.80   5     2     0.819     3      0  0.118  no
+w12 CC_recent     3320   2846   0.73   3     2     0.371     1      0  0.412  no
+w14 CC_recent     1964    439  11.27  13     0         1    13      0  0.000  no
+w17 CC_recent     1692   1508   2.94   7     0         1     7      0  0.008  no
+w17 MLO_recent    2523   1456   3.48   7     2         1     5      0  0.041  no
+w17 MLO_recent    1501   1854   0.78   7     0         1     7      0  0.011  no
+w23 CC_recent     1386   2475   7.18  11     4    0.0099     7      0  0.007  no   (pe <= 0.01, kept by pc)
+w23 CC_recent     2466   1165   1.49  11     2         1     9      2  0.028  no
+w23 CC_recent     1987   1229   0.28  11     1         1    10      0  0.001  no
+w25 CC_recent     1925    876  13.21  16     1         1    15      0  0.000  no
+w25 CC_recent     2317   1072   4.31  13     7     0.347     6      0  0.038  no
+w25 CC_recent     2100   1234   3.62   5     5   0.00145     0      0  1.000  yes
+w25 MLO_recent    2227    876   7.45  20     2         1    18      3  0.019  no
+w25 MLO_recent    2536    887   2.00  13     4      0.27     9      0  0.017  no
+w25 MLO_recent    2599   1100   1.85  14     1         1    13      0  0.002  no
+w25 MLO_recent    1312   1206   0.49   6     1     0.738     5      0  0.109  no
+w27 MLO_recent    2187   1477   1.48   5     2     0.135     3      0  0.146  no
+w28 CC_recent     2159    631   4.89   7     1         1     6      0  0.006  no
+w28 CC_recent     2184    128   1.25  11     3     0.218     8      0  0.003  no
+w32 CC_recent     2299   2189   0.30   4     0         1     4      0  0.059  no
+w34 MLO_recent    2180   1460   3.03   4     0         1     4      0  0.016  no
+w38 CC_recent     1855   2886   0.96   3     3    0.0168     0      0  1.000  no
+w38 CC_recent     3083   3041   0.00   9     1         1     8      1  0.036  no
+w38 MLO_recent    2303   2667   0.53   3     3     0.774     0      0  1.000  no
+groups at the rule: 29; dismissed: 2; with pe <= 0.01: 3; with pe <= 0.01 and pc <= 1/2 (kept by the count): 1

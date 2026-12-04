@@ -1,0 +1,122 @@
+\subsection{The score of a grain}\label{sec:score}
+
+A length contrast is large for a calcification and for the rare tissue grain. The score of a grain says how rare its contrast is among the grains of its own image, under the tail model of Assumption~\ref{A:tissue}. It is a number of false alarms in the sense of Desolneux, Moisan and Morel~\cite{dmm08}: an expected count under a model of what is not sought.
+
+Fix an image and a cell $c=(k,L)$ with $k\in\{0,1\}$. Let $N_c$ be the number of grains of octave $k$ with $T^\times_L\ge T_0=4$, and let $\hat b$ be the median of their excesses $T^\times_L-T_0$ divided by $\ln2$ (not under $0.25$). The scale used is shrunk towards the value $b_{0c}$ of the cell over the population of images:
+\begin{equation}\label{eq:shrink}
+\ln b_c=w\ln\hat b+(1-w)\ln b_{0c},\qquad w=\frac{\tau_c^2}{\tau_c^2+1.44^2/N_c}.
+\end{equation}
+The score of a grain in the cell and its score are
+\begin{equation}\label{eq:score}
+S_c=-\ln\Bigl(N_c\,\bar G_c\bigl((T^\times_L-T_0)/b_c\bigr)\Bigr),\qquad S=\max_{L}S_{(k,L)},
+\end{equation}
+with $\ln\bar G_c(x)=-x$ for $x\le0$ \src{particles.tail\_fit, particles.score}. Grains of the octaves $2$ and $3$ get no score; they only seed bodies. The pairs $(b_{0c},\tau_c)$ and the tables of $\ln\bar G_c$ (step $0.5$, continued beyond the last entry with the slope of its last two units) are the lab's estimates on the $76$ prior images. Figure~\ref{fig:tail} shows the fit on one image.
+
+\begin{proposition}[Shrinkage of the scale]\label{prop:shrink}
+Let the excesses of the $N=2m+1$ grains of a cell be independent and exponential with scale $b$, and let $M$ be their median. Then
+\[
+b\ln2\le\E M\le b\ln\bigl(2+\tfrac1m\bigr),\qquad \frac{b^2}{N+1}\le\operatorname{Var}M\le\frac{b^2(N+1)}{N(N-1)} .
+\]
+So $\hat b=M/\ln2$ has mean $b$ and standard deviation $b/(\ln2\sqrt N)=1.44\,b/\sqrt N$ up to factors $1+O(1/N)$. If moreover $\ln b$ is normal with mean $\ln b_0$ and variance $\tau^2$ over the images, and $\ln\hat b$ is taken as normal with mean $\ln b$ and variance $1.44^2/N$, the posterior mean of $\ln b$ given $\hat b$ is \eqref{eq:shrink}.
+\end{proposition}
+\begin{proof}
+The smallest of $n$ independent exponential variables of scale $b$ is exponential of scale $b/n$, and, the exponential law having no memory, the excesses of the other $n-1$ over it are again independent, exponential of scale $b$, and independent of it. By induction the gaps between consecutive order statistics are independent and exponential with scales $b/N,b/(N-1),\dots$ The median is the sum of the first $m+1$ gaps, so $\E M=b\sum_{j=m+1}^{N}1/j$ and $\operatorname{Var}M=b^2\sum_{j=m+1}^{N}1/j^2$. Each sum lies between the integrals of $1/x$, respectively $1/x^2$, over $[m+1,2m+2]$ and over $[m,2m+1]$, which are $\ln2$ and $\ln(2+1/m)$, respectively $1/(N+1)$ and $(N+1)/(N(N-1))$. For a normal observation $y$ of variance $v$ of a normal parameter of mean $\mu_0$ and variance $\tau^2$, the posterior density is proportional to $\exp\{-(y-\mu)^2/2v-(\mu-\mu_0)^2/2\tau^2\}$, a normal density in $\mu$ with mean $(\tau^2y+v\mu_0)/(\tau^2+v)$; with $v=1.44^2/N$ this is \eqref{eq:shrink}.
+\end{proof}
+
+The normal law of $\ln\hat b$ is an approximation, and the shapes $\bar G_c$ are close to the exponential only up to about five units; the weights are those of the exponential case. Shrinking an estimate towards the value of a population in this way goes back to the empirical Bayes estimators of Efron and Morris~\cite{efronmorris73}.
+
+With the lab's values $\tau_c$ between $0.02$ and $0.07$, the weight $w$ is small: in the cell $(0,8)$ with $N=1000$ grains, $w=0.16$. The scale of an image is therefore mostly the population value, corrected by a fraction of the image's own estimate. This protects the scale against calcifications among the grains, and it ties the scores to the population on which $b_{0c}$ was estimated.
+
+\begin{proposition}[Expected number of tissue grains above a score]\label{prop:cell}
+Under Assumption~\ref{A:tissue}, with the scale $b_c$ and the shape $\bar G_c$ exact and $\bar G_c$ continuous, the expected number of tissue grains of an image with $S_c\ge s$, given $N_c$, is at most $e^{-s}$ for every $s\ge0$ and each cell. The expected number with $S\ge s$ is at most $6e^{-s}$.
+\end{proposition}
+\begin{proof}
+Let $s\ge0$. A grain with $T^\times_L<T_0$ has $S_c<-\ln N_c\le0$ and does not count. For a tissue grain with $T^\times_L\ge T_0$, the variable $V=\bar G_c((T^\times_L-T_0)/b_c)$ satisfies $\P(V\le u)\le u$ for $0\le u\le1$, because $\bar G_c$ is the continuous tail function of its excess. The event $S_c\ge s$ is $V\le e^{-s}/N_c$. The image holds at most $N_c$ tissue grains above $T_0$ in the cell, so the expected number of them with $S_c\ge s$ is at most $N_c\cdot e^{-s}/N_c$. No independence between grains is needed. A grain has $S\ge s$ only if $S_c\ge s$ in one of the three cells of its octave, and there are six cells.
+\end{proof}
+
+\paragraph{Code and mathematics.} $N_c$ counts every grain above $T_0$, calcifications included, which makes the bound conservative. The scale and the shape are estimates. An error of $\eta$ in $\ln b_c$ moves the score of a grain at $x$ units above $T_0$ by $\lambda(x)\,x\,\eta$, where $\lambda$ is the local slope of $-\ln\bar G_c$. Over the $152$ images the ratio $b_c/b_0$ has a median between $0.99$ and $1.00$ in the six cells and lies between $0.91$ and $1.09$ in $90\,\%$ of the images of every cell \src{scripts/m\_cells.py}. The threshold $S_c=\ln7$ lies at a median of $x^*=12.7$, $11.8$, $11.4$ units above $T_0$ in octave $0$ ($L=8,15,30$) and $7.9$, $9.9$, $9.7$ in octave $1$, that is, at contrasts of $10.6$, $11.5$, $12.5$ and $9.0$, $12.1$, $14.2$ noise units. The tables of $\bar G_c$ end at $x_m=11$, $11$, $10.5$ and $7$, $9$, $8.5$ units. The threshold is beyond the table in $134$ to $150$ of the $152$ images, depending on the cell, and all $127$ fine objects answered with $S\ge\ln7$ have their best cell beyond it. There the code continues $\ln\bar G_c$ as a line with the slope of the last two units of the table, between $0.40$ and $0.87$ according to the cell, where an exponential tail has slope $1$ \src{particles.ln\_tail}. The score of an answered fine calcification therefore rests on an extrapolation. Proposition~\ref{prop:cell} holds for it only if the tail of tissue grains beyond the table is not heavier than that line. Figure~\ref{fig:tail} gives the evidence there is \src{scripts/fig\_front2.py}. On the $76$ prior images, for the grains away from the paint and not held by a body, the empirical tail is within $3\,\%$ of $\bar G_c$ at the levels $1/7$, $1/50$ and $1/400$ in all six cells. These are the data the tables were made from, so this checks the fit and not the model. With the grains held by a body included, the empirical tail lies above $\bar G_c$ by a factor of $1.2$ to $2.4$ at the level $1/400$ and of ten and more beyond ten units (lower panels of Figure~\ref{fig:tail}): away from the paint, the grains of the far tail are in bodies, and those are scored by the body (Section~\ref{sec:body}). On the $76$ recent images, which did not enter the fit, the fine objects away from the paint and outside the target regions number $4.26\pm0.31$ per image at $s=0$ against the bound $6$, and $0.59\pm0.12$ at $s=\ln7$ against $0.86$ (Table~\ref{tab:tissue} gives the counts by set of images). For $s$ between $4$ and $7.4$ they exceed the bound, by less than one standard error ($0.118\pm0.037$ against $0.110$ at $s=4$). With $\lambda$ between $0.4$ and $0.9$ and $x^*$ between $8$ and $13$, an error of $5\,\%$ in $b_c$ moves the score at the threshold by $0.25$ to $0.45$, depending on the cell.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_tail}
+\caption{The tail of tissue grains. (a) Octave~0 and (b) octave~1: share of the grains of the $76$ prior images, more than $6\px$ from the paint, whose scaled excess $(T^\times_L-T_0)/b_c$ is at least $x$ (solid), the operator's table $\bar G_c$ (dashed) and $e^{-x}$ (dotted); $L=8$ blue, $15$ orange, $30$ green. Below: the ratio of the empirical tail to $\bar G_c$ for all those grains (solid) and for those not held by a body (dotted); the markers are at the levels $1/7$, $1/50$ and $1/400$ of the table. (c) Mean number per image of fine objects with $S\ge s$, away from the paint and outside the target regions, on the $76$ recent images (band: one standard error), against the bound $6e^{-s}$ (dashed) \src{scripts/fig\_front2.py}.}\label{fig:tail}
+\end{figure}
+
+\subsection{Bodies}\label{sec:body}
+
+A calcification wider than the structuring element is not a grain at the fine octaves. The operator finds it as a level set of $J$ with a sharp border (Assumption~\ref{A:body}). The construction follows the level sets around a seed and measures how fast the level falls as the set grows.
+
+\paragraph{Chain and rings.} A \emph{seed} is the brightest pixel of $J$ (octave~0) within $2^k\px$ of a grain of octave $k$ with $W\ge4$. The \emph{chain} of a seed $p$ is the family of sets $C_t(J,p)$ for $t$ decreasing from $J(p)$, followed by a flood in order of decreasing level until the area reaches $1.5\,A_{\max}$, where $A_{\max}=\pi(2.5\mm)^2$. Each set has an area $A$ in pixels and a perimeter count $P_4$, the number of pixel sides between the set and its complement. The chain is cut into \emph{rings} at the areas $A_0=1$, $A_{j+1}=A_j+\max(2,P_4/2)$, so that a ring is about half a pixel thick. With $t_j$ the level at which the area reaches $A_j$ and $P_{4,j}$ the count there, the \emph{sharpness} of the ring $j$ is
+\begin{equation}\label{eq:gamma}
+\Gamma_j=\frac{(t_j-t_{j+1})\;\frac\pi4\cdot\frac12\bigl(P_{4,j}+P_{4,j+1}\bigr)}{A_{j+1}-A_j}
+\end{equation}
+\src{body.chain, body.rings}.
+
+\begin{proposition}[What the sharpness of a ring measures]\label{prop:coarea}
+Let $J$ be a Lipschitz function on the plane, $t'<t$ two levels, $C_{t}\subset C_{t'}$ the components of $\{J\ge t\}$ and $\{J\ge t'\}$ that hold $p$, and $R=C_{t'}\setminus C_t$ the ring between them, with $J<t$ on $R$. Let $\ell(u)$ be the length of $\{J=u\}\cap C_{t'}$ and $\bar\ell=\frac1{t-t'}\int_{t'}^{t}\ell(u)\,du$. Then
+\[
+\frac{(t-t')\,\bar\ell}{|R|}=\frac1{|R|}\int_R|\nabla J|\,dx .
+\]
+\end{proposition}
+\begin{proof}
+The coarea formula \cite[Section~3.4]{evansgariepy92} applied to $J$ and to the indicator of $R$ gives $\int_R|\nabla J|\,dx=\int_{t'}^{t}\ell(u)\,du=(t-t')\bar\ell$.
+\end{proof}
+
+The sharpness of a ring is thus the mean slope of $J$ over the ring. In a thin ring the area at a point of the level line is proportional to $1/|\nabla J|$, so this mean is the harmonic mean of the slope along the line: a border that is sharp on one side and soft on the other is rated near its soft side. The code departs from the proposition in two ways. It replaces the mean length $\bar\ell$ by the mean of the two ends of the ring. And it measures a length by a count of pixel sides, which the next lemma relates to the length.
+
+\begin{lemma}[Perimeter count]\label{lem:perim}
+Let a curve of length $\ell$ make the angle $\theta(s)$ with the first axis at arc length $s$. The number of pixel sides crossed by its digitisation is, up to the end effects of the grid, $P_4=\int_0^\ell(|\cos\theta|+|\sin\theta|)\,ds$. Hence $\frac\pi4P_4/\ell\in[\frac\pi4,\frac{\pi}{2\sqrt2}]=[0.785,1.11]$, and $\frac\pi4P_4=\ell$ for a circle.
+\end{lemma}
+\begin{proof}
+A step $ds$ of the curve advances by $|\cos\theta|\,ds$ along the first axis and $|\sin\theta|\,ds$ along the second, and the digitised boundary has one vertical side per unit advanced along the second axis and one horizontal side per unit along the first. The function $|\cos\theta|+|\sin\theta|$ lies between $1$ and $\sqrt2$, and its mean over a full turn is $\frac1{2\pi}\int_0^{2\pi}(|\cos\theta|+|\sin\theta|)\,d\theta=4/\pi$.
+\end{proof}
+
+The sharpness of a straight border is therefore over-rated by up to $11\,\%$ at $45^\circ$ and under-rated by up to $21\,\%$ along the axes, and exact for a round body.
+
+\paragraph{Sharpest ring, height and width.} The sharpness of the chain is $\Gamma^*=\max_j\Gamma_j$ over the rings with area at most $A_{\max}$. The \emph{edge} is the run of consecutive rings around the sharpest one with $\Gamma_j\ge\Gamma^*/2$. The \emph{height} $h$ is the fall of the level across the edge divided by $0.761$, and the \emph{width} is $e=h/\Gamma^*$ \src{body.sharpest}. The constant comes from the profile of a blurred step.
+
+\begin{proposition}[A blurred step]\label{prop:step}
+Let the profile across a straight border be $j(x)=h\,\mathcal N(x/\varsigma)$, where $\mathcal N$ is the standard normal distribution function. Its slope is largest at $x=0$, where it is $h/(\varsigma\sqrt{2\pi})$. The slope is at least half its maximum for $|x|\le\varsigma\sqrt{2\ln2}$, and over that interval $j$ rises by $\bigl(2\mathcal N(\sqrt{2\ln2})-1\bigr)h=0.761\,h$.
+\end{proposition}
+\begin{proof}
+$j'(x)=\frac h{\varsigma\sqrt{2\pi}}e^{-x^2/2\varsigma^2}$, which is half its maximum when $x^2=2\varsigma^2\ln2$. The rise is $h[\mathcal N(\sqrt{2\ln2})-\mathcal N(-\sqrt{2\ln2})]$, and $\mathcal N(1.1774)=0.8805$.
+\end{proof}
+
+For such a border, rings parallel to it have $\Gamma_j$ equal to the mean slope over the ring (Proposition~\ref{prop:coarea}), so $\Gamma^*=h/(\varsigma\sqrt{2\pi})$ up to the thickness of a ring, $h$ is recovered, and $e=\varsigma\sqrt{2\pi}=2.51\,\varsigma$. The sharpness is the ratio of height to width. The operator tests the sharpness only. It does not test the width: a high bump with a wide border passes, and a low body with a border as narrow as the blur fails. The lab's account, that a body is a set whose border is as sharp as the detector allows, describes a test of $e$ that the code does not make.
+
+\paragraph{The null of an image.} Let $N_\Gamma$ be the number of chains of the image with $\Gamma^*\ge G_0=3$ and $b_\Gamma$ the median of their excesses $\Gamma^*-G_0$ divided by $\ln2$ (not under $0.25$; $0.5$ if $N_\Gamma<30$). The score of a chain is
+\[
+S_\Gamma=\frac{\Gamma^*-G_0}{b_\Gamma}-\ln N_\Gamma,
+\]
+and a chain can become a body when $S_\Gamma\ge0$ \src{body.tail}. Over the $152$ images $N_\Gamma$ has median $780$ ($208$ to $2025$) and $b_\Gamma$ median $0.49$ ($0.38$ to $0.70$).
+
+\begin{proposition}[Expected number of tissue bodies]\label{prop:bodynull}
+Under Assumption~\ref{A:body}, with $b_\Gamma$ exact, the expected number of tissue chains of an image with $S_\Gamma\ge s$, given $N_\Gamma$, is at most $e^{-s}$ for $s\ge-\ln N_\Gamma$: at most one at the threshold $0$ and $1/7$ at $\ln7$.
+\end{proposition}
+\begin{proof}
+$S_\Gamma\ge s$ means $\Gamma^*-G_0\ge b_\Gamma(s+\ln N_\Gamma)$, of probability $e^{-s}/N_\Gamma$ for a tissue chain above $G_0$; there are at most $N_\Gamma$ of them.
+\end{proof}
+
+\paragraph{From chains to bodies.} The seeds are taken by decreasing $\Gamma^*$ among those with $S_\Gamma\ge0$ \src{body.select}. A seed inside a body already accepted is skipped. A chain stops where it would enter an accepted body; if this lowers its sharpness the seed waits its turn again. The \emph{body} of a seed is the largest set of its chain whose area does not exceed the middle area of the sharpest ring, with its holes filled: the level set at the place where the level falls fastest. The \emph{extent} of a body is the outermost set of its chain, larger than the body, reached at a ring whose sharpness still has $S_\Gamma\ge0$ and whose area is at most $A_{\max}$. Seeds and bodies inside the extent are merged into the body when the level at which the chain reaches them is above half the height of the lower of the two over the base of the extent. A body is \emph{lucent-centred} when the centroid of its filled extent lies in a hole of the set above half height. These rules are constructions without a statement to prove. Their purpose is that one calcification gives one body (Assumption~\ref{A:object}), and they fail where the level sets of one calcification are not nested around one seed. Figure~\ref{fig:body} shows a chain, its rings and the body.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_body}
+\caption{How a body is found. Top row: a painted calcification of $0.87\mm$ in a target of w31 CC recent, accepted. Bottom row: a painted calcification of $2.5\mmq$ in w35 MLO prior, rejected. (a), (d) $J$ in a window of $4\mm$; paint in green, seed as a red cross. (b), (e) Level sets of the chain of the seed, from red (inner) to yellow (outer); cyan: the set at the sharpest ring; blue dashed: the extent. (c), (f) Area of the sets of the chain against their level (black) and sharpness $\Gamma_j$ of each ring (red); star: $\Gamma^*$; red dashed: the threshold $G_0+b_\Gamma\ln N_\Gamma$. Top: $\Gamma^*=11.1$ against $5.7$, $h=35$, $S_\Gamma=12.2$, body of $0.35\mmq$, extent of $0.66\mmq$. Bottom: $\Gamma^*=4.9$ against $6.4$, $h=12$, $S_\Gamma=-2.9$; the sharpest ring holds $82\,\%$ of the stroke, so the border is found, but the calcification is too low for its border width \src{scripts/fig\_front2.py}.}\label{fig:body}
+\end{figure}
+
+
+\subsection{Objects and the calcifications answered}\label{sec:objects}
+
+An \emph{object} is what the later steps count as one calcification \src{particles.objects}. It is either a body that holds at least one grain with $W\ge4$, placed at the seed of the body, with score the largest of the $S_\Gamma$ of the bodies merged in it and of the scores $S$ of its grains of octaves $0$ and $1$; or a grain of octave $0$ or $1$ with $W\ge4$ held by no body, with $S\ge-4$ and with a dynamics of at least half its height $W$, one per seed. The condition on the dynamics says that the pass towards a higher maximum lies under half the height: two maxima joined above half height are one object.
+
+Seven families of tests give a score to an object: six cells and the sharpness. The operator answers an object as a calcification when $S\ge\ln7$. By Propositions~\ref{prop:cell} and~\ref{prop:bodynull} the expected number of tissue objects answered is then at most $6/7+1/7=1$ per image, if Assumptions~\ref{A:tissue} and~\ref{A:body} hold with exact parameters. This is all the model says about false calcifications: one per image is allowed. The members of an answered group are answered as well, with a lower threshold (Section~\ref{sec:decision}). Figure~\ref{fig:objects} shows the objects of an image against the paint.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_objects}
+\caption{Objects on two target regions (white dashed), drawn on $J$: (a) w25 MLO recent, found; (b) w11 MLO recent, not found. Red: $S\ge\ln7$; yellow: $0\le S<\ln7$; cyan: $-3\le S<0$. A circle is a fine object; a square with an outline is a body with its extent. Paint in thin green. In (a), $23$ of the $34$ strokes carry an object with $S\ge-3$ and $16$ an object with $S\ge\ln7$ by its own score. In (b) none of the three strokes has an object within $6\px$; the region holds one body and two faint objects, all away from the paint \src{scripts/fig\_front2.py}.}\label{fig:objects}
+\end{figure}
+
+
+On the training data the operator answers $8.6$ calcifications per image, $1306$ in all; $664$ are at the paint and $642$ are not \src{scripts/m\_tissue.py, scripts/m\_errors.py}. The $30$ images without any paint have $2.7$ answered calcifications each. The last number is the measured rate of what is false or unpainted, and it is above the one per image that the model allows. The excess is in the bodies (Assumption~\ref{A:body}).

@@ -1,0 +1,195 @@
+fid	session	thr	n_rows	n_answers	ap_miss	at_miss	fa	n_ap	n_at	seconds	info
+f0001	morning	0	572	1	0	0	0	0	1	3.99	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 4, "n_small": 0, "error": null}
+f0002	morning	0	571	1	0	1	0	0	2	5.18	{"k": 2, "kept": [2, 4], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0003	morning	0	533	2	0	1	0	0	3	4.95	{"k": 3, "kept": [0, 2, 3], "n_kept": 3, "n_covered": 1, "n_small": 0, "error": null}
+f0005	morning	0	606	1	1	0	0	1	1	5.50	{"k": 2, "kept": [2, 4], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0006	morning	0	627	4	0	0	1	0	3	4.76	{"k": 3, "kept": [0, 1, 3], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0007	morning	0	632	1	0	0	0	0	1	4.60	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 5, "n_small": 0, "error": null}
+f0008	morning	0	729	2	0	0	0	1	1	4.78	{"k": 2, "kept": [2, 3], "n_kept": 2, "n_covered": 2, "n_small": 0, "error": null}
+f0009	morning	0	785	4	1	0	2	2	1	3.85	{"k": 3, "kept": [1, 3, 4], "n_kept": 3, "n_covered": 2, "n_small": 0, "error": null}
+f0011	morning	0	721	2	0	0	0	0	2	5.05	{"k": 2, "kept": [0, 3], "n_kept": 2, "n_covered": 2, "n_small": 0, "error": null}
+f0013	morning	0	861	1	0	0	0	0	1	4.71	{"k": 1, "kept": [0], "n_kept": 1, "n_covered": 4, "n_small": 0, "error": null}
+f0014	morning	0	557	2	0	1	1	0	2	5.22	{"k": 2, "kept": [1, 3], "n_kept": 2, "n_covered": 5, "n_small": 0, "error": null}
+f0015	morning	0	651	3	0	0	0	0	3	3.99	{"k": 3, "kept": [1, 4, 5], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0016	morning	0	754	1	0	0	0	0	1	4.73	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 9, "n_small": 0, "error": null}
+f0017	morning	0	639	2	0	0	0	0	2	4.74	{"k": 2, "kept": [3, 5], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0018	morning	0	740	3	0	0	0	0	3	4.90	{"k": 3, "kept": [1, 6, 9], "n_kept": 3, "n_covered": 7, "n_small": 0, "error": null}
+f0019	morning	0	895	1	0	0	0	0	1	6.89	{"k": 1, "kept": [9], "n_kept": 1, "n_covered": 9, "n_small": 0, "error": null}
+f0020	morning	0	717	4	0	0	2	0	2	6.88	{"k": 2, "kept": [5, 6], "n_kept": 2, "n_covered": 10, "n_small": 0, "error": null}
+f0021	morning	0	629	5	0	0	2	0	3	5.59	{"k": 3, "kept": [1, 6, 8], "n_kept": 3, "n_covered": 9, "n_small": 0, "error": null}
+f0022	morning	0	812	0	1	0	0	1	0	5.60	{"k": 1, "kept": [5], "n_kept": 1, "n_covered": 5, "n_small": 0, "error": null}
+f0023	morning	0	712	2	0	0	0	1	1	3.92	{"k": 2, "kept": [0, 3], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0024	morning	0	670	3	0	0	0	0	3	5.31	{"k": 3, "kept": [1, 2, 3], "n_kept": 3, "n_covered": 2, "n_small": 0, "error": null}
+f0025	morning	0	831	1	0	0	0	0	1	5.63	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 4, "n_small": 0, "error": null}
+f0026	morning	0	716	2	0	1	1	0	2	5.64	{"k": 2, "kept": [3, 7], "n_kept": 2, "n_covered": 6, "n_small": 0, "error": null}
+f0027	morning	0	651	3	0	0	0	0	3	4.41	{"k": 3, "kept": [0, 1, 3], "n_kept": 3, "n_covered": 1, "n_small": 0, "error": null}
+f0028	morning	0	884	1	0	0	0	0	1	4.92	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 3, "n_small": 0, "error": null}
+f0029	morning	0	738	2	0	0	0	1	1	5.07	{"k": 2, "kept": [0, 2], "n_kept": 2, "n_covered": 2, "n_small": 0, "error": null}
+f0030	morning	0	831	4	0	1	2	0	3	3.97	{"k": 3, "kept": [0, 6, 12], "n_kept": 3, "n_covered": 10, "n_small": 0, "error": null}
+f0031	morning	0	740	1	0	0	0	0	1	5.21	{"k": 1, "kept": [5], "n_kept": 1, "n_covered": 9, "n_small": 0, "error": null}
+f0032	morning	0	671	3	0	0	1	0	2	4.93	{"k": 2, "kept": [1, 2], "n_kept": 2, "n_covered": 5, "n_small": 0, "error": null}
+f0033	morning	0	807	4	0	0	1	0	3	5.15	{"k": 3, "kept": [0, 2, 4], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0034	morning	0	706	1	0	0	0	0	1	4.01	{"k": 1, "kept": [8], "n_kept": 1, "n_covered": 8, "n_small": 0, "error": null}
+f0035	morning	0	742	2	0	0	0	0	2	4.99	{"k": 2, "kept": [0, 2], "n_kept": 2, "n_covered": 9, "n_small": 0, "error": null}
+f0036	morning	0	792	3	0	0	0	0	3	4.68	{"k": 3, "kept": [0, 2, 7], "n_kept": 3, "n_covered": 8, "n_small": 0, "error": null}
+f0037	morning	0	929	1	0	0	0	0	1	4.39	{"k": 1, "kept": [10], "n_kept": 1, "n_covered": 11, "n_small": 0, "error": null}
+f0038	morning	0	838	2	0	0	0	0	2	4.86	{"k": 2, "kept": [0, 11], "n_kept": 2, "n_covered": 11, "n_small": 0, "error": null}
+f0039	morning	0	757	2	0	1	0	0	3	4.55	{"k": 3, "kept": [0, 2, 3], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0040	morning	0	606	2	0	0	1	0	1	4.09	{"k": 1, "kept": [6], "n_kept": 1, "n_covered": 9, "n_small": 0, "error": null}
+f0041	morning	0	788	2	0	0	0	0	2	4.12	{"k": 2, "kept": [2, 9], "n_kept": 2, "n_covered": 10, "n_small": 0, "error": null}
+f0042	morning	0	845	2	0	1	0	1	2	4.24	{"k": 3, "kept": [3, 7, 8], "n_kept": 3, "n_covered": 7, "n_small": 0, "error": null}
+f0043	morning	0	784	5	0	0	4	0	1	4.28	{"k": 1, "kept": [4], "n_kept": 1, "n_covered": 4, "n_small": 0, "error": null}
+f0044	morning	0	720	0	0	2	0	0	2	4.41	{"k": 2, "kept": [4, 7], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0045	morning	0	733	3	0	0	0	0	3	4.46	{"k": 3, "kept": [6, 7, 8], "n_kept": 3, "n_covered": 9, "n_small": 0, "error": null}
+f0046	morning	0	836	1	0	0	0	0	1	4.67	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 11, "n_small": 0, "error": null}
+f0047	morning	0	815	2	0	0	0	0	2	4.43	{"k": 2, "kept": [0, 11], "n_kept": 2, "n_covered": 10, "n_small": 0, "error": null}
+f0048	morning	0	813	3	0	0	0	0	3	4.39	{"k": 3, "kept": [1, 6, 7], "n_kept": 3, "n_covered": 10, "n_small": 0, "error": null}
+f0049	morning	0	755	1	0	0	0	0	1	4.49	{"k": 1, "kept": [11], "n_kept": 1, "n_covered": 12, "n_small": 0, "error": null}
+f0050	morning	0	831	2	0	0	0	0	2	4.62	{"k": 2, "kept": [0, 9], "n_kept": 2, "n_covered": 10, "n_small": 0, "error": null}
+f0051	morning	0	843	2	0	1	0	0	3	4.47	{"k": 3, "kept": [0, 3, 7], "n_kept": 3, "n_covered": 9, "n_small": 0, "error": null}
+f0052	morning	0	875	1	0	0	0	0	1	4.31	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 10, "n_small": 0, "error": null}
+f0053	morning	0	886	1	0	1	0	0	2	4.29	{"k": 2, "kept": [4, 5], "n_kept": 2, "n_covered": 10, "n_small": 0, "error": null}
+f0054	morning	0	923	1	0	2	0	0	3	4.40	{"k": 3, "kept": [4, 9, 10], "n_kept": 3, "n_covered": 8, "n_small": 0, "error": null}
+f0055	morning	0	897	1	0	0	0	0	1	4.48	{"k": 1, "kept": [4], "n_kept": 1, "n_covered": 10, "n_small": 0, "error": null}
+f0056	morning	0	655	4	0	0	2	0	2	4.50	{"k": 2, "kept": [1, 2], "n_kept": 2, "n_covered": 11, "n_small": 0, "error": null}
+f0057	morning	0	735	4	0	1	2	0	3	4.57	{"k": 3, "kept": [0, 5, 9], "n_kept": 3, "n_covered": 9, "n_small": 0, "error": null}
+f0058	morning	0	950	7	0	0	6	0	1	4.94	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 7, "n_small": 0, "error": null}
+f0059	morning	0	836	2	1	0	1	1	1	4.90	{"k": 2, "kept": [0, 9], "n_kept": 2, "n_covered": 9, "n_small": 0, "error": null}
+f0060	morning	0	630	3	0	0	0	0	3	4.79	{"k": 3, "kept": [0, 2, 3], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0061	morning	0	653	1	0	0	0	0	1	4.84	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 10, "n_small": 0, "error": null}
+f0062	morning	0	851	2	0	0	0	0	2	4.84	{"k": 2, "kept": [6, 7], "n_kept": 2, "n_covered": 10, "n_small": 0, "error": null}
+f0063	morning	0	880	3	0	0	0	0	3	4.93	{"k": 3, "kept": [3, 4, 5], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0064	morning	0	841	1	0	0	0	0	1	4.59	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 4, "n_small": 0, "error": null}
+f0065	morning	0	859	3	0	0	1	0	2	4.60	{"k": 2, "kept": [5, 6], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0066	morning	0	800	4	0	1	2	0	3	3.24	{"k": 3, "kept": [0, 2, 9], "n_kept": 3, "n_covered": 7, "n_small": 0, "error": null}
+f0067	morning	0	808	2	0	0	1	0	1	4.45	{"k": 1, "kept": [10], "n_kept": 1, "n_covered": 10, "n_small": 0, "error": null}
+f0068	morning	0	807	3	0	0	1	0	2	4.23	{"k": 2, "kept": [6, 8], "n_kept": 2, "n_covered": 9, "n_small": 0, "error": null}
+f0069	morning	0	766	3	0	1	1	0	3	4.23	{"k": 3, "kept": [1, 2, 6], "n_kept": 3, "n_covered": 6, "n_small": 0, "error": null}
+f0070	morning	0	848	1	0	1	1	0	1	2.43	{"k": 1, "kept": [10], "n_kept": 1, "n_covered": 10, "n_small": 0, "error": null}
+f0071	morning	0	652	4	0	0	2	1	1	4.18	{"k": 2, "kept": [2, 3], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0072	morning	0	742	5	0	0	2	1	2	3.96	{"k": 3, "kept": [1, 2, 5], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0073	morning	0	881	2	0	0	1	1	0	2.35	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 7, "n_small": 0, "error": null}
+f0074	morning	0	628	3	0	0	1	0	2	4.08	{"k": 2, "kept": [1, 2], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0076	noon	0	672	1	0	0	0	0	1	2.61	{"k": 1, "kept": [5], "n_kept": 1, "n_covered": 7, "n_small": 0, "error": null}
+f0077	noon	0	632	2	0	0	0	0	2	4.67	{"k": 2, "kept": [5, 7], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0078	noon	0	782	3	0	0	0	1	2	4.50	{"k": 3, "kept": [2, 4, 7], "n_kept": 3, "n_covered": 5, "n_small": 0, "error": null}
+f0079	noon	0	874	1	0	0	0	1	0	2.51	{"k": 1, "kept": [6], "n_kept": 1, "n_covered": 6, "n_small": 0, "error": null}
+f0080	noon	0	751	3	0	0	1	1	1	3.45	{"k": 2, "kept": [1, 7], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0081	noon	0	671	4	0	0	1	2	1	2.54	{"k": 3, "kept": [2, 5, 7], "n_kept": 3, "n_covered": 5, "n_small": 0, "error": null}
+f0086	noon	0	837	2	0	0	0	2	0	4.27	{"k": 2, "kept": [1, 5], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0087	noon	0	622	3	0	0	0	2	1	4.38	{"k": 3, "kept": [0, 3, 4], "n_kept": 3, "n_covered": 5, "n_small": 0, "error": null}
+f0088	noon	0	837	1	0	0	0	1	0	2.46	{"k": 1, "kept": [6], "n_kept": 1, "n_covered": 7, "n_small": 0, "error": null}
+f0089	noon	0	650	2	0	0	0	0	2	2.42	{"k": 2, "kept": [0, 3], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0091	noon	0	854	0	1	0	0	1	0	2.74	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 3, "n_small": 0, "error": null}
+f0092	noon	0	633	2	0	0	0	0	2	4.29	{"k": 2, "kept": [1, 4], "n_kept": 2, "n_covered": 5, "n_small": 0, "error": null}
+f0093	noon	0	574	3	0	0	0	0	3	4.27	{"k": 3, "kept": [0, 2, 4], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0094	noon	0	924	3	0	0	2	1	0	2.54	{"k": 1, "kept": [7], "n_kept": 1, "n_covered": 8, "n_small": 0, "error": null}
+f0095	noon	0	742	3	0	0	1	1	1	2.35	{"k": 2, "kept": [1, 6], "n_kept": 2, "n_covered": 5, "n_small": 0, "error": null}
+f0096	noon	0	721	4	0	0	1	2	1	2.34	{"k": 3, "kept": [0, 2, 3], "n_kept": 3, "n_covered": 1, "n_small": 0, "error": null}
+f0097	noon	0	608	2	0	0	1	1	0	4.50	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 3, "n_small": 0, "error": null}
+f0100	noon	0	982	1	0	0	0	1	0	2.75	{"k": 1, "kept": [8], "n_kept": 1, "n_covered": 8, "n_small": 0, "error": null}
+f0101	noon	0	776	2	0	0	0	1	1	4.61	{"k": 2, "kept": [0, 7], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0102	noon	0	649	3	0	0	0	2	1	2.76	{"k": 3, "kept": [3, 6, 8], "n_kept": 3, "n_covered": 6, "n_small": 0, "error": null}
+f0103	noon	0	810	1	0	0	0	1	0	2.59	{"k": 1, "kept": [4], "n_kept": 1, "n_covered": 8, "n_small": 0, "error": null}
+f0104	noon	0	625	2	0	0	0	0	2	2.43	{"k": 2, "kept": [2, 3], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0105	noon	0	626	3	0	0	0	0	3	4.38	{"k": 3, "kept": [7, 10, 11], "n_kept": 3, "n_covered": 9, "n_small": 0, "error": null}
+f0106	noon	0	633	1	0	0	0	0	1	4.61	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 10, "n_small": 0, "error": null}
+f0107	noon	0	732	3	0	0	1	0	2	4.50	{"k": 2, "kept": [0, 6], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0108	noon	0	617	3	0	0	0	0	3	2.84	{"k": 3, "kept": [1, 2, 3], "n_kept": 3, "n_covered": 2, "n_small": 0, "error": null}
+f0109	noon	0	612	1	0	0	0	0	1	2.69	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 6, "n_small": 0, "error": null}
+f0110	noon	0	822	2	0	0	0	1	1	3.62	{"k": 2, "kept": [2, 4], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0111	noon	0	632	3	0	0	0	0	3	4.20	{"k": 3, "kept": [2, 4, 5], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0112	noon	0	687	1	0	0	0	0	1	4.20	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 6, "n_small": 0, "error": null}
+f0113	noon	0	688	2	0	0	0	0	2	3.77	{"k": 2, "kept": [5, 6], "n_kept": 2, "n_covered": 9, "n_small": 0, "error": null}
+f0114	noon	0	830	3	0	0	0	3	0	4.59	{"k": 3, "kept": [0, 1, 2], "n_kept": 3, "n_covered": 6, "n_small": 0, "error": null}
+f0115	noon	0	855	1	0	0	0	1	0	4.53	{"k": 1, "kept": [7], "n_kept": 1, "n_covered": 8, "n_small": 0, "error": null}
+f0116	noon	0	762	2	0	0	0	1	1	4.43	{"k": 2, "kept": [2, 8], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0117	noon	0	875	3	1	0	1	2	1	4.37	{"k": 3, "kept": [5, 7, 8], "n_kept": 3, "n_covered": 8, "n_small": 0, "error": null}
+f0118	noon	0	727	0	1	0	0	1	0	4.71	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 15, "n_small": 0, "error": null}
+f0119	noon	0	774	2	0	0	0	0	2	5.17	{"k": 2, "kept": [1, 4], "n_kept": 2, "n_covered": 9, "n_small": 0, "error": null}
+f0120	noon	0	787	2	1	0	0	1	2	5.16	{"k": 3, "kept": [1, 3, 6], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0121	noon	0	812	1	0	0	0	0	1	5.13	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 7, "n_small": 0, "error": null}
+f0122	noon	0	798	2	0	0	0	0	2	4.50	{"k": 2, "kept": [1, 4], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0123	noon	0	890	3	0	0	0	0	3	4.53	{"k": 3, "kept": [1, 5, 6], "n_kept": 3, "n_covered": 6, "n_small": 0, "error": null}
+f0124	noon	0	699	0	1	0	0	1	0	4.54	{"k": 1, "kept": [6], "n_kept": 1, "n_covered": 6, "n_small": 0, "error": null}
+f0125	noon	0	791	2	0	0	0	0	2	4.46	{"k": 2, "kept": [6, 8], "n_kept": 2, "n_covered": 8, "n_small": 0, "error": null}
+f0126	noon	0	794	3	1	0	1	2	1	4.60	{"k": 3, "kept": [3, 5, 7], "n_kept": 3, "n_covered": 8, "n_small": 1, "error": null}
+f0130	noon	0	780	1	0	0	0	0	1	4.86	{"k": 1, "kept": [0], "n_kept": 1, "n_covered": 3, "n_small": 0, "error": null}
+f0132	noon	0	901	2	1	0	0	2	1	4.90	{"k": 3, "kept": [0, 2, 8], "n_kept": 3, "n_covered": 6, "n_small": 0, "error": null}
+f0133	noon	0	796	0	1	0	0	1	0	4.89	{"k": 1, "kept": [5], "n_kept": 1, "n_covered": 6, "n_small": 0, "error": null}
+f0134	noon	0	742	1	1	0	0	1	1	2.87	{"k": 2, "kept": [0, 2], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0135	noon	0	850	2	1	0	0	1	2	4.50	{"k": 3, "kept": [0, 1, 6], "n_kept": 3, "n_covered": 6, "n_small": 0, "error": null}
+f0136	noon	0	756	2	0	0	1	0	1	4.22	{"k": 1, "kept": [5], "n_kept": 1, "n_covered": 14, "n_small": 0, "error": null}
+f0137	noon	0	865	1	0	1	0	0	2	4.28	{"k": 2, "kept": [0, 4], "n_kept": 2, "n_covered": 9, "n_small": 0, "error": null}
+f0138	noon	0	841	3	0	0	0	0	3	2.49	{"k": 3, "kept": [7, 8, 11], "n_kept": 3, "n_covered": 12, "n_small": 0, "error": null}
+f0139	noon	0	891	1	0	0	0	0	1	2.37	{"k": 1, "kept": [5], "n_kept": 1, "n_covered": 11, "n_small": 0, "error": null}
+f0140	noon	0	590	1	1	0	0	1	1	4.32	{"k": 2, "kept": [1, 7], "n_kept": 2, "n_covered": 10, "n_small": 0, "error": null}
+f0141	noon	0	731	4	0	0	1	1	2	4.51	{"k": 3, "kept": [6, 7, 10], "n_kept": 3, "n_covered": 8, "n_small": 0, "error": null}
+f0142	noon	0	819	1	0	0	0	0	1	4.50	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 12, "n_small": 0, "error": null}
+f0143	noon	0	735	3	0	0	1	1	1	3.47	{"k": 2, "kept": [2, 7], "n_kept": 2, "n_covered": 8, "n_small": 0, "error": null}
+f0144	noon	0	874	2	1	0	0	1	2	4.31	{"k": 3, "kept": [1, 5, 9], "n_kept": 3, "n_covered": 10, "n_small": 0, "error": null}
+f0145	noon	0	807	1	0	0	0	1	0	4.36	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 15, "n_small": 0, "error": null}
+f0146	noon	0	798	1	1	0	0	1	1	4.25	{"k": 2, "kept": [0, 3], "n_kept": 2, "n_covered": 13, "n_small": 0, "error": null}
+f0147	noon	0	889	4	0	0	1	0	3	4.26	{"k": 3, "kept": [3, 5, 7], "n_kept": 3, "n_covered": 8, "n_small": 0, "error": null}
+f0148	noon	0	691	0	1	0	0	1	0	3.63	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 10, "n_small": 0, "error": null}
+f0149	noon	0	771	1	1	0	0	1	1	4.60	{"k": 2, "kept": [1, 10], "n_kept": 2, "n_covered": 13, "n_small": 0, "error": null}
+f0150	noon	0	762	3	0	0	0	0	3	4.70	{"k": 3, "kept": [4, 6, 7], "n_kept": 3, "n_covered": 11, "n_small": 0, "error": null}
+f0151	noon	0	774	1	0	0	0	0	1	4.84	{"k": 1, "kept": [6], "n_kept": 1, "n_covered": 15, "n_small": 0, "error": null}
+f0152	noon	0	717	1	1	0	0	1	1	5.95	{"k": 2, "kept": [7, 10], "n_kept": 2, "n_covered": 11, "n_small": 0, "error": null}
+f0153	noon	0	797	3	0	0	0	0	3	7.58	{"k": 3, "kept": [8, 10, 14], "n_kept": 3, "n_covered": 12, "n_small": 0, "error": null}
+f0154	noon	0	596	1	0	0	0	0	1	8.58	{"k": 1, "kept": [7], "n_kept": 1, "n_covered": 8, "n_small": 0, "error": null}
+f0155	noon	0	548	2	0	0	0	0	2	7.64	{"k": 2, "kept": [4, 5], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0156	noon	0	718	3	0	0	0	2	1	8.26	{"k": 3, "kept": [1, 3, 7], "n_kept": 3, "n_covered": 6, "n_small": 0, "error": null}
+f0157	noon	0	567	2	0	0	1	0	1	8.22	{"k": 1, "kept": [6], "n_kept": 1, "n_covered": 8, "n_small": 0, "error": null}
+f0158	noon	0	860	2	0	0	0	2	0	8.83	{"k": 2, "kept": [5, 6], "n_kept": 2, "n_covered": 6, "n_small": 0, "error": null}
+f0159	afternoon	0	628	3	0	0	0	0	3	10.97	{"k": 3, "kept": [0, 2, 3], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0160	afternoon	0	761	4	0	0	3	0	1	8.01	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 5, "n_small": 0, "error": null}
+f0161	afternoon	0	628	3	0	0	1	1	1	9.19	{"k": 2, "kept": [2, 4], "n_kept": 2, "n_covered": 4, "n_small": 0, "error": null}
+f0162	afternoon	0	705	4	0	0	1	2	1	6.83	{"k": 3, "kept": [0, 3, 4], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0163	afternoon	0	659	1	0	0	0	1	0	6.35	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 5, "n_small": 0, "error": null}
+f0165	afternoon	0	694	3	0	0	0	1	2	6.97	{"k": 3, "kept": [1, 4, 5], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0167	afternoon	0	574	1	1	0	0	1	1	6.39	{"k": 2, "kept": [0, 3], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0169	afternoon	0	645	1	0	0	0	0	1	4.49	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 4, "n_small": 0, "error": null}
+f0170	afternoon	0	870	2	0	0	0	2	0	7.25	{"k": 2, "kept": [0, 2], "n_kept": 2, "n_covered": 2, "n_small": 0, "error": null}
+f0171	afternoon	0	742	4	0	0	1	2	1	6.56	{"k": 3, "kept": [0, 4, 5], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0172	afternoon	0	846	1	0	1	1	0	1	5.16	{"k": 1, "kept": [4], "n_kept": 1, "n_covered": 5, "n_small": 0, "error": null}
+f0173	afternoon	0	745	2	0	0	0	2	0	5.01	{"k": 2, "kept": [5, 6], "n_kept": 2, "n_covered": 5, "n_small": 0, "error": null}
+f0174	afternoon	0	634	3	0	0	0	0	3	5.93	{"k": 3, "kept": [0, 2, 3], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0175	afternoon	0	618	1	0	0	0	0	1	5.73	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 5, "n_small": 0, "error": null}
+f0176	afternoon	0	634	1	1	0	0	1	1	6.58	{"k": 2, "kept": [0, 5], "n_kept": 2, "n_covered": 5, "n_small": 0, "error": null}
+f0177	afternoon	0	728	3	0	0	0	0	3	7.04	{"k": 3, "kept": [1, 2, 3], "n_kept": 3, "n_covered": 2, "n_small": 0, "error": null}
+f0179	afternoon	0	677	3	0	0	1	0	2	6.59	{"k": 2, "kept": [3, 6], "n_kept": 2, "n_covered": 6, "n_small": 0, "error": null}
+f0180	afternoon	0	693	2	1	0	0	2	1	7.12	{"k": 3, "kept": [0, 2, 3], "n_kept": 3, "n_covered": 1, "n_small": 0, "error": null}
+f0182	afternoon	0	893	2	0	0	0	0	2	6.19	{"k": 2, "kept": [0, 3], "n_kept": 2, "n_covered": 2, "n_small": 0, "error": null}
+f0183	afternoon	0	898	2	0	1	0	0	3	5.50	{"k": 3, "kept": [1, 2, 6], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0184	afternoon	0	730	0	1	0	0	1	0	5.96	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 7, "n_small": 0, "error": null}
+f0185	afternoon	0	872	1	1	0	0	1	1	6.50	{"k": 2, "kept": [1, 4], "n_kept": 2, "n_covered": 7, "n_small": 0, "error": null}
+f0186	afternoon	0	849	1	1	1	0	1	2	6.24	{"k": 3, "kept": [2, 3, 4], "n_kept": 3, "n_covered": 4, "n_small": 0, "error": null}
+f0187	afternoon	0	867	0	0	1	0	0	1	6.29	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 9, "n_small": 0, "error": null}
+f0188	afternoon	0	935	2	0	0	0	0	2	5.77	{"k": 2, "kept": [5, 10], "n_kept": 2, "n_covered": 10, "n_small": 0, "error": null}
+f0189	afternoon	0	923	2	1	0	0	1	2	6.74	{"k": 3, "kept": [1, 7, 9], "n_kept": 3, "n_covered": 8, "n_small": 0, "error": null}
+f0190	afternoon	0	823	0	1	0	0	1	0	6.39	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 11, "n_small": 0, "error": null}
+f0193	afternoon	0	589	1	0	1	1	0	1	6.24	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 3, "n_small": 0, "error": null}
+f0194	afternoon	0	903	1	0	1	0	0	2	5.44	{"k": 2, "kept": [0, 3], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0196	afternoon	0	924	1	0	1	1	0	1	6.08	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 3, "n_small": 0, "error": null}
+f0197	afternoon	0	603	2	0	2	2	0	2	5.99	{"k": 2, "kept": [1, 3], "n_kept": 2, "n_covered": 2, "n_small": 0, "error": null}
+f0198	afternoon	0	653	2	1	0	0	3	0	5.44	{"k": 3, "kept": [0, 6, 7], "n_kept": 3, "n_covered": 5, "n_small": 0, "error": null}
+f0199	afternoon	0	662	1	0	0	0	0	1	7.05	{"k": 1, "kept": [7], "n_kept": 1, "n_covered": 12, "n_small": 0, "error": null}
+f0200	afternoon	0	581	2	0	0	0	0	2	6.59	{"k": 2, "kept": [4, 9], "n_kept": 2, "n_covered": 9, "n_small": 0, "error": null}
+f0201	afternoon	0	701	4	0	0	1	0	3	6.74	{"k": 3, "kept": [4, 7, 8], "n_kept": 3, "n_covered": 11, "n_small": 0, "error": null}
+f0202	afternoon	0	828	1	0	0	0	0	1	6.95	{"k": 1, "kept": [7], "n_kept": 1, "n_covered": 13, "n_small": 0, "error": null}
+f0203	afternoon	0	741	2	0	0	0	0	2	5.81	{"k": 2, "kept": [2, 3], "n_kept": 2, "n_covered": 5, "n_small": 0, "error": null}
+f0204	afternoon	0	837	3	0	0	0	1	2	6.16	{"k": 3, "kept": [1, 11, 12], "n_kept": 3, "n_covered": 12, "n_small": 0, "error": null}
+f0205	afternoon	0	820	1	0	0	0	0	1	5.43	{"k": 1, "kept": [6], "n_kept": 1, "n_covered": 14, "n_small": 0, "error": null}
+f0206	afternoon	0	779	2	0	0	0	1	1	7.51	{"k": 2, "kept": [2, 11], "n_kept": 2, "n_covered": 14, "n_small": 0, "error": null}
+f0207	afternoon	0	798	5	0	0	2	0	3	8.56	{"k": 3, "kept": [2, 3, 4], "n_kept": 3, "n_covered": 2, "n_small": 0, "error": null}
+f0208	afternoon	0	676	1	0	0	0	0	1	12.68	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 13, "n_small": 0, "error": null}
+f0209	afternoon	0	807	2	0	0	0	0	2	8.47	{"k": 2, "kept": [0, 9], "n_kept": 2, "n_covered": 13, "n_small": 0, "error": null}
+f0210	afternoon	0	867	3	0	0	0	1	2	11.85	{"k": 3, "kept": [1, 5, 10], "n_kept": 3, "n_covered": 11, "n_small": 0, "error": null}
+f0211	afternoon	0	753	1	0	0	0	0	1	13.29	{"k": 1, "kept": [1], "n_kept": 1, "n_covered": 12, "n_small": 0, "error": null}
+f0212	afternoon	0	826	2	0	0	0	0	2	17.57	{"k": 2, "kept": [1, 2], "n_kept": 2, "n_covered": 5, "n_small": 0, "error": null}
+f0213	afternoon	0	596	3	1	0	1	1	2	15.86	{"k": 3, "kept": [1, 2, 7], "n_kept": 3, "n_covered": 5, "n_small": 0, "error": null}
+f0214	afternoon	0	564	1	0	0	0	0	1	13.57	{"k": 1, "kept": [3], "n_kept": 1, "n_covered": 3, "n_small": 0, "error": null}
+f0215	afternoon	0	686	2	0	0	0	1	1	16.31	{"k": 2, "kept": [0, 3], "n_kept": 2, "n_covered": 3, "n_small": 0, "error": null}
+f0216	afternoon	0	737	4	0	0	1	1	2	11.47	{"k": 3, "kept": [1, 4, 5], "n_kept": 3, "n_covered": 3, "n_small": 0, "error": null}
+f0217	afternoon	0	695	2	0	1	2	0	1	17.56	{"k": 1, "kept": [2], "n_kept": 1, "n_covered": 4, "n_small": 0, "error": null}

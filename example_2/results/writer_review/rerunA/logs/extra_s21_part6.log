@@ -1,0 +1,14 @@
+run writer/work/run_w2
+kinds of the unboxed site views that labels.py uses (all frames): {'boxed': 486, 'probable_unboxed': 79}
+answer points that found no box: 163; label 0 (no site) 89, label 1 (on a box: duplicates) 0, label 2 (unboxed site) 74
+of these, in frames with registered == 0 (no layout): 4 (label 0: 4, label 2: 0)
+frames with registered == 0: 32
+points on an unboxed site (label 2): 74; kind of the first matching site: {'boxed': 67, 'probable_unboxed': 7}; with any matching site of kind != boxed: 7
+label-2 points whose matching sites are of kind != boxed:
+   ('f0021', 375.0, 182.0, 'probable_unboxed:190')
+   ('f0030', 105.0, 391.0, 'probable_unboxed:191')
+   ('f0035', 500.0, 273.0, 'probable_unboxed:190')
+   ('f0048', 346.0, 267.0, 'probable_unboxed:190')
+   ('f0057', 30.0, 387.0, 'probable_unboxed:191')
+   ('f0058', 263.0, 403.0, 'probable_unboxed:191')
+   ('f0064', 433.0, 449.0, 'probable_unboxed:190')

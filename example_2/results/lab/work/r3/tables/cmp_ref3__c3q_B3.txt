@@ -1,0 +1,4 @@
+ref3: 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54]
+c3q_B3: 93 / 63 / 142 (298) [morning 18/49/65  noon 54/2/29  afternoon 21/12/48]
+difference c3q_B3 - ref3 at the threshold: sum +0 +- 6.4 ; AP +0 +- 3.2, AT -1 +- 2.8, no box +1 +- 4.2 ; by session +4 +- 3.2 / +4 +- 3.6 / -8 +- 4.1
+difference of misses at 138 answers on no box: +1.6 +- 5.9 (share of draws below 0: 0.41)

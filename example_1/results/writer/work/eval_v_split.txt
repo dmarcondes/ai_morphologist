@@ -1,0 +1,20 @@
+w01 targets 2 not found 1 false regions 0  
+w02 targets 2 not found 0 false regions 1  
+w03 targets 2 not found 1 false regions 0  
+w08 targets 2 not found 1 false regions 0  
+w09 targets 2 not found 1 false regions 1  
+w11 targets 2 not found 1 false regions 0  
+w12 targets 0 not found 0 false regions 3  WOMAN FALSE
+w13 targets 0 not found 0 false regions 1  WOMAN FALSE
+w14 targets 2 not found 0 false regions 1  
+w17 targets 2 not found 0 false regions 1  
+w23 targets 2 not found 0 false regions 3  
+w25 targets 4 not found 0 false regions 1  
+w28 targets 2 not found 0 false regions 1  
+w34 targets 1 not found 0 false regions 1  
+women with a suspicious region left undiagnosed: 0
+women without one diagnosed: 2
+target regions not found: 5
+answer regions that found none: 14
+target regions: 39
+women: 38

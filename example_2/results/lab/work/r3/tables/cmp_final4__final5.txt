@@ -1,0 +1,4 @@
+final4: 89 / 63 / 146 (298) [morning 19/44/65  noon 50/2/29  afternoon 20/17/52]
+final5: 90 / 61 / 142 (293) [morning 19/42/64  noon 50/2/29  afternoon 21/17/49]
+difference final5 - final4 at the threshold: sum -5 +- 3.3 ; AP +1 +- 0.9, AT -2 +- 1.9, no box -4 +- 2.5 ; by session -3 +- 2.4 / +0 +- 0.0 / -2 +- 2.3
+difference of misses at 138 answers on no box: -2.6 +- 1.5 (share of draws below 0: 0.94)

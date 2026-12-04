@@ -1,0 +1,9 @@
+green_float: built in 578 s
+green_float	D	73	30	21	43	38	32	30	6/16/20	17/2/7	7/3/16	2.7	restricted to FIDS[::3] for comparison
+green_float	A1	73	30	21	43	38	32	30	6/16/20	17/2/7	7/3/16	2.7	restricted to FIDS[::3] for comparison
+green_float	A2	73	30	21	43	38	32	30	6/16/20	17/2/7	7/3/16	2.7	every third frame (FIDS[::3])
+green_float	B1	73	29	21	40	38	31	29	6/16/17	17/2/7	6/3/16	2.7	restricted to FIDS[::3] for comparison
+green_float	B2	73	34	20	38	38	32	27	8/15/17	18/2/7	8/3/14	2.7	restricted to FIDS[::3] for comparison
+green_float	B3	73	30	19	44	36	33	34	5/15/21	17/2/7	8/2/16	2.7	every third frame (FIDS[::3])
+green_float: mean share of pixels with a channel at 0/255 0.0000, outside [0,255] 0.0088
+green_float wall 648.76 s

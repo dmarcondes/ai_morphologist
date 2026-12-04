@@ -1,0 +1,7 @@
+dev              frames 217  AP 132/399  AT 255/1364  FA 88  zero-answer frames 0  max 11.1s   [616 s elapsed]
+therm_arclen     frames 217  AP 132/399  AT 246/1364  FA 89  zero-answer frames 0  max 10.4s   [1296 s elapsed]
+therm_rank       frames 217  AP 135/399  AT 260/1364  FA 57  zero-answer frames 0  max 8.4s   [1860 s elapsed]
+therm_gauss      frames 217  AP 132/399  AT 246/1364  FA 66  zero-answer frames 0  max 9.1s   [2460 s elapsed]
+therm_sat30      frames 217  AP 140/399  AT 287/1364  FA 84  zero-answer frames 0  max 10.1s   [3072 s elapsed]
+therm_q16        frames 217  AP 144/399  AT 257/1364  FA 58  zero-answer frames 1  max 9.2s   [3674 s elapsed]
+therm_const      frames 217  AP 143/399  AT 291/1364  FA 41  zero-answer frames 1  max 7.1s   [4055 s elapsed]

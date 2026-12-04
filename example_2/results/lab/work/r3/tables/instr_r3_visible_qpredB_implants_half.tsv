@@ -1,0 +1,13 @@
+sensor	size	place	sign	session	half_c
+th	at	random	warm	all	13.6
+th	at	random	warm	morning	11.7
+th	at	random	warm	noon	13.6
+th	at	random	warm	afternoon	29.3
+th	at	random	cold	all	12.8
+th	at	random	cold	morning	12.3
+th	at	random	cold	noon	11.9
+th	at	random	cold	afternoon	>16
+th	at	slot	warm	all	>4
+th	at	slot	warm	morning	>4
+th	at	slot	warm	noon	>4
+th	at	slot	warm	afternoon	>4

@@ -1,0 +1,21 @@
+  w01 target nipple distance CC  73.3 MLO  57.8 diff   15.5
+  w02 target nipple distance CC  47.1 MLO  41.4 diff    5.7
+  w03 target nipple distance CC  98.5 MLO  55.7 diff   42.8
+  w07 target nipple distance CC  74.6 MLO  94.9 diff  -20.4
+  w08 target nipple distance CC  98.4 MLO 102.8 diff   -4.3
+  w09 target nipple distance CC 125.1 MLO 108.1 diff   17.0
+  w11 target nipple distance CC  44.4 MLO  35.8 diff    8.6
+  w14 target nipple distance CC  87.6 MLO  81.9 diff    5.7
+  w15 target nipple distance CC  78.8 MLO  55.0 diff   23.8
+  w17 target nipple distance CC  21.1 MLO  17.2 diff    3.9
+  w18 target nipple distance CC  73.6 MLO  72.1 diff    1.4
+  w19 target nipple distance CC  85.6 MLO  97.6 diff  -12.0
+  w21 target nipple distance CC 115.1 MLO 103.8 diff   11.3
+  w23 target nipple distance CC 113.4 MLO 113.9 diff   -0.5
+  w27 target nipple distance CC  31.0 MLO  26.7 diff    4.3
+  w28 target nipple distance CC  99.7 MLO  82.9 diff   16.9
+  w31 target nipple distance CC  62.3 MLO  64.4 diff   -2.1
+(a) 17 women with one target in each view: nipple-distance difference CC - MLO: median 5.7 mm, median |diff| 8.6, rms 15.5, max |diff| 42.8; within 10 mm: 9, 15 mm: 11, 20 mm: 14
+(b) tol 10 mm: target regions with a counterpart in the other view 19 of 36 | false regions 3 of 21
+(b) tol 15 mm: target regions with a counterpart in the other view 26 of 36 | false regions 3 of 21
+(b) tol 20 mm: target regions with a counterpart in the other view 28 of 36 | false regions 4 of 21

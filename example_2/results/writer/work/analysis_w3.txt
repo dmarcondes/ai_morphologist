@@ -1,0 +1,95 @@
+== s06
+TARGETS: stage by class
+                            ap_metal    ap_plastic      at_metal    at_plastic     all
+absorbed                           2             1             0             1       4
+demoted                            5             0             0             0       5
+found_sensor                      76           203           137          1132    1548
+found_spacing                     11            25            17            20      73
+silent                            29            47            30            27     133
+TARGETS: stage by time of day
+                           afternoon       morning          noon     all
+absorbed                           2             0             2       4
+demoted                            1             0             4       5
+found_sensor                     381           530           637    1548
+found_spacing                     16            39            18      73
+silent                            31            57            45     133
+TARGETS: size class by stage
+                            absorbed       demoted  found_sensor found_spacing        silent     all
+ap 10-15                           0             2           104            18            26     150
+ap 15-22                           1             2            88             5             9     105
+ap 22-32                           0             0            30             0             1      31
+ap <10                             2             1            53            13            40     109
+ap >=32                            0             0             4             0             0       4
+at 10-15                           0             0           159            11            15     185
+at 15-22                           0             0           483            20            26     529
+at 22-32                           0             0           392             6             6     404
+at <10                             1             0            15             0             9      25
+at >=32                            0             0           220             0             1     221
+TARGETS touching the border (box within 2 px of the frame edge): stage
+                                  ap            at     all
+found_sensor                      12            71      83
+found_spacing                      0             2       2
+silent                             6            13      19
+POINTS: kind by time of day
+                           afternoon       morning          noon     all
+far                               52            69            29     150
+hit                              397           569           655    1621
+near                               1             0             0       1
+POINTS: kind by origin
+                              sensor       spacing     all
+far                               89            61     150
+hit                             1548            73    1621
+near                               1             0       1
+== s23
+(1) box half-size (mean of half height and half width), px: AP min 2.2, 5% 3.2, median 6.2, max 23.8; AT min 2.8, 5% 6.0, median 10.5, 95% 23.2, max 32.2
+    boxes with half-size below 2 px: 0 (AP 0); below 2.5 px: 1; above 29.1 px: 12; of 1763
+(2) pairs of boxes in one frame: 7765; pairs whose discs (radius = half-size) overlap: 0
+(3) frames with >= 4 boxes: 194. rho = nearest-neighbour distance / median of the frame: share in [0.8, 1.25]: boxes 0.74, uniform points 0.41; sd of ln rho: boxes 0.22, uniform 0.64
+    coefficient of variation of the nearest-neighbour distances: boxes median 0.15 (10% 0.08, 90% 0.33); uniform points median 0.50 (10% 0.25, 90% 0.77)
+(4) frames without a main group of anchors (spacing law not applied): 28; with one: 189. P1: median 0.89, share below 1/2: 0.26, share above 0.9: 0.48
+    objects admitted by the spacing law (sensor log-odds < 0, final >= 0): on a box 73, on an unboxed site of the layout 25, on neither 36
+    objects removed by it (sensor log-odds >= 0, final < 0): on a box 5, on an unboxed site 4, on neither 24
+== s29
+(1) sensors only, no spacing law: 115 | 95 | 118
+(2) frames with at most 3 boxes: 23, with 14 AP and 34 AT boxes: errors 6 | 5 | 1
+(3) false points: 151; of radius >= 14.9 px (largest band): 12, of which on a site without a box 0; of radius < 3.5 px: 25
+(5) frames by median size of their AT boxes (px): frames, AP boxes, AT boxes, AP not found, AT not found, false points
+    <13           14    15    77     4    13    16
+    13-20         62   105   570    40    26    39
+    20-32         80   153   509    23    17    67
+    >=32          59   120   208    16     2    29
+    no AT box      2     6     0     1     0     0
+(7) boxes not found: 142; final log-odds within 1 nat of the threshold: 48; thermal evidence exactly 0: 30; visible evidence >= 7 nats with thermal 0: 8
+== s25
+frames 217; largest difference of a candidate log-odds between the two starts: median 0.0025, max 0.027; frames above 0.05: 0
+iterations: max 42 (limit 300)
+a_V: 5% 0.069 median 0.088 95% 0.115; a_Th: 5% 0.095 median 0.150 95% 0.289; frames with a at its upper clip 1: 0
+q_V: 5% 0.902 median 0.949 95% 0.969; ln(1 - q_V) median -2.98; q_Th by band, median: 0.53 0.56 0.66 0.71; frames with a q at a clip: 0
+prior probability of a candidate: max over frames and bands 0.033 (clip 0.3); fitted number of mines lambda/c: 5% 1.8 median 12.3 95% 20.8, min 0.00
+== s26 lab vs final
+best sensor log-odds of a frame: lab min -9.1, 5% 5.7, median 18.4 | writer min -1.4, 5% 6.0, median 18.2
+frames whose best object is below 0: lab 3, writer 2; frames in which the best object of the lab run lies on a box: 214 of 217
+frames with the lowest best score under the lab operator:
+  f0195 boxes  3  best score lab  -9.08  writer  -1.42  best on a box: False  answers lab 0 writer 0  fitted mines lab 0.00
+  f0191 boxes  2  best score lab  -7.72  writer  -0.18  best on a box: True  answers lab 0 writer 0  fitted mines lab 0.00
+  f0164 boxes  2  best score lab  -0.59  writer   0.64  best on a box: True  answers lab 0 writer 1  fitted mines lab 0.52
+  f0192 boxes  1  best score lab   1.72  writer   2.27  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.65
+  f0194 boxes  5  best score lab   2.12  writer   2.56  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.65
+  f0197 boxes  4  best score lab   4.21  writer   4.48  best on a box: False  answers lab 2 writer 2  fitted mines lab 3.11
+  f0083 boxes  1  best score lab   4.49  writer   4.41  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.51
+  f0085 boxes  1  best score lab   5.19  writer   5.43  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.58
+== s26 final without change 3 vs final
+best sensor log-odds of a frame: lab min -9.1, 5% 5.9, median 18.2 | writer min -1.4, 5% 6.0, median 18.2
+frames whose best object is below 0: lab 3, writer 2; frames in which the best object of the lab run lies on a box: 214 of 217
+frames with the lowest best score under the lab operator:
+  f0195 boxes  3  best score lab  -9.07  writer  -1.42  best on a box: False  answers lab 0 writer 0  fitted mines lab 0.00
+  f0191 boxes  2  best score lab  -7.72  writer  -0.18  best on a box: True  answers lab 0 writer 0  fitted mines lab 0.00
+  f0164 boxes  2  best score lab  -0.59  writer   0.64  best on a box: True  answers lab 0 writer 1  fitted mines lab 0.52
+  f0192 boxes  1  best score lab   2.13  writer   2.27  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.87
+  f0194 boxes  5  best score lab   2.38  writer   2.56  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.74
+  f0083 boxes  1  best score lab   4.38  writer   4.41  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.51
+  f0197 boxes  4  best score lab   4.45  writer   4.48  best on a box: False  answers lab 2 writer 2  fitted mines lab 3.21
+  f0085 boxes  1  best score lab   5.38  writer   5.43  best on a box: True  answers lab 1 writer 1  fitted mines lab 1.60
+== s28
+frames 109; recomputed against stored sensor log-odds: max difference 1.93e-04
+400 against 3200 quadrature points, objects with |log-odds| < 5: largest difference 0.0000 nats (median over frames 0.00000)

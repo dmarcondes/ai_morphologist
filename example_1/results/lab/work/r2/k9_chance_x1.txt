@@ -1,0 +1,21 @@
+single-image candidate groups of the 76 recent images: 63; tests against the own prior 63, against the priors of the 37 other women 2331
+
+rule 'old' (all k members matched under one shift, NFA_match <= eps, not increased): share of the groups called old
+  eps | other women (chance) | own prior
+      1 | 0.0026 (6 of 2331) | 0.079 (5 of 63)
+    0.1 | 0.0021 (5 of 2331) | 0.048 (3 of 63)
+   0.01 | 0.0009 (2 of 2331) | 0.032 (2 of 63)
+  0.001 | 0.0004 (1 of 2331) | 0.016 (1 of 63)
+  by k at eps = 1: k | other women | own prior
+    3-3 | 0.0081 (3 of 370) | 0.400 (4 of 10)
+    4-4 | 0.0027 (1 of 370) | 0.100 (1 of 10)
+    5-6 | 0.0042 (2 of 481) | 0.000 (0 of 13)
+    7-10 | 0.0000 (0 of 444) | 0.000 (0 of 12)
+    11-99 | 0.0000 (0 of 666) | 0.000 (0 of 18)
+  all members matched (j = k) whatever the NFA: other women 0.0064 | own 0.079;  of those, NFA_match <= 1: other 1.000 | own 1.000
+
+rule 'stable' (a prior group within 15 mm of the same place of the nipple frame scoring at least as much): other women 0.0099 (23 of 2331) | own prior 0.032 (2 of 63)
+    single-image score in [-9, 0.6): other women 0.0254 (n 629) | own 0.000 (n 17)
+    single-image score in [0.6, 1.5): other women 0.0077 (n 518) | own 0.071 (n 14)
+    single-image score in [1.5, 3): other women 0.0074 (n 407) | own 0.091 (n 11)
+    single-image score in [3, 99): other women 0.0000 (n 777) | own 0.000 (n 21)

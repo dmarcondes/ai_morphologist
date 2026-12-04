@@ -1,0 +1,14 @@
+== build L3cap fields_L3cap Sat Nov 28 03:03:05 PM AEDT 2026
+objects per frame: median 751
+build seconds 503
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:22.44
+	Maximum resident set size (kbytes): 110364
+TRIPLE 124 / 120 / 59  (equal-cost 303)  morn 24/87/28 (139)  noon 71/7/9 (87)  afte 29/26/22 (77)
+answers on no box: {'dup_in_box': 0, 'unboxed_mine': 31, 'non_mine': 24, 'unregistered': 4}
+frames with no answer: 2 (f0164 f0195); recall by boxes in frame: 1-3: 0.75; 4-5: 0.80; 6-8: 0.91; 9-99: 0.86
+at fixed answers on no box (AP/AT/no-box): 138/131/45  113/99/90  104/86/150
+TRIPLE 118 / 123 / 61  (equal-cost 302)  morn 24/92/28 (144)  noon 69/6/10 (85)  afte 25/25/23 (73)
+answers on no box: {'dup_in_box': 0, 'unboxed_mine': 34, 'non_mine': 23, 'unregistered': 4}
+frames with no answer: 1 (f0164); recall by boxes in frame: 1-3: 0.81; 4-5: 0.80; 6-8: 0.91; 9-99: 0.86
+at fixed answers on no box (AP/AT/no-box): 136/134/45  113/106/90  97/92/150
+== done L3cap Sat Nov 28 03:13:08 PM AEDT 2026

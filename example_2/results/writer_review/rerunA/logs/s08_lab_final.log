@@ -1,0 +1,13 @@
+frames with >= 3 boxes: 202
+offset given by the boxes |t_box|: median 4.1, 90% 8.1, max 16.0; frames with |t_box| > 10: 8
+  morning   median |t_box| 3.2  median error of the operator 1.4  within 2 px 47 of 73
+  noon      median |t_box| 4.5  median error of the operator 1.4  within 2 px 47 of 75
+  afternoon median |t_box| 5.5  median error of the operator 1.4  within 2 px 33 of 54
+operator against boxes: median error 1.41 px; within 2 px in 127 frames (63%); error with no registration (|t_box|) median 4.12
+mean thermal statistic at the box centres: no shift 13.23, operator shift 15.79, box shift 17.07
+per-box residual around the frame vector (boxes with thermal response >= 6): median over frames 3.70 px
+rank correlation of |t_box| with the AT box size (height proxy): 0.02
+  AT size  0-13 px: frames  12  median |t_box| 5.4  max 8.5  operator error median 1.0
+  AT size 13-20 px: frames  61  median |t_box| 3.6  max 16.0  operator error median 1.4
+  AT size 20-32 px: frames  77  median |t_box| 4.1  max 14.4  operator error median 1.4
+  AT size 32-99 px: frames  51  median |t_box| 4.1  max 11.3  operator error median 2.8

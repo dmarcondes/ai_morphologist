@@ -1,0 +1,79 @@
+5 missed / 21 false / 0 women missed [] / 4 false women ['w10', 'w12', 'w36', 'w38'] / 31 regions on priors
+  FALSE w02 MLO_recent (406,483) score 2.63
+  MISS  w03 MLO_recent: 1 of 1 targets
+  MISS  w09 CC_recent: 1 of 1 targets
+  FALSE w09 CC_recent (1779,1486) score 0.74
+  MISS  w09 MLO_recent: 1 of 1 targets
+  FALSE w10 MLO_recent (2278,2117) score 2.94
+  MISS  w11 MLO_recent: 1 of 1 targets
+  FALSE w11 MLO_recent (1491,1356) score 3.21
+  FALSE w12 CC_recent (3320,2846) score 1.16
+  FALSE w14 MLO_recent (2384,1297) score 0.10
+  FALSE w17 MLO_recent (2991,1627) score 0.38
+  FALSE w18 MLO_recent (1597,2055) score 3.16
+  FALSE w21 MLO_recent (3062,1313) score 0.81
+  FALSE w23 MLO_recent (2596,940) score 1.59
+  MISS  w25 CC_recent: 1 of 2 targets
+  FALSE w25 CC_recent (2112,1230) score 4.30
+  FALSE w25 MLO_recent (2534,1151) score 13.59
+  FALSE w25 MLO_recent (1326,1172) score 12.36
+  FALSE w27 CC_recent (1866,2062) score 0.90
+  FALSE w28 CC_recent (2186,100) score 0.45
+  FALSE w31 MLO_recent (670,2476) score 0.65
+  FALSE w34 CC_recent (2879,1638) score 3.74
+  FALSE w34 CC_recent (1768,1646) score 3.52
+  FALSE w36 MLO_recent (2468,444) score 0.81
+  FALSE w38 CC_recent (1690,2392) score 0.97
+  FALSE w38 CC_recent (1859,2891) score 0.58
+strokes found by diameter (mm) <0.3: 13/518 | 0.3-1: 317/536 | 1-1.5: 82/118 | >=1.5: 127/158 | answers on paint 670, away 884
+time per woman (s): median 2 max 5
+  + w02 CC_recent (1523,590) 3.06
+  - w02 CC_recent (1517,580) 3.11
+  + w02 MLO_recent (1964,559) 3.06
+  - w02 MLO_recent (1954,521) 3.11
+  + w03 CC_prior (1773,866) 0.73
+  + w07 CC_recent (1661,247) 4.41
+  - w07 CC_recent (1660,256) 5.96
+  + w09 CC_recent (1779,1486) 0.74
+  - w09 CC_recent (1807,1469) 1.81
+  - w09 MLO_recent (2018,420) 0.08
+  - w10 CC_prior (1315,2140) 1.50
+  - w10 MLO_prior (1932,1846) 1.50
+  + w10 MLO_recent (2278,2117) 2.94
+  - w10 MLO_recent (714,2451) 0.08
+  + w11 MLO_recent (1491,1356) 3.21
+  + w14 MLO_recent (2384,1297) 0.10
+  + w14 MLO_recent (2680,376) 16.92
+  - w14 MLO_recent (2681,333) 13.44
+  - w14 MLO_recent (2386,1298) 0.50
+  + w18 CC_prior (2304,2636) 1.77
+  + w18 CC_recent (1440,2057) 3.44
+  + w21 CC_recent (1253,514) 8.61
+  - w21 CC_recent (1244,514) 8.37
+  + w23 CC_recent (1387,2477) 17.33
+  - w23 CC_recent (1387,2467) 15.55
+  + w25 CC_prior (2624,1206) 3.16
+  + w25 CC_prior (2443,1381) 4.06
+  - w25 CC_prior (2627,1230) 1.11
+  - w25 CC_prior (2411,1430) 3.99
+  + w25 CC_recent (1934,887) 19.15
+  + w25 CC_recent (2112,1230) 4.30
+  - w25 CC_recent (1924,876) 18.78
+  - w25 CC_recent (2324,1078) 10.13
+  + w25 MLO_prior (2834,1214) 4.06
+  - w25 MLO_prior (2827,1216) 3.99
+  + w25 MLO_recent (2534,1151) 13.59
+  + w25 MLO_recent (1326,1172) 12.36
+  + w27 CC_recent (1866,2062) 0.90
+  + w28 MLO_recent (2237,874) 7.52
+  - w28 MLO_recent (2227,864) 6.59
+  - w31 CC_prior (3210,3238) 0.47
+  - w34 CC_recent (2069,1566) 2.80
+  + w36 MLO_recent (2468,444) 0.81
+  - w38 CC_prior (2305,2182) 3.26
+  - w38 CC_prior (1889,2252) 3.55
+  + w38 CC_recent (1690,2392) 0.97
+  + w38 MLO_prior (2787,2242) 5.42
+  + w38 MLO_prior (2397,2208) 2.09
+  - w38 MLO_prior (2787,2234) 3.55
+  - w38 MLO_prior (2384,2262) 2.02

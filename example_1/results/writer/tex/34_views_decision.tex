@@ -1,0 +1,60 @@
+\subsection{Two views}\label{sec:views}
+
+A lesion is seen in both views of an exam; a chance group of tissue objects in one view has no reason to have a partner in the other. The operator uses the one coordinate that the two projections share approximately, the distance to the nipple (Assumption~\ref{A:views}).
+
+For an image let $x(g)$ be the distance from the nipple to the centroid of a group $g$, and for $x\ge0$ let $\beta(x)$ be the fraction of the cells of the zone $Z$ whose distance to the nipple is within $20\mm$ of $x$ \src{views.band}. Two groups $g_A$ of the CC image and $g_B$ of the MLO image, with single-image scores $a=-\log_{10}\NFA_A$ and $b=-\log_{10}\NFA_B$, both positive, are \emph{in band} when $|x(g_A)-x(g_B)|\le20\mm$. For a pair in band the operator sets $f=\max\bigl(\beta_B(x(g_A)),\beta_A(x(g_B))\bigr)$, $\tau=\NFA_A\NFA_B=10^{-(a+b)}$ and
+\begin{equation}\label{eq:pair}
+\NFA_{\mathrm{pair}}=f\,\tau\,(1-\ln\tau),\qquad\text{pair score}=-\log_{10}\NFA_{\mathrm{pair}}-\log_{10}2
+\end{equation}
+\src{views.pairs, operator.answer}. The factor $\tau(1-\ln\tau)$ is the law of a product of two uniform variables, as in Fisher's combination of independent tests~\cite{fisher32}. The following lemma gives it for the restricted range used here and for variables that are only stochastically larger than uniform.
+
+\begin{lemma}\label{lem:lower}
+Let $U,V$ be independent random variables in $[0,1]$ with $\P(U\le u)\le u$ and $\P(V\le v)\le v$ for all $u,v$. Let $L\subset[0,1]^2$ be a closed lower set: if $(u,v)\in L$, $u'\le u$ and $v'\le v$, then $(u',v')\in L$. Then $\P((U,V)\in L)\le|L|$, the area of $L$. For $N,M\ge1$ and $\tau\in(0,1]$,
+\[
+\P\Bigl(U\le\frac1N,\ V\le\frac1M,\ UV\le\frac{\tau}{NM}\Bigr)\le\frac{\tau(1-\ln\tau)}{NM}.
+\]
+\end{lemma}
+\begin{proof}
+Let $g(u)=\max\{v:(u,v)\in L\}$, with $g(u)=-1$ if there is no such $v$; $g$ is non-increasing and $(u,v)\in L$ if and only if $v\le g(u)$. By independence, $\P((U,V)\in L)=\E[\P(V\le g(U)\mid U)]\le\E[g(U)^+]$. For $t\ge0$ the set $\{u:g(u)^+>t\}$ is an interval $[0,a_t)$ or $[0,a_t]$, so $\P(g(U)^+>t)\le a_t$, which is the length of that set. Integrating over $t$ gives $\E[g(U)^+]\le\int_0^1g(u)^+du=|L|$. The set of the second statement is a closed lower set. Its area is $\tau/(NM)$ for $u\le\tau/N$, where $v$ ranges over $[0,1/M]$, plus $\int_{\tau/N}^{1/N}\tau/(NMu)\,du=-\tau\ln\tau/(NM)$.
+\end{proof}
+
+\begin{proposition}[Pairs of groups under independence]\label{prop:pairs}
+Suppose that the nulls of Proposition~\ref{prop:groups} hold in both views, that the objects of the two views are independent, and that, given the CC image, the centre of each test of the MLO image falls within $20\mm$ of nipple distance of a given value $x$ with probability at most $\beta_B(x)$, independently of the other objects of that image. Then, for every $\tau\in(0,1]$, the expected number of pairs of tests, one in each view, that are in band, have both $\NFA<1$ and have $\NFA_A\NFA_B\le\tau$ is at most $f^*\tau(1-\ln\tau)$, where $f^*$ is the largest value of $\beta_B$ over the tests of the CC image.
+\end{proposition}
+\begin{proof}
+Let the two views have $N$ and $M$ tests, counted as in Proposition~\ref{prop:groups}, so that $\NFA_A=NU$ and $\NFA_B=MV$ for a test of each view, with $U$ and $V$ tail probabilities that satisfy the hypothesis of Lemma~\ref{lem:lower} given the centres of the tests; they are independent because the views are. For one pair of tests the event has probability at most $f^*$ for the band, times $\tau(1-\ln\tau)/(NM)$ by the lemma applied given the two centres. There are $NM$ pairs of tests.
+\end{proof}
+
+\begin{corollary}\label{cor:pairs}
+The pair score of~\eqref{eq:pair} is at least $-\log_{10}(2f)$. Every pair of groups in band with $f\le1/2$ is answered, whatever the scores of the two groups.
+\end{corollary}
+\begin{proof}
+On $(0,1]$ the function $\tau\mapsto\tau(1-\ln\tau)$ has derivative $-\ln\tau\ge0$ and value $1$ at $\tau=1$, so $\NFA_{\mathrm{pair}}\le f$.
+\end{proof}
+
+The corollary says what the rule is in practice. On the training data $f$ has quartiles $0.27$, $0.31$, $0.40$ over the $39$ pairs of candidate groups, and its largest value over the $21$ pairs in band is $0.47$ \src{scripts/m\_views.py}. All $21$ pairs in band have a pair score of $0$ or more; the smallest is $0.42$. The rule is therefore: two groups with $\NFA<1$, one in each view, at nipple distances within $20\mm$, are both answered. The lab's report reaches the same conclusion from the statement that $f\le0.45$. That number is wrong ($f$ reaches $0.47$ in band and $0.63$ over all candidate pairs); the conclusion holds because the threshold is $1/2$, and it would fail in a breast where a band of $40\mm$ holds more than half of the zone. The scores of the two groups enter the pair score but not the decision.
+
+The level of this rule under Proposition~\ref{prop:pairs} is its allowance itself: with $\tau=1$ the bound is $f^*$ pairs per exam, against an allowance of $0.5$. No script computes $f^*$. It is at least the band fraction $f$ of every pair formed in the exam, whose quartiles are given above, so the bound uses most of the allowance. The bound is far from the truth, for the reason found for groups (Section~\ref{sec:groups}). I measured the rule by exchanging women: the CC image of one woman with the MLO image of another, over the $1406$ ordered combinations, with the groups that lie outside target regions \src{scripts/m\_views.py}. This gives $0.0185\pm0.0037$ answered pairs per exam, and $1.8\,\%$ of the exchanged exams have one. In the exams of the women themselves, with the same groups, the number is $0.079$ per exam (three of $38$ exams). The independence of Assumption~\ref{A:views} holds between women. Within a woman a pair of groups outside a target is about four times as frequent, on three cases: tissue that makes a group in one view is the same tissue in the other view. Figure~\ref{fig:views} shows the pair that decides one woman.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.62\textwidth]{f_views}
+\caption{The pair rule on w31: (a) CC and (b) MLO recent images. Yellow circle: the nipple. Red discs: the two groups of the pair, with single-image scores $0.43$ and $0.31$; yellow disc: another group. Cyan: the cells of the breast whose nipple distance is within $20\mm$ of that of the partner group ($59.7\mm$ in both views); they hold $0.39$ and $0.27$ of the two zones, so $f=0.39$. Green: targets. Neither group is answered alone (final scores $-0.17$ and $-0.29$); the pair gives $0.42$ to both \src{scripts/fig\_back2.py}.}\label{fig:views}
+\end{figure}
+
+
+\paragraph{Code and mathematics.} The proposition is about pairs of tests; the operator pairs groups, which are the best tests of a greedy selection, at their centroids and not at the centres of their tests. A centroid is within the radius of its test from the centre, at most $8\mm$, so a group may be in band while its test is not, by that amount. Pairs are taken one to one, the highest pair score first \src{operator.answer}; this can only reduce the number of answered pairs. The band fraction is computed on the cells of the zone, with a floor at $10^{-3}$. The uniformity of the centre over the zone is the global null of Assumption~\ref{A:group}; under the local null it is an assumption of its own. The nipple is placed by the rule of Section~\ref{sec:time}, and a nipple that does not protrude in the outline is placed at the deepest row of the breast; the prominence found is $1.1\mm$ in one of the $76$ recent training images and more than $5\mm$ in the others.
+
+\subsection{Decision}\label{sec:decision}
+
+The operator answers regions of three kinds, and gives each kind an allowance: a number of false regions per exam that it accepts under the nulls. The allowances are $E_{\mathrm{single}}=0.5$, $E_{\mathrm{pair}}=0.5$ and $E_{\mathrm{new}}=0.5$. They were set by the lab by judgement and are not estimated from data.
+
+A group that survives the rules of time has the single-image score $a=-\log_{10}\NFA$. In an exam of two images its final score alone is $a-\log_{10}4$: by Proposition~\ref{prop:groups} with $\epsilon=1/4$ in each image, the expected number of images of an exam that have a test with $\NFA\le1/4$ is at most $E_{\mathrm{single}}=0.5$ under the nulls. In an exam of one image the final score is $a$, since the pair rule is absent and its allowance goes to the single image. A group in an answered pair has the pair score of~\eqref{eq:pair}, in which $\log_{10}2=-\log_{10}E_{\mathrm{pair}}$. The final score of a group is the larger of the two, and the group is answered when it is $0$ or more. A new body has the score of Section~\ref{sec:time}, built on $E_{\mathrm{new}}/2$ per image.
+
+The order of the rules matters and is as follows \src{operator.answer}. The groups of each recent image are first passed through the rules of time; a group removed there is not a candidate for a pair. The pairs are then formed among the remaining groups. New bodies are added last. The prior exam is answered in the same way without the rules of time, since nothing precedes it; no error is counted on its regions.
+
+The final score is therefore not a likelihood and is not comparable across the three kinds. It orders regions within a kind. The threshold $0$ is where each kind meets its allowance under its null, and the nulls are not true of tissue (Table~\ref{tab:groupnull}). What the allowances give under the nulls is $1.5$ false regions per exam at most; the training data give $16$ in $38$ exams, of which $9$ are answered as single groups, $7$ through a pair and none as a new body (Section~\ref{sec:results}).
+
+\paragraph{What is returned.} An answered region is drawn as the disc about the centroid of its members that reaches the farthest member, with a radius of at least $2\mm$. The radius is reduced to half the distance to the nearest other centroid less one pixel, and to the distance from the centroid to the border of the image, and is then never taken under $3\px$ \src{operator.draw}. The disc is centred on the centroid of the group, so the centroid of the drawn region is that centroid, unless the floor of $3\px$ applies and the disc crosses the border of the image or another region. The calcifications returned are all objects, each with its score $S$; the threshold given with them is $\ln7$. The objects of a group that would be answered without the rules of time receive the raised score of Section~\ref{sec:groups}: a group that was there before is not a suspicious region, but its members are calcium.
+
+\paragraph{When a step fails.} The code catches an error in three places and goes on \src{operator.run}. If the analysis of an image raises an error, that image is returned with no calcification and no region and is left out of what follows: its other view is answered as an exam of one image, hence at $\NFA\le1$ and without a pair, and if it is the prior image the recent one is answered without the rules of time. If the step that forms the answer of an exam raises an error, the two views of that exam are returned with their calcifications at their own scores and with no region. The answer is formed twice, with the rules of time and then without them for the raised scores; an error in the second alone leaves the regions and withholds only the raised scores. If the drawing of an image raises an error, that image is returned with no region. Each case prints one line on the error stream and leaves no mark in the output. I did not run the operator on an input that makes a step fail, so this paragraph describes the code and no experiment. No training image raises an error (Section~\ref{sec:results}); the consequence for other images is in failure~\ref{F:detector}.

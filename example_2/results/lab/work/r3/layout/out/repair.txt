@@ -1,0 +1,107 @@
+# repair.py: rule (i) remove iff n_boxed < 5 and share of the 10 largest views with a final_r2 object of L > -2.0 within 0.5 AT < 0.1
+
+| site | class | n_boxed | views | AT px of 10 largest | objects in 10 largest | share all views | median Lmax (10 largest) | removed | referee ghost |
+|---|---|---|---|---|---|---|---|---|---|
+| morning:0 (100) | at_plastic | 36 | 36 | 27.4-55.0 | 10/10 | 1.00 | 25.5 |  |  |
+| morning:1 (101) | at_plastic | 45 | 45 | 27.9-55.0 | 10/10 | 1.00 | 14.0 |  |  |
+| morning:2 (102) | at_plastic | 44 | 46 | 27.9-55.0 | 10/10 | 0.96 | 15.6 |  |  |
+| morning:3 (103) | at_plastic | 51 | 51 | 28.0-55.0 | 10/10 | 1.00 | 12.8 |  |  |
+| morning:4 (104) | at_plastic | 46 | 47 | 27.3-51.5 | 9/10 | 0.98 | 18.9 |  |  |
+| morning:5 (105) | at_plastic | 44 | 50 | 27.3-51.5 | 9/10 | 0.98 | 14.4 |  |  |
+| morning:6 (106) | at_plastic | 45 | 48 | 27.1-51.5 | 10/10 | 0.96 | 5.8 |  |  |
+| morning:7 (107) | at_plastic | 45 | 44 | 26.2-51.5 | 9/10 | 0.98 | 17.5 |  |  |
+| morning:8 (108) | at_plastic | 51 | 51 | 27.3-54.1 | 10/10 | 1.00 | 8.1 |  |  |
+| morning:9 (109) | at_plastic | 51 | 52 | 27.3-54.1 | 10/10 | 0.98 | 5.6 |  |  |
+| morning:10 (110) | at_metal | 50 | 51 | 28.1-54.4 | 8/10 | 0.61 | 3.5 |  |  |
+| morning:11 (111) | at_metal | 48 | 47 | 26.9-51.5 | 10/10 | 0.98 | 7.6 |  |  |
+| morning:12 (112) | ap_plastic | 15 | 44 | 27.1-28.8 | 6/10 | 0.25 | -1.1 |  |  |
+| morning:13 (113) | at_plastic | 2 | 40 | 27.6-55.0 | 0/10 | 0.03 | -10.1 | REMOVE | yes |
+| morning:14 (114) | at_plastic | 1 | 39 | 27.9-55.0 | 0/10 | 0.00 | -6.3 | REMOVE | yes |
+| morning:15 (115) | at_plastic | 3 | 46 | 27.9-55.0 | 0/10 | 0.04 | -7.4 | REMOVE | yes |
+| morning:16 (116) | ap_metal | 4 | 54 | 28.5-54.4 | 8/10 | 0.44 | 3.5 |  |  |
+| morning:17 (117) | ap_plastic | 1 | 51 | 27.4-54.1 | 0/10 | 0.02 | -6.3 | REMOVE | yes |
+| morning:18 (118) | ap_metal | 9 | 49 | 28.0-54.4 | 9/10 | 0.37 | 1.9 |  |  |
+| morning:19 (119) | at_plastic | 1 | 50 | 27.3-54.1 | 0/10 | 0.02 | -8.0 | REMOVE | yes |
+| morning:20 (120) | at_plastic | 1 | 52 | 27.3-54.1 | 0/10 | 0.00 | -53.7 | REMOVE | yes |
+| morning:21 (121) | ap_metal | 6 | 50 | 28.1-55.0 | 10/10 | 0.46 | 2.4 |  |  |
+| morning:22 (122) | ap_metal | 3 | 38 | 27.7-55.0 | 6/10 | 0.18 | 2.0 |  |  |
+| morning:23 (123) | at_metal | 1 | 46 | 26.4-51.5 | 0/10 | 0.00 | -8.7 | REMOVE | yes |
+| noon:0 (200) | ap_metal | 27 | 40 | 42.5-51.7 | 10/10 | 0.72 | 8.3 |  |  |
+| noon:1 (201) | ap_plastic | 39 | 42 | 42.5-50.3 | 10/10 | 0.83 | 13.2 |  |  |
+| noon:2 (202) | ap_plastic | 30 | 47 | 45.0-50.3 | 10/10 | 0.62 | 5.8 |  |  |
+| noon:3 (203) | ap_plastic | 39 | 40 | 42.5-51.7 | 10/10 | 0.97 | 6.5 |  |  |
+| noon:4 (204) | ap_plastic | 39 | 39 | 42.5-51.7 | 10/10 | 1.00 | 6.3 |  |  |
+| noon:5 (205) | at_plastic | 36 | 36 | 31.4-51.7 | 10/10 | 1.00 | 8.1 |  |  |
+| noon:6 (206) | at_plastic | 41 | 41 | 42.5-50.3 | 10/10 | 1.00 | 9.7 |  |  |
+| noon:7 (207) | at_metal | 50 | 47 | 42.5-50.3 | 10/10 | 1.00 | 10.5 |  |  |
+| noon:8 (208) | at_plastic | 47 | 46 | 31.4-50.3 | 10/10 | 1.00 | 18.0 |  |  |
+| noon:9 (209) | at_plastic | 42 | 40 | 37.3-53.7 | 10/10 | 1.00 | 7.2 |  |  |
+| noon:10 (210) | at_plastic | 41 | 40 | 37.3-53.7 | 10/10 | 1.00 | 26.6 |  |  |
+| noon:11 (211) | at_plastic | 39 | 39 | 36.7-53.7 | 10/10 | 1.00 | 19.6 |  |  |
+| noon:12 (212) | at_plastic | 37 | 37 | 28.0-53.7 | 10/10 | 1.00 | 20.6 |  |  |
+| noon:13 (213) | at_plastic | 41 | 40 | 36.7-53.7 | 10/10 | 1.00 | 22.0 |  |  |
+| noon:14 (214) | at_plastic | 36 | 35 | 26.5-53.7 | 10/10 | 1.00 | 9.1 |  |  |
+| noon:15 (215) | ap_metal | 27 | 36 | 27.7-53.7 | 9/10 | 0.81 | -0.9 |  |  |
+| noon:16 (216) | at_plastic | 30 | 30 | 25.9-44.0 | 10/10 | 1.00 | 15.3 |  |  |
+| noon:17 (217) | at_metal | 30 | 30 | 25.9-44.0 | 10/10 | 1.00 | 14.1 |  |  |
+| noon:18 (218) | ap_plastic | 2 | 40 | 31.4-51.7 | 2/10 | 0.05 | -3.1 |  |  |
+| noon:19 (219) | at_plastic | 1 | 38 | 28.0-53.7 | 0/10 | 0.03 | -9.5 | REMOVE | yes |
+| noon:20 (220) | ap_metal | 2 | 45 | 45.0-50.3 | 3/10 | 0.27 | -3.9 |  |  |
+| afternoon:0 (300) | ap_plastic | 13 | 16 | 17.6-54.2 | 10/10 | 0.81 | 2.3 |  |  |
+| afternoon:1 (301) | ap_plastic | 11 | 17 | 17.6-54.2 | 10/10 | 0.88 | 3.4 |  |  |
+| afternoon:2 (302) | ap_plastic | 20 | 22 | 14.5-52.7 | 10/10 | 0.86 | 9.0 |  |  |
+| afternoon:3 (303) | at_plastic | 14 | 16 | 17.6-54.2 | 10/10 | 1.00 | 7.7 |  |  |
+| afternoon:4 (304) | at_plastic | 21 | 21 | 25.5-55.8 | 9/10 | 0.95 | 6.0 |  |  |
+| afternoon:5 (305) | at_plastic | 20 | 21 | 24.9-55.8 | 10/10 | 1.00 | 12.1 |  |  |
+| afternoon:6 (306) | at_plastic | 20 | 20 | 18.6-55.8 | 10/10 | 1.00 | 19.3 |  |  |
+| afternoon:7 (307) | at_plastic | 22 | 21 | 17.6-55.8 | 10/10 | 1.00 | 24.2 |  |  |
+| afternoon:8 (308) | ap_metal | 14 | 18 | 17.6-54.2 | 10/10 | 0.94 | 3.6 |  |  |
+| afternoon:9 (309) | at_plastic | 28 | 28 | 17.6-48.4 | 10/10 | 0.96 | 16.5 |  |  |
+| afternoon:10 (310) | at_plastic | 22 | 22 | 14.5-48.4 | 10/10 | 0.95 | 17.9 |  |  |
+| afternoon:11 (311) | at_plastic | 31 | 31 | 18.1-48.4 | 10/10 | 0.97 | 17.2 |  |  |
+| afternoon:12 (312) | at_plastic | 30 | 35 | 26.7-51.2 | 10/10 | 0.89 | 14.9 |  |  |
+| afternoon:13 (313) | at_plastic | 31 | 31 | 26.7-51.2 | 10/10 | 0.97 | 17.9 |  |  |
+| afternoon:14 (314) | ap_plastic | 29 | 34 | 26.6-51.2 | 10/10 | 0.82 | 6.7 |  |  |
+| afternoon:15 (315) | at_metal | 32 | 34 | 26.0-51.2 | 9/10 | 0.94 | 10.1 |  |  |
+| afternoon:16 (316) | ap_metal | 13 | 33 | 26.7-51.2 | 10/10 | 0.73 | 5.0 |  |  |
+| afternoon:17 (317) | ap_plastic | 13 | 30 | 26.4-50.0 | 10/10 | 0.63 | 6.9 |  |  |
+| afternoon:18 (318) | ap_plastic | 1 | 28 | 17.6-48.4 | 6/10 | 0.25 | -1.7 |  |  |
+| afternoon:19 (319) | ap_plastic | 1 | 29 | 17.6-48.4 | 7/10 | 0.31 | -0.4 |  |  |
+| afternoon:20 (320) | ap_metal | 7 | 34 | 26.7-51.2 | 7/10 | 0.21 | 0.7 |  |  |
+
+removed: [113, 114, 115, 117, 119, 120, 123, 219] = ['morning:13', 'morning:14', 'morning:15', 'morning:17', 'morning:19', 'morning:20', 'morning:23', 'noon:19']
+referee's eight: [113, 114, 115, 117, 119, 120, 123, 219]; identical: True; only in rule: []; only referee: []
+kept although boxed in < 5 frames (share of 10 largest views with an object): morning:16 8/10, morning:22 6/10, noon:18 2/10, noon:20 3/10, afternoon:18 6/10, afternoon:19 7/10
+
+(ii) boxes that founded removed sites:
+| frame | box | class | size px | dist to border px | founded | nearest remaining site | dist (AT) | nearest already boxed in frame | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| f0041 | 9 | at_plastic | 14.5 | 0 | morning:13 | morning:0 (at_plastic) | 1.41 |  | displaced -> morning:0 |
+| f0056 | 7 | at_plastic | 16.6 | 1 | morning:13 | morning:0 (at_plastic) | 0.76 |  | displaced -> morning:0 |
+| f0048 | 3 | at_plastic | 15.0 | 166 | morning:14 | morning:22 (ap_metal) | 3.34 |  | slip |
+| f0040 | 9 | at_plastic | 17.9 | 7 | morning:15 | morning:2 (at_plastic) | 0.85 |  | displaced -> morning:2 |
+| f0041 | 8 | at_plastic | 21.5 | 32 | morning:15 | morning:2 (at_plastic) | 0.70 |  | displaced -> morning:2 |
+| f0042 | 9 | at_metal | 9.7 | 0 | morning:15 | morning:2 (at_plastic) | 1.23 |  | displaced -> morning:2 |
+| f0044 | 2 | ap_plastic | 17.0 | 29 | morning:17 | morning:9 (at_plastic) | 3.97 | yes | slip |
+| f0026 | 0 | at_plastic | 16.3 | 0 | morning:19 | morning:8 (at_plastic) | 0.89 |  | displaced -> morning:8 |
+| f0026 | 7 | at_plastic | 12.7 | 0 | morning:20 | morning:9 (at_plastic) | 1.38 |  | displaced -> morning:9 |
+| f0014 | 3 | at_metal | 23.8 | 171 | morning:23 | morning:7 (at_plastic) | 1.85 | yes | slip |
+| f0144 | 8 | at_plastic | 16.3 | 1 | noon:19 | noon:12 (at_plastic) | 0.82 |  | displaced -> noon:12 |
+  morning:0: n_boxed 36 -> 38, rel_size 1.158 -> 1.151, cls at_plastic {'at_plastic': 38}
+  morning:2: n_boxed 44 -> 47, rel_size 1.058 -> 1.057, cls at_plastic {'at_plastic': 46, 'at_metal': 1}
+  morning:8: n_boxed 51 -> 52, rel_size 1.034 -> 1.027, cls at_plastic {'at_plastic': 52}
+  morning:9: n_boxed 51 -> 52, rel_size 1.227 -> 1.222, cls at_plastic {'at_plastic': 51, 'ap_metal': 1}
+  noon:12: n_boxed 37 -> 38, rel_size 1.047 -> 1.032, cls at_plastic {'at_plastic': 38}
+
+(iii) probable never-boxed morning places
+  190: answers 5 in f0021 f0022 f0023 f0063 f0073; map xy (5.01, 7.07), max spread 0.23 AT; crops probable_190.png from f0073 (AT 54 px), f0058 (AT 29 px), f0059 (AT 28 px), f0030 (AT 28 px)
+       visual: object in 3 of 4 crops; f0058, f0059, f0030: a compact warm blob, the brightest of the crop, at the same ground point, 0.4-0.5 AT from the answers' mean position (map ~(4.87, 7.41) against (5.01, 7.07)); in the visible image no distinct body there, only frosty straw (a faint pale roundish patch). f0073: the place is at the frame corner (centre y 511.4, x 1.8), three quarters of the crop are outside the frame, nothing to see. Thermal-only evidence; the 4th of the >= 0.5 AT-inside views (f0024) shows the same warm blob.
+       nearest boxed site 2.90 AT; ADDED
+  191: answers 6 in f0026 f0027 f0028 f0029 f0030 f0058; map xy (3.77, 7.44), max spread 0.42 AT; crops probable_191.png from f0058 (AT 29 px), f0059 (AT 28 px), f0030 (AT 28 px), f0057 (AT 28 px)
+       visual: object in 4 of 4 crops; f0058, f0059, f0030, f0057: a small pale disc with a dark shadow on its right, at the centre of the crop (within 0.3 AT) in all four, same ground point; no thermal object at the place (the warm blob in the upper part of these crops is place 190, 1.3 AT away).
+       nearest boxed site 1.29 AT; ADDED
+
+sites per session before (r2): {'morning': 24, 'noon': 21, 'afternoon': 21}; after (r3, all kinds): {'morning': 19, 'noon': 20, 'afternoon': 21}; boxed: {'morning': 17, 'noon': 20, 'afternoon': 21}
+class counts of the repaired sites: {'morning': {'AT': 12, 'AP': 5, 'probable': 2}, 'noon': {'AP': 8, 'AT': 12}, 'afternoon': {'AP': 10, 'AT': 11}}
+nn spacing (AT): {'morning': {'boxed': 2.9645620835832904, 'all': 2.9133117827183836}, 'noon': {'boxed': 2.833591627564756, 'all': 2.833591627564756}, 'afternoon': {'boxed': 2.9722607219625297, 'all': 2.9722607219625297}}
+note: site id = 100*(session index+1) + P site index (morning=1xx, noon=2xx, afternoon=3xx); map units = median projected AT box size; G maps frame px (x+iy) -> map: z_map = a*z + c || r3 repair (work/r3/layout/repair.py): removed morning:13, morning:14, morning:15, morning:17, morning:19, morning:20, morning:23, noon:19 (boxed < 5 frames and no final_r2 object L>-2.0 within 0.5 AT in any of the 10 largest views); their 11 boxes: 8 displaced copies re-assigned to the true site, 3 slips (box_sites -1, box_flag 'slip'); added probable never-boxed morning sites [190, 191] (kind 'probable_unboxed', class unknown). Field inventory: 12 AT + 9 AP per session. Morning has 12 AT + 5 AP real boxed sites (+ 2 probable); noon 12 AT + 8 AP; afternoon 11 AT + 10 AP (classes = majority box label; referee S counts the afternoon as 12 AT-sized + 9 AP, the afternoon layout is complete at 21). Unaccounted for: 2 morning mine(s) and 1 noon mine(s) of the inventory.

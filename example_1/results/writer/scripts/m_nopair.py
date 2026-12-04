@@ -1,0 +1,36 @@
+"""What the pair rule does on the training data: the back end of the operator replayed with no pair formed.
+
+    python3 -B scripts/m_nopair.py [operator_dir] [runs_dir] [out_dir] [out_txt]
+
+Uses replay.py: the saved tables of the full run (objects, scores, single-image groups) are passed again through
+operator.run, with views.pairs replaced by a function that returns no pair. Every group is then answered by its
+single-image score only. Groups, the rules of time, new bodies and the drawing are unchanged. The outputs are
+evaluated by evaluate.py and compared, region by region, with the run itself. Nothing is fitted or chosen here."""
+import sys, os, subprocess
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(HERE)
+sys.dont_write_bytecode = True
+sys.path.append(HERE)
+import replay, evaluate
+
+opdir = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(W, 'operator'))
+runs = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.join(W, 'work/runs/final'))
+out = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.path.join(W, 'work/runs/v_nopair'))
+txt = sys.argv[4] if len(sys.argv) > 4 else os.path.join(W, 'work/m_nopair.txt')
+
+import glob, pickle
+op = replay.load_operator(opdir)
+op.views.pairs = lambda *a, **k: []
+women = sorted(os.path.basename(d) for d in glob.glob(os.path.join(runs, 'w*')))
+for w in women:
+    z = pickle.load(open(os.path.join(runs, w, 'internals.pkl'), 'rb'))
+    replay.replay(op, z, w, out)
+
+lines = []
+def P(*a):
+    s = ' '.join(str(x) for x in a); print(s); lines.append(s)
+P('m_nopair: operator', opdir, ' runs', runs, ' no pair ->', out)
+for name, d in (('run as delivered', runs), ('no pair formed', out)):
+    r = subprocess.run([sys.executable, '-B', os.path.join(HERE, 'evaluate.py'), d], capture_output=True, text=True)
+    P('---', name); P(r.stdout.strip())
+open(txt, 'w').write('\n'.join(lines)+'\n')

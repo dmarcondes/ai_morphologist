@@ -1,0 +1,17 @@
+--- operators/final/model.py	2026-11-29 02:00:50.984922187 +1100
++++ op/model.py	2026-11-29 03:46:04.817055997 +1100
+@@ -209,9 +209,13 @@
+     S = np.arange(-smax, smax + 1); dy, dx = np.meshgrid(S, S, indexing='ij'); d = np.hypot(dy, dx); E = np.where(d <= smax, E, -np.inf)
+     o = np.lexsort((d.ravel(), -E.ravel()))[0]; ia, ib = np.unravel_index(o, E.shape); return (int(S[ia]), int(S[ib]))
+ 
++FORCE_T = None   # S3_reg hook: (dy, dx) forces the thermal offset; None = the operator's own estimate
++LAST_T = None    # S3_reg hook: the offset used on the last frame
+ def candidates(rgb, lwir, P=PARAMS):
+     """steps 1-2: the candidate table of a frame (thermal statistic shifted by the frame's offset) and its statistics"""
+-    fields = statistics(rgb, lwir, P); t = registration(fields, P)
++    global LAST_T
++    fields = statistics(rgb, lwir, P); t = registration(fields, P) if FORCE_T is None else tuple(int(v) for v in FORCE_T)
++    LAST_T = t
+     fields['Th'] = _translate(fields['Th'], t, int(P['register']['smax']))
+     return peak_table(fields, P), list(fields)
+ 

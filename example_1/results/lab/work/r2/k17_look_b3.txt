@@ -1,0 +1,112 @@
+w02 CC_recent (1548, 583)
+    (1543, 620) S   5.8 A  0.24 major 0.65 minor 0.29 mm ratio 2.2 paint 1
+    (1528, 554) S   6.8 A  0.15 major 0.59 minor 0.35 mm ratio 1.7 paint 1
+    (1561, 614) S   1.3 A  0.53 major 2.06 minor 0.56 mm ratio 3.7 paint 1
+    (1446, 605) S   0.8 A  0.00  paint 0
+    (1490, 669) S  -0.4 A  0.00  paint 0
+    (1507, 505) S   1.2 A  0.00  paint 0
+    (1543, 569) S  -2.3 A  0.00  paint 0
+    (1553, 591) S  -1.7 A  0.00  paint 0
+    (1555, 565) S  -1.2 A  0.00  paint 1
+w03 CC_recent (1222, 286)
+    (1236, 284) S   2.9 A  0.05 major 0.41 minor 0.18 mm ratio 2.2 paint 1
+    (1164, 300) S   0.0 A  0.00  paint 0
+    (1181, 281) S  -1.7 A  0.00  paint 0
+    (1212, 293) S  -0.6 A  0.00  paint 0
+    (1224, 266) S  -0.1 A  0.00  paint 1
+    (1238, 302) S   1.4 A  0.00  paint 1
+    (1239, 292) S  -2.3 A  0.00  paint 1
+w12 CC_recent (3320, 2846)
+    (3274,2734) S  -0.1 A  0.00  paint 0
+    (3286,2768) S  -3.0 A  0.00  paint 0
+    (3305,2804) S  -2.3 A  0.00  paint 0
+    (3310,2844) S   1.2 A  0.00  paint 0
+    (3321,2849) S   1.8 A  0.00  paint 0
+    (3329,2844) S   4.7 A  0.00  paint 0
+w12 CC_prior (3256, 2832)
+    (3214,2738) S  -1.3 A  0.00  paint 0
+    (3214,2751) S  -3.0 A  0.00  paint 0
+    (3248,2830) S   2.2 A  0.00  paint 0
+    (3253,2826) S   0.2 A  0.00  paint 0
+w15 MLO_recent (1767, 2263)
+    (1744,2196) S  13.0 A  0.23 major 0.39 minor 0.32 mm ratio 1.2 paint 1
+    (1768,2265) S   1.7 A  0.08 major 0.37 minor 0.32 mm ratio 1.1 paint 1
+    (1772,2281) S   8.2 A  0.11 major 0.56 minor 0.29 mm ratio 2.0 paint 1
+    (1764,2149) S   4.3 A  0.11 major 0.30 minor 0.24 mm ratio 1.2 paint 1
+    (1742,2210) S   0.8 A  0.00  paint 1
+    (1749,2231) S  -2.4 A  0.00  paint 1
+    (1757,2284) S   5.5 A  0.00  paint 1
+    (1761,2227) S  -1.9 A  0.00  paint 1
+    (1763,2233) S  -0.6 A  0.00  paint 1
+    (1764,2260) S  -2.6 A  0.00  paint 1
+    (1770,2273) S   6.1 A  0.00  paint 1
+    (1772,2297) S   2.4 A  0.00  paint 1
+    (1773,2306) S  -0.8 A  0.00  paint 1
+    (1783,2254) S  -1.2 A  0.00  paint 1
+    (1795,2301) S  -2.9 A  0.00  paint 0
+w23 CC_recent (2462, 1164)
+    (2391,1154) S  17.8 A  0.17 major 0.76 minor 0.31 mm ratio 2.5 paint 1
+    (2436,1161) S   8.9 A  2.45 major 0.46 minor 0.27 mm ratio 1.7 paint 0
+    (2399,1151) S   7.8 A  0.50 major 0.37 minor 0.34 mm ratio 1.1 paint 1
+    (2524,1175) S  14.9 A  0.50 major 0.86 minor 0.21 mm ratio 4.1 paint 1
+    (2458,1163) S   4.2 A  0.92 major 0.53 minor 0.26 mm ratio 2.1 paint 1
+    (2496,1164) S   7.8 A  0.24 major 0.52 minor 0.23 mm ratio 2.3 paint 1
+    (2483,1165) S   3.4 A  0.90 major 0.38 minor 0.30 mm ratio 1.3 paint 1
+    (2470,1160) S   0.2 A  1.10 major 0.75 minor 0.37 mm ratio 2.0 paint 1
+    (2362,1206) S   0.4 A  0.00  paint 0
+    (2427,1152) S  -1.9 A  0.00  paint 0
+    (2533,1198) S  -1.4 A  0.00  paint 0
+w23 CC_recent (1357, 2462)
+    (1413,2474) S  10.6 A  0.80 major 1.08 minor 0.59 mm ratio 1.8 paint 1
+    (1381,2463) S   7.1 A  0.19 major 0.75 minor 0.34 mm ratio 2.2 paint 1
+    (1356,2481) S  11.4 A  0.48 major 0.68 minor 0.50 mm ratio 1.4 paint 1
+    (1365,2406) S   4.9 A  3.05 major 3.11 minor 1.41 mm ratio 2.2 paint 1
+    (1367,2533) S   4.3 A  1.59 major 1.48 minor 0.77 mm ratio 1.9 paint 1
+    (1395,2470) S   5.9 A  0.16 major 0.26 minor 0.16 mm ratio 1.6 paint 1
+    (1393,2497) S   3.3 A  0.64 major 1.23 minor 0.69 mm ratio 1.8 paint 1
+    (1376,2525) S   4.7 A  1.69 major 0.61 minor 0.32 mm ratio 1.9 paint 1
+    (1375,2464) S   1.9 A  0.00  paint 1
+    (1421,2405) S  -1.3 A  0.00  paint 1
+w23 MLO_recent (1804, 2142)
+    (1839,2092) S  23.2 A  4.27 major 0.30 minor 0.24 mm ratio 1.2 paint 1
+    (1771,2145) S  25.1 A  0.82 major 0.63 minor 0.41 mm ratio 1.5 paint 1
+    (1849,2102) S  18.4 A  4.46 major 0.85 minor 0.49 mm ratio 1.7 paint 1
+    (1846,2144) S  15.6 A  0.64 major 0.70 minor 0.38 mm ratio 1.9 paint 1
+    (1829,2092) S  15.7 A  4.27 major 0.39 minor 0.31 mm ratio 1.3 paint 1
+    (1780,2121) S  15.4 A  0.65 major 0.46 minor 0.26 mm ratio 1.8 paint 1
+    (1831,2078) S  13.4 A  4.12 major 0.40 minor 0.30 mm ratio 1.3 paint 1
+    (1764,2181) S  10.9 A  1.89 major 1.33 minor 1.03 mm ratio 1.3 paint 1
+    (1834,2116) S   9.4 A  3.84 major 0.44 minor 0.27 mm ratio 1.6 paint 1
+    (1885,2085) S   7.8 A  0.08 major 0.38 minor 0.30 mm ratio 1.3 paint 1
+    (1821,2105) S   2.7 A  0.06 major 0.26 minor 0.16 mm ratio 1.6 paint 1
+    (1775,2159) S  -2.5 A  0.00  paint 1
+    (1811,2166) S   2.7 A  0.00  paint 1
+    (1840,2078) S  -0.8 A  0.00  paint 1
+    (1900,2106) S  -2.3 A  0.00  paint 1
+w28 CC_recent (2186, 100)
+    (2190,  74) S   4.3 A  0.05 major 0.30 minor 0.24 mm ratio 1.2 paint 0
+    (2193,  30) S   0.6 A  0.05 major 0.30 minor 0.24 mm ratio 1.2 paint 0
+    (2191,  36) S   0.5 A  0.05 major 0.31 minor 0.24 mm ratio 1.3 paint 0
+    (2178, 205) S   0.3 A  0.02 major 0.26 minor 0.16 mm ratio 1.6 paint 0
+    (2178, 176) S   0.9 A  0.00  paint 0
+    (2179, 196) S   3.7 A  0.00  paint 0
+    (2180, 161) S   7.1 A  0.00  paint 0
+    (2185, 123) S   1.9 A  0.00  paint 0
+    (2186,  89) S   0.2 A  0.00  paint 0
+    (2186, 110) S  -2.5 A  0.00  paint 0
+    (2188,  98) S  -1.0 A  0.00  paint 0
+w36 CC_prior (2296, 805)
+w36 CC_prior (1728, 944)
+    (1779, 932) S   0.1 A  0.48 major 1.83 minor 0.36 mm ratio 5.1 paint 0
+
+bodies (S >= -3): n | elongation q50 q75 q90 q95 | share with elongation >= 2.5, >= 3, >= 4 | of those >= 3: minor axis q50 (mm)
+  recent, in target regions                area 0-0.3:  112 | 1.4 1.6 1.8 2.0 | 0.01 0.00 0.00 | nan
+  recent, in target regions                area 0.3-99:   47 | 1.7 1.9 2.2 3.0 | 0.06 0.06 0.02 | 0.56
+  recent, painted, outside target regions  area 0-0.3:   64 | 1.6 1.6 2.2 2.5 | 0.05 0.03 0.02 | 0.27
+  recent, painted, outside target regions  area 0.3-99:  128 | 1.3 1.7 2.3 3.1 | 0.09 0.07 0.02 | 0.46
+  recent, unpainted                        area 0-0.3:  260 | 1.4 1.6 2.2 2.7 | 0.08 0.03 0.02 | 0.22
+  recent, unpainted                        area 0.3-99:   51 | 1.7 5.0 13.4 15.7 | 0.37 0.35 0.29 | 0.38
+  prior, painted                           area 0-0.3:   77 | 1.5 1.7 2.3 2.9 | 0.08 0.04 0.00 | 0.18
+  prior, painted                           area 0.3-99:  117 | 1.3 1.6 2.0 2.4 | 0.05 0.03 0.03 | 0.32
+  prior, unpainted                         area 0-0.3:  236 | 1.5 1.6 1.9 2.8 | 0.07 0.04 0.03 | 0.22
+  prior, unpainted                         area 0.3-99:   70 | 1.7 4.0 8.6 10.8 | 0.39 0.36 0.26 | 0.37

@@ -1,0 +1,230 @@
+{
+ "w01": {
+  "unit": "obs09",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 36
+ },
+ "w02": {
+  "unit": "val09",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 21
+ },
+ "w03": {
+  "unit": "obs20",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 4
+ },
+ "w04": {
+  "unit": "val14",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 3
+ },
+ "w05": {
+  "unit": "val10",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 18
+ },
+ "w06": {
+  "unit": "val11",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 38
+ },
+ "w07": {
+  "unit": "val13",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 29
+ },
+ "w08": {
+  "unit": "val02",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 28
+ },
+ "w09": {
+  "unit": "obs03",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 25
+ },
+ "w10": {
+  "unit": "val07",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 42
+ },
+ "w11": {
+  "unit": "val04",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 40
+ },
+ "w12": {
+  "unit": "obs10",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 50
+ },
+ "w13": {
+  "unit": "val16",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 13
+ },
+ "w14": {
+  "unit": "obs12",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 42
+ },
+ "w15": {
+  "unit": "obs19",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 49
+ },
+ "w16": {
+  "unit": "obs05",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 35
+ },
+ "w17": {
+  "unit": "obs06",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 41
+ },
+ "w18": {
+  "unit": "val15",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 26
+ },
+ "w19": {
+  "unit": "val17",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 33
+ },
+ "w20": {
+  "unit": "obs18",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 37
+ },
+ "w21": {
+  "unit": "obs04",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 47
+ },
+ "w22": {
+  "unit": "obs17",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 28
+ },
+ "w23": {
+  "unit": "val08",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 6
+ },
+ "w24": {
+  "unit": "val20",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 44
+ },
+ "w25": {
+  "unit": "val12",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 46
+ },
+ "w26": {
+  "unit": "val06",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 15
+ },
+ "w27": {
+  "unit": "obs01",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 20
+ },
+ "w28": {
+  "unit": "val19",
+  "split": "validation",
+  "group": "Suspicious_cases",
+  "patient": 12
+ },
+ "w29": {
+  "unit": "val18",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 32
+ },
+ "w30": {
+  "unit": "obs13",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 43
+ },
+ "w31": {
+  "unit": "obs08",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 15
+ },
+ "w32": {
+  "unit": "val01",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 6
+ },
+ "w33": {
+  "unit": "val03",
+  "split": "validation",
+  "group": "Normal_cases",
+  "patient": 11
+ },
+ "w34": {
+  "unit": "obs15",
+  "split": "observation",
+  "group": "Suspicious_cases",
+  "patient": 37
+ },
+ "w35": {
+  "unit": "obs14",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 31
+ },
+ "w36": {
+  "unit": "obs16",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 25
+ },
+ "w37": {
+  "unit": "obs02",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 19
+ },
+ "w38": {
+  "unit": "obs11",
+  "split": "observation",
+  "group": "Normal_cases",
+  "patient": 23
+ }
+}

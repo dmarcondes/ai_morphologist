@@ -1,0 +1,46 @@
+(1) own peaks, non-mine candidates: observed/nominal P(u>t) (count observed)
+   evidence 0, band all, n=250162: t=2: 1.57 (53267)  t=4: 1.07 (4900)  t=6: 0.75 (465)  t=8: 0.54 (45)  t=10: 0.35 (4)  t=12: 1.30 (2)
+   evidence 0, band 0, n=67421: t=2: 1.83 (16741)  t=4: 1.53 (1894)  t=6: 1.34 (224)  t=8: 1.15 (26)  t=10: 0.33 (1)  t=12: 0.00 (0)
+   evidence 0, band 1, n=66380: t=2: 1.65 (14803)  t=4: 1.04 (1270)  t=6: 0.72 (119)  t=8: 0.54 (12)  t=10: 0.66 (2)  t=12: 2.45 (1)
+   evidence 0, band 2, n=67389: t=2: 1.48 (13496)  t=4: 0.86 (1062)  t=6: 0.48 (81)  t=8: 0.27 (6)  t=10: 0.33 (1)  t=12: 2.42 (1)
+   evidence 0, band 3, n=48972: t=2: 1.24 (8227)  t=4: 0.75 (674)  t=6: 0.34 (41)  t=8: 0.06 (1)  t=10: 0.00 (0)  t=12: 0.00 (0)
+   evidence 1, band all, n=267215: t=2: 1.46 (52691)  t=4: 1.17 (5709)  t=6: 0.64 (421)  t=8: 0.30 (27)  t=10: 0.82 (10)  t=12: 1.22 (2)
+   evidence 1, band 0, n=65102: t=2: 1.80 (15827)  t=4: 1.56 (1864)  t=6: 0.90 (146)  t=8: 0.05 (1)  t=10: 0.00 (0)  t=12: 0.00 (0)
+   evidence 1, band 1, n=65612: t=2: 1.67 (14792)  t=4: 1.29 (1545)  t=6: 0.49 (80)  t=8: 0.32 (7)  t=10: 0.67 (2)  t=12: 0.00 (0)
+   evidence 1, band 2, n=67174: t=2: 1.47 (13397)  t=4: 1.21 (1492)  t=6: 0.77 (128)  t=8: 0.67 (15)  t=10: 2.62 (8)  t=12: 4.85 (2)
+   evidence 1, band 3, n=69327: t=2: 0.92 (8675)  t=4: 0.64 (808)  t=6: 0.39 (67)  t=8: 0.17 (4)  t=10: 0.00 (0)  t=12: 0.00 (0)
+(2) all non-mine candidates of the band (population of the fit): observed/nominal, and share at u=0
+   evidence 0, band all, n=517377: t=2: 0.87  t=4: 0.59  t=6: 0.41  t=8: 0.29  t=10: 0.30  t=12: 1.26  u=0: 0.39  mean u: 0.84
+   evidence 0, band 0, n=132523: t=2: 0.95  t=4: 0.80  t=6: 0.69  t=8: 0.58  t=10: 0.17  t=12: 0.00  u=0: 0.49  mean u: 0.83
+   evidence 0, band 1, n=131992: t=2: 0.87  t=4: 0.56  t=6: 0.40  t=8: 0.32  t=10: 0.67  t=12: 2.47  u=0: 0.47  mean u: 0.81
+   evidence 0, band 2, n=134563: t=2: 0.83  t=4: 0.49  t=6: 0.28  t=8: 0.18  t=10: 0.33  t=12: 2.42  u=0: 0.43  mean u: 0.82
+   evidence 0, band 3, n=118299: t=2: 0.84  t=4: 0.49  t=6: 0.25  t=8: 0.08  t=10: 0.00  t=12: 0.00  u=0: 0.16  mean u: 0.91
+   evidence 1, band all, n=517377: t=2: 0.88  t=4: 0.69  t=6: 0.38  t=8: 0.18  t=10: 0.47  t=12: 0.94  u=0: 0.35  mean u: 0.85
+   evidence 1, band 0, n=132523: t=2: 0.90  t=4: 0.79  t=6: 0.46  t=8: 0.02  t=10: 0.00  t=12: 0.00  u=0: 0.50  mean u: 0.81
+   evidence 1, band 1, n=131992: t=2: 0.89  t=4: 0.68  t=6: 0.27  t=8: 0.16  t=10: 0.33  t=12: 0.00  u=0: 0.46  mean u: 0.82
+   evidence 1, band 2, n=134563: t=2: 0.87  t=4: 0.70  t=6: 0.46  t=8: 0.42  t=10: 1.47  t=12: 3.63  u=0: 0.39  mean u: 0.85
+   evidence 1, band 3, n=118299: t=2: 0.86  t=4: 0.57  t=6: 0.33  t=8: 0.13  t=10: 0.00  t=12: 0.00  u=0: 0.03  mean u: 0.93
+(3) joint tail on non-mine candidates: P(u0>s,u1>t)/(P P) [count]
+   s=2: t=2: 0.49 [3593]  t=3: 0.52 [1229]  t=4: 0.54 [416]  t=6: 0.88 [51]
+   s=3: t=2: 0.56 [1231]  t=3: 0.66 [467]  t=4: 0.71 [164]  t=6: 1.54 [27]
+   s=4: t=2: 0.63 [419]  t=3: 0.78 [167]  t=4: 0.89 [62]  t=6: 2.08 [11]
+   s=6: t=2: 0.64 [40]  t=3: 0.99 [20]  t=4: 1.52 [10]  t=6: 10.05 [5]
+(4) answers (objects with L>=0) by sensor, per session: target / unboxed physical mine / non-mine / unknown
+   visible-made (u0>=6, u1<2)   morning     32 /   5 /   8 /   1
+   visible-made (u0>=6, u1<2)   noon       347 /   6 /   9 /   0
+   visible-made (u0>=6, u1<2)   afternoon  184 /   6 /   7 /   2
+   thermal-made (u0<2, u1>=6)   morning      7 /   3 /   0 /   1
+   thermal-made (u0<2, u1>=6)   noon         0 /   0 /   0 /   0
+   thermal-made (u0<2, u1>=6)   afternoon    0 /   0 /   6 /   0
+   both (u0>=4, u1>=4)          morning    399 /   9 /   4 /   1
+   both (u0>=4, u1>=4)          noon       197 /   0 /   5 /   1
+   both (u0>=4, u1>=4)          afternoon  145 /   0 /   0 /   3
+(5) frames by mode: mode 1 96, mode 2 121; frames with no answer: 0; iterations median 22 max 73
+   f0164: boxes 2, targets answered 1, other answers 0 | a=[0.09, 0.07] q=[[1.0, 0.34], [1.0, 0.34], [1.0, 0.58], [1.0, 0.6]] pi=[0.0014, 0.005, 0.0009, 0.0011] gain -30.8 / other start -30.8
+   f0191: boxes 2, targets answered 1, other answers 0 | a=[0.09, 0.11] q=[[1.0, 0.35], [1.0, 0.35], [1.0, 0.59], [1.0, 0.6]] pi=[0.0023, 0.0048, 0.0008, 0.001] gain -31.3 / other start -31.3
+   f0192: boxes 1, targets answered 1, other answers 1 | a=[0.09, 0.08] q=[[1.0, 0.27], [1.0, 0.27], [1.0, 0.59], [1.0, 0.6]] pi=[0.0012, 0.0075, 0.0007, 0.0008] gain -29.6 / other start -29.6
+   f0193: boxes 4, targets answered 4, other answers 2 | a=[0.12, 0.13] q=[[1.0, 0.11], [1.0, 0.17], [1.0, 0.6], [1.0, 0.74]] pi=[0.0098, 0.0077, 0.0005, 0.0035] gain -19.1 / other start -19.1
+   f0194: boxes 5, targets answered 2, other answers 0 | a=[0.12, 0.1] q=[[1.0, 0.1], [1.0, 0.32], [1.0, 0.32], [1.0, 0.61]] pi=[0.0124, 0.0025, 0.0031, 0.0008] gain -27.0 / other start -27.0
+   f0195: boxes 3, targets answered 1, other answers 1 | a=[0.1, 0.07] q=[[1.0, 0.2], [1.0, 0.2], [1.0, 0.58], [1.0, 0.6]] pi=[0.0029, 0.0082, 0.0007, 0.0007] gain -30.6 / other start -30.6
+   f0196: boxes 4, targets answered 4, other answers 3 | a=[0.11, 0.07] q=[[1.0, 0.08], [1.0, 0.42], [1.0, 0.59], [1.0, 0.61]] pi=[0.0151, 0.0014, 0.0006, 0.0007] gain -23.3 / other start -23.3
+   f0197: boxes 4, targets answered 0, other answers 2 | a=[0.13, 0.13] q=[[0.77, 0.59], [0.77, 0.6], [0.77, 0.81], [0.77, 0.84]] pi=[0.0006, 0.0016, 0.0084, 0.0121] gain -20.1 / other start -20.1

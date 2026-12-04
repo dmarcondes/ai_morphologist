@@ -1,0 +1,8 @@
+minefree built 217 skipped 0
+   skip reasons Counter()
+fewmine built 194 skipped 23
+   skip reasons Counter({'fewer than 4 boxes': 23})
+
+real	5m19.817s
+user	0m0.406s
+sys	0m0.056s

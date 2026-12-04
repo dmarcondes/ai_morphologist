@@ -1,0 +1,48 @@
+== STEP 2: mine-free composites (answers = rows with score >= 0)
+frames: 217 (morning 75, noon 83, afternoon 59)
+V   answers  frames /frame | per frame by session (answers)     | frames with 0 / 1 / 2-5 / 6+   | split: orig box / unboxed site / neither | best score: median, share >= 0
+V0      146      31   0.67 | morn 1.64 (123) noon 0.02 (2) afte 0.36 (21) | 186 / 12 / 12 / 7              | 5 / 33 / 108                      | -9.84, 0.143
+     frames with answers: f0006:1 f0009:3 f0010:8 f0020:5 f0021:15 f0026:3 f0029:4 f0030:1 f0032:1 f0043:1 f0056:4 f0057:13 f0058:25 f0059:20 f0066:2 f0067:1 f0068:1 f0070:2 f0071:2 f0072:9 f0074:1 f0075:1 f0097:1 f0143:1 f0160:9 f0161:3 f0162:2 f0193:1 f0197:2 f0216:1 f0217:3
+V1      172      36   0.79 | morn 1.87 (140) noon 0.06 (5) afte 0.46 (27) | 181 / 16 / 10 / 10             | 5 / 39 / 128                      | -2.28, 0.166
+     frames with answers: f0003:1 f0006:1 f0009:3 f0010:4 f0014:1 f0018:1 f0020:7 f0021:17 f0026:7 f0029:11 f0030:1 f0032:1 f0043:2 f0056:5 f0057:13 f0058:24 f0059:20 f0066:2 f0067:1 f0068:1 f0070:2 f0071:5 f0072:8 f0074:1 f0075:1 f0097:1 f0139:1 f0143:1 f0147:1 f0154:1 f0160:9 f0161:5 f0162:2 f0197:7 f0216:1 f0217:3
+V2      168      33   0.77 | morn 1.84 (138) noon 0.05 (4) afte 0.44 (26) | 184 / 13 / 10 / 10             | 5 / 37 / 126                      | -9.73, 0.152
+     frames with answers: f0003:1 f0006:1 f0009:3 f0010:4 f0020:7 f0021:17 f0026:7 f0029:11 f0030:1 f0032:1 f0043:2 f0056:5 f0057:13 f0058:24 f0059:20 f0066:2 f0067:1 f0068:1 f0070:2 f0071:4 f0072:9 f0074:1 f0075:1 f0097:1 f0139:1 f0143:1 f0154:1 f0160:9 f0161:5 f0162:2 f0197:6 f0216:1 f0217:3
+V3      171      34   0.79 | morn 1.92 (144) noon 0.05 (4) afte 0.39 (23) | 183 / 14 / 10 / 10             | 5 / 38 / 128                      | -2.36, 0.157
+     frames with answers: f0006:1 f0009:3 f0010:12 f0014:1 f0018:1 f0020:6 f0021:17 f0026:7 f0029:10 f0030:1 f0032:1 f0043:1 f0056:4 f0057:13 f0058:25 f0059:20 f0066:2 f0067:1 f0068:1 f0070:2 f0071:3 f0072:10 f0074:1 f0075:1 f0097:1 f0143:2 f0157:1 f0160:9 f0161:5 f0162:2 f0193:1 f0197:2 f0216:1 f0217:3
+V4      167      32   0.77 | morn 1.88 (141) noon 0.04 (3) afte 0.39 (23) | 185 / 12 / 10 / 10             | 5 / 38 / 124                      | -9.76, 0.147
+     frames with answers: f0006:1 f0009:3 f0010:12 f0018:1 f0020:6 f0021:17 f0026:7 f0029:10 f0030:1 f0032:1 f0043:1 f0056:4 f0057:13 f0058:24 f0059:20 f0066:2 f0067:1 f0068:1 f0070:2 f0071:3 f0072:9 f0074:1 f0075:1 f0097:1 f0143:2 f0160:9 f0161:5 f0162:2 f0193:1 f0197:2 f0216:1 f0217:3
+
+== STEP 3: composites with 1-3 boxes kept: AP not found | AT not found | answer points that found no kept box (lab final: 32 / 31 / 99)
+frames 194, kept boxes 386 (AP 93, AT 293)
+V0  32 | 31 | 99    (answers 422; frames without an answer 17)
+V1  31 | 30 | 123    (answers 448; frames without an answer 17)
+V2  33 | 30 | 114    (answers 437; frames without an answer 17)
+
+== STEP 4: original frames with at most 3 boxes: per frame boxes (AP/AT), answers, errors AP|AT|no box
+frame  session   boxes    V0 ans  AP|AT|fa   V1 ans  AP|AT|fa   V2 ans  AP|AT|fa  
+f0004  morning   3 (0/3)    3    0|0|0         3    0|0|0         3    0|0|0       
+f0010  morning   1 (0/1)    1    0|0|0         1    0|0|0         1    0|0|0       
+f0012  morning   2 (0/2)    2    0|0|0         2    0|0|0         2    0|0|0       
+f0075  morning   3 (0/3)    4    0|0|1         4    0|0|1         4    0|0|1       
+f0082  noon      1 (0/1)    1    0|0|0         1    0|0|0         1    0|0|0       
+f0083  noon      1 (0/1)    1    0|0|0         1    0|0|0         1    0|0|0       
+f0084  noon      2 (1/1)    2    0|0|0         2    0|0|0         2    0|0|0       
+f0085  noon      1 (0/1)    1    0|0|0         1    0|0|0         1    0|0|0       
+f0090  noon      2 (0/2)    2    0|0|0         2    0|0|0         2    0|0|0       
+f0098  noon      2 (1/1)    1    1|0|0         2    0|0|0         2    0|0|0       
+f0099  noon      2 (1/1)    2    0|0|0         2    0|0|0         2    0|0|0       
+f0127  noon      3 (2/1)    2    1|0|0         2    1|0|0         2    1|0|0       
+f0128  noon      1 (0/1)    1    0|0|0         1    0|0|0         1    0|0|0       
+f0129  noon      3 (2/1)    3    0|0|0         3    0|0|0         3    0|0|0       
+f0131  noon      3 (2/1)    2    1|0|0         2    1|0|0         2    1|0|0       
+f0164  afternoon 2 (2/0)    0    2|0|0         1    1|0|0         1    1|0|0       
+f0166  afternoon 3 (1/2)    2    1|0|0         2    1|0|0         2    1|0|0       
+f0168  afternoon 3 (1/2)    2    1|0|0         2    1|0|0         2    1|0|0       
+f0178  afternoon 2 (0/2)    2    0|0|0         2    0|0|0         2    0|0|0       
+f0181  afternoon 2 (1/1)    1    1|0|0         1    1|0|0         1    1|0|0       
+f0191  afternoon 2 (0/2)    0    0|2|0         1    0|1|0         0    0|2|0       
+f0192  afternoon 1 (0/1)    1    0|0|0         1    0|0|0         1    0|0|0       
+f0195  afternoon 3 (0/3)    0    0|3|0         0    0|3|0         0    0|3|0       
+total  23 frames            36    8|5|1        39    6|4|1        38    6|5|1      
+cross-check V0 vs writer/work/ev_lab (same frames): outputs differ in 0 of 23 frames
+cross-check V1 vs writer/work/ev_writer (same frames): outputs differ in 0 of 23 frames

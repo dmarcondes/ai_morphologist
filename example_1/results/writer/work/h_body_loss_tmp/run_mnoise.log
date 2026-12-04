@@ -1,0 +1,109 @@
+H4 noise assumption: fine-band scale after the operator's anamorphosis (scripts/m_noise.py)
+operator: /lab_writer/writer/operator
+images: 152 (all); octaves 0 and 1; H = S - G_sqrt3*S, H_J = J - G_sqrt3*J; scale = 1.4826 MAD
+blocks: 5 mm x 5 mm, all pixels >= 2 mm inside the operator mask, no painted pixel; quantiles columns: q05 q25 q50 q75 q95
+
+===== octave 0 =====
+(i) per image (quantiles over images)                        q05     q25     q50     q75     q95
+  scale of H_J on eroded breast                           1.006   1.011   1.014   1.019   1.032
+  scale of H on eroded breast (grey units)               25.735  30.419  32.810  35.717  41.465
+  max/min sigma(g) over the level classes                 2.800   3.232   3.778   4.380   5.921
+  blocks per image: 382.450 593.750 758.000 967.750 1470.250   (images with < 10 blocks: 0)
+(ii) per image ratios of block scales (quantiles over images)  q05     q25     q50     q75     q95
+  H  (raw)         q95/q05                          2.090   2.379   2.749   3.097   3.852
+  H  (raw)         q75/q25                          1.379   1.512   1.661   1.821   2.173
+  H_J (equalised)  q95/q05                          1.283   1.346   1.396   1.474   1.559
+  H_J (equalised)  q75/q25                          1.098   1.122   1.134   1.153   1.186
+  images where H_J q95/q05 < H q95/q05: 152/152
+  pooled H_J block scales (n=122513):   0.868   0.956   1.015   1.089   1.232
+(iii) pooled H_J block scale                n      q05     q25     q50     q75     q95
+  edge distance  2-6   mm      1934    0.684   0.811   0.911   1.036   1.254
+  edge distance  6-15  mm     18597    0.770   0.902   0.999   1.107   1.290
+  edge distance 15-30  mm     27967    0.914   1.000   1.066   1.144   1.289
+  edge distance 30-    mm     74015    0.893   0.954   1.002   1.063   1.181
+  level tercile low            40860    0.839   0.973   1.049   1.128   1.274
+  level tercile mid            40797    0.881   0.962   1.020   1.093   1.237
+  level tercile high           40856    0.878   0.943   0.987   1.042   1.153
+  within-image Spearman of H_J block scale with level:  -0.397  -0.275  -0.226  -0.183  -0.073
+  within-image Spearman with edge distance:           -0.474  -0.311  -0.171  -0.046   0.199
+  within-image Spearman with u (0 chest .. 1 nipple):   -0.156   0.073   0.209   0.300   0.470
+(iv) 10 images with largest q95/q05 of H_J block scales (octave 0)
+  image             px     nblk  H q95/q05  HJ q95/q05  HJ q75/q25  sigma max/min  sJ(eroded)
+  w31 MLO_recent  0.0700   774      2.47       1.75       1.20          2.98      1.002
+  w33 MLO_prior   0.0700   871      3.60       1.66       1.22          4.54      1.022
+  w18 MLO_prior   0.0700   507      2.69       1.65       1.14          4.55      1.011
+  w33 MLO_recent  0.0700   861      3.35       1.64       1.21          4.30      1.023
+  w31 MLO_prior   0.0700   718      2.22       1.63       1.14          2.85      1.004
+  w07 MLO_recent  0.0700   750      2.75       1.57       1.17          4.09      1.011
+  w32 MLO_prior   0.0700   757      2.79       1.57       1.19          4.54      1.013
+  w29 MLO_prior   0.0700  1121      2.70       1.56       1.18          3.59      1.014
+  w38 MLO_prior   0.0700   711      3.03       1.56       1.17          3.60      1.014
+  w21 MLO_recent  0.0700   911      3.30       1.56       1.18          4.74      1.033
+  worst three: deviant blocks (H_J scale > q95 = "hi" or < q05 = "lo" of the image) vs all blocks of the image.
+  u = position 0 chest side .. 1 nipple side; v = 0 top .. 1 bottom (bounding box of the breast); d = edge distance mm;
+  lev = within-image tercile of block median level (0 low, 1 mid, 2 high); scale = median H_J block scale of the set
+  w31 MLO_recent (chest right):
+    all n= 774 scale   1.02  u med 0.39  v med 0.41  d med  33.7 mm  (d<6: 0.03)  lev terciles 0.33/0.33/0.33  chest-top corner (u<1/3,v<1/2): 0.26
+    hi  n=  39 scale   1.35  u med 0.62  v med 0.41  d med  24.2 mm  (d<6: 0.03)  lev terciles 0.59/0.33/0.08  chest-top corner (u<1/3,v<1/2): 0.00
+    lo  n=  39 scale   0.66  u med 0.16  v med 0.74  d med   6.7 mm  (d<6: 0.26)  lev terciles 0.33/0.44/0.23  chest-top corner (u<1/3,v<1/2): 0.13
+  w33 MLO_prior (chest right):
+    all n= 871 scale   1.03  u med 0.40  v med 0.46  d med  39.3 mm  (d<6: 0.01)  lev terciles 0.33/0.33/0.33  chest-top corner (u<1/3,v<1/2): 0.27
+    hi  n=  44 scale   1.39  u med 0.79  v med 0.58  d med  16.9 mm  (d<6: 0.02)  lev terciles 0.50/0.45/0.05  chest-top corner (u<1/3,v<1/2): 0.00
+    lo  n=  44 scale   0.76  u med 0.28  v med 0.27  d med  10.7 mm  (d<6: 0.18)  lev terciles 0.48/0.11/0.41  chest-top corner (u<1/3,v<1/2): 0.43
+  w18 MLO_prior (chest right):
+    all n= 507 scale   1.06  u med 0.38  v med 0.39  d med  25.9 mm  (d<6: 0.03)  lev terciles 0.33/0.33/0.33  chest-top corner (u<1/3,v<1/2): 0.32
+    hi  n=  26 scale   1.31  u med 0.43  v med 0.53  d med  23.1 mm  (d<6: 0.00)  lev terciles 0.46/0.31/0.23  chest-top corner (u<1/3,v<1/2): 0.04
+    lo  n=  26 scale   0.72  u med 0.59  v med 0.32  d med   7.5 mm  (d<6: 0.27)  lev terciles 0.35/0.42/0.23  chest-top corner (u<1/3,v<1/2): 0.08
+
+===== octave 1 =====
+(i) per image (quantiles over images)                        q05     q25     q50     q75     q95
+  scale of H_J on eroded breast                           1.017   1.024   1.031   1.037   1.061
+  scale of H on eroded breast (grey units)               32.038  36.652  40.024  43.705  49.017
+  max/min sigma(g) over the level classes                 2.897   3.399   3.990   4.569   6.030
+  blocks per image: 381.000 599.500 729.000 940.750 1445.800   (images with < 10 blocks: 0)
+(ii) per image ratios of block scales (quantiles over images)  q05     q25     q50     q75     q95
+  H  (raw)         q95/q05                          2.418   2.854   3.268   3.643   4.332
+  H  (raw)         q75/q25                          1.413   1.556   1.672   1.818   2.174
+  H_J (equalised)  q95/q05                          1.690   1.823   1.905   1.990   2.117
+  H_J (equalised)  q75/q25                          1.229   1.262   1.289   1.313   1.361
+  images where H_J q95/q05 < H q95/q05: 152/152
+  pooled H_J block scales (n=120372):   0.762   0.898   1.014   1.162   1.467
+(iii) pooled H_J block scale                n      q05     q25     q50     q75     q95
+  edge distance  2-6   mm      1885    0.659   0.885   1.052   1.271   1.652
+  edge distance  6-15  mm     18356    0.729   0.922   1.083   1.289   1.645
+  edge distance 15-30  mm     27436    0.803   0.961   1.094   1.257   1.565
+  edge distance 30-    mm     72695    0.760   0.878   0.978   1.098   1.323
+  level tercile low            40141    0.779   0.944   1.080   1.244   1.556
+  level tercile mid            40081    0.759   0.891   1.005   1.154   1.459
+  level tercile high           40150    0.754   0.874   0.971   1.088   1.326
+  within-image Spearman of H_J block scale with level:  -0.359  -0.271  -0.217  -0.178  -0.120
+  within-image Spearman with edge distance:           -0.515  -0.412  -0.278  -0.169   0.027
+  within-image Spearman with u (0 chest .. 1 nipple):   -0.083   0.140   0.235   0.320   0.452
+(iv) 10 images with largest q95/q05 of H_J block scales (octave 1)
+  image             px     nblk  H q95/q05  HJ q95/q05  HJ q75/q25  sigma max/min  sJ(eroded)
+  w29 CC_prior    0.0700   824      3.14       2.35       1.36          4.03      1.029
+  w18 MLO_prior   0.0700   496      4.20       2.26       1.32          6.58      1.030
+  w08 CC_prior    0.0700  1444      3.10       2.18       1.36          3.88      1.038
+  w31 MLO_prior   0.0700   672      3.04       2.17       1.32          3.83      1.016
+  w17 MLO_recent  0.0652  1011      3.04       2.16       1.32          3.26      1.036
+  w17 MLO_prior   0.0652  1029      2.76       2.14       1.36          3.38      1.041
+  w05 MLO_prior   0.0700   865      3.54       2.13       1.31          4.09      1.044
+  w28 MLO_prior   0.0700  1017      3.41       2.13       1.37          3.88      1.030
+  w04 MLO_prior   0.0700   932      3.64       2.11       1.37          3.52      1.025
+  w33 MLO_recent  0.0700   852      3.68       2.11       1.31          4.13      1.044
+  worst three: deviant blocks (H_J scale > q95 = "hi" or < q05 = "lo" of the image) vs all blocks of the image.
+  u = position 0 chest side .. 1 nipple side; v = 0 top .. 1 bottom (bounding box of the breast); d = edge distance mm;
+  lev = within-image tercile of block median level (0 low, 1 mid, 2 high); scale = median H_J block scale of the set
+  w29 CC_prior (chest right):
+    all n= 824 scale   0.97  u med 0.40  v med 0.52  d med  38.6 mm  (d<6: 0.02)  lev terciles 0.33/0.33/0.33  chest-top corner (u<1/3,v<1/2): 0.22
+    hi  n=  42 scale   1.85  u med 0.63  v med 0.44  d med  13.7 mm  (d<6: 0.02)  lev terciles 0.55/0.36/0.10  chest-top corner (u<1/3,v<1/2): 0.05
+    lo  n=  42 scale   0.70  u med 0.44  v med 0.56  d med  52.7 mm  (d<6: 0.00)  lev terciles 0.19/0.50/0.31  chest-top corner (u<1/3,v<1/2): 0.14
+  w18 MLO_prior (chest right):
+    all n= 496 scale   1.05  u med 0.37  v med 0.40  d med  25.9 mm  (d<6: 0.03)  lev terciles 0.33/0.33/0.33  chest-top corner (u<1/3,v<1/2): 0.32
+    hi  n=  25 scale   1.63  u med 0.48  v med 0.56  d med  17.4 mm  (d<6: 0.00)  lev terciles 0.36/0.44/0.20  chest-top corner (u<1/3,v<1/2): 0.00
+    lo  n=  25 scale   0.63  u med 0.64  v med 0.38  d med   8.1 mm  (d<6: 0.16)  lev terciles 0.20/0.48/0.32  chest-top corner (u<1/3,v<1/2): 0.08
+  w08 CC_prior (chest left):
+    all n=1444 scale   1.01  u med 0.42  v med 0.49  d med  50.9 mm  (d<6: 0.01)  lev terciles 0.33/0.33/0.33  chest-top corner (u<1/3,v<1/2): 0.21
+    hi  n=  73 scale   1.77  u med 0.79  v med 0.40  d med  20.2 mm  (d<6: 0.00)  lev terciles 0.64/0.22/0.14  chest-top corner (u<1/3,v<1/2): 0.00
+    lo  n=  73 scale   0.70  u med 0.39  v med 0.65  d med  49.2 mm  (d<6: 0.01)  lev terciles 0.27/0.59/0.14  chest-top corner (u<1/3,v<1/2): 0.18
+exit 0 time 389s

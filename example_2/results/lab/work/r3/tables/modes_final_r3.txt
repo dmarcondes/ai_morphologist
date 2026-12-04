@@ -1,0 +1,12 @@
+largest difference of a candidate posterior between the two starts: below 0.001 in 217 frames, below 0.01 in 217, below 0.1 in 217 of 217; maximum 0.000
+frames in which a candidate is on different sides of 1/2 between the starts: 0 (candidates: 0); second start kept (larger objective) in 0 frames
+iterations, first start: median 15, maximum 34
+iterations, second start: median 15, maximum 36
+fitted a_V: median 0.087, range 0.067-0.126; a_Th: median 0.147, range 0.081-0.321; frames with a at its clip 1: 0
+fitted q_V: median 0.945, 5%-95% 0.906-0.964, at the clip 0.999 in 0 frames; price of visible silence ln(1 - q_V): median -2.90 nats (5%-95%: -3.34 .. -2.36)
+fitted q_Th band 0: median 0.54; price of thermal silence: median -0.77 nats
+fitted q_Th band 1: median 0.56; price of thermal silence: median -0.82 nats
+fitted q_Th band 2: median 0.65; price of thermal silence: median -1.04 nats
+fitted q_Th band 3: median 0.69; price of thermal silence: median -1.17 nats
+expected number of mines of the candidate fit (lambda / c): median 10.0, 5%-95% 1.5-16.8; frames below 0.5: 5 (f0164 f0191 f0192 f0194 f0195)
+object mixture: a median 0.072 (range 0.051-0.090); q median 0.944 (range 0.926-0.951); price of an object that does not show ln(1 - q): median -2.88 nats; expected number of mines mu: median 11.5, 5%-95% 1.7-18.6; iterations median 16, maximum 40

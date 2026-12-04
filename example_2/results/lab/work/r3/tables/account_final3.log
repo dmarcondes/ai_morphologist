@@ -1,0 +1,22 @@
+# Error account vs session layouts: `work/r3/runs/final3/dev.npz`
+
+Threshold: per-frame <fid>_thr. Evaluation: work/lib/evalmines.py count(). Layout: work/r3/layout/layouts.pkl (repaired) (built from the boxes; analysis only). Tolerance for "on a site": 0.5 x frame AT size (layout-predicted).
+
+## 1. Error counts
+
+| | AP missed | AT missed | answers on no box | total |
+|---|---|---|---|---|
+| morning | 20 | 46 | 69 | 135 |
+| noon | 49 | 2 | 30 | 81 |
+| afternoon | 21 | 18 | 49 | 88 |
+| all | 90 | 66 | 148 | 304 |
+
+## 2. Answers on no box, by layout category
+
+| category | morning | noon | afternoon | all |
+|---|---|---|---|---|
+| (a) on a boxed-elsewhere site unboxed in this frame, site boxed in >= 5 frames | 16 | 1 | 20 | 37 |
+| (a) on a boxed-elsewhere site unboxed in this frame, site boxed in < 5 frames | 20 | 8 | 1 | 29 |
+| (ap) on a probable never-boxed site | 10 | 0 | 0 | 10 |
+| (a0) near a site that is boxed in this frame (off-box / duplicate) | 0 | 0 | 0 | 0 |
+| (b) on no site of the layout | 21 | 21 | 26 | 68 |

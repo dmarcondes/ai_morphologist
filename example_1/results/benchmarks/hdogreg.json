@@ -1,0 +1,36 @@
+{
+ "network": "HDoGReg (INbreast weights), \u00a73 clusters",
+ "target_regions_missed": 12,
+ "of_target_regions": 64,
+ "false_regions": 226,
+ "false_regions_per_recent_image": 1.8833333333333333,
+ "women_missed": 0,
+ "women_false": 15,
+ "women_auc": 0.7277777777777777,
+ "froc_sensitivity_at (sensitivity, curve reaches rate)": {
+  "0.05": [
+   0.0,
+   true
+  ],
+  "0.1": [
+   0.0,
+   true
+  ],
+  "0.1667": [
+   0.0,
+   true
+  ],
+  "0.25": [
+   0.0,
+   true
+  ],
+  "0.5": [
+   0.109375,
+   true
+  ],
+  "1.0": [
+   0.390625,
+   true
+  ]
+ }
+}

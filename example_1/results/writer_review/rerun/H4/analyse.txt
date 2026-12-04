@@ -1,0 +1,88 @@
+=== (b) LAB operator on runs/lab: foreign tests (section d) ===
+all foreign tests: n = 2331; pe <= 0.01: 26; dismissed (pe <= 0.01 and pc > 0.5): 16; un flag true: 16
+    w11 CC_recent  centre (2514,833) k 6 n_old 6 pe 1.255e-06 pc 1.000 <- w17 NFA_reg 1.052 dism True
+    w23 MLO_recent centre (1829,2114) k 14 n_old 8 pe 1.827e-06 pc 0.010 <- w09 NFA_reg 0.819 dism False
+    w27 MLO_recent centre (2187,1477) k 5 n_old 5 pe 3.058e-06 pc 1.000 <- w38 NFA_reg 9.978 dism True
+    w07 CC_recent  centre (1660,256) k 6 n_old 5 pe 5.18e-05 pc 0.326 <- w18 NFA_reg 11.19 dism False
+    w28 CC_recent  centre (2184,128) k 12 n_old 5 pe 7.054e-05 pc 0.026 <- w23 NFA_reg 232.4 dism False
+    w34 CC_recent  centre (2069,1566) k 4 n_old 4 pe 0.000107 pc 1.000 <- w21 NFA_reg 15.8 dism True
+    w08 CC_recent  centre (2806,1210) k 3 n_old 3 pe 0.0001477 pc 1.000 <- w10 NFA_reg 39.23 dism True
+    w07 CC_recent  centre (1660,256) k 6 n_old 5 pe 0.0001495 pc 0.671 <- w10 NFA_reg 239.2 dism True
+    w34 CC_recent  centre (2069,1566) k 4 n_old 4 pe 0.0002837 pc 1.000 <- w38 NFA_reg 57.06 dism True
+    w38 MLO_recent centre (2303,2667) k 3 n_old 3 pe 0.001209 pc 1.000 <- w18 NFA_reg 1.765 dism True
+    w38 MLO_recent centre (2303,2667) k 3 n_old 3 pe 0.001212 pc 1.000 <- w21 NFA_reg 327.4 dism True
+    w19 CC_recent  centre (971,3291) k 4 n_old 4 pe 0.001258 pc 1.000 <- w36 NFA_reg 5.082 dism True
+    w14 MLO_recent centre (2386,1298) k 6 n_old 4 pe 0.001452 pc 0.575 <- w38 NFA_reg 6.231 dism True
+    w34 CC_recent  centre (2069,1566) k 4 n_old 4 pe 0.001582 pc 1.000 <- w19 NFA_reg 5.893 dism True
+    w38 MLO_recent centre (2303,2667) k 3 n_old 3 pe 0.001622 pc 1.000 <- w12 NFA_reg 10.44 dism True
+    w27 CC_recent  centre (1804,1790) k 6 n_old 4 pe 0.002374 pc 0.576 <- w23 NFA_reg 8.934 dism True
+    w07 CC_recent  centre (1660,256) k 6 n_old 3 pe 0.002951 pc 0.170 <- w33 NFA_reg 45.09 dism False
+    w25 MLO_recent centre (2227,876) k 20 n_old 6 pe 0.003181 pc 0.000 <- w27 NFA_reg 311.3 dism False
+    w34 CC_recent  centre (1767,1648) k 3 n_old 2 pe 0.004297 pc 0.750 <- w37 NFA_reg 0.4076 dism True
+    w13 CC_recent  centre (2212,992) k 5 n_old 3 pe 0.00556 pc 0.186 <- w30 NFA_reg 0.4244 dism False
+    w02 CC_recent  centre (1520,625) k 9 n_old 4 pe 0.006778 pc 0.299 <- w26 NFA_reg 79.24 dism False
+    w12 CC_recent  centre (1332,2607) k 5 n_old 3 pe 0.006829 pc 0.162 <- w18 NFA_reg 2.163 dism False
+    w03 CC_recent  centre (1209,288) k 6 n_old 3 pe 0.00809 pc 0.281 <- w16 NFA_reg 417.1 dism False
+    w34 MLO_recent centre (2180,1460) k 4 n_old 3 pe 0.008864 pc 0.611 <- w36 NFA_reg 57.85 dism True
+    w25 CC_recent  centre (2100,1234) k 5 n_old 3 pe 0.009429 pc 0.378 <- w12 NFA_reg 5.58 dism False
+    w14 MLO_recent centre (2386,1298) k 6 n_old 2 pe 0.009433 pc 0.737 <- w37 NFA_reg 5.139 dism True
+  histogram of lab pe: pe=1: 1133; [0.1,1): 1084; [0.01,0.1): 88; [0.005,0.01): 7; [0.001,0.005): 10; [0.0001,0.001): 4; [1e-05,0.0001): 2; [0,1e-05): 3
+foreign tests with NFA_reg <= 1: n = 231; pe <= 0.01: 3; dismissed (pe <= 0.01 and pc > 0.5): 1; un flag true: 1
+    w23 MLO_recent centre (1829,2114) k 14 n_old 8 pe 1.827e-06 pc 0.010 <- w09 NFA_reg 0.819 dism False
+    w34 CC_recent  centre (1767,1648) k 3 n_old 2 pe 0.004297 pc 0.750 <- w37 NFA_reg 0.4076 dism True
+    w13 CC_recent  centre (2212,992) k 5 n_old 3 pe 0.00556 pc 0.186 <- w30 NFA_reg 0.4244 dism False
+  histogram of lab pe: pe=1: 100; [0.1,1): 118; [0.01,0.1): 10; [0.005,0.01): 1; [0.001,0.005): 1; [0.0001,0.001): 0; [1e-05,0.0001): 0; [0,1e-05): 1
+
+=== (c) LAB operator own pairs ===
+  w03 CC_recent  centre (1209,288) NFA_reg 0.08917 k 6 n_old 0 pe 1 pc 0.003 dism False
+  w08 MLO_recent centre (2623,1320) NFA_reg 0.7378 k 4 n_old 0 pe 1 pc 0.029 dism False
+  w09 CC_recent  centre (900,194) NFA_reg 0.04197 k 4 n_old 4 pe 7.056e-05 pc 1.000 dism True
+  w09 CC_recent  centre (1812,1464) NFA_reg 0.04197 k 6 n_old 1 pe 0.7079 pc 0.014 dism False
+  w09 MLO_recent centre (2024,428) NFA_reg 0.9217 k 3 n_old 0 pe 1 pc 0.016 dism False
+  w12 CC_recent  centre (1332,2607) NFA_reg 0.02372 k 5 n_old 2 pe 0.2144 pc 0.118 dism False
+  w12 CC_recent  centre (3320,2846) NFA_reg 0.02372 k 3 n_old 2 pe 0.1092 pc 0.412 dism False
+  w14 CC_recent  centre (1964,439) NFA_reg 0.3171 k 13 n_old 0 pe 1 pc 0.000 dism False
+  w17 CC_recent  centre (1692,1508) NFA_reg 1.078e-05 k 7 n_old 0 pe 1 pc 0.008 dism False
+  w17 MLO_recent centre (2523,1456) NFA_reg 0.006905 k 7 n_old 2 pe 0.6684 pc 0.041 dism False
+  w17 MLO_recent centre (1501,1854) NFA_reg 0.006905 k 7 n_old 0 pe 1 pc 0.011 dism False
+  w23 CC_recent  centre (1386,2475) NFA_reg 0.5832 k 11 n_old 4 pe 0.00228 pc 0.007 dism False
+  w23 CC_recent  centre (2466,1165) NFA_reg 0.5832 k 11 n_old 2 pe 0.4814 pc 0.028 dism False
+  w23 CC_recent  centre (1987,1229) NFA_reg 0.5832 k 11 n_old 1 pe 0.4834 pc 0.001 dism False
+  w25 CC_recent  centre (1925,876) NFA_reg 0.008353 k 16 n_old 1 pe 0.9052 pc 0.000 dism False
+  w25 CC_recent  centre (2317,1072) NFA_reg 0.008353 k 13 n_old 7 pe 0.01485 pc 0.038 dism False
+  w25 CC_recent  centre (2100,1234) NFA_reg 0.008353 k 5 n_old 5 pe 0.0003625 pc 1.000 dism True
+  w25 MLO_recent centre (2227,876) NFA_reg 0.01173 k 20 n_old 2 pe 0.5634 pc 0.019 dism False
+  w25 MLO_recent centre (2536,887) NFA_reg 0.01173 k 13 n_old 4 pe 0.03769 pc 0.017 dism False
+  w25 MLO_recent centre (2599,1100) NFA_reg 0.01173 k 14 n_old 1 pe 0.8889 pc 0.002 dism False
+  w25 MLO_recent centre (1312,1206) NFA_reg 0.01173 k 6 n_old 1 pe 0.3087 pc 0.109 dism False
+  w27 MLO_recent centre (2187,1477) NFA_reg 0.6189 k 5 n_old 2 pe 0.05299 pc 0.146 dism False
+  w28 CC_recent  centre (2159,631) NFA_reg 0.004996 k 7 n_old 1 pe 0.3829 pc 0.006 dism False
+  w28 CC_recent  centre (2184,128) NFA_reg 0.004996 k 11 n_old 3 pe 0.05755 pc 0.003 dism False
+  w32 CC_recent  centre (2299,2189) NFA_reg 0.06289 k 4 n_old 0 pe 1 pc 0.059 dism False
+  w34 MLO_recent centre (2180,1460) NFA_reg 0.001907 k 4 n_old 0 pe 1 pc 0.016 dism False
+  w38 CC_recent  centre (1855,2886) NFA_reg 3.623e-10 k 3 n_old 3 pe 0.002132 pc 1.000 dism True
+  w38 CC_recent  centre (3083,3041) NFA_reg 3.623e-10 k 9 n_old 1 pe 0.5945 pc 0.036 dism False
+  w38 MLO_recent centre (2303,2667) NFA_reg 2.337e-10 k 3 n_old 3 pe 0.0008749 pc 1.000 dism True
+  groups 29; dismissed 4
+
+=== 5. FINAL operator: P_A and P_B separately ===
+own pairs (c): n = 29; P_A <= 0.01: 3; P_B <= 0.01: 1; min(10 P_A, P_B/0.9) <= 0.01: 3
+    [P_A <= 0.01] w09 CC_recent  centre (900,194) <- (own) NFA_reg 0.04216 k 4 nu 4 n_old 4 P_A 0.0001165 P_B 1 P_e 0.000233 pc 1.000 crit 0.001165 dism True
+    [P_A <= 0.01] w23 CC_recent  centre (1386,2475) <- (own) NFA_reg 0.5837 k 11 nu 4 n_old 4 P_A 0.004952 P_B 1 P_e 0.009903 pc 0.007 crit 0.04952 dism False
+    [P_A <= 0.01] w25 CC_recent  centre (2100,1234) <- (own) NFA_reg 0.008423 k 5 nu 5 n_old 5 P_A 0.0007232 P_B 1 P_e 0.001446 pc 1.000 crit 0.007232 dism True
+    [P_B <= 0.01] w38 CC_recent  centre (1855,2886) <- (own) NFA_reg 3.703e-10 k 3 nu 1 n_old 3 P_A 0.5002 P_B 0.00841 P_e 0.01682 pc 1.000 crit 0.009345 dism False
+    [min(10 P_A, P_B/0.9) <= 0.01] w09 CC_recent  centre (900,194) <- (own) NFA_reg 0.04216 k 4 nu 4 n_old 4 P_A 0.0001165 P_B 1 P_e 0.000233 pc 1.000 crit 0.001165 dism True
+    [min(10 P_A, P_B/0.9) <= 0.01] w25 CC_recent  centre (2100,1234) <- (own) NFA_reg 0.008423 k 5 nu 5 n_old 5 P_A 0.0007232 P_B 1 P_e 0.001446 pc 1.000 crit 0.007232 dism True
+    [min(10 P_A, P_B/0.9) <= 0.01] w38 CC_recent  centre (1855,2886) <- (own) NFA_reg 3.703e-10 k 3 nu 1 n_old 3 P_A 0.5002 P_B 0.00841 P_e 0.01682 pc 1.000 crit 0.009345 dism False
+foreign all (d): n = 2331; P_A <= 0.01: 4; P_B <= 0.01: 1; min(10 P_A, P_B/0.9) <= 0.01: 1
+    [P_A <= 0.01] w13 CC_recent  centre (2212,992) <- w30 NFA_reg 0.434 k 5 nu 3 n_old 3 P_A 0.008667 P_B 1 P_e 0.01733 pc 0.186 crit 0.08667 dism False
+    [P_A <= 0.01] w19 CC_recent  centre (971,3291) <- w36 NFA_reg 5.148 k 4 nu 4 n_old 4 P_A 0.002167 P_B 1 P_e 0.004334 pc 1.000 crit 0.02167 dism True
+    [P_A <= 0.01] w28 CC_recent  centre (2184,128) <- w23 NFA_reg 232.5 k 12 nu 4 n_old 5 P_A 0.003895 P_B 1 P_e 0.00779 pc 0.026 crit 0.03895 dism False
+    [P_A <= 0.01] w34 CC_recent  centre (2069,1566) <- w21 NFA_reg 15.9 k 4 nu 3 n_old 4 P_A 0.008491 P_B 1 P_e 0.01698 pc 1.000 crit 0.08491 dism False
+    [P_B <= 0.01] w38 MLO_recent centre (2303,2667) <- w18 NFA_reg 1.787 k 3 nu 2 n_old 3 P_A 0.05593 P_B 0.006109 P_e 0.01222 pc 1.000 crit 0.006788 dism False
+    [min(10 P_A, P_B/0.9) <= 0.01] w38 MLO_recent centre (2303,2667) <- w18 NFA_reg 1.787 k 3 nu 2 n_old 3 P_A 0.05593 P_B 0.006109 P_e 0.01222 pc 1.000 crit 0.006788 dism False
+foreign NFA_reg <= 1 (d): n = 228; P_A <= 0.01: 1; P_B <= 0.01: 0; min(10 P_A, P_B/0.9) <= 0.01: 0
+    [P_A <= 0.01] w13 CC_recent  centre (2212,992) <- w30 NFA_reg 0.434 k 5 nu 3 n_old 3 P_A 0.008667 P_B 1 P_e 0.01733 pc 0.186 crit 0.08667 dism False
+
+=== recent groups submitted: runs/final vs runs/lab ===
+groups final 63, lab 63, identical (cy, cx, members, score): 63; differences: 0

@@ -1,0 +1,128 @@
+m_paint: operator at painted calcifications (strokes) and in target regions; runs = /lab_writer/writer/work/runs/lab
+at a stroke = within 6 px of its mask; answered = mc score >= mc_threshold; stroke inside a region = >= 1 pixel in it
+strokes straddling a target region border (counted as inside): 1
+
+(a) recall by stroke diameter (mm). cells: N strokes / with any object row at stroke / with answered calc at stroke (share)
+   class |         recent in          |         recent out         |           prior            |            all            
+    <0.2 |  119   18 (0.15)   12 (0.10) |  150    8 (0.05)    6 (0.04) |  200   19 (0.10)   14 (0.07) |  469   45 (0.10)   32 (0.07)
+ 0.2-0.3 |   15   10 (0.67)    7 (0.47) |   13    3 (0.23)    1 (0.08) |   21   10 (0.48)    4 (0.19) |   49   23 (0.47)   12 (0.24)
+ 0.3-0.5 |   82   73 (0.89)   62 (0.76) |   46   36 (0.78)   19 (0.41) |   64   46 (0.72)   34 (0.53) |  192  155 (0.81)  115 (0.60)
+ 0.5-0.7 |   67   57 (0.85)   47 (0.70) |   42   36 (0.86)   22 (0.52) |   61   59 (0.97)   37 (0.61) |  170  152 (0.89)  106 (0.62)
+   0.7-1 |   52   46 (0.88)   41 (0.79) |   56   50 (0.89)   40 (0.71) |   66   60 (0.91)   33 (0.50) |  174  156 (0.90)  114 (0.66)
+   1-1.5 |   30   26 (0.87)   23 (0.77) |   42   36 (0.86)   32 (0.76) |   46   44 (0.96)   34 (0.74) |  118  106 (0.90)   89 (0.75)
+ 1.5-2.5 |   20   20 (1.00)   20 (1.00) |   58   56 (0.97)   54 (0.93) |   50   46 (0.92)   44 (0.88) |  128  122 (0.95)  118 (0.92)
+   >=2.5 |    2    2 (1.00)    2 (1.00) |   13   13 (1.00)   13 (1.00) |   15   15 (1.00)   15 (1.00) |   30   30 (1.00)   30 (1.00)
+   total |  387  252 (0.65)  214 (0.55) |  420  238 (0.57)  187 (0.45) |  523  299 (0.57)  215 (0.41) | 1330  789 (0.59)  616 (0.46)
+
+(b) strokes with diameter >= 1.5 mm: number of answered calcifications at the stroke
+       set    N    0    1  >=2
+ recent in   22    0    7   15
+recent out   71    4   63    4
+     prior   65    6   53    6
+       all  158   10  123   25
+
+(c) answered calcifications of all images: at a stroke (<= 6 px of paint) / not
+                subset      N     at    not share at
+                   all   1306    664    642     0.51
+                recent    778    443    335     0.57
+                 prior    528    221    307     0.42
+     with body (ib>=0)    889    504    385     0.57
+               no body    417    160    257     0.38
+     recent, with body    510    320    190     0.63
+       recent, no body    268    123    145     0.46
+      prior, with body    379    184    195     0.49
+        prior, no body    149     37    112     0.25
+
+(d) target regions (8-connected components of region_mask on recent images): 39
+ns = strokes inside, ns3 = of diameter >= 0.3 mm, n-3 / n7 = objects inside with S >= -3 / S >= ln 7, disc = >= 3 objects S >= -3
+in a disc of radius 8 mm, grp = best score of a single-image group with centre inside or <= 2 mm, found = final score of the finding answer
+woman view     cy     cx  diam   ns  ns3  n-3   n7 disc    grp  found
+  w01   CC   2135   2956  15.4    3    3    5    4    y   2.67   2.07
+  w01  MLO   1447   2738  17.0    3    1    2    2    n      -      -
+  w02   CC   1549    583  13.6    5    4    6    2    y   1.16   5.87
+  w02  MLO   1953    514  14.5    5    4   11    1    y   5.91   5.87
+  w03   CC   1223    296  12.6    3    3    6    1    y   0.92   0.32
+  w03  MLO   1826   1086  13.7    3    2    2    1    n      -      -
+  w07   CC   1656    244  14.5    4    3    8    3    y   6.05   5.45
+  w07  MLO   2608    107  13.8    6    6   11    7    y  11.16  10.56
+  w08   CC   2801   1233  17.6    5    3    3    2    y   1.62      -
+  w08  MLO   2645   1339  17.5    2    2    5    1    y   3.39   2.79
+  w09   CC    888    233  21.9    4    4    4    2    y   1.87      -
+  w09  MLO   2046    450  19.4    2    2    4    3    y   0.83   0.23
+  w11   CC   2524    827  14.5    2    2    6    0    y   4.97   4.36
+  w11  MLO   2024    972  16.2    3    3    3    1    y      -      -
+  w14   CC   1962    424  16.7    3    3   18    2    y  11.27  17.72
+  w14  MLO   2674    333  16.5    7    6   15    1    y   8.07  17.72
+  w15   CC   1411   2454  17.7   25   14   20    6    y  11.08  10.48
+  w15  MLO   1748   2279  23.8   21   13   17    4    y   7.79   7.19
+  w17   CC   1651   1460  21.6    6    6   26    9    y   2.94   5.96
+  w17  MLO   2508   1362  19.5    6    6   12    4    y   3.48   5.96
+  w18   CC   1439   2031  14.2    1    1    2    1    n      -   0.13
+  w18  MLO   1983   2219  11.9    3    2    2    1    n      -   0.13
+  w19   CC    995   3285   8.0   11    6    5    5    y   2.37   1.77
+  w19  MLO   1285   3011  23.6    7    6   14    9    y   3.41   2.81
+  w21   CC   1267    495  15.2   27   16    9    2    y   3.14   8.03
+  w21  MLO   1946    436  16.0   32   15   19    5    y   6.18   8.03
+  w23   CC   1358   2463  22.9   10    8   11    8    y   7.18  15.17
+  w23  MLO   1805   2142  21.6   11    9   15   11    y   9.34  15.17
+  w25   CC   1928    806  19.6   40   27   25    8    y  13.21  19.19
+  w25   CC   2365   1101  18.0   30   12   20    8    y   4.31   5.32
+  w25  MLO   2257    891  15.5   34   20   17    8    y   7.45  19.19
+  w25  MLO   2586    986  20.0   40   21   24    8    y   2.00   5.32
+  w27   CC   1800   1799  13.1    4    3    7    5    y   2.52   3.37
+  w27  MLO   2176   1499  10.8    3    3    5    3    y   1.48   3.37
+  w28   CC   2141    607  17.7    3    3    8    4    y   4.89   5.48
+  w28  MLO   2230    877  21.7    3    3    7    3    y   1.59   5.48
+  w31   CC   1634   2672  20.5    4    3    3    3    y   0.43   0.42
+  w31  MLO   2652   2577  18.4    3    3    5    3    y   0.31   0.42
+  w34  MLO   2183   1477  14.7    3    2    4    4    y   3.03   3.09
+summary: regions 39; found 34; not found 5
+        all (N=39): ns>=1 39, ns3>=1 39, n7>=1 38, n7>=3 24, disc 35, group <= 2 mm 34
+      found (N=34): ns>=1 34, ns3>=1 34, n7>=1 33, n7>=3 24, disc 32, group <= 2 mm 32
+  not found (N= 5): ns>=1 5, ns3>=1 5, n7>=1 5, n7>=3 0, disc 3, group <= 2 mm 2
+  not found but with a single-image group <= 2 mm: 2; not found, disc yes, no group: 1
+
+(e) women: score = best final score of an answer region that finds a target (women with targets) or of any answer
+region (women without); "-" = none (only answered regions are saved, so no final score exists below the threshold 0).
+grp = best single-image group score (-log10 NFA, internals, recent images): near a target (<= 2 mm) for women with targets,
+any for women without. It is not the final score (time rules not applied).
+woman target n_ans  score    grp
+  w25      y     5  19.19  13.21
+  w14      y     3  17.72  11.27
+  w23      y     5  15.17   9.34
+  w07      y     2  10.56  11.16
+  w15      y     2  10.48  11.08
+  w21      y     2   8.03   6.18
+  w17      y     3   5.96   3.48
+  w02      y     3   5.87   5.91
+  w28      y     3   5.48   4.89
+  w11      y     1   4.36   4.97
+  w27      y     2   3.37   2.52
+  w34      y     2   3.09   3.03
+  w19      y     2   2.81   3.41
+  w08      y     1   2.79   3.39
+  w01      y     1   2.07   2.67
+  w13      n     1   2.05   2.65
+  w12      n     3   0.63   0.80
+  w31      y     2   0.42   0.43
+  w03      y     1   0.32   0.92
+  w09      y     2   0.23   1.87
+  w18      y     2   0.13      -
+  w04      n     0      -      -
+  w05      n     0      -      -
+  w06      n     0      -      -
+  w10      n     0      -      -
+  w16      n     0      -      -
+  w20      n     0      -      -
+  w22      n     0      -      -
+  w24      n     0      -      -
+  w26      n     0      -      -
+  w29      n     0      -      -
+  w30      n     0      -   0.74
+  w32      n     0      -   0.30
+  w33      n     0      -      -
+  w35      n     0      -      -
+  w36      n     0      -   0.32
+  w37      n     0      -      -
+  w38      n     0      -   0.96
+women with target 19: answered 19, a target found 19; women without 19: answered 2

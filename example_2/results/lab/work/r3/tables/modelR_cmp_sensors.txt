@@ -1,0 +1,21 @@
+sensors only (key L_sensor):
+ref3: 108 / 101 / 112 (321) [morning 22/85/49  noon 62/2/24  afternoon 24/14/39]
+mR: 118 / 92 / 109 (319) [morning 25/72/33  noon 63/4/33  afternoon 30/16/43]
+difference mR - ref3 at the threshold: sum -2 +- 10.6 ; AP +10 +- 4.3, AT -9 +- 6.3, no box -3 +- 6.8 ; by session -26 +- 9.7 / +12 +- 2.5 / +12 +- 3.7
+difference of misses at 138 answers on no box: -12.4 +- 10.7 (share of draws below 0: 0.85)
+
+sensors only (key L_sensor):
+ref3: 108 / 101 / 112 (321) [morning 22/85/49  noon 62/2/24  afternoon 24/14/39]
+mRE: 121 / 112 / 138 (371) [morning 23/92/63  noon 73/4/34  afternoon 25/16/41]
+difference mRE - ref3 at the threshold: sum +50 +- 13.9 ; AP +13 +- 4.1, AT +11 +- 6.5, no box +26 +- 10.1 ; by session +22 +- 9.5 / +23 +- 8.9 / +5 +- 4.5
+difference of misses at 138 answers on no box: +32.1 +- 10.1 (share of draws below 0: 0.00)
+
+sensors only (key L_sensor):
+ref3: 108 / 101 / 112 (321) [morning 22/85/49  noon 62/2/24  afternoon 24/14/39]
+mR_lo: 114 / 93 / 109 (316) [morning 25/75/31  noon 62/4/33  afternoon 27/14/45]
+difference mR_lo - ref3 at the threshold: sum -5 +- 10.6 ; AP +6 +- 4.3, AT -8 +- 5.4, no box -3 +- 6.5 ; by session -25 +- 9.2 / +11 +- 3.1 / +9 +- 4.4
+difference of misses at 138 answers on no box: -11.5 +- 10.5 (share of draws below 0: 0.86)
+
+build mR: 758.42 s wall for 217 frames on 3 processes (10.5 s per frame per process; machine shared, load 20-28)
+build mRE: 946.86 s wall for 217 frames on 3 processes (13.1 s per frame per process; machine shared, load 20-28)
+build mR_lo: 955.42 s wall for 217 frames on 3 processes (13.2 s per frame per process; machine shared, load 20-28)

@@ -1,0 +1,4 @@
+individually significant answers (S >= ln 12) on images with paint: in paint 531, outside 610 (fraction in paint 0.47)
+recent, in target region  : groups with answered members  36 | members  270 | sum of mu (expected background among them)   6.8 | promoted 128: in paint 90, outside 38, on images without paint 0
+recent, outside           : groups with answered members  21 | members  100 | sum of mu (expected background among them)   3.7 | promoted  50: in paint 5, outside 40, on images without paint 5
+prior                     : groups with answered members  34 | members  182 | sum of mu (expected background among them)   5.9 | promoted 115: in paint 46, outside 60, on images without paint 9

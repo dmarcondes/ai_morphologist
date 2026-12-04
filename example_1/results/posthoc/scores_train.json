@@ -1,0 +1,38 @@
+{
+ "sup": {
+  "answer_regions": 50,
+  "women_missed": 0,
+  "women_false": 3,
+  "women_with": 19,
+  "women_without": 19,
+  "auc": 0.9723,
+  "centroid": {
+   "targets_not_found": 5,
+   "false_regions": 16,
+   "targets": 39
+  },
+  "set": {
+   "targets_not_found": 5,
+   "false_regions": 15,
+   "targets": 39
+  }
+ },
+ "merge": {
+  "answer_regions": 51,
+  "women_missed": 0,
+  "women_false": 3,
+  "women_with": 19,
+  "women_without": 19,
+  "auc": 0.9723,
+  "centroid": {
+   "targets_not_found": 5,
+   "false_regions": 17,
+   "targets": 39
+  },
+  "set": {
+   "targets_not_found": 5,
+   "false_regions": 15,
+   "targets": 39
+  }
+ }
+}

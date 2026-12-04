@@ -1,0 +1,17 @@
+objects per frame: median 746
+TRIPLE 176 / 96 / 107  (equal-cost 379)  morn 13/57/66 (136)  noon 105/12/22 (139)  afte 58/27/19 (104)
+answers on no box: {'dup_in_box': 1, 'unboxed_mine': 30, 'non_mine': 61, 'unregistered': 15}
+frames with no answer: 2 (f0164 f0196); recall by boxes in frame: 1-3: 0.73; 4-5: 0.80; 6-8: 0.88; 9-99: 0.85
+at fixed answers on no box (AP/AT/no-box): 213/152/45  183/101/90  168/81/150
+TRIPLE 169 / 65 / 140  (equal-cost 374)  morn 11/39/78 (128)  noon 105/4/25 (134)  afte 53/22/37 (112)
+answers on no box: {'dup_in_box': 1, 'unboxed_mine': 39, 'non_mine': 85, 'unregistered': 15}
+frames with no answer: 2 (f0164 f0196); recall by boxes in frame: 1-3: 0.73; 4-5: 0.80; 6-8: 0.89; 9-99: 0.88
+at fixed answers on no box (AP/AT/no-box): 227/128/45  189/78/90  163/62/150
+separability eta of the blue chromaticity under the visible stress transforms: frames flagged two-phase (morning / noon / afternoon)
+  dev        75 / 0 / 0   eta range morning 0.654-0.777, noon 0.383-0.641, afternoon 0.312-0.589
+  vis_green  19 / 1 / 13   eta range morning 0.482-0.663, noon 0.564-0.651, afternoon 0.573-0.669
+  vis_lowc   75 / 0 / 0   eta range morning 0.653-0.780, noon 0.367-0.642, afternoon 0.336-0.606
+  vis_gamma  74 / 0 / 0   eta range morning 0.578-0.762, noon 0.369-0.641, afternoon 0.313-0.589
+  vis_blur   75 / 0 / 0   eta range morning 0.651-0.777, noon 0.375-0.642, afternoon 0.303-0.600
+  vis_jpeg   74 / 0 / 4   eta range morning 0.647-0.775, noon 0.349-0.619, afternoon 0.334-0.683
+  vis_log    73 / 0 / 0   eta range morning 0.560-0.769, noon 0.369-0.631, afternoon 0.314-0.586

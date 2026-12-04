@@ -1,0 +1,9 @@
+green_round: built in 985 s
+green_round	D	73	29	20	41	38	34	28	6/13/20	17/2/5	6/5/16	4.5	restricted to FIDS[::3] for comparison
+green_round	A1	73	29	21	43	38	35	30	6/14/20	17/2/7	6/5/16	4.5	restricted to FIDS[::3] for comparison
+green_round	A2	73	30	23	44	39	35	26	6/16/17	18/2/7	6/5/20	4.5	every third frame (FIDS[::3])
+green_round	B1	73	32	22	42	37	34	29	6/15/21	19/2/5	7/5/16	4.5	restricted to FIDS[::3] for comparison
+green_round	B2	73	33	23	41	40	33	31	7/17/18	18/2/8	8/4/15	4.5	restricted to FIDS[::3] for comparison
+green_round	B3	73	32	22	38	37	34	30	6/16/19	18/2/5	8/4/14	4.5	every third frame (FIDS[::3])
+green_round: mean share of pixels with a channel at 0/255 0.0009, outside [0,255] 0.0084
+green_round wall 1082.98 s

@@ -1,0 +1,292 @@
+kind	frame	session	y	x	half_size	class	score	site_label	category	frame_at_size	dist_border	best_score_near_box
+miss_ap	f0001	morning	504.5	330.5	9.17	ap_metal		morning:18		48.57	6.5	-1.666
+miss_at	f0003	morning	232.0	7.5	13.42	at_plastic		NO_SITE		39.18	7.5	-1.656
+miss_ap	f0005	morning	135.0	27.5	6.75	ap_metal		NO_SITE		44.96	27.5	-6.331
+fa	f0006	morning	55.0	49.0			5.396	morning:16	a_unboxed_lt5	54.39	49.0	
+fa	f0006	morning	467.0	483.0			1.011	morning:22	a0_boxed_site	54.39	44.0	
+miss_ap	f0008	morning	160.0	443.0	8.99	ap_metal		morning:9		51.51	160.0	-1.301
+fa	f0008	morning	79.0	282.0			0.391	(near morning:11)	b_no_site	51.51	79.0	
+miss_ap	f0009	morning	422.5	396.0	8.25	ap_metal		NO_SITE		48.99	88.5	-7.221
+miss_ap	f0009	morning	206.0	510.0	7.50	ap_metal		NO_SITE		48.99	129.0	-5.593
+fa	f0009	morning	94.0	5.0			4.518		c_unregistered	48.99	5.0	
+fa	f0009	morning	147.0	14.0			0.409		c_unregistered	48.99	14.0	
+miss_at	f0014	morning	330.5	407.5	12.41	at_metal		morning:23		25.07	180.5	-5.270
+miss_ap	f0017	morning	449.0	231.5	6.71	ap_plastic		morning:12		25.45	62.0	-1.521
+fa	f0017	morning	468.0	396.0			0.078	morning:16	a_unboxed_lt5	25.45	43.0	
+miss_ap	f0018	morning	385.0	210.0	7.86	ap_plastic		morning:12		26.36	126.0	-1.441
+fa	f0018	morning	404.0	381.0			0.196	morning:16	a_unboxed_lt5	26.36	107.0	
+miss_ap	f0019	morning	384.5	212.5	7.35	ap_plastic		morning:12		27.12	126.5	-4.749
+fa	f0019	morning	403.0	389.0			0.312	morning:16	a_unboxed_lt5	27.12	108.0	
+fa	f0019	morning	440.0	207.0			0.084	(near morning:12)	b_no_site	27.12	71.0	
+fa	f0020	morning	300.0	364.0			1.995	morning:16	a_unboxed_lt5	26.90	211.0	
+fa	f0020	morning	379.0	453.0			0.460	morning:18	a_unboxed_ge5	26.90	132.0	
+fa	f0020	morning	424.0	417.0			0.014	morning:21	a_unboxed_ge5	26.90	87.0	
+miss_at	f0021	morning	7.0	384.5	10.95	at_metal		morning:11		27.34	7.0	-1.381
+fa	f0021	morning	178.0	359.0			2.488	morning:16	a_unboxed_lt5	27.34	178.0	
+fa	f0021	morning	375.0	182.0			1.068	(near morning:1)	b_no_site	27.34	136.0	
+fa	f0021	morning	257.0	452.0			0.302	morning:18	a_unboxed_ge5	27.34	187.0	
+miss_ap	f0022	morning	44.0	398.0	7.98	ap_metal		morning:18		27.56	44.0	-0.526
+fa	f0022	morning	170.0	129.0			0.774	(near morning:1)	b_no_site	27.56	129.0	
+miss_ap	f0023	morning	122.0	419.0	6.98	ap_metal		morning:18		27.41	122.0	-0.987
+fa	f0023	morning	169.0	384.0			2.283	morning:21	a_unboxed_ge5	27.41	169.0	
+fa	f0023	morning	51.0	327.0			1.018	morning:16	a_unboxed_lt5	27.41	51.0	
+fa	f0023	morning	251.0	148.0			0.164	(near morning:1)	b_no_site	27.41	148.0	
+miss_ap	f0024	morning	12.0	397.5	7.25	ap_metal		morning:18		27.92	12.0	-2.020
+miss_ap	f0025	morning	4.5	404.5	6.71	ap_metal		morning:18		26.84	4.5	-4.196
+miss_at	f0026	morning	66.5	7.0	8.66	at_plastic		morning:19		26.43	7.0	-0.085
+miss_at	f0026	morning	3.5	25.5	6.93	at_plastic		morning:20		26.43	3.5	-5.671
+fa	f0026	morning	112.0	43.0			2.651	morning:16	a_unboxed_lt5	26.43	43.0	
+fa	f0026	morning	354.0	41.0			2.581	(near morning:1)	b_no_site	26.43	41.0	
+fa	f0027	morning	469.0	85.0			2.936	(near morning:1)	b_no_site	26.59	42.0	
+fa	f0028	morning	445.0	137.0			0.261	(near morning:1)	b_no_site	26.18	66.0	
+fa	f0029	morning	402.0	428.0			2.409	(near morning:1)	b_no_site	27.69	109.0	
+miss_at	f0030	morning	506.5	367.0	7.25	at_plastic		morning:7		28.11	4.5	-3.777
+miss_at	f0030	morning	311.5	168.0	13.25	at_metal		morning:10		28.11	168.0	-1.236
+fa	f0030	morning	105.0	391.0			2.276	(near morning:1)	b_no_site	28.11	105.0	
+fa	f0030	morning	269.0	131.0			1.930	morning:18	a_unboxed_ge5	28.11	131.0	
+miss_at	f0031	morning	130.5	178.0	13.25	at_metal		morning:10		28.48	130.5	-2.344
+miss_ap	f0031	morning	89.5	434.5	7.94	ap_plastic		morning:12		28.48	89.5	-2.772
+fa	f0032	morning	43.0	276.0			7.015	morning:16	a_unboxed_lt5	27.21	43.0	
+fa	f0032	morning	81.0	441.0			0.513	(near morning:5)	b_no_site	27.21	81.0	
+fa	f0033	morning	510.0	392.0			0.108	(near morning:19)	b_no_site	19.00	1.0	
+miss_at	f0034	morning	425.0	464.5	8.75	at_metal		morning:10		19.13	86.0	-3.279
+miss_at	f0035	morning	381.5	438.5	9.00	at_metal		morning:10		19.12	129.5	-4.542
+miss_at	f0036	morning	354.0	398.5	8.75	at_metal		morning:10		19.77	157.0	-3.476
+miss_at	f0037	morning	165.5	379.5	10.49	at_metal		morning:10		19.65	165.5	-2.589
+fa	f0037	morning	379.0	283.0			0.564	(near morning:0)	b_no_site	19.65	132.0	
+miss_at	f0038	morning	311.5	177.5	8.00	at_metal		morning:10		18.95	177.5	-1.629
+miss_ap	f0038	morning	471.5	247.5	5.48	ap_plastic		morning:12		18.95	39.5	-3.369
+fa	f0038	morning	364.0	184.0			1.360	morning:16	a_unboxed_lt5	18.95	147.0	
+miss_at	f0040	morning	131.5	137.0	9.25	at_metal		morning:10		19.20	131.5	-4.767
+miss_at	f0041	morning	168.0	80.0	7.98	at_metal		morning:10		18.24	80.0	-3.731
+miss_at	f0041	morning	197.5	244.5	11.00	at_plastic		morning:6		18.24	197.5	-6.642
+fa	f0041	morning	198.0	259.0			2.800	(near morning:6)	b_no_site	18.24	198.0	
+miss_at	f0042	morning	99.5	65.0	9.25	at_metal		morning:10		17.66	65.0	-5.152
+miss_at	f0042	morning	2.5	43.5	5.48	at_metal		morning:15		17.66	2.5	-2.209
+miss_at	f0043	morning	443.0	356.0	9.45	at_metal		morning:11		15.64	68.0	-2.142
+miss_at	f0043	morning	452.0	280.0	7.98	at_plastic		morning:6		15.64	59.0	-1.332
+miss_at	f0043	morning	499.0	339.0	9.45	at_plastic		morning:8		15.64	12.0	-1.511
+fa	f0043	morning	30.0	482.0			11.058	(near morning:7)	b_no_site	15.64	30.0	
+fa	f0043	morning	510.0	268.0			3.369	morning:5	a_unboxed_ge5	15.64	1.0	
+fa	f0043	morning	5.0	436.0			0.181	(near morning:7)	b_no_site	15.64	5.0	
+miss_at	f0044	morning	505.5	359.0	7.55	at_metal		morning:10		15.25	5.5	-1.470
+miss_ap	f0044	morning	475.0	410.0	8.99	ap_plastic		morning:17		15.25	36.0	-1.987
+miss_at	f0045	morning	254.0	309.5	9.25	at_metal		morning:10		15.60	254.0	-1.339
+miss_at	f0046	morning	164.5	312.0	8.75	at_plastic		morning:6		15.97	164.5	-0.028
+miss_at	f0046	morning	238.0	434.5	8.25	at_metal		morning:10		15.97	204.5	-2.550
+miss_at	f0047	morning	190.0	419.5	8.75	at_metal		morning:10		15.91	190.0	-2.690
+miss_at	f0048	morning	339.0	455.0	7.98	at_plastic		morning:14		16.05	172.0	-5.611
+miss_at	f0048	morning	216.5	380.5	7.94	at_metal		morning:10		16.05	216.5	-2.418
+miss_at	f0049	morning	171.0	379.5	6.24	at_metal		morning:10		15.94	171.0	-0.976
+miss_ap	f0049	morning	197.0	235.5	4.24	ap_plastic		morning:12		15.94	197.0	-1.247
+miss_at	f0050	morning	149.5	270.5	6.93	at_plastic		morning:6		12.99	149.5	-1.843
+miss_at	f0051	morning	141.0	318.0	7.50	at_plastic		morning:6		12.43	141.0	-1.218
+miss_at	f0053	morning	127.0	273.0	6.42	at_plastic		morning:6		12.48	127.0	-0.353
+fa	f0055	morning	133.0	276.0			0.317	morning:6	a_unboxed_ge5	12.52	133.0	
+miss_ap	f0056	morning	217.5	180.0	6.63	ap_plastic		morning:12		27.33	180.0	-1.153
+fa	f0056	morning	361.0	400.0			2.703	morning:21	a_unboxed_ge5	27.33	150.0	
+fa	f0056	morning	235.0	357.0			2.212	morning:16	a_unboxed_lt5	27.33	235.0	
+miss_at	f0057	morning	235.5	164.5	11.49	at_metal		morning:10		27.95	164.5	-0.211
+miss_ap	f0057	morning	190.5	422.0	7.04	ap_plastic		morning:12		27.95	190.5	-0.856
+fa	f0057	morning	246.0	244.0			1.935	morning:16	a_unboxed_lt5	27.95	244.0	
+fa	f0057	morning	195.0	129.0			1.791	morning:18	a_unboxed_ge5	27.95	129.0	
+fa	f0057	morning	138.0	151.0			0.370	morning:21	a_unboxed_ge5	27.95	138.0	
+miss_ap	f0058	morning	423.0	440.0	7.86	ap_plastic		morning:12		28.76	88.0	-1.082
+fa	f0058	morning	262.0	402.0			3.775	(near morning:1)	b_no_site	28.76	237.0	
+fa	f0058	morning	480.0	257.0			1.669	morning:16	a_unboxed_lt5	28.76	31.0	
+fa	f0058	morning	372.0	164.0			0.923	morning:21	a_unboxed_ge5	28.76	139.0	
+miss_ap	f0059	morning	293.5	435.5	6.71	ap_plastic		morning:12		28.45	203.5	-2.683
+miss_at	f0059	morning	339.0	174.5	13.23	at_metal		morning:10		28.45	172.0	-0.040
+fa	f0059	morning	297.0	138.0			1.018	morning:18	a_unboxed_ge5	28.45	138.0	
+fa	f0059	morning	241.0	160.0			0.892	morning:21	a_unboxed_ge5	28.45	160.0	
+miss_at	f0061	morning	339.5	445.0	9.25	at_metal		morning:10		19.00	171.5	-4.147
+fa	f0061	morning	382.0	43.0			0.433	(near morning:12)	b_no_site	19.00	43.0	
+miss_at	f0062	morning	232.5	398.0	9.22	at_metal		morning:10		19.93	232.5	-3.321
+fa	f0062	morning	149.0	258.0			0.290	(near morning:5)	b_no_site	19.93	149.0	
+miss_at	f0063	morning	53.0	365.0	8.50	at_metal		morning:10		20.22	53.0	-2.454
+fa	f0063	morning	88.0	388.0			0.752	morning:18	a_unboxed_ge5	20.22	88.0	
+fa	f0063	morning	194.0	195.0			0.502	(near morning:1)	b_no_site	20.22	194.0	
+fa	f0063	morning	38.0	315.0			0.318	morning:16	a_unboxed_lt5	20.22	38.0	
+fa	f0063	morning	241.0	147.0			0.104	(near morning:1)	b_no_site	20.22	147.0	
+miss_at	f0064	morning	501.0	248.5	11.22	at_metal		morning:10		19.37	10.0	-4.370
+fa	f0065	morning	239.0	198.0			0.374	(near morning:14)	b_no_site	19.61	198.0	
+fa	f0065	morning	408.0	295.0			0.089	(near morning:16)	b_no_site	19.61	103.0	
+miss_at	f0066	morning	275.0	329.5	7.25	at_metal		morning:10		15.41	236.0	-3.145
+fa	f0066	morning	238.0	228.0			9.392	morning:5	a_unboxed_ge5	15.41	228.0	
+fa	f0066	morning	188.0	334.0			5.080	morning:9	a_unboxed_ge5	15.41	188.0	
+miss_at	f0067	morning	126.5	212.5	10.00	at_plastic		morning:6		15.71	126.5	-0.466
+miss_at	f0067	morning	223.5	313.0	8.25	at_metal		morning:10		15.71	223.5	-3.545
+fa	f0067	morning	188.0	212.0			6.762	morning:5	a_unboxed_ge5	15.71	188.0	
+fa	f0067	morning	243.0	12.0			0.472	(near morning:12)	b_no_site	15.71	12.0	
+miss_at	f0068	morning	258.0	241.5	7.75	at_metal		morning:10		15.54	241.5	-2.598
+fa	f0068	morning	243.0	135.0			8.510	morning:5	a_unboxed_ge5	15.54	135.0	
+miss_at	f0069	morning	426.5	416.0	7.25	at_metal		morning:10		15.88	84.5	-2.556
+miss_at	f0070	morning	200.5	347.5	9.00	at_metal		morning:10		15.41	200.5	-0.972
+fa	f0070	morning	187.0	239.0			7.777	morning:5	a_unboxed_ge5	15.41	187.0	
+fa	f0070	morning	314.0	407.0			0.618	(near morning:14)	b_no_site	15.41	197.0	
+fa	f0071	morning	354.0	102.0			12.797	morning:16	a_unboxed_lt5	54.13	102.0	
+fa	f0072	morning	481.0	468.0			8.811	morning:22	a_unboxed_lt5	53.64	30.0	
+fa	f0072	morning	79.0	42.0			5.372	morning:16	a_unboxed_lt5	53.64	42.0	
+miss_ap	f0073	morning	125.0	289.0	9.50	ap_metal		morning:21		53.55	125.0	-0.155
+fa	f0073	morning	499.0	1.0			0.817	(near morning:1)	b_no_site	53.55	1.0	
+fa	f0074	morning	295.0	467.0			4.980	morning:22	a_unboxed_lt5	53.83	172.0	
+fa	f0075	morning	102.0	317.0			1.729		c_unregistered	49.50	102.0	
+miss_ap	f0077	noon	160.5	304.5	8.94	ap_metal		noon:15		42.00	160.5	-1.291
+fa	f0078	noon	81.0	435.0			1.739	(near noon:13)	b_no_site	45.63	81.0	
+miss_ap	f0089	noon	418.0	263.5	11.18	ap_metal		noon:15		43.95	93.0	-1.784
+fa	f0089	noon	307.0	48.0			0.111	(near noon:17)	b_no_site	43.95	48.0	
+miss_ap	f0091	noon	7.5	554.5	9.38	ap_metal		noon:15		52.61	7.5	-2.419
+miss_ap	f0092	noon	27.5	372.5	10.49	ap_metal		noon:15		53.65	27.5	-0.691
+fa	f0095	noon	111.0	296.0			1.454	(near noon:20)	b_no_site	47.44	111.0	
+fa	f0095	noon	175.0	373.0			0.511	noon:18	a_unboxed_lt5	47.44	175.0	
+fa	f0095	noon	287.0	521.0			0.108	(near noon:4)	b_no_site	47.44	118.0	
+fa	f0097	noon	117.0	248.0			0.716	(near noon:0)	b_no_site	51.66	117.0	
+miss_ap	f0098	noon	275.0	636.5	5.61	ap_plastic		NO_SITE		52.99	2.5	-4.360
+fa	f0098	noon	186.0	317.0			0.115		c_unregistered	52.99	186.0	
+fa	f0103	noon	408.0	479.0			0.766	(near noon:18)	b_no_site	24.61	103.0	
+miss_ap	f0106	noon	330.0	417.5	5.74	ap_metal		noon:15		28.01	181.0	-1.154
+miss_ap	f0107	noon	240.5	342.0	5.74	ap_metal		noon:15		26.26	240.5	-1.577
+fa	f0107	noon	325.0	598.0			0.269	(near noon:17)	b_no_site	26.26	41.0	
+miss_ap	f0108	noon	59.5	252.5	6.00	ap_metal		noon:15		26.53	59.5	-2.042
+miss_ap	f0109	noon	383.5	387.0	6.75	ap_metal		noon:15		25.86	127.5	-0.159
+fa	f0109	noon	34.0	525.0			0.404	(near noon:16)	b_no_site	25.86	34.0	
+miss_at	f0112	noon	508.0	446.0	6.34	at_plastic		noon:13		24.57	3.0	-4.211
+miss_at	f0113	noon	4.5	211.0	8.51	at_plastic		noon:9		28.96	4.5	-2.104
+miss_ap	f0117	noon	391.0	318.5	4.24	ap_plastic		noon:2		20.00	120.0	-2.234
+miss_ap	f0118	noon	177.5	434.5	3.00	ap_metal		noon:0		18.31	177.5	-0.741
+miss_ap	f0118	noon	221.0	383.5	3.24	ap_plastic		noon:1		18.31	221.0	-0.516
+miss_ap	f0118	noon	252.5	413.5	3.00	ap_plastic		noon:2		18.31	225.5	-1.971
+miss_ap	f0118	noon	475.5	366.5	4.00	ap_metal		noon:15		18.31	35.5	-0.799
+miss_ap	f0119	noon	233.5	380.0	3.74	ap_metal		noon:15		17.66	233.5	-1.614
+miss_ap	f0120	noon	94.0	363.5	4.24	ap_metal		noon:15		17.31	94.0	-0.211
+miss_at	f0121	noon	3.0	444.5	5.61	at_plastic		noon:9		17.42	3.0	-3.179
+miss_ap	f0125	noon	128.0	205.0	3.50	ap_metal		noon:0		18.55	128.0	-0.468
+miss_ap	f0125	noon	75.0	252.0	2.50	ap_plastic		noon:1		18.55	75.0	-0.916
+miss_ap	f0125	noon	49.5	217.5	3.00	ap_plastic		noon:2		18.55	49.5	-0.811
+miss_ap	f0125	noon	63.5	227.0	2.24	ap_metal		noon:20		18.55	63.5	-99.000
+miss_ap	f0126	noon	112.0	295.5	2.74	ap_metal		noon:20		18.26	112.0	-5.934
+miss_ap	f0127	noon	46.5	24.5	3.00	ap_metal		NO_SITE		20.49	24.5	-1.135
+miss_ap	f0130	noon	464.0	431.5	4.18	ap_plastic		NO_SITE		14.73	47.0	-0.266
+miss_ap	f0132	noon	389.0	345.0	2.96	ap_plastic		noon:1		13.80	122.0	-1.277
+miss_ap	f0133	noon	458.5	358.0	2.74	ap_plastic		noon:1		14.65	52.5	-2.443
+fa	f0133	noon	511.0	437.0			0.051	(near noon:8)	b_no_site	14.65	0.0	
+miss_ap	f0134	noon	116.5	340.0	3.74	ap_plastic		noon:15		14.50	116.5	-2.184
+miss_ap	f0135	noon	114.0	317.0	2.50	ap_plastic		noon:1		14.61	114.0	-1.435
+miss_ap	f0136	noon	300.5	275.5	3.00	ap_plastic		noon:1		14.90	210.5	-0.106
+miss_ap	f0138	noon	427.0	184.5	3.74	ap_plastic		noon:3		13.82	84.0	-0.861
+miss_ap	f0138	noon	395.5	200.5	3.00	ap_plastic		noon:1		13.82	115.5	-1.647
+miss_ap	f0140	noon	9.0	363.5	5.20	ap_plastic		noon:2		26.09	9.0	-3.675
+miss_ap	f0142	noon	457.5	228.5	4.47	ap_plastic		noon:2		28.87	53.5	-1.364
+fa	f0143	noon	302.0	422.0			1.886	(near noon:0)	b_no_site	29.66	209.0	
+fa	f0143	noon	376.0	153.0			1.627	noon:20	a_unboxed_lt5	29.66	135.0	
+fa	f0143	noon	284.0	425.0			0.050	(near noon:5)	b_no_site	29.66	214.0	
+miss_ap	f0144	noon	225.0	351.0	2.96	ap_metal		noon:0		18.19	225.0	-1.757
+miss_ap	f0144	noon	276.0	303.5	4.24	ap_plastic		noon:1		18.19	235.0	-0.926
+fa	f0144	noon	304.0	338.0			0.001	noon:2	a_unboxed_ge5	18.19	207.0	
+miss_ap	f0145	noon	186.0	353.5	4.24	ap_plastic		noon:1		17.64	186.0	-2.653
+fa	f0145	noon	198.0	379.0			0.147	noon:20	a_unboxed_lt5	17.64	198.0	
+miss_ap	f0146	noon	358.5	367.0	4.24	ap_metal		noon:15		18.62	152.5	-0.791
+miss_ap	f0146	noon	98.5	384.5	4.00	ap_plastic		noon:1		18.62	98.5	-1.744
+fa	f0146	noon	421.0	547.0			2.677	(near noon:17)	b_no_site	18.62	90.0	
+fa	f0147	noon	130.0	258.0			1.580	noon:15	a_unboxed_ge5	17.33	130.0	
+miss_ap	f0149	noon	215.5	343.0	3.24	ap_plastic		noon:1		14.74	215.5	-3.458
+miss_ap	f0150	noon	443.0	320.5	2.74	ap_plastic		noon:1		14.08	68.0	-3.978
+miss_ap	f0151	noon	413.5	334.0	5.20	ap_plastic		noon:4		14.75	97.5	-0.548
+miss_ap	f0151	noon	399.0	293.0	5.41	ap_plastic		noon:3		14.75	112.0	-0.455
+miss_ap	f0151	noon	366.0	312.0	4.97	ap_plastic		noon:1		14.75	145.0	-2.684
+miss_ap	f0151	noon	159.0	331.5	5.74	ap_metal		noon:15		14.75	159.0	-1.753
+miss_ap	f0152	noon	246.5	262.5	3.87	ap_plastic		noon:18		14.61	246.5	-99.000
+miss_ap	f0153	noon	388.0	274.5	5.70	ap_plastic		noon:4		14.31	123.0	-0.505
+miss_ap	f0153	noon	375.0	233.0	4.50	ap_plastic		noon:3		14.31	136.0	-0.679
+miss_ap	f0153	noon	357.0	227.5	4.18	ap_plastic		noon:18		14.31	154.0	-6.216
+miss_ap	f0155	noon	16.5	321.0	7.71	ap_metal		noon:15		42.69	16.5	-1.112
+miss_ap	f0160	afternoon	200.5	36.5	6.48	ap_metal		afternoon:20		50.03	36.5	-4.622
+fa	f0160	afternoon	231.0	552.0			2.028	(near afternoon:17)	b_no_site	50.03	87.0	
+fa	f0162	afternoon	208.0	512.0			3.624	(near afternoon:17)	b_no_site	47.51	127.0	
+fa	f0162	afternoon	74.0	514.0			0.550	(near afternoon:11)	b_no_site	47.51	74.0	
+miss_at	f0163	afternoon	153.5	7.0	13.13	at_plastic		afternoon:14		45.11	7.0	-0.331
+miss_ap	f0164	afternoon	165.0	91.5	3.74	ap_metal		NO_SITE		13.77	91.5	-3.746
+miss_ap	f0166	afternoon	24.5	102.5	5.92	ap_metal		NO_SITE		48.52	24.5	-0.018
+miss_ap	f0167	afternoon	67.5	136.0	5.24	ap_metal		NO_SITE		42.49	67.5	-0.432
+miss_ap	f0167	afternoon	124.5	501.5	5.48	ap_metal		NO_SITE		42.49	124.5	-4.302
+miss_ap	f0168	afternoon	228.0	263.0	4.50	ap_metal		NO_SITE		58.21	228.0	-5.958
+fa	f0168	afternoon	373.0	276.0			0.197		c_unregistered	58.21	138.0	
+fa	f0171	afternoon	159.0	350.0			1.115	afternoon:20	a_unboxed_ge5	29.03	159.0	
+miss_at	f0172	afternoon	4.0	141.5	7.94	at_plastic		afternoon:15		27.18	4.0	-5.306
+fa	f0172	afternoon	150.0	115.0			2.292	afternoon:20	a_unboxed_ge5	27.18	115.0	
+fa	f0172	afternoon	429.0	161.0			0.468	(near afternoon:13)	b_no_site	27.18	82.0	
+fa	f0176	afternoon	501.0	447.0			0.749	(near afternoon:3)	b_no_site	26.53	10.0	
+miss_ap	f0179	afternoon	264.5	456.0	7.25	ap_metal		afternoon:16		27.44	183.0	-0.772
+miss_ap	f0180	afternoon	3.0	306.0	3.97	ap_metal		afternoon:20		24.58	3.0	-3.615
+miss_ap	f0181	afternoon	18.5	416.5	4.90	ap_plastic		NO_SITE		20.49	18.5	-0.149
+fa	f0183	afternoon	7.0	372.0			2.014	afternoon:2	a_unboxed_ge5	11.21	7.0	
+fa	f0183	afternoon	200.0	359.0			1.220	(near afternoon:13)	b_no_site	11.21	200.0	
+fa	f0184	afternoon	134.0	326.0			0.823	afternoon:16	a_unboxed_ge5	11.14	134.0	
+fa	f0185	afternoon	152.0	371.0			0.509	afternoon:16	a_unboxed_ge5	11.09	152.0	
+miss_ap	f0186	afternoon	107.0	245.0	5.98	ap_plastic		afternoon:14		11.15	107.0	-1.375
+miss_ap	f0187	afternoon	152.5	317.5	3.00	ap_plastic		afternoon:2		11.19	152.5	-5.833
+fa	f0187	afternoon	86.0	254.0			2.545	afternoon:5	a_unboxed_ge5	11.19	86.0	
+fa	f0187	afternoon	167.0	311.0			1.510	(near afternoon:18)	b_no_site	11.19	167.0	
+miss_ap	f0188	afternoon	215.0	433.5	6.75	ap_plastic		afternoon:14		11.17	205.5	-0.889
+fa	f0188	afternoon	21.0	498.0			1.521	afternoon:8	a_unboxed_ge5	11.17	21.0	
+fa	f0188	afternoon	145.0	508.0			0.596	(near afternoon:11)	b_no_site	11.17	131.0	
+fa	f0188	afternoon	227.0	490.0			0.232	afternoon:16	a_unboxed_ge5	11.17	149.0	
+fa	f0189	afternoon	201.0	337.0			0.666	afternoon:16	a_unboxed_ge5	11.20	201.0	
+miss_ap	f0190	afternoon	210.0	332.5	5.74	ap_plastic		afternoon:14		9.79	210.0	-1.969
+fa	f0190	afternoon	268.0	311.0			0.715	(near afternoon:13)	b_no_site	9.79	243.0	
+fa	f0190	afternoon	39.0	388.0			0.556	afternoon:8	a_unboxed_ge5	9.79	39.0	
+miss_at	f0191	afternoon	4.5	309.5	5.00	at_plastic		NO_SITE		9.24	4.5	-3.566
+fa	f0192	afternoon	371.0	543.0			0.106		c_unregistered	9.00	96.0	
+fa	f0193	afternoon	48.0	638.0			0.960	(near afternoon:11)	b_no_site	6.72	1.0	
+fa	f0193	afternoon	394.0	518.0			0.245	(near afternoon:17)	b_no_site	6.72	117.0	
+miss_at	f0194	afternoon	41.5	272.5	4.47	at_plastic		afternoon:9		6.54	41.5	-0.923
+miss_at	f0194	afternoon	17.5	327.0	4.69	at_plastic		afternoon:10		6.54	17.5	-0.197
+miss_at	f0194	afternoon	46.0	343.5	5.20	at_plastic		afternoon:11		6.54	46.0	-1.362
+miss_at	f0195	afternoon	8.0	397.0	3.50	at_plastic		NO_SITE		6.71	8.0	-1.901
+miss_at	f0195	afternoon	2.5	437.5	3.87	at_plastic		NO_SITE		6.71	2.5	-2.782
+fa	f0195	afternoon	372.0	610.0			0.983		c_unregistered	6.71	29.0	
+fa	f0196	afternoon	354.0	501.0			1.741	(near afternoon:17)	b_no_site	5.88	138.0	
+fa	f0196	afternoon	299.0	620.0			1.182	(near afternoon:17)	b_no_site	5.88	19.0	
+fa	f0196	afternoon	374.0	504.0			0.076	(near afternoon:17)	b_no_site	5.88	135.0	
+miss_at	f0197	afternoon	28.0	208.0	4.39	at_plastic		afternoon:9		5.80	28.0	-99.000
+miss_at	f0197	afternoon	86.0	231.0	4.39	at_plastic		afternoon:13		5.80	86.0	-4.161
+miss_at	f0197	afternoon	6.0	255.5	4.58	at_plastic		afternoon:10		5.80	6.0	-3.397
+miss_at	f0197	afternoon	32.0	271.0	3.97	at_plastic		afternoon:11		5.80	32.0	-4.041
+fa	f0197	afternoon	122.0	571.0			4.883	(near afternoon:17)	b_no_site	5.80	68.0	
+fa	f0197	afternoon	32.0	546.0			1.260	(near afternoon:11)	b_no_site	5.80	32.0	
+miss_ap	f0198	afternoon	309.0	387.0	3.97	ap_metal		afternoon:20		28.28	202.0	-1.966
+fa	f0201	afternoon	259.0	229.0			0.338	(near afternoon:9)	b_no_site	25.48	229.0	
+fa	f0202	afternoon	508.0	622.0			1.090	(near afternoon:12)	b_no_site	26.61	3.0	
+fa	f0202	afternoon	315.0	272.0			0.693	(near afternoon:9)	b_no_site	26.61	196.0	
+fa	f0202	afternoon	351.0	427.0			0.440	afternoon:19	a_unboxed_lt5	26.61	160.0	
+fa	f0202	afternoon	309.0	470.0			0.294	(near afternoon:18)	b_no_site	26.61	169.0	
+miss_ap	f0205	afternoon	190.5	508.0	5.20	ap_metal		afternoon:8		17.55	131.0	-0.015
+fa	f0205	afternoon	492.0	408.0			0.701	(near afternoon:16)	b_no_site	17.55	19.0	
+miss_ap	f0206	afternoon	116.5	496.0	4.74	ap_plastic		afternoon:1		17.55	116.5	-0.352
+miss_at	f0206	afternoon	95.0	460.0	4.97	at_plastic		afternoon:8		17.55	95.0	-0.033
+fa	f0206	afternoon	410.0	372.0			1.447	afternoon:16	a_unboxed_ge5	17.55	101.0	
+fa	f0206	afternoon	442.0	412.0			1.217	afternoon:17	a_unboxed_ge5	17.55	69.0	
+fa	f0207	afternoon	133.0	452.0			1.679	afternoon:16	a_unboxed_ge5	17.70	133.0	
+miss_ap	f0208	afternoon	317.5	229.0	8.15	ap_plastic		afternoon:3		14.54	193.5	-0.045
+fa	f0208	afternoon	13.0	304.0			0.785	afternoon:16	a_unboxed_ge5	14.54	13.0	
+fa	f0208	afternoon	254.0	193.0			0.547	afternoon:1	a_unboxed_ge5	14.54	193.0	
+miss_ap	f0209	afternoon	287.5	140.5	5.48	ap_plastic		afternoon:0		14.48	140.5	-0.339
+fa	f0209	afternoon	36.0	303.0			0.572	afternoon:16	a_unboxed_ge5	14.48	36.0	
+fa	f0209	afternoon	336.0	267.0			0.150	(near afternoon:5)	b_no_site	14.48	175.0	
+miss_ap	f0210	afternoon	281.0	266.0	4.77	ap_plastic		afternoon:3		14.47	230.0	-99.000
+fa	f0210	afternoon	287.0	265.0			4.602	afternoon:3	a0_boxed_site	14.47	224.0	
+fa	f0210	afternoon	104.0	429.0			0.452	(near afternoon:9)	b_no_site	14.47	104.0	
+miss_at	f0211	afternoon	50.0	453.5	8.72	at_plastic		afternoon:3		14.17	50.0	-0.999
+fa	f0211	afternoon	357.0	405.0			0.846	afternoon:16	a_unboxed_ge5	14.17	154.0	
+fa	f0211	afternoon	385.0	439.0			0.681	afternoon:17	a_unboxed_ge5	14.17	126.0	
+fa	f0212	afternoon	247.0	295.0			0.195	(near afternoon:13)	b_no_site	14.82	247.0	
+fa	f0212	afternoon	159.0	383.0			0.147	afternoon:17	a_unboxed_ge5	14.82	159.0	
+miss_ap	f0213	afternoon	243.5	206.0	5.24	ap_plastic		afternoon:18		48.42	206.0	-1.132
+miss_ap	f0213	afternoon	321.0	152.5	6.63	ap_plastic		afternoon:19		48.42	152.5	-3.631
+fa	f0213	afternoon	15.0	585.0			1.572	(near afternoon:1)	b_no_site	48.42	15.0	
+fa	f0213	afternoon	327.0	367.0			0.042	(near afternoon:10)	b_no_site	48.42	184.0	
+miss_at	f0215	afternoon	386.0	53.0	29.00	at_plastic		afternoon:4		54.25	53.0	-3.352
+fa	f0215	afternoon	298.0	587.0			0.098	(near afternoon:0)	b_no_site	54.25	52.0	
+fa	f0216	afternoon	280.0	425.0			5.170		c_unregistered	35.99	214.0	
+miss_ap	f0217	afternoon	23.5	56.0	6.24	ap_metal		NO_SITE		49.41	23.5	-1.504
+fa	f0217	afternoon	509.0	286.0			6.418		c_unregistered	49.41	2.0	

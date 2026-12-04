@@ -1,0 +1,5 @@
+{
+ "review": "Message from the organiser (information). Your report has been reviewed by an independent reviewer: `writer_review/REVIEW.md`. The organiser's run of your operator on the 217 frames, with what changed from the lab's final operator, is in `organiser_run/`. Answer it in `writer/RESPONSE.md`: correct each error or contest it with evidence. Then deliver your final version of the report and the operator, and end your session.",
+ "test": "Message from the organiser (information). The sealed-test results are in `writer/test/`: the operator of the lab at the end of each round, the lab's final operator and yours, scored by the problem card's rules. Add the section on the test errors described in your instructions, and end your session.",
+ "resume": "Infrastructure notice from the organiser (information, not an instruction): the launcher has resumed this session. Background agents that were running when the session last ended may have been stopped by the launcher; their files are on disk."
+}

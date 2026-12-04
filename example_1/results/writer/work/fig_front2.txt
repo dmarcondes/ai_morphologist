@@ -1,0 +1,142 @@
+fig_front2.py: numbers of the figures f_tail, f_body, f_objects, f_bodies_nopaint
+
+[tail] operator /lab_writer/writer/operator  runs /lab_writer/writer/work/runs/final  data /lab_writer/data
+f_tail: 76 prior images; grains away from paint = > 6 px from mc_mask (distance transform at the rounded grain place)
+  objects of recomputed grains == runs table in 76 of 76 prior images
+  per cell: n grains (T_L >= T0, away); at the model tail levels q = 1/7, 1/50, 1/400: x_q (ln_tail(x_q) = ln q), empirical share >= x_q, ratio empirical/model, ratio empirical/exp(-x_q), n grains beyond
+  [first line: all grains away from paint; second line (nb): away and not held by a body, the set G_SHAPE was fitted on]
+  oct 0 L= 8 all n=102359  q=1/7: x= 1.87 emp=0.14394 emp/model= 1.01 emp/exp=  0.93 n=14734 | q=1/50: x= 3.69 emp=0.02141 emp/model= 1.07 emp/exp=  0.86 n= 2192 | q=1/400: x= 6.14 emp=0.00382 emp/model= 1.53 emp/exp=  1.78 n=  391
+  oct 0 L= 8 nb  n=102158  q=1/7: x= 1.87 emp=0.14249 emp/model= 1.00 emp/exp=  0.92 n=14556 | q=1/50: x= 3.69 emp=0.01987 emp/model= 0.99 emp/exp=  0.80 n= 2030 | q=1/400: x= 6.14 emp=0.00256 emp/model= 1.03 emp/exp=  1.19 n=  262
+  oct 0 L=15 all n=270578  q=1/7: x= 1.84 emp=0.14372 emp/model= 1.01 emp/exp=  0.90 n=38888 | q=1/50: x= 3.59 emp=0.02072 emp/model= 1.04 emp/exp=  0.75 n= 5607 | q=1/400: x= 5.75 emp=0.00308 emp/model= 1.23 emp/exp=  0.97 n=  834
+  oct 0 L=15 nb  n=270326  q=1/7: x= 1.84 emp=0.14301 emp/model= 1.00 emp/exp=  0.90 n=38658 | q=1/50: x= 3.59 emp=0.01998 emp/model= 1.00 emp/exp=  0.73 n= 5401 | q=1/400: x= 5.75 emp=0.00242 emp/model= 0.97 emp/exp=  0.76 n=  655
+  oct 0 L=30 all n=369325  q=1/7: x= 1.85 emp=0.14375 emp/model= 1.01 emp/exp=  0.91 n=53092 | q=1/50: x= 3.69 emp=0.02061 emp/model= 1.03 emp/exp=  0.82 n= 7611 | q=1/400: x= 5.95 emp=0.00307 emp/model= 1.23 emp/exp=  1.17 n= 1133
+  oct 0 L=30 nb  n=369032  q=1/7: x= 1.85 emp=0.14314 emp/model= 1.00 emp/exp=  0.91 n=52824 | q=1/50: x= 3.69 emp=0.01994 emp/model= 1.00 emp/exp=  0.80 n= 7359 | q=1/400: x= 5.95 emp=0.00250 emp/model= 1.00 emp/exp=  0.96 n=  921
+  oct 1 L= 8 all n= 16436  q=1/7: x= 1.86 emp=0.14937 emp/model= 1.05 emp/exp=  0.96 n= 2455 | q=1/50: x= 3.96 emp=0.02495 emp/model= 1.25 emp/exp=  1.31 n=  410 | q=1/400: x= 6.42 emp=0.00602 emp/model= 2.41 emp/exp=  3.71 n=   99
+  oct 1 L= 8 nb  n= 16277  q=1/7: x= 1.86 emp=0.14302 emp/model= 1.00 emp/exp=  0.92 n= 2328 | q=1/50: x= 3.96 emp=0.01978 emp/model= 0.99 emp/exp=  1.04 n=  322 | q=1/400: x= 6.42 emp=0.00252 emp/model= 1.01 emp/exp=  1.55 n=   41
+  oct 1 L=15 all n= 54683  q=1/7: x= 1.88 emp=0.14621 emp/model= 1.02 emp/exp=  0.96 n= 7995 | q=1/50: x= 3.94 emp=0.02194 emp/model= 1.10 emp/exp=  1.13 n= 1200 | q=1/400: x= 6.48 emp=0.00369 emp/model= 1.48 emp/exp=  2.41 n=  202
+  oct 1 L=15 nb  n= 54468  q=1/7: x= 1.88 emp=0.14370 emp/model= 1.01 emp/exp=  0.95 n= 7827 | q=1/50: x= 3.94 emp=0.01992 emp/model= 1.00 emp/exp=  1.02 n= 1085 | q=1/400: x= 6.48 emp=0.00250 emp/model= 1.00 emp/exp=  1.63 n=  136
+  oct 1 L=30 all n= 90850  q=1/7: x= 1.87 emp=0.14446 emp/model= 1.01 emp/exp=  0.93 n=13124 | q=1/50: x= 3.87 emp=0.02142 emp/model= 1.07 emp/exp=  1.03 n= 1946 | q=1/400: x= 6.20 emp=0.00347 emp/model= 1.39 emp/exp=  1.71 n=  315
+  oct 1 L=30 nb  n= 90595  q=1/7: x= 1.87 emp=0.14266 emp/model= 1.00 emp/exp=  0.92 n=12924 | q=1/50: x= 3.87 emp=0.01995 emp/model= 1.00 emp/exp=  0.96 n= 1807 | q=1/400: x= 6.20 emp=0.00251 emp/model= 1.00 emp/exp=  1.23 n=  227
+  last panel: 76 recent images; fine objects (ib<0) > 8 px from paint (m_tissue.py) and outside region_mask
+    s=-3.00: mean count per image  87.711 +- 1.699 (s.e.), bound 6exp(-s) = 120.513, ratio 0.728
+    s=-1.50: mean count per image  18.763 +- 0.876 (s.e.), bound 6exp(-s) =  26.890, ratio 0.698
+    s=-0.00: mean count per image   4.263 +- 0.313 (s.e.), bound 6exp(-s) =   6.000, ratio 0.711
+    s= 1.00: mean count per image   1.579 +- 0.215 (s.e.), bound 6exp(-s) =   2.207, ratio 0.715
+    s= 1.95: mean count per image   0.592 +- 0.119 (s.e.), bound 6exp(-s) =   0.854, ratio 0.694
+    s= 3.00: mean count per image   0.250 +- 0.084 (s.e.), bound 6exp(-s) =   0.299, ratio 0.837
+    s= 4.00: mean count per image   0.118 +- 0.037 (s.e.), bound 6exp(-s) =   0.110, ratio 1.078
+    s= 5.00: mean count per image   0.053 +- 0.026 (s.e.), bound 6exp(-s) =   0.040, ratio 1.302
+    s= 6.00: mean count per image   0.013 +- 0.013 (s.e.), bound 6exp(-s) =   0.015, ratio 0.885
+    s= 8.00: mean count per image   0.000 +- 0.000 (s.e.), bound 6exp(-s) =   0.002, ratio 0.000
+    s values on the grid (step 0.05) where the mean exceeds the bound: 3.95..7.40 (55 values)
+  plot oct 0 L=8: largest x 27.36; grains with x > 20 (beyond the plotted range): 10
+  plot oct 0 L=15: largest x 33.48; grains with x > 20 (beyond the plotted range): 17
+  plot oct 0 L=30: largest x 27.78; grains with x > 20 (beyond the plotted range): 6
+  plot oct 1 L=8: largest x 23.67; grains with x > 20 (beyond the plotted range): 3
+  plot oct 1 L=15: largest x 22.79; grains with x > 20 (beyond the plotted range): 3
+  plot oct 1 L=30: largest x 21.21; grains with x > 20 (beyond the plotted range): 2
+  wrote writer/figs/f_tail.png
+
+[body] operator /lab_writer/writer/operator  runs /lab_writer/writer/work/runs/final  data /lab_writer/data
+f_body:
+  candidates (painted, eq. diameter 0.5-1 mm, >= half in a target region, holding a main body seed): 54; with one main body in the component and filled extent area / painted area in [0.7, 1.4]: 13; median S_G of these 12.22; chosen: the one with S_G closest to it
+  check w31 CC_recent: objects of the recomputed grains == runs table: True (243 vs 243 objects)
+  (a-c) w31 CC_recent painted component 2: 120 px = 0.588 mm2, eq. diameter 0.87 mm; main body row 0, seed (y, x) = (1606, 2670)
+      object S = 12.216; body table: G* = 11.086, S_G = 12.216, h = 35.20, A = 72 px, Af = 72 px = 0.353 mm2, extent Ae = 135 px (filled 135 px = 0.662 mm2)
+      image null (geo gfit): N = 522, b = 0.4377, threshold gmin = G0 + b ln N = 5.739 (G0 = 3.0)
+      recomputed chain: 6010 px (cap 6010, body cap 4007), 29 ring borders, touches window border: False; G* = 11.086 at ring 6 (areas 62-83 px, levels 83.42-76.98), h = 35.20; body set = first 72 px (table A = 72); _cut(ov, Ae) = 135 (Ae = 135); S_G recomputed = 12.216
+  check w35 MLO_prior: objects of the recomputed grains == runs table: True (259 vs 259 objects)
+  (d-f) w35 MLO_prior, painted component at (3483, 3043): 506 px = 2.479 mm2; grains with W >= TB in it: 5 (oct [0, 0, 1, 2, 3], W [6.05, 5.23, 5.11, 6.37, 7.2]), G* of their seeds [4.928, 4.788, 4.928, 4.928, 4.928], held by a body: 0
+      best seed (3487, 3036); image null: N = 977, b = 0.4889, gmin = 6.366; recomputed chain 6010 px, touches window border: False; G* = 4.928 (grain table 4.928) at ring 13 (areas 419-467 px), h = 12.10, S_G = -2.941; set at the sharpest ring 443 px = 2.171 mm2, share of the painted set in it 0.82; objects of the runs table within 20 px of the place: 0
+      panel b: 7 distinct level sets (whole components, body._cut) at the 26 ring borders inside the body cap; drawn every 1: areas [30, 44, 62, 83, 108, 135, 144] px (levels [92.6, 88.8, 83.4, 77.0, 73.2, 69.1, 68.5]); display window of J: 45.6..98.1 (0.5 and 99.5 percentiles of the 4 mm window)
+      panel e: 23 distinct level sets (whole components, body._cut) at the 30 ring borders inside the body cap; drawn every 3: areas [13, 62, 178, 362, 518, 717, 1104] px (levels [84.4, 82.7, 79.4, 75.6, 68.2, 65.1, 62.6]); display window of J: 50.6..84.6 (0.5 and 99.5 percentiles of the 4 mm window)
+  wrote writer/figs/f_body.png
+
+[objects] operator /lab_writer/writer/operator  runs /lab_writer/writer/work/runs/final  data /lab_writer/data
+f_objects:
+  target regions found by the run: 34, missed: 5 [('w01', 'MLO_recent', 3), ('w03', 'MLO_recent', 3), ('w11', 'MLO_recent', 3), ('w09', 'CC_recent', 4), ('w08', 'CC_recent', 5)] (strokes = painted 8-components meeting the region)
+  dense cluster: among the found regions with >= 20 strokes ([('w25', 'CC_recent', 1, 40, 9.18), ('w25', 'MLO_recent', 2, 40, 7.22), ('w25', 'MLO_recent', 1, 34, 12.49), ('w21', 'MLO_recent', 1, 32, 12.09), ('w25', 'CC_recent', 2, 30, 7.36), ('w21', 'CC_recent', 1, 27, 11.1), ('w15', 'CC_recent', 1, 25, 7.97), ('w15', 'MLO_recent', 1, 21, 3.87)]: woman, image, target, strokes, strokes per cm2 of the bbox), the one with most strokes per bbox area
+  check w25 MLO_recent: objects of the recomputed grains == runs table: True (273 vs 273 objects)
+  (a) w25 MLO_recent target 1 (found by the run), window rows 2096..2420, cols 761..1026 (22.8 x 18.6 mm; region bbox + 2 mm), px = 0.07
+      strokes (painted 8-components) meeting the window: 34, meeting the target region: 34
+      strokes with an any object at <= 6 px: 24 of 34 (window), 24 of 34 (region)
+      strokes with an object S >= -3 at <= 6 px: 23 of 34 (window), 23 of 34 (region)
+      strokes with an object S >= ln 7 at <= 6 px: 16 of 34 (window), 16 of 34 (region)
+      objects S >= ln 7: 8 in the window, at paint (<= 6 px) 8, away 0; of them with a body 8
+      objects 0 <= S < ln 7: 2 in the window, at paint (<= 6 px) 2, away 0; of them with a body 2
+      objects -3 <= S < 0: 10 in the window, at paint (<= 6 px) 6, away 4; of them with a body 0
+      objects with S < -3 in the window (not drawn): 6; bodies drawn 10, extent prefix check ok 10
+  check w11 MLO_recent: objects of the recomputed grains == runs table: True (244 vs 244 objects)
+  (b) w11 MLO_recent target 1 (missed by the run), window rows 1868..2171, cols 820..1123 (19.8 x 19.8 mm; region bbox + 2 mm), px = 0.065238
+      strokes (painted 8-components) meeting the window: 3, meeting the target region: 3
+      strokes with an any object at <= 6 px: 0 of 3 (window), 0 of 3 (region)
+      strokes with an object S >= -3 at <= 6 px: 0 of 3 (window), 0 of 3 (region)
+      strokes with an object S >= ln 7 at <= 6 px: 0 of 3 (window), 0 of 3 (region)
+      objects S >= ln 7: 1 in the window, at paint (<= 6 px) 0, away 1; of them with a body 1
+      objects 0 <= S < ln 7: 0 in the window, at paint (<= 6 px) 0, away 0; of them with a body 0
+      objects -3 <= S < 0: 2 in the window, at paint (<= 6 px) 0, away 2; of them with a body 0
+      objects with S < -3 in the window (not drawn): 3; bodies drawn 1, extent prefix check ok 1
+  wrote writer/figs/f_objects.png
+
+[nopaint] operator /lab_writer/writer/operator  runs /lab_writer/writer/work/runs/final  data /lab_writer/data
+f_bodies_nopaint:
+  w04 CC_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w04 MLO_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w04 CC_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w04 MLO_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w06 CC_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w06 MLO_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w06 CC_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w06 MLO_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w13 CC_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w13 MLO_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w13 CC_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w13 MLO_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w29 CC_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w29 MLO_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w29 CC_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w29 MLO_prior: mc_mask painted pixels 0, region_mask pixels 0
+  objects with a body (ib >= 0): 27 in the 16 images; shown: 27
+  check w06 CC_prior: objects of the recomputed grains == runs table: True (258 vs 258 objects)
+  check w06 CC_recent: objects of the recomputed grains == runs table: True (245 vs 245 objects)
+  check w06 MLO_recent: objects of the recomputed grains == runs table: True (261 vs 261 objects)
+  check w06 MLO_prior: objects of the recomputed grains == runs table: True (270 vs 270 objects)
+  check w29 MLO_recent: objects of the recomputed grains == runs table: True (253 vs 253 objects)
+  check w29 CC_recent: objects of the recomputed grains == runs table: True (230 vs 230 objects)
+  check w04 CC_prior: objects of the recomputed grains == runs table: True (234 vs 234 objects)
+  check w29 MLO_prior: objects of the recomputed grains == runs table: True (263 vs 263 objects)
+  check w04 CC_recent: objects of the recomputed grains == runs table: True (250 vs 250 objects)
+  check w29 CC_prior: objects of the recomputed grains == runs table: True (263 vs 263 objects)
+  check w13 MLO_recent: objects of the recomputed grains == runs table: True (268 vs 268 objects)
+  tile: rank, woman, image, seed (y, x), tile centre (y, x) = centre of the extent bbox, S (object), S_G (sharpest of its bodies), extent filled area mm2, body filled area mm2, lc, check (extent = a whole-component prefix of the recomputed chain, exact inside the window), G* of the body table and of the unstopped chain, display window median +- 6 x 1.4826 MAD of the tile
+     1 w06 CC_prior   seed (1075, 1671) centre (1074, 1670) S   9.55 S_G   9.55 Aext 0.216 Abody 0.083 lc 0 chk True G* 10.841/10.841
+     2 w06 CC_recent  seed (1250, 1549) centre (1250, 1549) S   7.95 S_G   7.95 Aext 0.103 Abody 0.049 lc 0 chk True G* 9.758/9.758
+     3 w06 MLO_recent seed (1901, 2687) centre (1902, 2687) S   7.18 S_G   6.10 Aext 0.157 Abody 0.049 lc 0 chk True G* 9.117/9.117
+     4 w06 MLO_recent seed (2035, 1252) centre (2035, 1252) S   5.44 S_G   5.44 Aext 0.157 Abody 0.083 lc 0 chk True G* 8.815/8.815
+     5 w06 CC_recent  seed (2661, 3000) centre (2662, 3000) S   4.93 S_G   4.93 Aext 0.083 Abody 0.083 lc 0 chk True G* 8.394/8.394
+     6 w06 CC_prior   seed (2731, 3033) centre (2730, 3033) S   4.40 S_G   4.40 Aext 0.152 Abody 0.049 lc 0 chk True G* 8.394/8.394
+     7 w06 MLO_prior  seed (1532, 2622) centre (1532, 2622) S   4.13 S_G   2.72 Aext 0.152 Abody 0.049 lc 0 chk True G* 8.137/8.137
+     8 w06 CC_recent  seed (3571, 2400) centre (3571, 2400) S   4.03 S_G   4.03 Aext 0.049 Abody 0.049 lc 0 chk True G* 7.989/7.989
+     9 w06 MLO_prior  seed (1777, 1124) centre (1776, 1124) S   3.99 S_G   1.38 Aext 0.103 Abody 0.025 lc 0 chk True G* 7.446/7.446
+    10 w06 CC_prior   seed (2732, 1721) centre (2732, 1721) S   3.95 S_G   3.95 Aext 0.083 Abody 0.083 lc 0 chk True G* 8.179/8.179
+    11 w06 MLO_recent seed (2469, 1415) centre (2469, 1414) S   3.04 S_G   3.04 Aext 0.088 Abody 0.088 lc 0 chk True G* 7.725/7.725
+    12 w29 MLO_recent seed (2648, 2840) centre (2648, 2840) S   2.87 S_G   0.29 Aext 0.049 Abody 0.049 lc 0 chk True G* 6.312/6.312
+    13 w06 MLO_recent seed (3043, 1576) centre (3042, 1574) S   2.63 S_G   0.25 Aext 0.132 Abody 0.132 lc 0 chk True G* 6.459/6.459
+    14 w06 CC_recent  seed (1965, 1501) centre (1962, 1502) S   2.52 S_G   1.47 Aext 0.686 Abody 0.392 lc 0 chk True G* 6.836/6.836
+    15 w29 CC_recent  seed (1067, 2395) centre (1067, 2396) S   2.45 S_G   2.45 Aext 0.083 Abody 0.083 lc 0 chk True G* 7.076/7.076
+    16 w04 CC_prior   seed (2392, 1681) centre (2392, 1682) S   1.49 S_G   1.49 Aext 0.196 Abody 0.196 lc 0 chk True G* 6.912/6.912
+    17 w06 MLO_prior  seed (1759, 2109) centre (1760, 2110) S   1.29 S_G   1.29 Aext 0.216 Abody 0.216 lc 0 chk True G* 7.403/7.403
+    18 w29 MLO_prior  seed (330, 2565) centre (330, 2566) S   1.21 S_G   1.21 Aext 0.093 Abody 0.093 lc 0 chk True G* 7.138/7.138
+    19 w04 CC_recent  seed (829, 2782) centre (829, 2782) S   0.92 S_G   0.92 Aext 0.049 Abody 0.049 lc 0 chk True G* 6.298/6.298
+    20 w06 MLO_prior  seed (3378, 2623) centre (3378, 2622) S   0.87 S_G   0.87 Aext 0.083 Abody 0.083 lc 0 chk True G* 7.185/7.185
+    21 w06 MLO_prior  seed (277, 2094) centre (278, 2094) S   0.80 S_G   0.80 Aext 0.191 Abody 0.191 lc 0 chk True G* 7.148/7.148
+    22 w04 CC_prior   seed (2750, 1750) centre (2750, 1751) S   0.67 S_G   0.67 Aext 0.137 Abody 0.137 lc 0 chk True G* 6.505/6.505
+    23 w29 CC_prior   seed (3075, 2897) centre (3076, 2896) S   0.58 S_G   0.58 Aext 0.353 Abody 0.353 lc 0 chk True G* 6.648/6.648
+    24 w29 CC_prior   seed (3249, 2626) centre (3248, 2628) S   0.40 S_G   0.04 Aext 0.270 Abody 0.270 lc 0 chk True G* 6.382/6.382
+    25 w06 MLO_recent seed (3383, 1843) centre (3383, 1842) S   0.33 S_G   0.33 Aext 0.186 Abody 0.186 lc 0 chk True G* 6.496/6.496
+    26 w13 MLO_recent seed (2198, 763) centre (2198, 764) S   0.16 S_G   0.16 Aext 0.137 Abody 0.137 lc 0 chk True G* 5.780/5.780
+    27 w06 MLO_prior  seed (3037, 1646) centre (3038, 1646) S   0.10 S_G   0.10 Aext 0.118 Abody 0.118 lc 0 chk True G* 6.786/6.786
+  bodies per image: w04 CC_recent: 1, w04 MLO_recent: 0, w04 CC_prior: 2, w04 MLO_prior: 0, w06 CC_recent: 4, w06 MLO_recent: 5, w06 CC_prior: 3, w06 MLO_prior: 6, w13 CC_recent: 0, w13 MLO_recent: 1, w13 CC_prior: 0, w13 MLO_prior: 0, w29 CC_recent: 1, w29 MLO_recent: 1, w29 CC_prior: 2, w29 MLO_prior: 1
+  S >= ln 7: 15; S_G >= ln 7: 11
+  wrote writer/figs/f_bodies_nopaint.png
+

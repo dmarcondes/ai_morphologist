@@ -1,0 +1,4 @@
+set	frames	n_ap	n_at	ap_miss	at_miss	fa	morning_ap_miss	morning_at_miss	morning_fa	noon_ap_miss	noon_at_miss	noon_fa	afternoon_ap_miss	afternoon_at_miss	afternoon_fa	zero_answer_frames	max_s_per_frame	skipped	operator	date
+therm_arclen	217	399	1364	133	135	58	22	105	31	77	6	13	34	24	14	1	17.25	0	work/r2/op	2026-11-28T16:54:39
+therm_rank	217	399	1364	143	247	45	23	213	22	79	3	11	41	31	12	1	6.15	0	work/r2/op	2026-11-28T17:01:46
+therm_gauss	217	399	1364	139	198	56	22	168	26	78	3	15	39	27	15	0	5.85	0	work/r2/op	2026-11-28T17:08:09

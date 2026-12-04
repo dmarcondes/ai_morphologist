@@ -1,0 +1,5 @@
+round 2 held out: re-run of work/r2/pipe/loso.py (copy work/r3/final/loso_r2.py, answers saved) on cache o3 with mines_rate = 0.399/3.4. It gives 108/76/116 (300); the round-2 report had 103/70/127 (300) from the configuration c10, whose cache is not on file: the two differ by a few answers per session.
+round 2 held out (re-run): 108 / 76 / 116 (300) [morning 21/56/55  noon 61/3/13  afternoon 26/17/48]
+round 3 held out: 98 / 73 / 156 (327) [morning 20/52/72  noon 55/2/36  afternoon 23/19/48]
+difference round 3 held out - round 2 held out (re-run) at the threshold: sum +27 +- 12.5 ; AP -10 +- 7.2, AT -3 +- 4.9, no box +40 +- 13.2 ; by session +12 +- 9.8 / +16 +- 6.4 / -1 +- 5.2
+difference of misses at 138 answers on no box: +10.5 +- 12.1 (share of draws below 0: 0.19)

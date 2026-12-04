@@ -1,0 +1,9 @@
+2026-11-29T02:20:34 start final_r3_qpred sets=imp_th_0 imp_th_at_+4 imp_th_at_+8 imp_th_at_+16 imp_th_at_+32 imp_th_at_-8 imp_th_at_-16 every=3 nproc=3 opdir=/lab/work/r3/final/op_qpred
+imp_th_0               frames  73 skipped 0  median 6.2 s/frame  [198 s elapsed]
+imp_th_at_+4           frames  73 skipped 0  median 6.3 s/frame  [394 s elapsed]
+imp_th_at_+8           frames  73 skipped 0  median 6.2 s/frame  [599 s elapsed]
+imp_th_at_+16          frames  73 skipped 0  median 6.2 s/frame  [803 s elapsed]
+imp_th_at_+32          frames  73 skipped 0  median 6.3 s/frame  [1001 s elapsed]
+imp_th_at_-8           frames  73 skipped 0  median 6.4 s/frame  [1206 s elapsed]
+imp_th_at_-16          frames  73 skipped 0  median 6.4 s/frame  [1406 s elapsed]
+2026-11-29T02:44:00 end, wall 1406 s

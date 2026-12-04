@@ -1,0 +1,7 @@
+pairs 23436 time 89.1
+morning morning pairs 2628 n>=5&margin>=2: 1138 n>=6&margin>=3: 852
+morning noon pairs 5475 n>=5&margin>=2: 52 n>=6&margin>=3: 0
+morning afternoon pairs 3941 n>=5&margin>=2: 7 n>=6&margin>=3: 0
+noon noon pairs 2775 n>=5&margin>=2: 1162 n>=6&margin>=3: 865
+noon afternoon pairs 4045 n>=5&margin>=2: 6 n>=6&margin>=3: 0
+afternoon afternoon pairs 1429 n>=5&margin>=2: 328 n>=6&margin>=3: 212

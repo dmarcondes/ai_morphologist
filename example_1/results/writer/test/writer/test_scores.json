@@ -1,0 +1,32 @@
+{
+ "women": 60,
+ "women_with_suspicious_region": 30,
+ "region_thresholds_used": [
+  0.0
+ ],
+ "women_auc": 0.9322222222222222,
+ "women_without_any_region": 20,
+ "froc_ceiling_sensitivity": 0.78125,
+ "froc_sensitivity_at (sensitivity, curve reaches rate)": {
+  "0.05": [
+   0.1875,
+   true
+  ],
+  "0.1": [
+   0.453125,
+   true
+  ],
+  "0.25": [
+   0.703125,
+   true
+  ],
+  "0.5": [
+   0.78125,
+   false
+  ],
+  "1.0": [
+   0.78125,
+   false
+  ]
+ }
+}

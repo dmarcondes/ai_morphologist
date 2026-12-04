@@ -1,0 +1,5 @@
+cache x1, pairs with NFA_reg <= 1: 401 answers outside target regions (both directions)
+  painted: n 211 from 22 women | share with a counterpart p = 0.72 (0.62-0.80) | sigma = 0.83 mm (0.71-1.05) | matched component within 1.5 / 2 / 3 mm: 0.81 / 0.95 (0.84-0.98) / 1.00 | chance object within 2 mm: 0.019
+  unpainted (image painted): n 170 from 20 women | share with a counterpart p = 0.33 (0.26-0.40) | sigma = 0.95 mm (0.76-1.16) | matched component within 1.5 / 2 / 3 mm: 0.71 / 0.89 (0.78-0.97) / 0.99 | chance object within 2 mm: 0.021
+  body >= 1 mm2: n 116 from 14 women | share with a counterpart p = 0.70 (0.54-0.84) | sigma = 0.76 mm (0.62-1.07) | matched component within 1.5 / 2 / 3 mm: 0.86 / 0.97 (0.83-0.99) / 1.00 | chance object within 2 mm: 0.019
+  all: n 401 from 25 women | share with a counterpart p = 0.54 (0.47-0.60) | sigma = 0.84 mm (0.76-0.97) | matched component within 1.5 / 2 / 3 mm: 0.80 / 0.94 (0.88-0.97) / 1.00 | chance object within 2 mm: 0.020

@@ -1,0 +1,30 @@
+0 round-2 operator
+    sensors 118 / 107 / 101 | final 91 / 62 / 138 (291) [morning 21/44/67  noon 48/3/18  afternoon 22/15/53] | misses at 138: 153 | reliability of objects (0.2-0.4 ... 0.8-0.95): 0.28->0.24 0.50->0.59 0.69->0.81 0.88->0.92 | law applied in 176 frames
+1 R3: priors on the mines in view (repaired layout), weighed for c candidates per mine
+    sensors 125 / 112 / 82 | final 99 / 69 / 122 (290) [morning 20/50/60  noon 55/3/15  afternoon 24/16/47] | misses at 138: 152 | reliability of objects (0.2-0.4 ... 0.8-0.95): 0.28->0.33 0.50->0.68 0.69->0.88 0.89->0.95 | law applied in 177 frames
+    against previous step: -1 +- 7.4 (by session -2 +- 4.6 / +4 +- 4.4 / -3 +- 3.9); misses at 138: +2.9 +- 6.5
+    against round 2: -1 +- 7.4 (by session -2 +- 4.6 / +4 +- 4.4 / -3 +- 3.9); misses at 138: +2.9 +- 6.5
+2 R2: + tail shape per band
+    sensors 117 / 103 / 119 | final 98 / 64 / 154 (316) [morning 19/47/76  noon 56/3/25  afternoon 23/14/53] | misses at 138: 165 | reliability of objects (0.2-0.4 ... 0.8-0.95): 0.28->0.30 0.50->0.56 0.69->0.81 0.88->0.90 | law applied in 171 frames
+    against previous step: +26 +- 6.8 (by session +12 +- 4.4 / +11 +- 4.0 / +3 +- 3.7); misses at 138: +8.6 +- 6.6
+    against round 2: +25 +- 7.7 (by session +10 +- 4.4 / +15 +- 4.4 / +0 +- 4.7); misses at 138: +11.4 +- 7.1
+3 R2: + object level (law of the frame's objects, one-pass deconvolution)
+    sensors 108 / 101 / 112 | final 87 / 63 / 166 (316) [morning 19/47/68  noon 47/3/33  afternoon 21/13/65] | misses at 138: 157 | reliability of objects (0.2-0.4 ... 0.8-0.95): 0.28->0.26 0.50->0.49 0.69->0.79 0.89->0.91 | law applied in 174 frames
+    against previous step: +0 +- 12.7 (by session -8 +- 5.5 / -1 +- 4.1 / +9 +- 10.6); misses at 138: -5.9 +- 6.4
+    against round 2: +25 +- 14.9 (by session +2 +- 4.8 / +14 +- 6.1 / +9 +- 12.7); misses at 138: +5.5 +- 8.5
+4 R8: + object placed at its best visible member
+    sensors 108 / 101 / 112 | final 85 / 62 / 161 (308) [morning 19/47/67  noon 47/3/31  afternoon 19/12/63] | misses at 138: 155 | reliability of objects (0.2-0.4 ... 0.8-0.95): 0.28->0.25 0.50->0.49 0.70->0.80 0.88->0.92 | law applied in 174 frames
+    against previous step: -8 +- 4.5 (by session -1 +- 2.6 / -2 +- 1.9 / -5 +- 3.0); misses at 138: -2.3 +- 3.2
+    against round 2: +17 +- 15.4 (by session +1 +- 4.4 / +12 +- 5.1 / +4 +- 13.8); misses at 138: +3.2 +- 8.4
+5 R6: + main group, two log-normal laws by border class, gate cv < 0.5
+    sensors 108 / 101 / 112 | final 83 / 61 / 143 (287) [morning 19/44/58  noon 46/3/23  afternoon 18/14/62] | misses at 138: 145 | reliability of objects (0.2-0.4 ... 0.8-0.95): 0.28->0.25 0.49->0.55 0.70->0.80 0.89->0.93 | law applied in 184 frames
+    against previous step: -21 +- 10.2 (by session -12 +- 6.0 / -9 +- 4.1 / +0 +- 7.2); misses at 138: -10.9 +- 5.7
+    against round 2: -4 +- 13.0 (by session -11 +- 5.9 / +3 +- 7.2 / +4 +- 9.2); misses at 138: -7.7 +- 9.5
+6 R6: + regularity test at 5%
+    sensors 108 / 101 / 112 | final 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54] | misses at 138: 157 | reliability of objects (0.2-0.4 ... 0.8-0.95): 0.28->0.29 0.49->0.54 0.69->0.79 0.89->0.91 | law applied in 116 frames
+    against previous step: +11 +- 8.4 (by session +7 +- 4.9 / +9 +- 7.0 / -5 +- 0.9); misses at 138: +11.0 +- 6.4
+    against round 2: +7 +- 14.2 (by session -4 +- 9.4 / +12 +- 5.9 / -1 +- 9.3); misses at 138: +3.3 +- 9.8
+7 R6: + foreign body
+    sensors 108 / 101 / 112 | final 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54] | misses at 138: 157 | reliability of objects (0.2-0.4 ... 0.8-0.95): 0.28->0.29 0.49->0.54 0.69->0.79 0.89->0.91 | law applied in 116 frames
+    against previous step: +0 +- 0.0 (by session +0 +- 0.0 / +0 +- 0.0 / +0 +- 0.0); misses at 138: +0.0 +- 0.0
+    against round 2: +7 +- 14.2 (by session -4 +- 9.4 / +12 +- 5.9 / -1 +- 9.3); misses at 138: +3.3 +- 9.8

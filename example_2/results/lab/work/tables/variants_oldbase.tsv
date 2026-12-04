@@ -1,0 +1,12 @@
+base	{}	thermal=1 context=1 tf=None	422	189	163	70	157	147	118	13.9
+no_thermal	{}	thermal=0 context=1 tf=None	561	151	244	166	283	153	125	10.4
+no_context	{}	thermal=1 context=0 tf=None	440	194	173	73	163	153	124	9.3
+no_thermal_no_context	{}	thermal=0 context=0 tf=None	559	149	247	163	287	153	119	8.5
+k0_15	{"k0": 15}	thermal=1 context=1 tf=None	455	202	200	53	168	155	132	13.2
+k0_40	{"k0": 40}	thermal=1 context=1 tf=None	409	180	163	66	151	142	116	10.9
+k1max_100	{"k1_max": 100}	thermal=1 context=1 tf=None	428	192	166	70	161	146	121	10.5
+line_v	{"line_v": true}	thermal=1 context=1 tf=None	328	151	134	43	139	101	88	9.9
+k1max_250	{"k1_max": 250}	thermal=1 context=1 tf=None	422	189	163	70	157	147	118	9.7
+tail_0.2	{"tail_frac": 0.2}	thermal=1 context=1 tf=None	436	191	170	75	164	149	123	8.3
+tail_0.45	{"tail_frac": 0.45}	thermal=1 context=1 tf=None	416	184	163	69	153	144	119	8.2
+line_vt	{"line_v": true, "line_t": true}	thermal=1 context=1 tf=None	337	150	136	51	152	99	86	9.9

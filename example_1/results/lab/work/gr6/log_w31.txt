@@ -1,0 +1,4 @@
+w31 CC_recent 21689 15261 5.3
+w31 MLO_recent 29521 21575 7.5
+w31 CC_prior 21289 14669 4.7
+w31 MLO_prior 28923 20379 8.1

@@ -1,0 +1,1102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\tolerance=1500
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\newtheorem{failure}{Predicted failure}
+\renewcommand{\thefailure}{F\arabic{failure}}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\NFA}{\mathrm{NFA}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\mmq}{\,\mathrm{mm}^2}
+\newcommand{\px}{\,\mathrm{px}}
+\newcommand{\src}[1]{{\footnotesize[\texttt{#1}]}}
+
+\title{An operator for suspicious groups of calcifications in screening mammograms:\\ model, derivation, corrections and predicted failures}
+\author{Technical report on the operator delivered by the lab, as corrected by the writer}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\section{Task, data and result on the training data}\label{sec:task}
+
+The operator receives the four mammograms of one breast of one woman: the views CC and MLO at the recent screening and at the previous one, about two years earlier. Each image is a 12-bit array with its pixel size. For each image the operator returns the calcifications it finds, each with a score, and a labelled image of suspicious regions, each with a score. A woman is diagnosed when at least one region is answered on one of her two recent images. Two radiologists painted the calcifications they saw and circled the groups they judged suspicious; the circles are the target regions. The paint is evidence of calcium and not a complete map of it, and no error is counted on it.
+
+Four kinds of error are counted, and they are never added. In the order of the problem card: women with a suspicious region for whom no region is answered; women without one for whom a region is answered; target regions not found; answer regions that found no target. A target region is found when the centroid of an answer region lies inside it or within $2\mm$ of it, and each target is found by one answer region only.
+
+The training data are $38$ women ($152$ images): $19$ with target regions ($39$ regions) and $19$ without. The operator described here is the one the lab delivered, with the corrections of Section~\ref{sec:changes}. Table~\ref{tab:result} gives its errors on the training data next to those of the lab's operator \src{scripts/run\_all.py, scripts/evaluate.py}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Kind of error (training data) & lab's operator & corrected operator\\
+\midrule
+Women with a suspicious region left undiagnosed (of 19) & 0 & 0\\
+Women without one diagnosed (of 19) & 2 & 3\\
+Target regions not found (of 39) & 5 & 5\\
+Answer regions that found none & 14 & 16\\
+\bottomrule
+\end{tabular}
+\caption{Errors on the $38$ training women, each kind on its own. The corrected operator differs from the lab's on the two recent images of one woman (w38), where the corrected time rule, with its level divided equally between its two statistics, keeps a group that the lab's rule removed (Section~\ref{sec:changes}).}\label{tab:result}
+\end{table}
+
+These numbers are not an estimate of the errors on other women. The constants of the operator were estimated or chosen on these $38$ women, several of them after the lab had read the errors on them (Section~\ref{sec:constants}). What the report claims for other women is the content of Section~\ref{sec:failures}: the cases in which the operator must fail.
+
+The report follows the chain of the operator. Section~\ref{sec:model} states the image model as numbered assumptions, each with the measurement on the training data that supports or contradicts it. Section~\ref{sec:operator} derives each step from the model, proves what it computes, and says where the code departs from the mathematics. Section~\ref{sec:constants} lists the constants and their origin. Section~\ref{sec:failures} derives the failures. Section~\ref{sec:changes} lists what I changed in the lab's operator and in its account. Section~\ref{sec:results} gives the errors on the training data case by case.
+\section{The image model}\label{sec:model}
+
+The operator rests on ten assumptions about the images. Each is stated here with the measurement on the training data that supports it or shows where it does not hold. The measurements use the paint as evidence of calcium, with the reading the problem card prescribes: paint marks calcium the radiologists saw, small dabs may mark nothing, and calcium can be present where there is no paint. A \emph{stroke} is an 8-connected component of the paint; its diameter is that of the disc of equal area, and it is larger than the calcification beneath. An object is \emph{at} a stroke when it lies within $6\px$ of it.
+
+\paragraph{Notation.} $I$ is an image on its pixel grid, with grey levels in $\{0,\dots,4095\}$ and pixel size $a$ ($0.07$ or $0.0652\mm$). The image at octave $k\in\{0,1,2,3\}$ is $I$ averaged over $2\times2$ blocks $k$ times; its pixel is $2^ka$. Lengths written in px are pixels of the octave at hand. $G_s$ is the Gaussian kernel of standard deviation $s\px$. $U=G_1*I$ is the smoothed image and $J=\Phi(U)$ the noise-equalised image defined in Section~\ref{sec:noise}. For a function $f$ on the grid and a level $t$, $\{f\ge t\}$ is the set of pixels where $f\ge t$, and $C_t(f,p)$ is its 8-connected component that holds the pixel $p$ (empty if $f(p)<t$). The $38$ women are named w01 to w38.
+
+\begin{assumption}[Field and breast]\label{A:field}
+An image holds a rectangular exposed field. Inside the field, air has one grey value $g_{\mathrm{air}}<1000$, and the breast is the largest connected set brighter than $g_{\mathrm{air}}+40$. The only other bright sets are bands at the saturation level (at or above $4000$) that touch the border of the field.
+\end{assumption}
+
+The assumption holds on the $152$ training images as far as the operator needs it \src{scripts/m\_field.py}. Rows or columns without exposure are removed on two or three sides in $151$ images. The air value is $0$ in most images and $54$ at most. None of the $1330$ strokes has a pixel outside the breast mask. The field cuts the breast: the mask touches the border of the field on at least two sides in every image and on all four in $115$. The \emph{breast edge} of the operator is the skin line alone; the border of the field is not an edge, and the distance $d$ to the breast edge used below is the distance to the skin line \src{detect.grains}. The operator works on a rectangle whose sides are multiples of $16\px$, so up to $15\px$ of the field are trimmed at the bottom and at the right, and $151$ images lose mask pixels in this way. The zone $d\ge6\mm$ in which groups are sought holds between $81$ and $94\,\%$ of the mask inside the working rectangle (median $90\,\%$). Twelve strokes, eight of them among the $812$ of $0.3\mm$ or more, have their centre at $d<6\mm$ or in the trimmed part; they lie in images of w15, w17, w19 and w20. Two more have their centre in the band excluded at the border of the field (w15 CC prior and w19 CC recent). No target region has its centroid there: the nearest is at $d=11.0\mm$. Two target regions, both of w17, have more than a tenth of their area at $d<6\mm$, and one (w19 CC) has its centroid $3.0\mm$ from the border of the field.
+
+\begin{assumption}[Structures add]\label{A:add}
+In the equalised image the structures crossed by a ray add to first order: $J=b+\sum_ic_i+n$, where $b$ is the tissue, $c_i\ge0$ is the contribution of the calcification $i$, zero outside its projection, and $n$ is the noise.
+\end{assumption}
+
+The reason is physical. The attenuations of the structures along a ray add, the stored intensity is an increasing function of their sum, and $\Phi$ is increasing. A thin structure of small attenuation $\delta$ therefore adds $\lambda\,\delta$ to $J$, where the factor $\lambda$ depends on the local level; this is additive as long as $\lambda$ does not change over the contrast added. The training data hold no pair of images with and without a structure, so I have no direct test. Two measurements bound the assumption from outside. The noise scale $\sigma(g)$, which is one factor of $\lambda$, changes by a median factor of $3.8$ over the grey levels of an image (Assumption~\ref{A:noise}), so a contrast that spans a large part of the grey range is not additive. Pixels at the saturation level carry no sum at all. The operator uses the assumption in two places: on the support of one object (Proposition~\ref{prop:tophat}), where it is mild, and at the crossing of two fibres (Proposition~\ref{prop:cross}), where it is used exactly.
+
+\begin{assumption}[Noise]\label{A:noise}
+The scale of the noise at a pixel depends on the local grey level only: the fine band $H=G_1*I-G_2*I$ has standard deviation $\sigma(\bar U)$ at a pixel where the level $\bar U=G_8*I$ is given.
+\end{assumption}
+
+This holds in part \src{scripts/m\_noise.py}. I measured the robust scale of the fine band in blocks of $5\mm$ that hold no paint and lie $2\mm$ or more inside the breast, before and after the equalisation of Section~\ref{sec:noise}. Before it, the ratio of the 95th to the 5th percentile of the block scales of an image has median $2.75$ over the $152$ images at octave~0 and $3.27$ at octave~1. After it the medians are $1.40$ and $1.91$, and the ratio is lower in every image. The level therefore explains most of the variation of the scale, and not all. What remains depends on the place: within an image the block scale after equalisation has a median rank correlation of $-0.23$ with the level, $+0.21$ with the position from the chest to the nipple and $-0.17$ with the distance to the breast edge. Near the edge (2 to $6\mm$) the median block scale is $0.91$, against $1.00$ beyond $30\mm$. The largest residual ratios are in MLO images (w31 recent $1.75$, w33 prior $1.66$, w18 prior $1.65$). The residue is partly tissue: the fine band holds fine texture as well as noise, and the two cannot be separated in one image. Consequence: a ratio of $1.40$ between the ends is a factor of $\sqrt{1.40}\approx1.2$ about the middle, so a threshold in noise units is too strict or too lax by up to about that factor from place to place at octave~0, and by about $1.4$ at octave~1.
+
+\begin{assumption}[Small calcifications]\label{A:grain}
+A calcification under about $2.8\mm$ appears, at one of the four octaves at least, as a set brighter than the tissue around it that cannot hold a disc of $5\px$, with a height of several noise units.
+\end{assumption}
+
+The paint supports this above $0.3\mm$ and contradicts it below \src{scripts/m\_paint.py}. Of the $654$ strokes between $0.3$ and $1.5\mm$, between $81$ and $90\,\%$ per size class have an object at the stroke, and $60$ to $75\,\%$ have one that the operator answers as a calcification. Of the $158$ strokes of $1.5\mm$ or more, $152$ have an object and $148$ an answered one. Of the $469$ strokes under $0.2\mm$, $45$ ($10\,\%$) have an object and $32$ ($7\,\%$) an answered one; between $0.2$ and $0.3\mm$ the shares are $23$ and $12$ of $49$. Some of the smallest strokes are marks with nothing beneath, as the problem card warns, so $7\,\%$ is a lower bound of the recall there. But the blur of $U$ leaves a calcification of $0.2\mm$ about two thirds of its height ($0.64$ at pixels of $0.07\mm$, $0.69$ at $0.0652\mm$) and one of $0.14\mm$ about four tenths ($0.39$ and $0.44$) \src{scripts/derived\_numbers.py}, and the model predicts that most are lost unless they are dense (failure~\ref{F:small}).
+
+\begin{assumption}[Tissue grains]\label{A:tissue}
+Tissue produces grains as well. For the octaves $k\in\{0,1\}$ and the lengths $L\in\{8,15,30\}$, the corrected length contrasts $T$ of the tissue grains of an image that exceed $T_0=4$ follow the law $\P(T\ge t\mid T\ge T_0)=\bar G_c\bigl((t-T_0)/b\bigr)$, where the shape $\bar G_c$ of the cell $c=(k,L)$ is the same for all images and the scale $b$ belongs to the image.
+\end{assumption}
+
+The shapes $\bar G_c$ and the prior law of $b$ were estimated by the lab on the $76$ prior images of these $38$ women, the shapes on the grains away from the paint and the prior law on all grains (Section~\ref{sec:constants}). I did not re-estimate them. The check available to me is the consequence the operator relies on (Proposition~\ref{prop:cell}): per image, the expected number of tissue grains with score $S\ge s$ is at most $6e^{-s}$. Table~\ref{tab:tissue} gives the number of fine objects per image at more than $8\px$ from any paint \src{scripts/m\_tissue.py}. These objects are tissue grains and unpainted calcium together, so the counts bound the tissue grains from above. The counts are within the bound at $s=0$ and at $s=\ln7$ in all four sets of images. At $s=4$ they are at the bound, with few events. The recent images are not independent material: they are the same breasts as the priors on which the shapes were estimated. The assumption is therefore supported on these women and untested on others; the constants are tied to this detector and this population (failure~\ref{F:detector}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Images (38 in each set) & $S\ge0$ & $S\ge\ln7$ & $S\ge4$\\
+\midrule
+Recent, women without targets & $3.66\pm0.31$ & $0.37\pm0.10$ & $0.08\pm0.04$\\
+Prior, women without targets & $4.26\pm0.49$ & $0.61\pm0.12$ & $0.11\pm0.05$\\
+Recent, women with targets, outside the regions & $4.87\pm0.53$ & $0.82\pm0.21$ & $0.16\pm0.06$\\
+Prior, women with targets & $5.00\pm0.63$ & $0.79\pm0.18$ & $0.03\pm0.03$\\
+\midrule
+Bound $6e^{-s}$ & $6$ & $0.857$ & $0.110$\\
+\bottomrule
+\end{tabular}
+\caption{Fine objects (grains without a body) per image at more than $8\px$ from the paint, mean and standard error over images.}\label{tab:tissue}
+\end{table}
+
+\begin{assumption}[Large calcifications]\label{A:body}
+A calcification too large to be a grain is a connected set bounded by a level line of $J$ along which the slope of $J$ is larger than tissue produces. Precisely: the sharpness $\Gamma^*$ defined in Section~\ref{sec:body} has, over the level-set chains of the tissue of one image, an exponential law above $G_0=3$ with a scale $b_\Gamma$ that belongs to the image.
+\end{assumption}
+
+Two measurements bear on it, and they disagree with the lab's account \src{scripts/m\_tissue.py, scripts/h\_body\_loss.py}. First, the exponential law implies at most one tissue body per image on average (Proposition~\ref{prop:bodynull}). The operator finds $3.2$ to $4.7$ bodies per image away from the paint, depending on the set of images, and $1.69\pm0.47$ per image in the $16$ images of the four women without any paint; with $S_\Gamma\ge\ln7$ the last number is $0.69\pm0.30$ against a bound of $1/7$. Either the exponential law fails for tissue, or these bodies are calcium that was not painted; the problem card says that bright objects near the skin and isolated ones were often left unpainted. I cannot decide between the two from the data given, and Figure~\ref{fig:nopaint} shows the bodies of the women without paint so that the reader can judge. Second, the assumption fails for calcifications with a soft or low edge. Of five large painted calcifications without any object that I traced through the code, four ($2.3$ to $3.5\mmq$) have $\Gamma^*$ between $3.7$ and $4.9$, under the thresholds $6.0$ to $6.9$ of their images: one because its level sets leak into brighter tissue before its border is reached, two because the border is $4.2$ and $5.2\px$ wide against medians of $3.2$ and $2.6\px$ for the accepted bodies of the same images, and one because its height is $12$ noise units against a median of $26$ (failure~\ref{F:soft}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_bodies_nopaint}
+\caption{Every body found in the $16$ images of the four women without any paint (w04, w06, w13, w29): $27$ bodies, by decreasing score. Tiles of $3\mm$ of $J$; yellow: outline of the extent. Under each tile: $S$, $S_\Gamma$ and the area of the filled extent in $\mathrm{mm}^2$. Eighteen of the $27$ are in w06, and $15$ have $S\ge\ln7$ \src{scripts/fig\_front2.py}.}\label{fig:nopaint}
+\end{figure}
+
+
+\begin{assumption}[One calcification, one object]\label{A:object}
+Each calcification gives one object: one body, or one grain not held by a body.
+\end{assumption}
+
+This is false in known cases. Of the $158$ strokes of $1.5\mm$ or more, $25$ carry two or more answered calcifications; inside target regions they are $15$ of $22$ \src{scripts/m\_paint.py}. A stroke can cover several calcifications, so not all of these are one calcification counted twice. The clear cases are rims and bodies with a lucent centre, which the operator breaks into several objects along the rim (Figure~\ref{fig:wasthere}, third row). The group test counts objects, so a single benign calcification of this kind can count as a group (failure~\ref{F:rim}).
+
+\begin{assumption}[Groups]\label{A:group}
+A suspicious region holds at least three calcifications inside a disc of radius between $1$ and $8\mm$, at $6\mm$ or more from the breast edge. The objects that tissue produces with score at least $s$ fall independently and uniformly, either over the whole zone or within $20\mm$ of the place considered.
+\end{assumption}
+
+The first sentence holds for most targets and fails for some \src{scripts/m\_paint.py}. All $39$ target regions hold a stroke of $0.3\mm$ or more, and $38$ hold an object with $S\ge\ln7$. In $35$ there are three objects with $S\ge-3$ inside the region within a disc of radius $8\mm$; in four there are not (both regions of w18, w01 MLO, w03 MLO). When the objects within $2\mm$ of the region are counted too, and the disc is centred on one of them as the operator requires, three regions remain without three objects (both of w18 and w01 MLO) \src{scripts/target\_geometry.py}. Only $24$ hold three objects with $S\ge\ln7$. The targets with one or two visible calcifications are outside the model of a group (failure~\ref{F:few}), and those with three faint or scattered ones are at its limit (failure~\ref{F:sparse}).
+
+The second sentence is false, in the direction that matters, and the operator survives it for a reason that is not in the model \src{scripts/m\_groups.py}. On the $76$ prior images the objects with $S\ge-3$ at more than $1\mm$ from the paint ($89$ per image) have a pair correlation of $3.4\pm0.3$ under $1\mm$, $2.8$ between $1$ and $2\mm$, $2.1$ between $2$ and $4\mm$ and $1.7$ between $4$ and $8\mm$ against the uniform law over the zone, and $2.4$, $2.0$, $1.4$ and $1.2$ against the local law. Tissue objects cluster: they follow fibres, ducts and vessels. At $S\ge0$ the clustering under $1\mm$ is stronger still ($24\pm9$ and $10\pm5$). Against this, the test of Section~\ref{sec:groups} is conservative under its own null by a large factor: when the same objects are relocated uniformly in the zone, $0.011$ groups per image pass where the bound is $1$. The two effects compensate in part. Table~\ref{tab:groupnull} in Section~\ref{sec:groups} gives the outcome: the number of groups away from targets stays under the bound of the test at $\NFA<1$ and $\NFA\le1/4$ in the images of women without targets, and exceeds it in the prior images of women with targets and for every set at high scores.
+
+\begin{assumption}[Time]\label{A:time}
+Between the two exams an unchanged structure keeps its objects at the same places, within $2\mm$, after one rigid displacement of the frame of the nipple (a rotation of at most $20^\circ$ and a shift of at most $15\mm$ on each axis). A suspicious group was not there at the prior exam, or has gained objects since.
+\end{assumption}
+
+The first sentence can be checked only where the operator finds a displacement \src{scripts/m\_time.py}. With the index of Section~\ref{sec:time}, $34$ of the $76$ pairs of exams are registered at the level the group rule uses and $11$ at the level the new-body rule uses; for $42$ pairs no displacement is established. The residuals of the matched landmarks, over all $76$ pairs, have median $0.84\mm$ and 95th percentile $1.87\mm$, with $59\,\%$ under $1\mm$; they are cut at $2\mm$ by construction, so the tolerance is not shown to be wide enough, only to be used in full. A breast is compressed differently at each exam and the deformation is not rigid; the assumption is a local approximation, and where it fails the pair is not registered and the operator falls back on rules without an error bound (failure~\ref{F:unreg}).
+
+The second sentence is false for some targets. The prior exams were all read as normal or benign, yet in two of the $39$ target regions the operator finds the group of the recent image again in the prior image, object for object (w09 CC and w08 CC, Section~\ref{sec:results}), and removes it. A lesion that was already present and was judged suspicious only at the recent exam, without new calcifications that the operator sees, contradicts the assumption (failure~\ref{F:present}).
+
+\begin{assumption}[Views]\label{A:views}
+A lesion appears in the CC and in the MLO view at distances from the nipple that differ by less than $20\mm$. Groups made by tissue in the two views are independent.
+\end{assumption}
+
+Of the $19$ pairs of target regions seen in both views, $15$ have nipple distances within $20\mm$; the differences have median $5.4\mm$, and the four outside are w03 ($49.7\mm$), w19 ($37.9$), w15 ($23.0$) and w07 ($21.1$) \src{scripts/m\_views.py}. For w19 the nipple of the MLO image has a prominence of $1.1\mm$ and is poorly placed. The assumption therefore fails for about one lesion in five, and the pair rule cannot help those (failure~\ref{F:views}). Independence under the null was measured by pairing the CC image of each woman with the MLO image of each other woman (Section~\ref{sec:views}).
+\section{The operator, step by step}\label{sec:operator}
+
+The operator is a chain. Each image gives a table of \emph{objects} with scores (Sections~\ref{sec:field} to \ref{sec:objects}). The objects of an image are tested for groups (Section~\ref{sec:groups}). The groups of a recent image are compared with the prior image of the same view (Section~\ref{sec:time}) and with the other view of the same exam (Section~\ref{sec:views}), and the answer follows (Section~\ref{sec:decision}). File and function names in brackets refer to \code{writer/operator/}.
+
+\subsection{Field and breast}\label{sec:field}
+
+The first step separates what carries tissue from air, labels and the clipped chest band, because every later statistic is taken over the breast only.
+
+The air value $g_{\mathrm{air}}$ is the mode of the grey levels below $1000$. A pixel is a tissue pixel when $g_{\mathrm{air}}+40<I<4090$. A border row or column is dead when fewer than $0.5\,\%$ of its pixels are tissue pixels or when its pixels at $4090$ or above outnumber them. The \emph{field} is the rectangle of live rows and columns \src{detect.field}. The \emph{breast} $M$ is the largest 4-connected component, at half resolution, of the set where the $5\times5$ mean of $I$ exceeds $g_{\mathrm{air}}+40$, after removal of the connected sets of pixels at $4000$ or above that touch the border of the field and are at least $5\mm$ long, and with holes under $1\mmq$ filled \src{detect.breast\_mask}. Under Assumption~\ref{A:field} this is the breast. The distance $d(x)$ of a pixel to the breast edge is the Euclidean distance to the complement of $M$, computed with the mask continued beyond the border of the working rectangle, so that a border of the field that cuts the breast is not an edge.
+
+The working rectangle is the bounding box of $M$ moved outwards to multiples of $16\px$ where the field allows it and inwards otherwise; up to $15$ rows or columns of the field can be left out on a side where the breast is cut by the field \src{detect.\_fit}. Figure~\ref{fig:field} shows the field, the breast and the two bands defined below on two images.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_field}
+\caption{Field, breast and bands on two images: (a) w25 CC recent (pixel $0.07\mm$), (b) w11 MLO recent ($0.0652\mm$). Whole arrays, shown as $4\times4$ block means. Yellow dashed: the field. Cyan: the breast $M$. Orange: $d=2\mm$. Magenta dashed: $d=6\mm$, the limit of the zone of the group tests. Red: target regions. Green cross: the nipple of Section~\ref{sec:time}. In (a) the burned-in label and the clipped band at the lower left are outside the field and outside the breast \src{scripts/fig\_front1.py}.}\label{fig:field}
+\end{figure}
+
+
+\subsection{Noise equalisation}\label{sec:noise}
+
+Thresholds on contrast have a meaning only in units of the local noise. Under Assumption~\ref{A:noise} the noise scale depends on the grey level only, so one grey-level transform equalises it over the image. This is the noise equalisation of Karssemeijer~\cite{karssemeijer93}, done here with a robust scale.
+
+At each octave let $U=G_1*I$, $\bar U=G_8*I$ and $H=G_1*I-G_2*I$. On the breast eroded by $\max(4,\lfloor30/2^k\rfloor)\px$ the level $\bar U$ is cut into $24$ classes of equal count. In each class $\sigma$ is $1.4826$ times the median absolute deviation of $H$. The function $\sigma(g)$ is the linear interpolation of these values at the class centres, constant beyond the first and the last centre, and never under $10^{-3}$. Then
+\begin{equation}\label{eq:phi}
+\Phi(g)=\sum_{g'=0}^{g-1}\frac1{\sigma(g')},\qquad J=\Phi(U),
+\end{equation}
+with $\Phi$ interpolated linearly between integers \src{detect.anamorphosis}. A \emph{noise unit} is therefore one robust standard deviation of the band $H$ at the local grey level; for white noise it is $0.67$ of the standard deviation of $G_1*I$.
+
+All operators applied after this step are built from minima, maxima and level sets. They commute with $\Phi$, which gives $J$-contrasts a meaning in the original grey levels.
+
+\begin{proposition}[Flat operators commute with $\Phi$]\label{prop:flat}
+Let $\phi:\R\to\R$ be non-decreasing and let $B$ be a finite structuring element. For every image $f$, the erosion $\varepsilon_Bf(x)=\min_{y\in B_x}f(y)$, the dilation $\delta_Bf(x)=\max_{y\in B_x}f(y)$ and the opening $\gamma_B=\delta_{\check B}\varepsilon_B$ satisfy $\psi(\phi\circ f)=\phi\circ\psi(f)$. Consequently the thin top-hat $W=J-\gamma_BJ$ of $J=\Phi(U)$ is
+\begin{equation}\label{eq:W}
+W(x)=\Phi\bigl(U(x)\bigr)-\Phi\bigl(\gamma_BU(x)\bigr)=\int_{\gamma_BU(x)}^{U(x)}\frac{dg}{\sigma(g)}\quad\text{(the integral read as the interpolated sum \eqref{eq:phi})}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+A non-decreasing map commutes with the minimum and with the maximum of finitely many numbers: $\phi(\min_i t_i)=\min_i\phi(t_i)$. Hence it commutes with $\varepsilon_B$ and $\delta_B$, and with their composition. Equation~\eqref{eq:W} is this identity for $\phi=\Phi$.
+\end{proof}
+
+Equation~\eqref{eq:W} says that $W$ is the grey-level contrast of $U$ over its opening, each grey level being counted in units of the noise at that level. It is exact in the code: linear interpolation of an increasing table and rounding to single precision are non-decreasing maps. The statement about the noise is only approximate. If $U=m+\sigma(m)\xi$ with a slowly varying level $m$, then $J=\Phi(m)+\xi+O(\xi^2\sigma')$, so the fine band of $J$ has unit scale to first order. The measured scale of the band $J-G_{\sqrt3}*J$ (the band $H$ taken on $J$, since $G_2=G_{\sqrt3}*G_1$) has median $1.014$ over the $152$ images at octave~0 (5th to 95th percentile $1.006$ to $1.032$) and $1.031$ at octave~1 ($1.017$ to $1.061$) \src{scripts/m\_noise.py}. What the equalisation leaves is described under Assumption~\ref{A:noise}. Figure~\ref{fig:noise} shows $\sigma(g)$ for six images and the effect of $\Phi$ on one.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{f_noise}
+\caption{Noise equalisation. (a) The noise scale $\sigma(g)$ at octave~0 for six images; within one image it varies by a factor of $2.9$ to $8.9$. (b) $I$ and (c) $J$ on a patch of $20\mm$ of w25 CC recent, the patch of that image in which $\sigma$ varies most (factor $3.1$); each is shown in a window of four robust standard deviations about its median. (d) Robust scale of the fine band in blocks of $5\mm$ before the equalisation (left, band $H$ of $I$) and after it (right, the same band of $J$), each divided by its median, on one logarithmic colour scale from $0.5$ to $2$; blocks with paint or within $2\mm$ of the breast edge are grey. The ratio of the 95th to the 5th percentile of the block scales falls from $2.45$ to $1.33$ \src{scripts/fig\_front1.py}.}\label{fig:noise}
+\end{figure}
+
+
+\subsection{Thin top-hat}\label{sec:tophat}
+
+A small calcification is brighter than the tissue around it and thinner than most tissue structures. The top-hat by opening, introduced by Meyer~\cite{meyer79} (see Serra~\cite{serra82}), keeps what is brighter than its surroundings and too thin to hold the structuring element. The element $B$ is the digital disc of diameter $W_{\mathrm{SE}}=5\px$ ($21$ pixels), used at the four octaves: $W=J-\gamma_BJ\ge0$ keeps structures thinner than $0.35$, $0.7$, $1.4$ and $2.8\mm$ at $a=0.07\mm$ \src{detect.grains}.
+
+\begin{proposition}[The top-hat reproduces a thin additive object]\label{prop:tophat}
+Let $J=b+c$ with $c\ge0$, and let $K=\{c>0\}$ contain no translate of $B$. Put $\omega=b-\gamma_Bb\ge0$ and $\kappa(x)=\max\{b(y):|y-x|\le\delta_B\}-b(x)\ge0$, where $\delta_B$ is the largest distance between two pixels of $B$. Then for every pixel $x$
+\[
+c(x)-\kappa(x)\;\le\;W(x)\;\le\;c(x)+\omega(x).
+\]
+\end{proposition}
+\begin{proof}
+The opening is increasing, and $J\ge b$, so $\gamma_BJ\ge\gamma_Bb=b-\omega$ and $W=J-\gamma_BJ\le c+\omega$. For the lower bound write $\gamma_BJ(x)=\max\{\min_{B_y}J:\ B_y\ni x\}$. Every translate $B_y$ holds a pixel $z\notin K$, where $J(z)=b(z)$; hence $\min_{B_y}J\le b(z)$. As $z$ and $x$ lie in the same translate, $|z-x|\le\delta_B$ and $b(z)\le b(x)+\kappa(x)$. So $\gamma_BJ(x)\le b(x)+\kappa(x)$ and $W(x)\ge c(x)-\kappa(x)$.
+\end{proof}
+
+The two error terms are properties of the background alone: $\omega$ is its own top-hat (its thin bright structures: fibres, vessel walls, noise) and $\kappa$ its rise within $4.5\px$. The proposition needs the additivity of Assumption~\ref{A:add} only on the support of the object. An object that holds a translate of $B$ at octave $k$ is not reproduced there; it is left to the coarser octaves and, above $2.8\mm$, to the bodies of Section~\ref{sec:body}.
+
+\paragraph{Where no grain is sought.} $W$ is set to zero where $d<2\mm+5\px$ (the skin band plus one structuring element) and within $5\px$ of the border of the working rectangle. The rim of this excluded set is given the value $10^4$, so that a structure continuing into it is treated as attached to an unbounded one. The $2\mm$ are a judgement. The consequence at the border of the field is derived in Section~\ref{sec:failures} (failure~\ref{F:border}).
+
+\subsection{Grains: maxima selected by their dynamics}\label{sec:grains}
+
+The top-hat has a maximum at every noise peak. The dynamics of Grimaud~\cite{grimaud92} measures how far a maximum stands above the pass to a higher one, and a threshold on it removes the maxima that a small perturbation creates.
+
+Let $W'=W\cdot\one[W\ge h_1]$ with the floor $h_1=1.5$. A regional maximum of $W'$ at $p$ with value $v$ has \emph{dynamics} $\mathrm{dyn}(p)=v-m(p)$, where $m(p)$ is the highest level $t$ at which $C_t(W',p)$ holds a pixel with a value above $v$, and $m(p)=0$ when there is none. A \emph{grain} is a regional maximum with $\mathrm{dyn}\ge h_0=2.5$ outside the excluded set \src{morpho.dynamics}. Among equal maxima of one plateau or of one component, the union-find keeps one. Figure~\ref{fig:tophat} shows the top-hat at two octaves and the grains on a target region.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{f_tophat}
+\caption{Thin top-hat and grains on a target region of w25 CC recent (window of $12\mm$). (a) $J$ at octave~0. (b) $W$ at octave~0 and (c) at octave~1, on a scale of $0$ to $10$ noise units. (d) The grains of the four octaves on $J$: octave~0 cyan, 1 yellow, 2 green, 3 magenta; each circle has the diameter of the structuring element; thick circles have $W\ge4$. Paint contours in red. The window holds $193$ grains of octave~0, of which $72$ have $W\ge4$ and $30$ are at the paint \src{scripts/fig\_front1.py}.}\label{fig:tophat}
+\end{figure}
+
+
+\begin{proposition}[Stability of the dynamics]\label{prop:dyn}
+Let $f,g$ be two images on the same grid with $\max|f-g|\le\epsilon$, and let dynamics be taken with respect to the superlevel components (no floor, the global maximum excepted). Then there is a one-to-one correspondence between a subset of the maxima of $f$ and a subset of the maxima of $g$ such that corresponding maxima have values and pass levels that differ by at most $\epsilon$, hence dynamics that differ by at most $2\epsilon$, and such that every maximum of $f$ or of $g$ without a correspondent has dynamics at most $2\epsilon$. Consequently, for every $d\ge0$, a maximum of $f$ with dynamics above $d+2\epsilon$ corresponds to a maximum of $g$ with dynamics above $d$, and a maximum of $g$ with dynamics above $d+2\epsilon$ corresponds to a maximum of $f$ with dynamics above $d$.
+\end{proposition}
+\begin{proof}
+The grid with 8-adjacency is a finite graph, and $f$ extends linearly on its edges to a tame function on a triangulable space whose superlevel components are those of the pixel sets. The pairs (value of a maximum, level of its pass) are the points of the 0-dimensional persistence diagram of $-f$, and the dynamics is the persistence. A piecewise linear function on a finite complex is tame. The Main Theorem of Cohen-Steiner, Edelsbrunner and Harer~\cite[p.~109]{cseh07} bounds the bottleneck distance of the two diagrams by $\max|f-g|\le\epsilon$. The diagrams have finitely many points off the diagonal, so the bound is attained: there is a bijection between the two diagrams, the diagonal included, that moves no point by more than $\epsilon$ in the maximum norm. The correspondence of the statement is this bijection restricted to the pairs of points that both lie off the diagonal. A point without a correspondent is sent to the diagonal; its distance to the diagonal is half its persistence, which is therefore at most $2\epsilon$. The last sentence follows: a point of persistence above $d+2\epsilon\ge2\epsilon$ has a correspondent, whose persistence is above $d$.
+\end{proof}
+
+With $f$ the top-hat of the noise-free image and $g$ that of the observed one, a calcification whose maximum has dynamics above $h_0+2\epsilon$ yields a grain. In the other direction, a grain of $g$ corresponds to a maximum of $f$ with dynamics above $h_0-2\epsilon$. A perturbation bounded by $\epsilon<h_0/2$ therefore makes no more grains than $f$ has maxima with dynamics above $h_0-2\epsilon$, and it can make a grain from a maximum of $f$ whose dynamics lies between $h_0-2\epsilon$ and $h_0$. The proposition does not bound the dynamics of the maxima of $g$ by $2\epsilon$ when their correspondent in $f$ is itself below $2\epsilon$: they can reach $4\epsilon$. The profiles $(10,5,7)$ and $(10,4,8)$ on a floor of $2$ differ by $\epsilon=1$, and their second maximum has dynamics $2$ in the first and $4$ in the second; with $h_0=2.5$ the first has one grain and the second two \src{scripts/check\_dynamics.py}. The noise is not bounded, so this does not bound the number of noise grains; that number is handled by the tail model of Section~\ref{sec:score}.
+
+\paragraph{Code and mathematics.} The code computes the dynamics on $W'$, not on $W$. For a maximum of value $v\ge h_1$ with pass level $m$ in $W$: if $m\ge h_1$ the two dynamics agree; if $m<h_1$ the code returns $v$ instead of $v-m$. So the code's dynamics $\mathrm{dyn}'$ satisfies $\mathrm{dyn}\le\mathrm{dyn}'<\mathrm{dyn}+h_1$: every maximum with true dynamics at least $h_0$ is kept, and the highest maximum of a component of $\{W\ge h_1\}$ is kept as soon as its value reaches $h_0$. The values $h_1$ and $h_0$ are judgements; they set how many grains enter the tail fits, and the scores of Section~\ref{sec:score} are normalised by that number.
+
+\subsection{Length contrasts}\label{sec:length}
+
+A grain on a fibre or on a vessel wall is as high as an isolated grain, but it is part of a long bright structure. The length contrast measures the height of a grain above the level at which it becomes part of something long. It uses the attribute openings of Breen and Jones~\cite{breenjones96} with the Feret extent as attribute.
+
+For $L\in\{8,15,30\}\px$ the \emph{diameter opening} is
+\[
+\gamma_L(p)=\max\bigl\{t\ge h_1:\ \operatorname{ext}C_t(W',p)\ge L\bigr\}\quad(0\text{ if there is no such }t),
+\]
+where $\operatorname{ext}$ of a set is the largest of its extents in the directions $0^\circ$, $90^\circ$ (in pixels, plus one) and $\pm45^\circ$ (the extent of $x\pm y$ times $0.7071$, plus one) \src{morpho.diam\_open}. The \emph{length contrast} of a pixel is $T_L(p)=W'(p)-\gamma_L(p)$. Since a component long at $L'$ is long at every $L\le L'$, $\gamma_8\ge\gamma_{15}\ge\gamma_{30}$ and
+\begin{equation}\label{eq:Tmono}
+0\le T_8\le T_{15}\le T_{30}\le W'.
+\end{equation}
+Figure~\ref{fig:length} shows the residues $W'-\gamma_L$ on a vessel that carries calcifications.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{f_length}
+\caption{Length contrasts on a vessel that carries calcifications (w25 CC recent, window of $12\mm$). (a) $J$. (b) $W$ at octave~0. (c) to (e) The residue $W'-\gamma_L$ for $L=8$, $15$ and $30\px$, on a scale of $0$ to $10$. (f) The grains of octaves $0$ and $1$ with their $T^\times_{30}$: white numbers are read from the table of objects, yellow numbers are recomputed for grains with $W\ge6$ that are not objects. The vessel leaves the residue at every $L$: its grains, with $W$ from $6.8$ to $11.2$, have $T^\times_{30}\le1.4$. Three painted calcifications keep their whole height ($13.6$ to $18.3$); a fourth, beside the vessel, keeps $7.1$ of $11.4$ \src{scripts/fig\_front1.py}.}\label{fig:length}
+\end{figure}
+
+\begin{proposition}[What the length contrast measures]\label{prop:length}
+Let $p$ be a pixel with $W'(p)>0$.
+\begin{enumerate}
+\item[(i)] If $p$ lies in a connected set $R$ of extent at least $L$ on which $W'\ge\alpha\ge h_1$, then $T_L(p)\le W'(p)-\alpha$.
+\item[(ii)] If $p$ lies in a connected set $K$ of extent less than $L$ and $\beta$ is the maximum of $W'$ over the pixels outside $K$ that are 8-adjacent to $K$, then $T_L(p)\ge W'(p)-\beta$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $R\subset C_\alpha(W',p)$, so the extent of $C_\alpha(W',p)$ is at least $L$ and $\gamma_L(p)\ge\alpha$. (ii) For $t>\beta$ the component $C_t(W',p)$ cannot leave $K$, since leaving it means passing through an adjacent pixel where $W'\le\beta<t$. Its extent is then less than $L$, so $\gamma_L(p)\le\beta$.
+\end{proof}
+
+Under the additive model, a grain of height $c$ on a fibre of constant height $\alpha$ and length at least $L$ has $T_L=c$ by (i) and (ii) with $\beta=\alpha$, and a point of a fibre without a calcification has $T_L$ equal to the fluctuation of the fibre's own height. An isolated grain has $\beta=0$ and $T_L=W'$. The three lengths ($0.56$, $1.05$ and $2.1\mm$ at octave~0) are a judgement.
+
+The contrasts are computed only at the grains. The next proposition shows that the selection by dynamics loses none of them.
+
+\begin{proposition}[No contrast is lost by the selection]\label{prop:select}
+Let $p$ be a pixel with $T_L(p)\ge h_0$. Then there is a regional maximum $q$ of $W'$ with $\mathrm{dyn}(q)\ge T_L(p)$ and $T_L(q)\ge T_L(p)$; in particular $q$ is a grain.
+\end{proposition}
+\begin{proof}
+Let $\lambda=\gamma_L(p)$ and let $t$ be the smallest value taken by $W'$ above $\lambda$; $t\le W'(p)$ since $T_L(p)>0$. Let $C=C_t(W',p)$ and let $q$ be a pixel of $C$ where $W'$ is largest. By the definition of $\lambda$, $\operatorname{ext}C<L$. For $u\ge t$, $C_u(W',q)\subset C$, so $\gamma_L(q)\le\lambda$ and $T_L(q)\ge W'(q)-\lambda\ge W'(p)-\lambda=T_L(p)$. A pixel with a value above $W'(q)$ lies outside $C$, so no component $C_u(W',q)$ with $u\ge t$ holds one: the pass level of $q$ is at most $\lambda$, and $\mathrm{dyn}(q)\ge W'(q)-\lambda\ge T_L(p)$.
+\end{proof}
+
+\paragraph{Crossings.} Where two fibres cross, their heights add (Assumption~\ref{A:add}), and the crossing stands above each fibre by the height of the other without any calcium. The operator estimates the height of the second fibre on a ring around the grain and subtracts it \src{detect.second\_fibre}. For each grain with $W\ge4$, $\gamma_L$ is read at the pixels nearest to the points of radius $4$, $5$ and $6\px$ in $24$ directions; for each direction the largest of the three readings is kept, capped at $W(p)$. Arm~1 is the direction of the largest value; arm~2 the largest at $60^\circ$ or more from arm~1; $\ell_3$ is the largest value at $30^\circ$ or more from both. The corrected contrast is
+\[
+T_L^{\times}(p)=\max\bigl(T_L(p)-\ell_3(p),\,0\bigr)\ \le\ T_L(p).
+\]
+
+Write $g(\theta)$ for the reading in the direction $\theta$. By its definition $\ell_3$ is the largest reading outside the two windows of three directions $\{\theta_i-15^\circ,\theta_i,\theta_i+15^\circ\}$ about arm~1 and arm~2. The next proposition says what that is in the case the correction was made for, and in general.
+
+\begin{proposition}[What the correction subtracts]\label{prop:cross}
+\begin{enumerate}
+\item[(i)] Let $R_1,R_2$ be two straight strips through $p$ of extent at least $L$, whose directions differ by $60^\circ$ or more, and let $K\ni p$ be a set of extent less than $L$ inside the disc of radius $4\px$ about $p$ that contains $R_1\cap R_2$. Suppose that near $p$
+\[
+W'=\alpha_1\one_{R_1}+\alpha_2\one_{R_2}+c,\qquad \alpha_1\ge\alpha_2\ge h_1,\quad c\ge0\ \text{supported in }K,
+\]
+and that each of the four arms of $R_1\cup R_2$ outside $K$ is read in one direction or in two adjacent ones, within $15^\circ$ of the arm, and in no other. Then $T_L(p)=\alpha_2+c(p)$ and $T_L^\times(p)=c(p)$. If there is one strip only, $\ell_3=0$ and $T^\times_L(p)=T_L(p)=c(p)$.
+\item[(ii)] For any image, if $g\ge\lambda$ in three directions that are pairwise $60^\circ$ or more apart, or in four consecutive directions, then $\ell_3\ge\lambda$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) At levels $t\le\alpha_1$ the component of $p$ holds $R_1$, of extent at least $L$; at levels above $\alpha_1$ it lies in $K$. So $\gamma_L(p)=\alpha_1$ and $T_L(p)=W'(p)-\alpha_1=\alpha_2+c(p)$. On the arms of $R_1$ outside $K$, $\gamma_L=\alpha_1$; on the arms of $R_2$ outside $K$ the component at level $\alpha_2$ holds $R_2$ and $\gamma_L=\alpha_2$; off the strips $\gamma_L=0$. Suppose $\alpha_1>\alpha_2$. Arm~1 is then a direction that reads an arm of $R_1$. The directions that read the opposite arm of $R_1$ are at $150^\circ$ or more from it and have the value $\alpha_1$, so arm~2 is one of them. Any other direction that reads $R_1$ is adjacent to arm~1 or to arm~2 and lies in their windows. The directions that read $R_2$ are within $15^\circ$ of an arm of $R_2$, which is at $60^\circ$ or more from the arms of $R_1$, and arm~1 and arm~2 are within $15^\circ$ of those: they are at $30^\circ$ or more from both, outside the windows, with the value $\alpha_2$. Every other reading is zero. So $\ell_3=\alpha_2$. If $\alpha_1=\alpha_2$ the two arms may be taken on different strips; a direction of each remaining arm is outside the windows by the same count, and $\ell_3=\alpha_2$ again. With one strip all positive readings lie in the two windows.
+
+(ii) Arm~2 is at $60^\circ$ or more from arm~1, so the two windows are disjoint and at least one direction lies between them on each side. Two directions in one window are at most $30^\circ$ apart. Of three directions pairwise $60^\circ$ apart, each window holds at most one, so one is outside both. Four consecutive directions cannot lie in one window of three, and they cannot be shared between the two windows without holding a direction between them, which is outside both.
+\end{proof}
+
+Part (ii) shows that the correction does more than its name says. A strip three or four pixels wide through the grain is read in three directions on each side, since the ring pixel at radius $4$ and $15^\circ$ is one pixel off the axis. Unless arm~1 and arm~2 fall on the middle direction of each side, an outer direction is outside the windows and $\ell_3$ is the level of the strip itself. A grain of height $c$ on a vessel of height $\alpha$ then has $T^\times_L=\max(c-\alpha,0)$ instead of $c$. The same happens to a grain beside a long structure that the ring meets away from its two arms. The lab's report states the case (i) alone, with crossing angles from $30^\circ$; with the code's windows the proof needs $60^\circ$, or strips that lie exactly on the sampled directions.
+
+On the training images the general case is the common one \src{scripts/fig\_front1.py, scripts/m\_cells.py}. Over the $1.05$ million grains with $W\ge4$ of octaves $0$ and $1$, $\ell_3>0$ for $56\,\%$ at $L=8$, $33\,\%$ at $L=15$ and $11\,\%$ at $L=30$, far more than there are crossings. In one image examined grain by grain (w25 CC), of the $220$ grains of octave $0$ that lose $3$ units or more at some length, $218$ have $\ell_3$ at $30^\circ$ to $45^\circ$ from one of the two arms, which is the same structure read beside the arm, and two have a third arm at $60^\circ$ or more from both. Figure~\ref{fig:crossing} shows a grain at a branching, the designed case. The corrected contrast is therefore the height of a grain above every long structure within $6\px$ of it that is not confined to two narrow arms. Under the model of tissue this changes nothing in what follows, because the tails of Section~\ref{sec:score} are estimated on $T^\times_L$ itself. For calcium it is a loss: a calcification on a vessel of three pixels or more, or beside one, is credited with less than its height (failure~\ref{F:vessel}). I left the operator as it is, because a different correction could only be chosen by its effect on the targets; the measured effect of this one is given in Section~\ref{sec:results}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_crossing}
+\caption{The crossing correction at a branching of three vessel segments (w25 CC recent; grain of octave~0 with $W=8.1$, not at the paint). (a) $J$, (b) $W$ and (c) $\gamma_{15}$ in a window of $5\mm$, on a scale of $0$ to $10$. (d) $W$ in a window of $2\mm$ with the ring of radii $4$, $5$ and $6\px$ in $24$ directions; the area of a dot grows with $\gamma_{15}$ at the ring point. Arm~1 cyan, arm~2 green, the direction of $\ell_3$ red. Here $\ell_3=3.9$ at $L=8$ and $15$ and $3.4$ at $L=30$; the three contrasts go from $3.2$, $3.7$ and $4.7$ to $0$, $0$ and $1.3$ \src{scripts/fig\_front1.py}.}\label{fig:crossing}
+\end{figure}
+
+
+\paragraph{Code and mathematics.} The extent over four directions is between $\cos22.5^\circ=0.92$ and $1$ times the largest Feret diameter (plus the one-pixel convention), so ``length at least $L$'' is tested within $8\,\%$. The ring is read at the pixels nearest to its $72$ sample points, which are $68$ distinct pixels, and each reading is capped at $W(p)$. The correction can only lower a contrast. Proposition~\ref{prop:select} holds for $T_L$ and not for $T_L^\times$, because $\ell_3$ is read on the ring of each maximum separately: a maximum beside the selected one may have had the larger corrected contrast.
+\subsection{The score of a grain}\label{sec:score}
+
+A length contrast is large for a calcification and for the rare tissue grain. The score of a grain says how rare its contrast is among the grains of its own image, under the tail model of Assumption~\ref{A:tissue}. It is a number of false alarms in the sense of Desolneux, Moisan and Morel~\cite{dmm08}: an expected count under a model of what is not sought.
+
+Fix an image and a cell $c=(k,L)$ with $k\in\{0,1\}$. Let $N_c$ be the number of grains of octave $k$ with $T^\times_L\ge T_0=4$, and let $\hat b$ be the median of their excesses $T^\times_L-T_0$ divided by $\ln2$ (not under $0.25$). The scale used is shrunk towards the value $b_{0c}$ of the cell over the population of images:
+\begin{equation}\label{eq:shrink}
+\ln b_c=w\ln\hat b+(1-w)\ln b_{0c},\qquad w=\frac{\tau_c^2}{\tau_c^2+1.44^2/N_c}.
+\end{equation}
+The score of a grain in the cell and its score are
+\begin{equation}\label{eq:score}
+S_c=-\ln\Bigl(N_c\,\bar G_c\bigl((T^\times_L-T_0)/b_c\bigr)\Bigr),\qquad S=\max_{L}S_{(k,L)},
+\end{equation}
+with $\ln\bar G_c(x)=-x$ for $x\le0$ \src{particles.tail\_fit, particles.score}. Grains of the octaves $2$ and $3$ get no score; they only seed bodies. The pairs $(b_{0c},\tau_c)$ and the tables of $\ln\bar G_c$ (step $0.5$, continued beyond the last entry with the slope of its last two units) are the lab's estimates on the $76$ prior images. Figure~\ref{fig:tail} shows the fit on one image.
+
+\begin{proposition}[Shrinkage of the scale]\label{prop:shrink}
+Let the excesses of the $N=2m+1$ grains of a cell be independent and exponential with scale $b$, and let $M$ be their median. Then
+\[
+b\ln2\le\E M\le b\ln\bigl(2+\tfrac1m\bigr),\qquad \frac{b^2}{N+1}\le\operatorname{Var}M\le\frac{b^2(N+1)}{N(N-1)} .
+\]
+So $\hat b=M/\ln2$ has mean $b$ and standard deviation $b/(\ln2\sqrt N)=1.44\,b/\sqrt N$ up to factors $1+O(1/N)$. If moreover $\ln b$ is normal with mean $\ln b_0$ and variance $\tau^2$ over the images, and $\ln\hat b$ is taken as normal with mean $\ln b$ and variance $1.44^2/N$, the posterior mean of $\ln b$ given $\hat b$ is \eqref{eq:shrink}.
+\end{proposition}
+\begin{proof}
+The smallest of $n$ independent exponential variables of scale $b$ is exponential of scale $b/n$, and, the exponential law having no memory, the excesses of the other $n-1$ over it are again independent, exponential of scale $b$, and independent of it. By induction the gaps between consecutive order statistics are independent and exponential with scales $b/N,b/(N-1),\dots$ The median is the sum of the first $m+1$ gaps, so $\E M=b\sum_{j=m+1}^{N}1/j$ and $\operatorname{Var}M=b^2\sum_{j=m+1}^{N}1/j^2$. Each sum lies between the integrals of $1/x$, respectively $1/x^2$, over $[m+1,2m+2]$ and over $[m,2m+1]$, which are $\ln2$ and $\ln(2+1/m)$, respectively $1/(N+1)$ and $(N+1)/(N(N-1))$. For a normal observation $y$ of variance $v$ of a normal parameter of mean $\mu_0$ and variance $\tau^2$, the posterior density is proportional to $\exp\{-(y-\mu)^2/2v-(\mu-\mu_0)^2/2\tau^2\}$, a normal density in $\mu$ with mean $(\tau^2y+v\mu_0)/(\tau^2+v)$; with $v=1.44^2/N$ this is \eqref{eq:shrink}.
+\end{proof}
+
+The normal law of $\ln\hat b$ is an approximation, and the shapes $\bar G_c$ are close to the exponential only up to about five units; the weights are those of the exponential case. Shrinking an estimate towards the value of a population in this way goes back to the empirical Bayes estimators of Efron and Morris~\cite{efronmorris73}.
+
+With the lab's values $\tau_c$ between $0.02$ and $0.07$, the weight $w$ is small: in the cell $(0,8)$ with $N=1000$ grains, $w=0.16$. The scale of an image is therefore mostly the population value, corrected by a fraction of the image's own estimate. This protects the scale against calcifications among the grains, and it ties the scores to the population on which $b_{0c}$ was estimated.
+
+\begin{proposition}[Expected number of tissue grains above a score]\label{prop:cell}
+Under Assumption~\ref{A:tissue}, with the scale $b_c$ and the shape $\bar G_c$ exact and $\bar G_c$ continuous, the expected number of tissue grains of an image with $S_c\ge s$, given $N_c$, is at most $e^{-s}$ for every $s\ge0$ and each cell. The expected number with $S\ge s$ is at most $6e^{-s}$.
+\end{proposition}
+\begin{proof}
+Let $s\ge0$. A grain with $T^\times_L<T_0$ has $S_c<-\ln N_c\le0$ and does not count. For a tissue grain with $T^\times_L\ge T_0$, the variable $V=\bar G_c((T^\times_L-T_0)/b_c)$ satisfies $\P(V\le u)\le u$ for $0\le u\le1$, because $\bar G_c$ is the continuous tail function of its excess. The event $S_c\ge s$ is $V\le e^{-s}/N_c$. The image holds at most $N_c$ tissue grains above $T_0$ in the cell, so the expected number of them with $S_c\ge s$ is at most $N_c\cdot e^{-s}/N_c$. No independence between grains is needed. A grain has $S\ge s$ only if $S_c\ge s$ in one of the three cells of its octave, and there are six cells.
+\end{proof}
+
+\paragraph{Code and mathematics.} $N_c$ counts every grain above $T_0$, calcifications included, which makes the bound conservative. The scale and the shape are estimates. An error of $\eta$ in $\ln b_c$ moves the score of a grain at $x$ units above $T_0$ by $\lambda(x)\,x\,\eta$, where $\lambda$ is the local slope of $-\ln\bar G_c$. Over the $152$ images the ratio $b_c/b_0$ has a median between $0.99$ and $1.00$ in the six cells and lies between $0.91$ and $1.09$ in $90\,\%$ of the images of every cell \src{scripts/m\_cells.py}. The threshold $S_c=\ln7$ lies at a median of $x^*=12.7$, $11.8$, $11.4$ units above $T_0$ in octave $0$ ($L=8,15,30$) and $7.9$, $9.9$, $9.7$ in octave $1$, that is, at contrasts of $10.6$, $11.5$, $12.5$ and $9.0$, $12.1$, $14.2$ noise units. The tables of $\bar G_c$ end at $x_m=11$, $11$, $10.5$ and $7$, $9$, $8.5$ units. The threshold is beyond the table in $134$ to $150$ of the $152$ images, depending on the cell, and all $127$ fine objects answered with $S\ge\ln7$ have their best cell beyond it. There the code continues $\ln\bar G_c$ as a line with the slope of the last two units of the table, between $0.40$ and $0.87$ according to the cell, where an exponential tail has slope $1$ \src{particles.ln\_tail}. The score of an answered fine calcification therefore rests on an extrapolation. Proposition~\ref{prop:cell} holds for it only if the tail of tissue grains beyond the table is not heavier than that line. Figure~\ref{fig:tail} gives the evidence there is \src{scripts/fig\_front2.py}. On the $76$ prior images, for the grains away from the paint and not held by a body, the empirical tail is within $3\,\%$ of $\bar G_c$ at the levels $1/7$, $1/50$ and $1/400$ in all six cells. These are the data the tables were made from, so this checks the fit and not the model. With the grains held by a body included, the empirical tail lies above $\bar G_c$ by a factor of $1.2$ to $2.4$ at the level $1/400$ and of ten and more beyond ten units (lower panels of Figure~\ref{fig:tail}): away from the paint, the grains of the far tail are in bodies, and those are scored by the body (Section~\ref{sec:body}). On the $76$ recent images, which did not enter the fit, the fine objects away from the paint and outside the target regions number $4.26\pm0.31$ per image at $s=0$ against the bound $6$, and $0.59\pm0.12$ at $s=\ln7$ against $0.86$ (Table~\ref{tab:tissue} gives the counts by set of images). For $s$ between $4$ and $7.4$ they exceed the bound, by less than one standard error ($0.118\pm0.037$ against $0.110$ at $s=4$). With $\lambda$ between $0.4$ and $0.9$ and $x^*$ between $8$ and $13$, an error of $5\,\%$ in $b_c$ moves the score at the threshold by $0.25$ to $0.45$, depending on the cell.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_tail}
+\caption{The tail of tissue grains. (a) Octave~0 and (b) octave~1: share of the grains of the $76$ prior images, more than $6\px$ from the paint, whose scaled excess $(T^\times_L-T_0)/b_c$ is at least $x$ (solid), the operator's table $\bar G_c$ (dashed) and $e^{-x}$ (dotted); $L=8$ blue, $15$ orange, $30$ green. Below: the ratio of the empirical tail to $\bar G_c$ for all those grains (solid) and for those not held by a body (dotted); the markers are at the levels $1/7$, $1/50$ and $1/400$ of the table. (c) Mean number per image of fine objects with $S\ge s$, away from the paint and outside the target regions, on the $76$ recent images (band: one standard error), against the bound $6e^{-s}$ (dashed) \src{scripts/fig\_front2.py}.}\label{fig:tail}
+\end{figure}
+
+\subsection{Bodies}\label{sec:body}
+
+A calcification wider than the structuring element is not a grain at the fine octaves. The operator finds it as a level set of $J$ with a sharp border (Assumption~\ref{A:body}). The construction follows the level sets around a seed and measures how fast the level falls as the set grows.
+
+\paragraph{Chain and rings.} A \emph{seed} is the brightest pixel of $J$ (octave~0) within $2^k\px$ of a grain of octave $k$ with $W\ge4$. The \emph{chain} of a seed $p$ is the family of sets $C_t(J,p)$ for $t$ decreasing from $J(p)$, followed by a flood in order of decreasing level until the area reaches $1.5\,A_{\max}$, where $A_{\max}=\pi(2.5\mm)^2$. Each set has an area $A$ in pixels and a perimeter count $P_4$, the number of pixel sides between the set and its complement. The chain is cut into \emph{rings} at the areas $A_0=1$, $A_{j+1}=A_j+\max(2,P_4/2)$, so that a ring is about half a pixel thick. With $t_j$ the level at which the area reaches $A_j$ and $P_{4,j}$ the count there, the \emph{sharpness} of the ring $j$ is
+\begin{equation}\label{eq:gamma}
+\Gamma_j=\frac{(t_j-t_{j+1})\;\frac\pi4\cdot\frac12\bigl(P_{4,j}+P_{4,j+1}\bigr)}{A_{j+1}-A_j}
+\end{equation}
+\src{body.chain, body.rings}.
+
+\begin{proposition}[What the sharpness of a ring measures]\label{prop:coarea}
+Let $J$ be a Lipschitz function on the plane, $t'<t$ two levels, $C_{t}\subset C_{t'}$ the components of $\{J\ge t\}$ and $\{J\ge t'\}$ that hold $p$, and $R=C_{t'}\setminus C_t$ the ring between them, with $J<t$ on $R$. Let $\ell(u)$ be the length of $\{J=u\}\cap C_{t'}$ and $\bar\ell=\frac1{t-t'}\int_{t'}^{t}\ell(u)\,du$. Then
+\[
+\frac{(t-t')\,\bar\ell}{|R|}=\frac1{|R|}\int_R|\nabla J|\,dx .
+\]
+\end{proposition}
+\begin{proof}
+The coarea formula \cite[Section~3.4]{evansgariepy92} applied to $J$ and to the indicator of $R$ gives $\int_R|\nabla J|\,dx=\int_{t'}^{t}\ell(u)\,du=(t-t')\bar\ell$.
+\end{proof}
+
+The sharpness of a ring is thus the mean slope of $J$ over the ring. In a thin ring the area at a point of the level line is proportional to $1/|\nabla J|$, so this mean is the harmonic mean of the slope along the line: a border that is sharp on one side and soft on the other is rated near its soft side. The code departs from the proposition in two ways. It replaces the mean length $\bar\ell$ by the mean of the two ends of the ring. And it measures a length by a count of pixel sides, which the next lemma relates to the length.
+
+\begin{lemma}[Perimeter count]\label{lem:perim}
+Let a curve of length $\ell$ make the angle $\theta(s)$ with the first axis at arc length $s$. The number of pixel sides crossed by its digitisation is, up to the end effects of the grid, $P_4=\int_0^\ell(|\cos\theta|+|\sin\theta|)\,ds$. Hence $\frac\pi4P_4/\ell\in[\frac\pi4,\frac{\pi}{2\sqrt2}]=[0.785,1.11]$, and $\frac\pi4P_4=\ell$ for a circle.
+\end{lemma}
+\begin{proof}
+A step $ds$ of the curve advances by $|\cos\theta|\,ds$ along the first axis and $|\sin\theta|\,ds$ along the second, and the digitised boundary has one vertical side per unit advanced along the second axis and one horizontal side per unit along the first. The function $|\cos\theta|+|\sin\theta|$ lies between $1$ and $\sqrt2$, and its mean over a full turn is $\frac1{2\pi}\int_0^{2\pi}(|\cos\theta|+|\sin\theta|)\,d\theta=4/\pi$.
+\end{proof}
+
+The sharpness of a straight border is therefore over-rated by up to $11\,\%$ at $45^\circ$ and under-rated by up to $21\,\%$ along the axes, and exact for a round body.
+
+\paragraph{Sharpest ring, height and width.} The sharpness of the chain is $\Gamma^*=\max_j\Gamma_j$ over the rings with area at most $A_{\max}$. The \emph{edge} is the run of consecutive rings around the sharpest one with $\Gamma_j\ge\Gamma^*/2$. The \emph{height} $h$ is the fall of the level across the edge divided by $0.761$, and the \emph{width} is $e=h/\Gamma^*$ \src{body.sharpest}. The constant comes from the profile of a blurred step.
+
+\begin{proposition}[A blurred step]\label{prop:step}
+Let the profile across a straight border be $j(x)=h\,\mathcal N(x/\varsigma)$, where $\mathcal N$ is the standard normal distribution function. Its slope is largest at $x=0$, where it is $h/(\varsigma\sqrt{2\pi})$. The slope is at least half its maximum for $|x|\le\varsigma\sqrt{2\ln2}$, and over that interval $j$ rises by $\bigl(2\mathcal N(\sqrt{2\ln2})-1\bigr)h=0.761\,h$.
+\end{proposition}
+\begin{proof}
+$j'(x)=\frac h{\varsigma\sqrt{2\pi}}e^{-x^2/2\varsigma^2}$, which is half its maximum when $x^2=2\varsigma^2\ln2$. The rise is $h[\mathcal N(\sqrt{2\ln2})-\mathcal N(-\sqrt{2\ln2})]$, and $\mathcal N(1.1774)=0.8805$.
+\end{proof}
+
+For such a border, rings parallel to it have $\Gamma_j$ equal to the mean slope over the ring (Proposition~\ref{prop:coarea}), so $\Gamma^*=h/(\varsigma\sqrt{2\pi})$ up to the thickness of a ring, $h$ is recovered, and $e=\varsigma\sqrt{2\pi}=2.51\,\varsigma$. The sharpness is the ratio of height to width. The operator tests the sharpness only. It does not test the width: a high bump with a wide border passes, and a low body with a border as narrow as the blur fails. The lab's account, that a body is a set whose border is as sharp as the detector allows, describes a test of $e$ that the code does not make.
+
+\paragraph{The null of an image.} Let $N_\Gamma$ be the number of chains of the image with $\Gamma^*\ge G_0=3$ and $b_\Gamma$ the median of their excesses $\Gamma^*-G_0$ divided by $\ln2$ (not under $0.25$; $0.5$ if $N_\Gamma<30$). The score of a chain is
+\[
+S_\Gamma=\frac{\Gamma^*-G_0}{b_\Gamma}-\ln N_\Gamma,
+\]
+and a chain can become a body when $S_\Gamma\ge0$ \src{body.tail}. Over the $152$ images $N_\Gamma$ has median $780$ ($208$ to $2025$) and $b_\Gamma$ median $0.49$ ($0.38$ to $0.70$).
+
+\begin{proposition}[Expected number of tissue bodies]\label{prop:bodynull}
+Under Assumption~\ref{A:body}, with $b_\Gamma$ exact, the expected number of tissue chains of an image with $S_\Gamma\ge s$, given $N_\Gamma$, is at most $e^{-s}$ for $s\ge-\ln N_\Gamma$: at most one at the threshold $0$ and $1/7$ at $\ln7$.
+\end{proposition}
+\begin{proof}
+$S_\Gamma\ge s$ means $\Gamma^*-G_0\ge b_\Gamma(s+\ln N_\Gamma)$, of probability $e^{-s}/N_\Gamma$ for a tissue chain above $G_0$; there are at most $N_\Gamma$ of them.
+\end{proof}
+
+\paragraph{From chains to bodies.} The seeds are taken by decreasing $\Gamma^*$ among those with $S_\Gamma\ge0$ \src{body.select}. A seed inside a body already accepted is skipped. A chain stops where it would enter an accepted body; if this lowers its sharpness the seed waits its turn again. The \emph{body} of a seed is the largest set of its chain whose area does not exceed the middle area of the sharpest ring, with its holes filled: the level set at the place where the level falls fastest. The \emph{extent} of a body is the outermost set of its chain, larger than the body, reached at a ring whose sharpness still has $S_\Gamma\ge0$ and whose area is at most $A_{\max}$. Seeds and bodies inside the extent are merged into the body when the level at which the chain reaches them is above half the height of the lower of the two over the base of the extent. A body is \emph{lucent-centred} when the centroid of its filled extent lies in a hole of the set above half height. These rules are constructions without a statement to prove. Their purpose is that one calcification gives one body (Assumption~\ref{A:object}), and they fail where the level sets of one calcification are not nested around one seed. Figure~\ref{fig:body} shows a chain, its rings and the body.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_body}
+\caption{How a body is found. Top row: a painted calcification of $0.87\mm$ in a target of w31 CC recent, accepted. Bottom row: a painted calcification of $2.5\mmq$ in w35 MLO prior, rejected. (a), (d) $J$ in a window of $4\mm$; paint in green, seed as a red cross. (b), (e) Level sets of the chain of the seed, from red (inner) to yellow (outer); cyan: the set at the sharpest ring; blue dashed: the extent. (c), (f) Area of the sets of the chain against their level (black) and sharpness $\Gamma_j$ of each ring (red); star: $\Gamma^*$; red dashed: the threshold $G_0+b_\Gamma\ln N_\Gamma$. Top: $\Gamma^*=11.1$ against $5.7$, $h=35$, $S_\Gamma=12.2$, body of $0.35\mmq$, extent of $0.66\mmq$. Bottom: $\Gamma^*=4.9$ against $6.4$, $h=12$, $S_\Gamma=-2.9$; the sharpest ring holds $82\,\%$ of the stroke, so the border is found, but the calcification is too low for its border width \src{scripts/fig\_front2.py}.}\label{fig:body}
+\end{figure}
+
+
+\subsection{Objects and the calcifications answered}\label{sec:objects}
+
+An \emph{object} is what the later steps count as one calcification \src{particles.objects}. It is either a body that holds at least one grain with $W\ge4$, placed at the seed of the body, with score the largest of the $S_\Gamma$ of the bodies merged in it and of the scores $S$ of its grains of octaves $0$ and $1$; or a grain of octave $0$ or $1$ with $W\ge4$ held by no body, with $S\ge-4$ and with a dynamics of at least half its height $W$, one per seed. The condition on the dynamics says that the pass towards a higher maximum lies under half the height: two maxima joined above half height are one object.
+
+Seven families of tests give a score to an object: six cells and the sharpness. The operator answers an object as a calcification when $S\ge\ln7$. By Propositions~\ref{prop:cell} and~\ref{prop:bodynull} the expected number of tissue objects answered is then at most $6/7+1/7=1$ per image, if Assumptions~\ref{A:tissue} and~\ref{A:body} hold with exact parameters. This is all the model says about false calcifications: one per image is allowed. The members of an answered group are answered as well, with a lower threshold (Section~\ref{sec:decision}). Figure~\ref{fig:objects} shows the objects of an image against the paint.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_objects}
+\caption{Objects on two target regions (white dashed), drawn on $J$: (a) w25 MLO recent, found; (b) w11 MLO recent, not found. Red: $S\ge\ln7$; yellow: $0\le S<\ln7$; cyan: $-3\le S<0$. A circle is a fine object; a square with an outline is a body with its extent. Paint in thin green. In (a), $23$ of the $34$ strokes carry an object with $S\ge-3$ and $16$ an object with $S\ge\ln7$ by its own score. In (b) none of the three strokes has an object within $6\px$; the region holds one body and two faint objects, all away from the paint \src{scripts/fig\_front2.py}.}\label{fig:objects}
+\end{figure}
+
+
+On the training data the operator answers $8.6$ calcifications per image, $1306$ in all; $664$ are at the paint and $642$ are not \src{scripts/m\_tissue.py, scripts/m\_errors.py}. The $30$ images without any paint have $2.7$ answered calcifications each. The last number is the measured rate of what is false or unpainted, and it is above the one per image that the model allows. The excess is in the bodies (Assumption~\ref{A:body}).
+\subsection{Groups}\label{sec:groups}
+
+A suspicious region is a place where objects are closer together than tissue objects are. The operator tests this in the a-contrario way of Desolneux, Moisan and Morel~\cite{dmm08}: it counts the objects in a disc, computes the probability of that count if the objects fell at random, and multiplies by the number of discs tried.
+
+Let $x_1,\dots,x_n$ be the places of the objects of one image and $S_1,\dots,S_n$ their scores. The \emph{zone} $Z$ is the part of the breast at $6\mm$ or more from its edge. The thresholds are $\mathcal S=\{-3,-1.5,\dots,12\}$ ($11$ values) and the radii $\mathcal R=\{1,1.4,2,2.8,4,5.6,8\}\mm$ ($7$ values). For $s\in\mathcal S$ let $X(s)$ be the set of objects in $Z$ with $S_i\ge s$ and $n(s)$ their number. A \emph{test} is a triple $(i,r,s)$ with $i\in X(s)$. Its count $k$ is the number of objects of $X(s)$ in the disc $D(x_i,r)$, the centre included, and $m$ is the number of objects of $X(s)$ in $D(x_i,R_{\mathrm{loc}})$, $R_{\mathrm{loc}}=20\mm$. With
+\[
+p_g=\frac{|Z\cap D(x_i,r)|}{|Z|},\qquad p_l=\frac{|Z\cap D(x_i,r)|}{|Z\cap D(x_i,R_{\mathrm{loc}})|},
+\]
+the test has the two tail probabilities $P_g=\P\bigl(\Bin(n(s)-1,p_g)\ge k-1\bigr)$ and $P_l=\P\bigl(\Bin(m-1,p_l)\ge k-1\bigr)$ and the number of false alarms
+\begin{equation}\label{eq:nfa}
+\NFA(i,r,s)=77\,n(s)\,\max(P_g,P_l).
+\end{equation}
+Only tests with $k\ge3$ are considered \src{groups.best\_discs}. The two probabilities answer the two nulls of Assumption~\ref{A:group}. The global null $H_g(i,s)$ says: given $x_i$ and $n(s)$, the other objects of $X(s)$ are independent and uniform on $Z$. The local null $H_l(i,s)$ says: given $x_i$ and $m$, the other objects of $X(s)$ within $R_{\mathrm{loc}}$ of $x_i$ are independent and uniform on $Z\cap D(x_i,R_{\mathrm{loc}})$. The local null allows the density of tissue objects to vary across the breast on scales of $20\mm$ and more.
+
+\begin{proposition}[Expected number of false tests]\label{prop:groups}
+Suppose that for every test $(i,r,s)$ of an image at least one of $H_g(i,s)$, $H_l(i,s)$ holds. Then for every $\epsilon>0$ the expected number of tests with $\NFA(i,r,s)\le\epsilon$ is at most $\epsilon$. In particular the probability that the image has at least one such test is at most $\epsilon$.
+\end{proposition}
+\begin{proof}
+Fix $s$ and condition on $n(s)$. Fix a test $(i,r,s)$ and suppose $H_g(i,s)$. Given $x_i$, each of the other $n(s)-1$ objects lies in $D(x_i,r)$ with probability $p_g$, independently, so $k-1$ has the law $\Bin(n(s)-1,p_g)$ and $P_g=\bar F(k-1)$ is the survival function $\bar F(j)=\P(\Bin\ge j)$ of that law taken at the observed value. For a random variable $K$ with survival function $\bar F$ and any $u\in[0,1]$, $\P(\bar F(K)\le u)\le u$: the set $\{j:\bar F(j)\le u\}$ is an upper set $\{j\ge j_u\}$ and $\P(K\ge j_u)=\bar F(j_u)\le u$. Since $\NFA\ge77\,n(s)P_g$,
+\[
+\P\bigl(\NFA(i,r,s)\le\epsilon\bigr)\le\P\Bigl(P_g\le\frac{\epsilon}{77\,n(s)}\Bigr)\le\frac{\epsilon}{77\,n(s)}.
+\]
+Under $H_l(i,s)$ the same argument applies to $P_l$, conditionally on $x_i$ and $m$, with the law $\Bin(m-1,p_l)$. Summing over the $n(s)$ centres, the $7$ radii and the $11$ thresholds gives at most $\epsilon$. The last statement is Markov's inequality.
+\end{proof}
+
+A \emph{group} is found greedily \src{groups.regions}. The test of smallest $\NFA$ is taken; if its $\NFA$ is below $1$, its members are the objects of $X(s)$ in $D(x_i,r)$, the group is placed at their centroid $c$ and its score is $-\log_{10}\NFA$. The members and all objects within $\max(10\mm,r)$ of $c$ are removed, and the tests are computed again on the remaining objects. A group whose centroid is within $15\mm$ of an earlier one is not kept. Figure~\ref{fig:groups} shows the tests and the groups on one image.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{f_groups}
+\caption{The group test on w25 CC recent. (a) The breast with the limit of the zone (cyan dashed), the $126$ objects with $S\ge-3$ (red: $S\ge\ln7$; orange: $0\le S<\ln7$; blue: below $0$), the two target regions (yellow) and the three groups (green circles with $-\log_{10}\NFA=13.2$, $4.3$ and $3.6$). (b) The first group: the tested disc of radius $4\mm$ about its centre object (green cross), its $16$ members with $S\ge-1.5$ (red), the other objects (blue) and the paint (magenta). (c) $-\log_{10}\NFA$ at that centre for each radius and threshold, with the count $k$ in each cell; grey cells are not tested; the red frame marks the cell chosen \src{scripts/fig\_back1.py}.}\label{fig:groups}
+\end{figure}
+
+
+\paragraph{Calcifications of a group.} A weak object inside a group is more likely to be calcium than the same object alone. For a group with disc $D$ and threshold $s$ the operator takes the lowest threshold $t\ge s$ of $\mathcal S$ at which the expected number of tissue objects in $D$ is at most $\mu_{\max}=1$. The expectation is estimated outside $D$: $\mu(t)=\max\bigl(n_{\mathrm{out}}(t)\,|D\cap Z|/|Z\setminus D|,\ m_{\mathrm{out}}(t)\,|D\cap Z|/|(D(c',R_{\mathrm{loc}})\setminus D)\cap Z|\bigr)$, where $c'$ is the centre of the test and $n_{\mathrm{out}}$, $m_{\mathrm{out}}$ count the objects with $S\ge t$ outside $D$ in $Z$ and within $R_{\mathrm{loc}}$ \src{groups.members}. The objects of $D$ with $S\ge t$ are answered as calcifications with the score $\max(S,\ln7-\ln\max(\mu(t),10^{-3}))\ge\ln7$. This is an estimate of a density and a rule built on it; it carries no error bound. On the training data it adds $334$ of the $1306$ answered calcifications \src{scripts/m\_tissue.py}. No error is counted on it.
+
+\paragraph{Code and mathematics.} Four points separate the code from Proposition~\ref{prop:groups}.
+
+The areas are not exact. $|Z\cap D(x,r)|$ is read on a grid of $16\px$ (about $1.1\mm$), at the cell of $x$, from the convolution of $Z$ with a digital disc rescaled to the area $\pi r^2$; values under $1\mmq$ are raised to $1\mmq$. Inside $Z$, at more than $r$ from its border, the value is $\pi r^2$ and is exact. Near the border of $Z$ the error is at most the area of the cells cut by the border of the disc or of the zone. The floor raises $p$ and is conservative. The code also caps $p_g$ at $1/2$. A cap lowers $P_g$ and is not conservative, but it acts only when a disc covers more than half of the zone; the largest disc has $201\mmq$ and the smallest zone of the $152$ training images has $5385\mmq$ \src{scripts/minimal\_group.py}, so the cap never acts there.
+
+The proposition counts the tests of the first pass. After a group is removed the tests are recomputed on fewer objects, and $n(s)$ then depends on what was found. The statement that survives without change is the last one: the probability that an image gives at least one group with $\NFA\le\epsilon$ is at most $\epsilon$ under the nulls. The number of groups per image is measured, not bounded.
+
+The scores enter through the sets $X(s)$ only, and the nulls are assumed at each of the eleven thresholds. Nothing is assumed about the scores themselves.
+
+The nulls are false for tissue (Assumption~\ref{A:group}): tissue objects cluster at the scales of the discs. Table~\ref{tab:groupnull} gives the number of groups that do not lie at a target \src{scripts/m\_groups.py}. In the images of women without targets the numbers stay under $\epsilon$ at $\epsilon=1$ and $1/4$. At scores of $2$ or more they exceed the bound $0.01$ several times over: the test is conservative for weak groups and too lax for strong ones, which is what clustering does. In the prior images of women with targets the bound is exceeded at every level but the first; $43\,\%$ of the members of those groups lie at painted calcium, so many of these groups are real calcium that was there before, not tissue. A direct check of the proposition is the last line: the objects of each prior image relocated uniformly in its zone give $0.011$ groups per image at $\NFA<1$ and none at $\NFA\le1/4$ in $380$ draws. Under its own null the test is conservative by a factor near $100$, because the $77\,n(s)$ tests of an image are strongly dependent and the bound adds them.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Groups per image, not at a target & $\NFA<1$ & $\NFA\le1/4$ & score $\ge1$ & score $\ge2$\\
+\midrule
+Recent, women without targets & $0.32\pm0.10$ & $0.13\pm0.07$ & $0.03\pm0.03$ & $0.03\pm0.03$\\
+Prior, women without targets & $0.37\pm0.08$ & $0.18\pm0.06$ & $0.08\pm0.04$ & $0.08\pm0.04$\\
+Prior, women with targets & $0.74\pm0.13$ & $0.47\pm0.11$ & $0.34\pm0.09$ & $0.26\pm0.09$\\
+Recent, women with targets, away from them & $0.42\pm0.12$ & $0.21\pm0.07$ & $0.18\pm0.06$ & $0.03\pm0.03$\\
+\midrule
+Bound of Proposition~\ref{prop:groups} & $1$ & $0.25$ & $0.1$ & $0.01$\\
+Prior images, objects relocated uniformly & $0.011\pm0.005$ & $0$ & & \\
+\bottomrule
+\end{tabular}
+\caption{Single-image groups per image, mean and standard error over the $38$ images of each set, before the rules of time and of the two views. In the recent images of women with targets, $0.92$ groups per image lie at a target at $\NFA<1$ and $0.66$ at score $\ge2$.}\label{tab:groupnull}
+\end{table}
+\subsection{Time}\label{sec:time}
+
+A group that was already in the prior exam, unchanged, is not what the radiologists circled (Assumption~\ref{A:time}). To say that a group ``was there'' the operator must first put the two exams in one frame. It then applies one of two sets of rules, according to whether a common displacement of the two exams is established.
+
+\paragraph{The frame of the nipple.} On the grid of $16\px$ the chest side is the vertical border with more breast. Let $\mathrm{dep}(y)$ be the depth of the breast at row $y$, measured from the chest border, and $R(y)$ the largest level from which row $y$ is reached from the first or the last row of the breast without the depth going under that level. The prominence of row $y$ is $\mathrm{dep}(y)-R(y)$. The nipple is placed on the bulge that holds the row of largest prominence, at the mean of the rows whose depth is within $1\mm$ of the largest depth of that bulge \src{temporal.nipple}. Coordinates are taken from the nipple, in mm, with the depth axis pointing to the chest. A silhouette that only deepens towards one end has no prominence; the code then takes the deepest row. On the $76$ recent training images the prominence is never zero; its median is $76\mm$ and its minimum $1.1\mm$ (w19 MLO recent) \src{scripts/m\_views.py}.
+
+\paragraph{Places and traces.} The \emph{place} of an object is its seed, or, for an object with a body, the centre of the bounding box of the extent of the body. Its \emph{radius} is that of the disc with the area of the filled extent, and zero without a body \src{temporal.places}. An object $j$ of one exam is \emph{at the place of} an object $i$ of the other when, after the displacement, the distance of the two places less the larger of the two radii is at most $\mathrm{RES}=2\mm$. A \emph{trace} is a prior object with $S\ge-3$.
+
+\paragraph{Registration.} The displacement is sought on the objects themselves, since calcifications that persist are the only landmarks the operator has. At each of three levels $\ell\in\{\ln7,0,-1.5\}$ the objects with $S\ge\ell$ of each exam are thinned, by decreasing score, to a set with no two points closer than $2\,\mathrm{RES}$: the \emph{landmarks}, $n_r$ in the recent and $n_q$ in the prior image. For each rotation about the nipple of $-20^\circ$ to $20^\circ$ in steps of $1^\circ$, the shift with $|t_y|,|t_x|<15\mm$ that brings most recent landmarks within $\mathrm{RES}$ of a prior landmark is found from the histogram of the differences, and refined to the median difference of the matched pairs. The best displacement matches $m$ recent landmarks. The operator attaches to it the index
+\begin{equation}\label{eq:nfareg}
+\NFA_{\mathrm{reg}}=3\,N_T\,\P\bigl(\Bin(n_r,p)\ge m\bigr),\qquad p=\min\Bigl(1,\frac{n_q\,\pi\,\mathrm{RES}^2}{|M_q|}\Bigr),\qquad N_T=\Bigl(\frac{2\cdot15}{\mathrm{RES}}\Bigr)^2\cdot41=9225,
+\end{equation}
+where $|M_q|$ is the area of the prior breast, and keeps the level with the smallest index \src{temporal.register, temporal.register\_exams}. Figure~\ref{fig:registration} shows one registration and the distribution of the index.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{f_registration}
+\caption{Registration of the two CC exams of w38. (a) Recent and (b) prior image with the nipple (star) and the landmarks at the level $\ln7$ ($n_r=9$, red; $n_q=7$, blue). (c) Both sets in the frames of their nipples, before registration. (d) After a rotation of $-7^\circ$ and a shift of $6.9\mm$: $m=7$ recent landmarks have a prior landmark within $\mathrm{RES}=2\mm$ (green discs), with residuals of $0.1$ to $1.3\mm$; $\NFA_{\mathrm{reg}}=3.7\times10^{-10}$. (e) $\log_{10}\NFA_{\mathrm{reg}}$ over the $76$ pairs of exams of the training women, with the levels $1$ and $0.01$: $34$ pairs are under the first and $11$ under the second \src{scripts/fig\_back1.py}.}\label{fig:registration}
+\end{figure}
+
+
+What is exact in \eqref{eq:nfareg} is $p$. The discs of radius $\mathrm{RES}$ about the prior landmarks are disjoint, because the landmarks are $2\,\mathrm{RES}$ apart. A point placed uniformly in the prior breast, under one fixed displacement, therefore has a prior landmark within $\mathrm{RES}$ with probability $|M_q\cap\bigcup_jD(z_j,\mathrm{RES})|/|M_q|\le p$, with equality when the discs lie in the breast. The rest is not a bound. The recent landmarks are not independent, since they are thinned. The displacements form a continuum, and $N_T$ counts cells of $2\mm$ and $1^\circ$; a union bound over cells would need the radius $\mathrm{RES}$ enlarged by the half-diagonal of a cell, which multiplies $p$ by $(2+\sqrt2)^2/4\approx2.9$ for the shifts alone, and by more with the rotation. I therefore treat $\NFA_{\mathrm{reg}}$ as an index and measure what it does \src{scripts/m\_time.py}. Each recent image was registered against the prior image, of the same view, of each of the other $37$ women: $2812$ foreign pairs, in which any registration is false. The share of foreign pairs with $\NFA_{\mathrm{reg}}\le\epsilon$ is $0.090\pm0.005$ for $\epsilon=1$, $0.017$ for $\epsilon=0.1$ and $0.0025\pm0.0009$ for $\epsilon=0.01$ (seven pairs). On these data the index is thus conservative at the two levels the operator uses: the group rule is applied when $\NFA_{\mathrm{reg}}\le1$ and the new-body rule when $\NFA_{\mathrm{reg}}\le0.01$. Of the $76$ pairs of exams of the training women, $34$ reach the first level and $11$ the second. A false registration at the first level happens in one foreign pair in eleven, and its consequence is examined below.
+
+\paragraph{``It was there'': the registered rule.} Take a pair of exams with $\NFA_{\mathrm{reg}}\le1$ and a group of the recent image, with centroid $c$, threshold $s$, and radius $r'$ equal to the larger of the radius of its disc and the distance from $c$ to its farthest member. Its \emph{members} are the recent objects with $S\ge s$ in $D(c,r')$ whose place, carried to the prior exam, lies in the prior breast; let $y_1,\dots,y_k$ be their places and $\rho_1,\dots,\rho_k$ their radii. Let $z_1,\dots,z_N$ be the places of the traces carried to the recent frame, and $\sigma_1,\dots,\sigma_N$ their radii. Two statistics measure whether the traces sit at the members more than chance allows.
+
+The first is the largest number $\nu$ of members that can be paired with distinct traces at their places, that is, the size of a maximum matching in the graph that joins member $i$ to trace $j$ when $|y_i-z_j|-\max(\rho_i,\sigma_j)\le\mathrm{RES}$. It is computed by the algorithm of Hopcroft and Karp~\cite{hopcroftkarp73} \src{temporal.\_distinct}. One trace cannot vouch for two members: a single old calcification under a group of three new ones gives $\nu=1$. The second statistic is the event $B$ that every member lies within the extent of a prior body, $|y_i-z_j|\le\sigma_j$ for some $j$ with $\sigma_j>0$: the members are then parts of bodies that were there.
+
+Let $Q$ be the part of the prior breast where an object can lie (at $2\mm+5\px$ or more from the edge), $Q_c$ its part within $R_{\mathrm{loc}}=20\mm$ of $c$, and $N_c$ the set of traces within $R_{\mathrm{loc}}$ of $c$. Put
+\[
+q_i=\pi\max\Bigl(\frac1{|Q|}\sum_{j=1}^N(\mathrm{RES}+\max(\rho_i,\sigma_j))^2,\ \frac1{|Q_c|}\sum_{j\in N_c}(\mathrm{RES}+\max(\rho_i,\sigma_j))^2\Bigr),
+\]
+\[
+P_A=\min\bigl(1,\min_{1\le j\le\nu}e_j(q_1,\dots,q_k)\bigr),\qquad P_B=\begin{cases}\min\Bigl(1,\pi\max\Bigl(\dfrac{\sum_j\sigma_j^2}{|Q|},\dfrac{\sum_{j\in N_c}\sigma_j^2}{|Q_c|}\Bigr)\Bigr)&\text{if }B\text{ holds},\\[2mm]1&\text{otherwise,}\end{cases}
+\]
+where $e_j$ is the elementary symmetric polynomial of degree $j$ and $P_A=1$ when $\nu=0$, and
+\begin{equation}\label{eq:pe}
+P_e=\min\bigl(1,2\min(P_A,P_B)\bigr).
+\end{equation}
+The null hypothesis is that the group has nothing to do with the prior exam. In the global form $H^g_e$: given the members and the radii of the traces, the places $z_1,\dots,z_N$ are independent and uniform on $Q$. In the local form $H^l_e$: the places of the traces of $N_c$ are independent and uniform on $Q_c$, and no other trace is at the place of a member.
+
+\begin{proposition}[Level of the test ``it was there'']\label{prop:wasthere}
+Under $H^g_e$ or $H^l_e$, for a displacement fixed independently of the group, $\P(\nu\ge n)\le\min_{1\le j\le n}e_j(q)$ for every $n\ge1$, $\P(B)\le P_B$, and, for every $w\in(0,1)$ fixed in advance and every $\alpha\in[0,1]$, $\P\bigl(\min(P_A/w,P_B/(1-w))\le\alpha\bigr)\le\alpha$. In particular $\P(P_e\le\alpha)\le\alpha$.
+\end{proposition}
+\begin{proof}
+Take $H^g_e$. Trace $j$ is at the place of member $i$ when $z_j$ falls in the disc of radius $\mathrm{RES}+\max(\rho_i,\sigma_j)$ about $y_i$, which has probability at most $q_{ij}=\pi(\mathrm{RES}+\max(\rho_i,\sigma_j))^2/|Q|$. If $\nu\ge n$, there are a set $I$ of $n$ members and an injective map $\varphi$ from $I$ to the traces such that trace $\varphi(i)$ is at the place of member $i$ for each $i\in I$. Hence
+\[
+\one[\nu\ge n]\le\sum_{|I|=n}\ \sum_{\varphi:I\to\{1..N\}\ \mathrm{injective}}\ \prod_{i\in I}\one[\text{trace }\varphi(i)\text{ at the place of }i].
+\]
+The traces $\varphi(i)$, $i\in I$, are distinct, so their places are independent and the expectation of the product is at most $\prod_{i\in I}q_{i\varphi(i)}$. Dropping the constraint of injectivity can only add terms:
+\[
+\P(\nu\ge n)\le\sum_{|I|=n}\prod_{i\in I}\sum_{j=1}^Nq_{ij}=e_n\Bigl(\sum_jq_{1j},\dots,\sum_jq_{kj}\Bigr)\le e_n(q_1,\dots,q_k),
+\]
+because $e_n$ is non-decreasing in each argument and $q_i\ge\sum_jq_{ij}$. Since $\{\nu\ge n\}\subset\{\nu\ge j\}$ for $j\le n$, the minimum over $j\le n$ is also a bound. Under $H^l_e$ only the traces of $N_c$ can be at the place of a member, each with probability at most $\pi(\mathrm{RES}+\max(\rho_i,\sigma_j))^2/|Q_c|$, and the same computation gives $e_n$ of the local sums, which are at most $q_i$.
+
+For $B$: if every member lies in the extent of a prior body then the first one does, and the probability that $z_j$ falls within $\sigma_j$ of $y_1$ is at most $\pi\sigma_j^2/|Q|$ (or $\pi\sigma_j^2/|Q_c|$ for $j\in N_c$ under $H^l_e$); the sum over $j$ is at most the value of $P_B$ on $B$.
+
+Let $g(n)=\min(1,\min_{j\le n}e_j(q))$, so that $P_A=g(\nu)$ and $g$ is non-increasing. For $u<1$ the event $\{P_A\le u\}$ is $\{\nu\ge n_u\}$ with $n_u$ the first $n$ at which $g(n)\le u$, and its probability is at most $g(n_u)\le u$. The statistic $P_B$ takes the value $P_B|_B$ on $B$ and $1$ elsewhere, so $\P(P_B\le u)\le\P(B)\,\one[P_B|_B\le u]\le u$. Finally, for $\alpha<1$, $\{\min(P_A/w,P_B/(1-w))\le\alpha\}=\{P_A\le w\alpha\}\cup\{P_B\le(1-w)\alpha\}$, of probability at most $w\alpha+(1-w)\alpha=\alpha$, and $P_e$ is the case $w=1/2$.
+\end{proof}
+
+The rule is: a group is \emph{unchanged}, and is not an answer, when $P_e\le\alpha_e=0.01$ and the count test below does not show growth \src{temporal.Pair.group, temporal.Pair.unchanged}. Proposition~\ref{prop:wasthere} bounds the error that matters: a group that has no relation to the prior exam is declared ``there'' with probability at most $0.01$. The factor $2$ in~\eqref{eq:pe} divides the level equally between the two statistics. The proposition gives the same level for every division $w$, so the equal one is a judgement and not a consequence of the proof. I fixed it before any outcome was examined, and one outcome of the training data depends on it (Section~\ref{sec:changes}). Figure~\ref{fig:wasthere} shows three groups under the rule.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.9\textwidth]{f_wasthere}
+\caption{The registered rule on three groups, one per row (CC views). (a) Recent image: members (red circles) with their discs of radius $\mathrm{RES}+\rho_i$ (red dashed), paint (magenta), target (yellow). (b) Prior image at the carried place: traces paired with a member in the maximum matching (cyan squares) and the others (orange). (c) The frame of the recent nipple: members (red), traces (blue) and the edges of the matching (black). First row, w09: $k=4$, $\nu=4$, $P_e=2.3\times10^{-4}$, dismissed; the group is in a target. Second row, w25: $k=5$, $\nu=5$, $P_e=1.45\times10^{-3}$, dismissed. Third row, w38: three members on one large prior calcification, $\nu=1$, $P_A=0.5$, $P_B=8.4\times10^{-3}$, $P_e=0.017$, kept \src{scripts/fig\_back1.py}.}\label{fig:wasthere}
+\end{figure}
+
+
+\paragraph{Growth.} A lesion that was there and has gained calcifications is suspicious. A member is \emph{old} when it lies within the extent of a prior body or is paired with its own trace in a maximum matching, and \emph{new} otherwise. A prior object with $S\ge s$ in the disc with no recent counterpart, by the same rule with the exams exchanged, is \emph{gone}. Let $n_{\mathrm{new}}$ and $n_{\mathrm{gone}}$ be the two counts, and let $\pi=(u_R+\tfrac12)/(u_R+u_Q+1)$, where $u_R$ and $u_Q$ are the numbers of unmatched recent and unmatched prior objects outside the disc. The operator computes $P_c=\P(\Bin(n_{\mathrm{new}}+n_{\mathrm{gone}},\pi)\ge n_{\mathrm{new}})$, with $P_c=1$ when $n_{\mathrm{new}}=0$, and holds that the group has not grown when $P_c>1/2$. If an unmatched object of the disc belonged to the recent exam with probability $\pi$, independently, $P_c$ would be the tail probability of the observed number of new ones. The threshold $1/2$ makes this a decision at even odds, not a test at a level: no error bound is attached to it. Its direction is the safe one, since it can only keep a group.
+
+\paragraph{Code and mathematics.} The proposition is conditional on a displacement chosen without regard to the group. The code chooses the displacement on landmarks that can include members of the group; because the landmarks are $4\mm$ apart, a group contributes few of them, but the selection favours coincidence and the level is not proved for it. The uniform nulls are also false for tissue traces, which cluster. Both gaps were measured by testing each of the $63$ groups of the recent training images against the prior image of each other woman, under the registration the code finds for that foreign pair: $P_e\le0.01$ occurs in $2$ of $2331$ tests ($0.09\,\%$), and in none of the $228$ tests in which the foreign pair passes $\NFA_{\mathrm{reg}}\le1$ \src{scripts/m\_time.py}. The tests are not independent, since each group meets $37$ priors. The measured rate is about a tenth of the nominal level: on this control the rule is safe, and it uses little of the level it is allowed. Section~\ref{sec:changes} gives the same measurement for the lab's rule. The areas $|Q|$ and $|Q_c|$ are counted on the grid of $16\px$.
+
+The power of the rule rests on few cases. In the $34$ registered pairs, $29$ groups reach the rule and two are dismissed. One is a tissue group of w25 CC, $13\mm$ from the nearest target ($k=5$, $\nu=5$, $P_e=1.45\times10^{-3}$). The other lies inside a target (w09 CC: $k=4$, $\nu=4$, $P_e=2.3\times10^{-4}$, no new member) and is one of the five targets not found: the group is in the prior image, object for object (Figure~\ref{fig:wasthere}, first row). A third group has $P_e=0.0099$ and is kept by the count: the strongest group of w23 CC ($k=11$, $\nu=4$, seven new members, none gone, $P_c=0.007$) was there and has grown, and it finds its target.
+
+The event $B$ has no tolerance. A member must lie within the radius $\sigma_j$ of a prior body about its carried centre, exactly, while the registration that carries the centre has residuals with a median of $0.84\mm$ (Assumption~\ref{A:time}). Of the $29$ groups, $B$ holds for one (w38 CC, $P_B=0.0084$), and it fails for one by $0.33\mm$ in a single member (w38 MLO, where $P_B$ would have been $0.0078$) \src{scripts/event\_B.py}. A tolerance is not free. With the radii $\sigma_j+\mathrm{RES}$ in the event and in its bound, $P_B$ would be $0.054$ and $0.053$ in these two groups, above the level under any division. Failure~\ref{F:rim} states the consequence.
+
+\paragraph{Pairs that do not register: the rules of the frame.} For the $42$ pairs with $\NFA_{\mathrm{reg}}>1$ no displacement is known, and the operator compares the exams in their nipple frames with a tolerance of $15\mm$. Two rules remove a group.
+
+The group is \emph{stable} when the prior image has a single-image group within $15\mm$ of the same place whose score is at least as high \src{temporal.stable}. Nothing is proved about this rule. It is the statement that a place which was as conspicuous before is not news.
+
+The group is \emph{old} when one shift $t$, $|t|\le15\mm$, brings each of its $k$ members to within $\rho=1\mm$ of a different prior object with $S\ge-3$, when this is not chance, and when the scores have not risen \src{temporal.constellation, temporal.old}. Chance is measured as follows. Let $c$ be the centroid of the members, $r_g$ the largest distance from $c$ to a member, $E$ the disc $D(c,15+3r_g+\rho)$, $m$ the number of prior objects in $E$ and $A$ the area of the breast in $E$. An \emph{anchor} is a pair (member $i$, prior object $j$); it defines the shift that sends $i$ onto $j$. With
+\[
+\NFA_{\mathrm{match}}(k)=k\,m\,\P\Bigl(\Bin\bigl(m-1,\tfrac{(k-1)\pi\rho^2}{A}\bigr)\ge k-1\Bigr),
+\]
+the rule asks for $\NFA_{\mathrm{match}}(k)\le1$. The scores have not risen when $\overline{\Delta S}\,\sqrt k/3.9<1.645$, where $\overline{\Delta S}$ is the mean difference of score between the members and their matched prior objects and $3.9$ is the constant \code{SD\_S}, the lab's estimate of the spread of the score of one calcification between two exams. The estimate is weak. It is $1.4826$ times the median absolute deviation of $87$ differences of score between matched objects, in $14$ pairs of images of $10$ women. Of the $87$ pairs of objects, $58$ lie inside target regions, the differences have a median of $+4.5$ and not of zero, and only $43$ pairs are one to one, on which the same estimator gives $4.7$. A second estimate of the lab, on other material, gave $11.9$ (Section~\ref{sec:constants}). For $k=3$ the test keeps a group whose mean score has risen by $3.7$ or more under the value used, and by $11.3$ or more under the second. On the training data the choice decides nothing: the test of increase keeps no group under either value, and with $11.9$ in place of $3.9$ the outputs are identical on the $152$ images \src{scripts/derived\_numbers.py, scripts/replay.py}.
+
+\begin{proposition}[Chance constellations]\label{prop:old}
+Suppose that, given the members, the $m$ prior objects of $E$ are independent and uniform on the breast part of $E$. Then the probability that the shift of some anchor matches the $k$ members to $k$ distinct prior objects within $\rho$ is at most
+\[
+k\,m\,\P\Bigl(\Bin\bigl(m-1,\tfrac{k\pi\rho^2}{A}\bigr)\ge k-1\Bigr)\ \le\ \Bigl(\frac{k}{k-1}\Bigr)^{k-1}\NFA_{\mathrm{match}}(k)\ <\ e\,\NFA_{\mathrm{match}}(k),
+\]
+and at most $\NFA_{\mathrm{match}}(k)$ when the members are more than $\rho$ apart from each other.
+\end{proposition}
+\begin{proof}
+A prior object matched to a member under a shift of at most $15\mm$ lies within $15+r_g+\rho$ of $c$, so only the $m$ objects of $E$ count. Fix an anchor $(i,j)$ and condition on the place of the prior object $j$; the other $m-1$ prior objects remain independent and uniform. If the shift of the anchor matches all members to distinct objects, at most one member is matched to $j$, so at least $k-1$ of the other prior objects lie in the union of the $k$ discs of radius $\rho$ about the shifted members, a set of area at most $k\pi\rho^2$. This has probability at most $\P(\Bin(m-1,k\pi\rho^2/A)\ge k-1)$, and there are at most $km$ anchors. If the members are more than $\rho$ apart, no member other than $i$ is within $\rho$ of $j$ after the shift, since $i$ falls on $j$. The $k-1$ other members are then matched to $k-1$ distinct prior objects other than $j$, which lie in the $k-1$ discs of those members, of total area at most $(k-1)\pi\rho^2$. For the middle inequality, $\P(\Bin(n,p)\ge l)=l\binom nlp^l\int_0^1u^{l-1}(1-pu)^{n-l}du$, so $\P(\Bin(n,p)\ge l)/p^l$ is non-increasing in $p$; apply this with $l=k-1$ and the ratio $k/(k-1)$ of the two values of $p$.
+\end{proof}
+
+The proposition bounds a probability only when $\NFA_{\mathrm{match}}$ is small. The rule's threshold is $1$, at which it bounds nothing. The lab's statement of this bound has the area $(k-1)\pi\rho^2$ in all cases; that holds only for members more than $\rho$ apart, and the factor lost otherwise is under $e$.
+
+The two rules of the frame are therefore rules without a proved level, and I measured them \src{scripts/m\_time.py}. Against the prior image of another woman, a group is stable in $23$ of the $2331$ tests ($0.99\pm0.20\,\%$) and old in $6$ ($0.26\,\%$). The operator applies the second rule only to a group that is not stable, and there it holds in $2$ of $2308$ tests. One rule or the other removes the group in $25$ tests ($1.07\,\%$). This is the chance that a group unrelated to the prior exam is removed. It says nothing about the case the rules are made for and the case they fear: a prior exam of the same woman that holds an older group near a new one. In the $42$ unregistered pairs of the training women, $34$ groups reach the rules and three are removed: one outside any target by stability (w30 CC), one outside by the constellation (w34 CC, $\NFA_{\mathrm{match}}=0.040$), and one inside a target by the constellation (w08 CC: three members of three matched, $\NFA_{\mathrm{match}}=0.0032$), which is one of the five targets not found.
+
+\paragraph{What a wrong registration costs.} A pair can pass $\NFA_{\mathrm{reg}}\le1$ with a wrong displacement. The registered rule is then applied to traces that are unrelated to the group, which is the null of Proposition~\ref{prop:wasthere}: the group is removed with probability at most $0.01$. The rules of the frame are not applied to a registered pair. A wrong registration therefore keeps groups; it costs false regions, not targets.
+
+\paragraph{A single new body.} A large calcification that appears between two exams is one object and can never be a group. The operator answers it under a strict registration, $\NFA_{\mathrm{reg}}\le0.01$. A recent object is \emph{tested} when $S\ge\ln7$, its body has an area of $1\mmq$ or more and its place lies in the prior breast. It is \emph{new} when no trace is at its place, when the prior exam has no body of like size (area within a factor $3$) within $15\mm$ other than those at the place of another recent body of like size, and when it is not a rim around a lucent centre \src{temporal.Pair.new\_bodies}. Let $n_t$ be the number of bodies tested in the image. The lab estimated the probability that a tested body which is not new is called new as $Q_{\mathrm{new}}=1.5/65=0.023$, from one such event in $64$ trials. If that probability is at most $Q_{\mathrm{new}}$ for each tested body, the expected number of false new bodies of the image is at most $n_tQ_{\mathrm{new}}$, by linearity. The score of a new body is $-\log_{10}\bigl(n_tQ_{\mathrm{new}}/0.25\bigr)$, where $0.25$ is the share of one image in the allowance of Section~\ref{sec:decision}. A new body is answered when this is non-negative, that is, when $n_t\le10$, and when it is not within $15\mm$ of an answered group. The score depends on the image only through $n_t$; nothing of the body itself enters it. Figure~\ref{fig:newbody} shows a new body.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_newbody}
+\caption{The new body of w18 CC. (a) Recent image ($J$, window of $10\mm$): the body (red contour, $8.0\mmq$, $S=7.3$). (b) Prior image at the carried place: no trace lies within the dashed circle, of radius $\mathrm{RES}$ plus the radius of the body; the nearest trace is $8.5\mm$ away. (c) The recent image with the place (red) and the target (green). Here $\NFA_{\mathrm{reg}}=1.3\times10^{-4}$ and $n_t=8$, so the score is $-\log_{10}(8\,Q_{\mathrm{new}}/0.25)=0.13$ \src{scripts/fig\_back2.py}.}\label{fig:newbody}
+\end{figure}
+
+
+The estimate of $Q_{\mathrm{new}}$ rests on one event, and an exact one-sided upper limit at $95\,\%$ for one event in $64$ trials is $0.072$, three times the value used. The $64$ trials are bodies of $1\mmq$ or more in the $12$ pairs of images, of nine women, that the lab's operator of an earlier round registered strictly (Section~\ref{sec:constants}). They are $34$ prior bodies tested with the two exams exchanged, of which one was called new, and $30$ recent bodies outside target regions, of which none was. The $30$ are what remains of $32$ after the lab set aside, as truly new, two bodies that the rule called new: both are painted pieces of the ring of w18, the woman whose answer the constant decides. My own count on the final operator is of the same size. In the $11$ strictly registered pairs, $41$ bodies are tested and three are called new, all three inside target regions; with the two exams exchanged, $40$ bodies are tested and one is called new (w10 CC), which is false by construction \src{scripts/m\_time.py}. With all $81$ tested bodies as trials, the lab's estimator $(k+\tfrac12)/(n+1)$ gives $1.5/82=0.018$, under which w18 would score $0.23$ instead of $0.13$; the value used is not contradicted. The forward trials carry this agreement, and in them no body called new was ever counted as false, by the lab or by me, because each lay on paint or in a target. With the exchanged trials alone, the estimator gives $1.5/35=0.043$ on the lab's counts and $1.5/41=0.037$ on mine, and under either the body of w18, with $n_t=8$, would score below zero \src{scripts/derived\_numbers.py}. The rule cannot tell a new benign calcification from a new suspicious one. The training data hold no woman without a target in whom a body is called new, so its false rate on such women is not measured beyond the exchanged test.
+\subsection{Two views}\label{sec:views}
+
+A lesion is seen in both views of an exam; a chance group of tissue objects in one view has no reason to have a partner in the other. The operator uses the one coordinate that the two projections share approximately, the distance to the nipple (Assumption~\ref{A:views}).
+
+For an image let $x(g)$ be the distance from the nipple to the centroid of a group $g$, and for $x\ge0$ let $\beta(x)$ be the fraction of the cells of the zone $Z$ whose distance to the nipple is within $20\mm$ of $x$ \src{views.band}. Two groups $g_A$ of the CC image and $g_B$ of the MLO image, with single-image scores $a=-\log_{10}\NFA_A$ and $b=-\log_{10}\NFA_B$, both positive, are \emph{in band} when $|x(g_A)-x(g_B)|\le20\mm$. For a pair in band the operator sets $f=\max\bigl(\beta_B(x(g_A)),\beta_A(x(g_B))\bigr)$, $\tau=\NFA_A\NFA_B=10^{-(a+b)}$ and
+\begin{equation}\label{eq:pair}
+\NFA_{\mathrm{pair}}=f\,\tau\,(1-\ln\tau),\qquad\text{pair score}=-\log_{10}\NFA_{\mathrm{pair}}-\log_{10}2
+\end{equation}
+\src{views.pairs, operator.answer}. The factor $\tau(1-\ln\tau)$ is the law of a product of two uniform variables, as in Fisher's combination of independent tests~\cite{fisher32}. The following lemma gives it for the restricted range used here and for variables that are only stochastically larger than uniform.
+
+\begin{lemma}\label{lem:lower}
+Let $U,V$ be independent random variables in $[0,1]$ with $\P(U\le u)\le u$ and $\P(V\le v)\le v$ for all $u,v$. Let $L\subset[0,1]^2$ be a closed lower set: if $(u,v)\in L$, $u'\le u$ and $v'\le v$, then $(u',v')\in L$. Then $\P((U,V)\in L)\le|L|$, the area of $L$. For $N,M\ge1$ and $\tau\in(0,1]$,
+\[
+\P\Bigl(U\le\frac1N,\ V\le\frac1M,\ UV\le\frac{\tau}{NM}\Bigr)\le\frac{\tau(1-\ln\tau)}{NM}.
+\]
+\end{lemma}
+\begin{proof}
+Let $g(u)=\max\{v:(u,v)\in L\}$, with $g(u)=-1$ if there is no such $v$; $g$ is non-increasing and $(u,v)\in L$ if and only if $v\le g(u)$. By independence, $\P((U,V)\in L)=\E[\P(V\le g(U)\mid U)]\le\E[g(U)^+]$. For $t\ge0$ the set $\{u:g(u)^+>t\}$ is an interval $[0,a_t)$ or $[0,a_t]$, so $\P(g(U)^+>t)\le a_t$, which is the length of that set. Integrating over $t$ gives $\E[g(U)^+]\le\int_0^1g(u)^+du=|L|$. The set of the second statement is a closed lower set. Its area is $\tau/(NM)$ for $u\le\tau/N$, where $v$ ranges over $[0,1/M]$, plus $\int_{\tau/N}^{1/N}\tau/(NMu)\,du=-\tau\ln\tau/(NM)$.
+\end{proof}
+
+\begin{proposition}[Pairs of groups under independence]\label{prop:pairs}
+Suppose that the nulls of Proposition~\ref{prop:groups} hold in both views, that the objects of the two views are independent, and that, given the CC image, the centre of each test of the MLO image falls within $20\mm$ of nipple distance of a given value $x$ with probability at most $\beta_B(x)$, independently of the other objects of that image. Then, for every $\tau\in(0,1]$, the expected number of pairs of tests, one in each view, that are in band, have both $\NFA<1$ and have $\NFA_A\NFA_B\le\tau$ is at most $f^*\tau(1-\ln\tau)$, where $f^*$ is the largest value of $\beta_B$ over the tests of the CC image.
+\end{proposition}
+\begin{proof}
+Let the two views have $N$ and $M$ tests, counted as in Proposition~\ref{prop:groups}, so that $\NFA_A=NU$ and $\NFA_B=MV$ for a test of each view, with $U$ and $V$ tail probabilities that satisfy the hypothesis of Lemma~\ref{lem:lower} given the centres of the tests; they are independent because the views are. For one pair of tests the event has probability at most $f^*$ for the band, times $\tau(1-\ln\tau)/(NM)$ by the lemma applied given the two centres. There are $NM$ pairs of tests.
+\end{proof}
+
+\begin{corollary}\label{cor:pairs}
+The pair score of~\eqref{eq:pair} is at least $-\log_{10}(2f)$. Every pair of groups in band with $f\le1/2$ is answered, whatever the scores of the two groups.
+\end{corollary}
+\begin{proof}
+On $(0,1]$ the function $\tau\mapsto\tau(1-\ln\tau)$ has derivative $-\ln\tau\ge0$ and value $1$ at $\tau=1$, so $\NFA_{\mathrm{pair}}\le f$.
+\end{proof}
+
+The corollary says what the rule is in practice. On the training data $f$ has quartiles $0.27$, $0.31$, $0.40$ over the $39$ pairs of candidate groups, and its largest value over the $21$ pairs in band is $0.47$ \src{scripts/m\_views.py}. All $21$ pairs in band have a pair score of $0$ or more; the smallest is $0.42$. The rule is therefore: two groups with $\NFA<1$, one in each view, at nipple distances within $20\mm$, are both answered. The lab's report reaches the same conclusion from the statement that $f\le0.45$. That number is wrong ($f$ reaches $0.47$ in band and $0.63$ over all candidate pairs); the conclusion holds because the threshold is $1/2$, and it would fail in a breast where a band of $40\mm$ holds more than half of the zone. The scores of the two groups enter the pair score but not the decision.
+
+The level of this rule under Proposition~\ref{prop:pairs} is its allowance itself: with $\tau=1$ the bound is $f^*$ pairs per exam, against an allowance of $0.5$. No script computes $f^*$. It is at least the band fraction $f$ of every pair formed in the exam, whose quartiles are given above, so the bound uses most of the allowance. The bound is far from the truth, for the reason found for groups (Section~\ref{sec:groups}). I measured the rule by exchanging women: the CC image of one woman with the MLO image of another, over the $1406$ ordered combinations, with the groups that lie outside target regions \src{scripts/m\_views.py}. This gives $0.0185\pm0.0037$ answered pairs per exam, and $1.8\,\%$ of the exchanged exams have one. In the exams of the women themselves, with the same groups, the number is $0.079$ per exam (three of $38$ exams). The independence of Assumption~\ref{A:views} holds between women. Within a woman a pair of groups outside a target is about four times as frequent, on three cases: tissue that makes a group in one view is the same tissue in the other view. Figure~\ref{fig:views} shows the pair that decides one woman.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.62\textwidth]{f_views}
+\caption{The pair rule on w31: (a) CC and (b) MLO recent images. Yellow circle: the nipple. Red discs: the two groups of the pair, with single-image scores $0.43$ and $0.31$; yellow disc: another group. Cyan: the cells of the breast whose nipple distance is within $20\mm$ of that of the partner group ($59.7\mm$ in both views); they hold $0.39$ and $0.27$ of the two zones, so $f=0.39$. Green: targets. Neither group is answered alone (final scores $-0.17$ and $-0.29$); the pair gives $0.42$ to both \src{scripts/fig\_back2.py}.}\label{fig:views}
+\end{figure}
+
+
+\paragraph{Code and mathematics.} The proposition is about pairs of tests; the operator pairs groups, which are the best tests of a greedy selection, at their centroids and not at the centres of their tests. A centroid is within the radius of its test from the centre, at most $8\mm$, so a group may be in band while its test is not, by that amount. Pairs are taken one to one, the highest pair score first \src{operator.answer}; this can only reduce the number of answered pairs. The band fraction is computed on the cells of the zone, with a floor at $10^{-3}$. The uniformity of the centre over the zone is the global null of Assumption~\ref{A:group}; under the local null it is an assumption of its own. The nipple is placed by the rule of Section~\ref{sec:time}, and a nipple that does not protrude in the outline is placed at the deepest row of the breast; the prominence found is $1.1\mm$ in one of the $76$ recent training images and more than $5\mm$ in the others.
+
+\subsection{Decision}\label{sec:decision}
+
+The operator answers regions of three kinds, and gives each kind an allowance: a number of false regions per exam that it accepts under the nulls. The allowances are $E_{\mathrm{single}}=0.5$, $E_{\mathrm{pair}}=0.5$ and $E_{\mathrm{new}}=0.5$. They were set by the lab by judgement and are not estimated from data.
+
+A group that survives the rules of time has the single-image score $a=-\log_{10}\NFA$. In an exam of two images its final score alone is $a-\log_{10}4$: by Proposition~\ref{prop:groups} with $\epsilon=1/4$ in each image, the expected number of images of an exam that have a test with $\NFA\le1/4$ is at most $E_{\mathrm{single}}=0.5$ under the nulls. In an exam of one image the final score is $a$, since the pair rule is absent and its allowance goes to the single image. A group in an answered pair has the pair score of~\eqref{eq:pair}, in which $\log_{10}2=-\log_{10}E_{\mathrm{pair}}$. The final score of a group is the larger of the two, and the group is answered when it is $0$ or more. A new body has the score of Section~\ref{sec:time}, built on $E_{\mathrm{new}}/2$ per image.
+
+The order of the rules matters and is as follows \src{operator.answer}. The groups of each recent image are first passed through the rules of time; a group removed there is not a candidate for a pair. The pairs are then formed among the remaining groups. New bodies are added last. The prior exam is answered in the same way without the rules of time, since nothing precedes it; no error is counted on its regions.
+
+The final score is therefore not a likelihood and is not comparable across the three kinds. It orders regions within a kind. The threshold $0$ is where each kind meets its allowance under its null, and the nulls are not true of tissue (Table~\ref{tab:groupnull}). What the allowances give under the nulls is $1.5$ false regions per exam at most; the training data give $16$ in $38$ exams, of which $9$ are answered as single groups, $7$ through a pair and none as a new body (Section~\ref{sec:results}).
+
+\paragraph{What is returned.} An answered region is drawn as the disc about the centroid of its members that reaches the farthest member, with a radius of at least $2\mm$. The radius is reduced to half the distance to the nearest other centroid less one pixel, and to the distance from the centroid to the border of the image, and is then never taken under $3\px$ \src{operator.draw}. The disc is centred on the centroid of the group, so the centroid of the drawn region is that centroid, unless the floor of $3\px$ applies and the disc crosses the border of the image or another region. The calcifications returned are all objects, each with its score $S$; the threshold given with them is $\ln7$. The objects of a group that would be answered without the rules of time receive the raised score of Section~\ref{sec:groups}: a group that was there before is not a suspicious region, but its members are calcium.
+
+\paragraph{When a step fails.} The code catches an error in three places and goes on \src{operator.run}. If the analysis of an image raises an error, that image is returned with no calcification and no region and is left out of what follows: its other view is answered as an exam of one image, hence at $\NFA\le1$ and without a pair, and if it is the prior image the recent one is answered without the rules of time. If the step that forms the answer of an exam raises an error, the two views of that exam are returned with their calcifications at their own scores and with no region. The answer is formed twice, with the rules of time and then without them for the raised scores; an error in the second alone leaves the regions and withholds only the raised scores. If the drawing of an image raises an error, that image is returned with no region. Each case prints one line on the error stream and leaves no mark in the output. I did not run the operator on an input that makes a step fail, so this paragraph describes the code and no experiment. No training image raises an error (Section~\ref{sec:results}); the consequence for other images is in failure~\ref{F:detector}.
+\section{Constants and their origin}\label{sec:constants}
+
+Table~\ref{tab:constants} lists the constants of the operator with their values in the code: the named ones, and the literal numbers of the code that act on the answer. The last column gives its origin in three classes. E: estimated from the training data by a stated estimator. D: derived from another constant or from a count. J: set by judgement, with no derivation; for these the table says what the constant does, and the report makes no claim that the value is right.
+
+Three facts about the origins bear on every number of this report. First, all estimates were made by the lab on the same $38$ women on whom the errors are counted. I did not re-estimate them; I checked that the lab's scripts give the values in the code, and the material of each is given after the table. Second, the lab's report says of several rules that they were designed on material without targets. By the lab's own later statement \src{lab/reports/RESPONSE\_2.md} this is false for the rule of the new body, the one-to-one pairing, the rules of the frame and the extent of a body: they were introduced after reading the errors on these women. They are choices found by search on the targets, and the errors of Table~\ref{tab:result} are optimistic by an amount that only the test can show. Third, I chose no constant by running the operator against the targets (Section~\ref{sec:changes}).
+
+Two origins given by the lab are not supported by its own figures. The floor $T_0=4$ is said to be the level where the scale of the tail stops depending on the threshold; the lab's figures for the run that gave the priors (\code{lab/work/r2/k21\_front\_x1.txt}) show the scale at octave~0 higher by $17$ to $26\,\%$ with the floor at $3$ than at $4$, and still lower by $4$ to $9\,\%$ with the floor at $4.5$ or $5$, which does not single out $4$. The tolerance $2\mm$ of the registration is said to be a quantile of a fitted mixture; the fit was made on answers of the operator after the constant was in use. Both are class J here.
+
+{\small
+\begin{longtable}{@{}p{3.1cm}p{2.6cm}p{8.3cm}p{0.9cm}@{}}
+\caption{Constants of the operator. Lengths in pixels are pixels of the octave. Origin: E estimated, D derived, J judgement.}\label{tab:constants}\\
+\toprule
+Constant & Value & Role & Origin\\
+\midrule
+\endfirsthead
+\toprule
+Constant & Value & Role & Origin\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\emph{Field and noise} (Sections~\ref{sec:field}, \ref{sec:noise})}\\
+\code{L\_SAT} & $4000$ & grey level from which the detector is taken as clipped & J\\
+field & $1000$, $40$, $4090$ & air is the mode of the grey levels under $1000$; a tissue pixel lies between air $+40$ and $4090$ & J\\
+dead row & $0.5\,\%$ & a border row or column with a smaller share of tissue pixels is outside the field & J\\
+\code{HOLE\_MM2} & $1\mmq$ & holes of the mask smaller than this are filled & J\\
+\code{MARGIN\_MM} & $2\mm$ & skin band without grains & J\\
+level classes & $24$; $200$ & classes of grey level for the noise scale $\sigma(g)$; a class with fewer than $200$ sampled pixels is skipped & J\\
+erosion & $\max(4,\lfloor30/2^k\rfloor)$ & pixels by which the breast is eroded for the estimate of the noise scale & J\\
+\code{N\_OCT} & $4$ & octaves, pixel $2^k$ times the pixel of the image & J\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Grains and contrasts} (Sections~\ref{sec:tophat}--\ref{sec:length})}\\
+\code{W\_SE} & $5\px$ & diameter of the disc of the thin opening & J\\
+\code{H1} & $1.5$ & floor of the connected operators, in noise units & J\\
+\code{H0} & $2.5$ & least dynamics of a grain & J\\
+\code{LS} & $8$, $15$, $30\px$ & lengths of the diameter openings & J\\
+ring & $4,5,6\px$; $15^\circ$ & samples of the crossing correction; arms at $60^\circ$ or more, third reading at $30^\circ$ or more & J\\
+\code{BIG} & $10^4$ & value of the excluded band in the connected operators & J\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Scores of grains and bodies} (Sections~\ref{sec:score}, \ref{sec:body}, \ref{sec:objects})}\\
+\code{T0} & $4$ & floor of the tail of a length contrast & J\\
+\code{B\_PRIOR} & $12$ pairs $(b_0,\tau)$ & prior of the scale of the tail, per octave and length & E\\
+\code{G\_SHAPE} & $6$ tables & shape of the tail in octaves $0$ and $1$, step $0.5$ & E\\
+$1.44$ & $1/\ln2$ & standard error of $\ln$ of a median of exponentials, times $\sqrt N$ & D\\
+floor of $b$ & $0.25$ & least scale of an image before shrinkage & J\\
+\code{G0} & $3$ & floor of the tail of the sharpness & J\\
+scale of $\Gamma^*$ & $0.25$; $0.5$ & least scale $b_\Gamma$; its value in an image with fewer than $30$ chains above \code{G0} & J\\
+$0.761$ & $2\mathcal N(\sqrt{2\ln2})-1$ & share of the height of a Gaussian step that lies across its edge (Proposition~\ref{prop:step}) & D\\
+rings & $600$ & largest number of rings of one chain & J\\
+\code{BODY\_MAX\_MM} & $5\mm$ & largest body; rings up to the area $\pi(2.5\mm)^2$ & J\\
+\code{CROFTON} & $\pi/4$ & length of a digital contour from its edge count & D\\
+\code{TB} & $4$ & grains with $W\ge4$ seed bodies and can score & J\\
+\code{SMIN} & $-4$ & grains with a lower score are dropped & J\\
+\code{N\_CELLS} & $7$ & families of object tests: $2$ octaves $\times$ $3$ lengths, and the body & D\\
+\code{MC\_THRESHOLD} & $\ln7$ & score of an answered calcification & D\\
+\code{EXTENT} & $1$ & extent of a body: largest set of its chain that is a body & J\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Groups} (Section~\ref{sec:groups})}\\
+\code{S\_GROUP} & $-3$ & lowest score of an object that enters the group tests & J\\
+\code{D\_ZONE} & $6\mm$ & band at the breast edge left out of the zone & J\\
+\code{RADII} & $1$ to $8\mm$, ratio $\sqrt2$ & radii of the discs ($7$) & J\\
+\code{THS} & $-3$ to $12$, step $1.5$ & thresholds on the score ($11$) & J\\
+\code{RLOC} & $20\mm$ & neighbourhood of the local null & J\\
+cap of $p_g$ & $1/2$ & largest global probability of a disc (Section~\ref{sec:groups}) & J\\
+\code{KMIN} & $3$ & least number of objects of a group & J\\
+\code{SUP}, \code{CLEAR} & $15\mm$, $10\mm$ & two groups nearer than \code{SUP} are one; objects cleared around a group & J\\
+\code{MU\_MAX} & $1$ & expected tissue objects allowed in the disc of a group when its members are promoted & J\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Time} (Section~\ref{sec:time})}\\
+\code{RES} & $2\mm$ & two objects are the same after the displacement & J\\
+\code{T\_MAX}, \code{A\_MAX} & $15\mm$, $20^\circ$ & largest shift and rotation searched & J\\
+$N_T$ & $9225$ & $(2\cdot15/2)^2\cdot41$ displacements counted by the index & D\\
+\code{LEVELS} & $\ln7$, $0$, $-1.5$ & scores of the landmarks; the index is multiplied by $3$ & J\\
+\code{EPS\_GROUP} & $1$ & index under which a pair is registered & J\\
+\code{EPS\_NEW} & $0.01$ & index under which a body can be new & J\\
+\code{S\_TRACE} & $-3$ & least score of a trace & J\\
+\code{ALPHA\_E} & $0.01$ & level of the test ``it was there'' & J\\
+division $w$ & $1/2$ & share of the level \code{ALPHA\_E} given to $\nu$; the rest goes to $B$ & J\\
+\code{R\_LOC} & $20\mm$ & neighbourhood of the local null of that test & J\\
+growth & $P_c\le0.5$; $(u_R+\tfrac12)/(u_R+u_Q+1)$ & even odds on the count of new against lost objects; the estimate of the share of recent objects among the unmatched & J\\
+\code{A\_NEW} & $1\mmq$ & least area of a body tested as new & J\\
+\code{FAC} & $3$ & two bodies are of like size & J\\
+\code{Q\_NEW} & $1.5/65$ & chance that a tested body is falsely new; one event in $64$ & E\\
+\code{TOL\_T} & $15\mm$ & the same place in two frames of the nipple & J\\
+\code{RHO} & $1\mm$ & deformation of a group between exams & J\\
+threshold of \code{old} & $1$ & largest $\NFA_{\mathrm{match}}$ of a constellation taken as old & J\\
+\code{SD\_S} & $3.9$ & spread of the score of one calcification between exams ($1.4826$ MAD) & E\\
+\code{Z\_INC} & $1.645$ & one-sided $5\,\%$ level of the test of increase & D\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Views and decision} (Sections~\ref{sec:views}, \ref{sec:decision})}\\
+\code{TOL\_V} & $20\mm$ & tolerance on the nipple distance between views & J\\
+\code{E\_SINGLE}, \code{E\_PAIR}, \code{E\_NEW} & $0.5$ each & allowances of false regions per exam under the nulls & J\\
+\code{ONE\_TO\_ONE} & true & a group enters one pair at most & J\\
+\code{REGION\_THRESHOLD} & $0$ & final score of an answered region: each kind at its allowance & D\\
+\code{RHO\_MIN} & $2\mm$; $3\px$ & least radius of a drawn region; its floor after the cuts & J\\
+\code{GRID} & $16\px$ & pitch of the map of the distance to the breast edge and of the areas & J\\
+\end{longtable}
+}
+
+The four estimates of class E are the lab's. I had the lab's scripts run again, unchanged but for their paths, from the lab's saved grain caches, which were not regenerated. They give the $24$ numbers of \code{B\_PRIOR}, the $120$ entries of \code{G\_SHAPE}, the counts of \code{Q\_NEW} and the value $3.91$ of \code{SD\_S} \src{scripts/lab\_estimates.sh}. This checks the arithmetic and the origin of the values, not the caches. The lab's folder holds outputs of earlier runs under other names, with other values; the files named here are the ones that equal the code.
+
+\code{B\_PRIOR} is from \code{k21\_front.py x1} (output \code{lab/work/r2/k21\_front\_x1.txt}). For each cell, $b_{0c}$ is the median over images of the scale of the image, and $\tau_c^2$ is the variance of its logarithm less the sampling part. The images are the $76$ prior ones, all of which have the $30$ grains above $T_0$ that the estimate asks for in the six cells of octaves $0$ and $1$, the only cells that enter a score. Every grain of the cell is used, the painted ones included; the first version of this report said that the paint was left out, which is true of \code{G\_SHAPE} only. \code{G\_SHAPE} is from \code{k21\_shape.py x1} (output \code{lab/work/r2/k21\_shape\_x1.txt}). It is the pooled tail of the scaled excess over the tissue grains of the same $76$ images, at $8\px$ or more from the paint and outside bodies, between $16\,276$ and $368\,994$ grains per cell. The excess is scaled by the shrunk scale of the image, so the tables are conditional on \code{B\_PRIOR}, and each ends at the last abscissa that $20$ grains exceed (Section~\ref{sec:score}).
+
+\code{Q\_NEW} is $(k+\tfrac12)/(n+1)$ with $k=1$ event in $n=64$ trials, counted by \code{k10\_new.py b3} (output \code{lab/work/r2/k10\_new\_b3.txt}) on a cache earlier than the final one; the lab did not estimate it again on the final cache, where its own file gives $1$ of $40$ exchanged and $0$ or $2$ of $37$ forward according to the form of the rule. \code{SD\_S} is from \code{time14.py} (output \code{lab/work/time14.txt}), and the second estimate of $11.9$ is in \code{lab/work/time13.txt}. The material and the weakness of both are stated where they are used (Section~\ref{sec:time}). Neither was estimated on the $76$ prior images, and both rest on bodies and objects of women with targets.
+
+What the answer depends on among the constants of class J can be said for the decisive ones from the training cases. The threshold \code{KMIN} and the lowest score \code{S\_GROUP} decide the targets that have fewer than three objects or three faint ones (failures~\ref{F:few} and~\ref{F:sparse}). The allowance \code{E\_PAIR} decides nothing as long as the band fraction is under $1/2$ (Corollary~\ref{cor:pairs}). The level \code{EPS\_GROUP} decides which of the two sets of time rules a pair of exams receives, and two of the five targets not found were removed by a time rule, one under each set. The woman with the smallest margin, w18, is diagnosed by the rule of the new body alone, with a score of $0.13$ on $8$ bodies tested; the score is negative from $11$ bodies tested, or if \code{Q\_NEW} is raised by more than $35\,\%$. The trials with the exams exchanged, taken alone, would raise it by $59$ or $86\,\%$ (Section~\ref{sec:time}).
+\section{Where the operator must fail}\label{sec:failures}
+
+This section states, before the test, the cases in which the operator gives a wrong answer. Each case is a condition on the image, or on the tables the operator builds from it, and follows from the model and from the propositions of Section~\ref{sec:operator}. The cases that lose a target region come first, because they are the ones that can leave a woman undiagnosed. The cases that answer a region where there is no target follow.
+
+A target region can be found in three ways only (Section~\ref{sec:decision}). A group at the target has $\NFA\le1/4$ and survives the rules of time. Or a group at the target has $\NFA<1$, survives the rules of time, and has a partner group with $\NFA<1$ in the other view, in band, that survives them too. Or one body at the target is answered as new. A target is lost when none of the three happens, and a woman with targets is left undiagnosed when all her targets are lost in both views and no other region is answered on her recent images. On the training data no woman is left undiagnosed, but four of the nineteen are diagnosed by one rule alone with a final score under one half: w18 by the new body ($0.13$), w09 by one group of three objects in one view ($0.23$), w03 by one group in one view ($0.32$) and w31 by the pair of two groups of three objects ($0.42$) \src{scripts/m\_errors.py}. Each of failures~\ref{F:few} to~\ref{F:views} names a way in which such a woman is lost. I expect undiagnosed women in the test, and I expect them among the women whose lesion has few calcifications.
+
+\subsection{Target regions that are lost}
+
+\begin{failure}[Fewer than three objects]\label{F:few}
+A target for which fewer than three objects with $S\ge-3$ lie in the zone within $8\mm$ of one of them is not a group. It is found only if one of its calcifications is answered as a new body, which requires $\NFA_{\mathrm{reg}}\le0.01$ for the two exams of the view, a body of $1\mmq$ or more with $S\ge\ln7$, no trace at its place, no prior body of like size within $15\mm$, and at most ten bodies tested in the image.
+\end{failure}
+
+The group test requires $k\ge3$ in a disc of radius at most $8\mm$ centred on an object (Section~\ref{sec:groups}), so the first sentence is immediate. The conditions of the new body are those of Section~\ref{sec:time}; the score is non-negative only for $n_t\le10$. The strict level of registration is reached by $11$ of the $76$ pairs of exams of the training women, so a lesion of one or two calcifications is found in about one view in seven. On the training data three targets are of this kind: two hold fewer than three such objects, and in w18 CC three objects need a radius of $8.9\mm$ \src{scripts/target\_geometry.py}. Both targets of w18 hold one large new calcification; the pairs of exams are registered at $1.3\times10^{-4}$ and $2.3\times10^{-8}$, and both are found, with $n_t=8$ and a score of $0.13$. The target of w01 MLO holds two objects, its pair of exams is not registered ($\NFA_{\mathrm{reg}}=21.6$), and it is not found. A lesion that is one calcification under $1\mmq$, or that appears in a breast with more than ten large bodies, cannot be found at all.
+
+\begin{failure}[A cluster too small for the image]\label{F:sparse}
+Let $n(s)$ be the number of objects of the image with $S\ge s$ in the zone $Z$. A cluster of $k$ objects with $S\ge s$ within $r\in\mathcal R$ of one of them is not a group when
+\[
+77\,n(s)\,\P\Bigl(\Bin\bigl(n(s)-1,\ \pi r^2/|Z|\bigr)\ge k-1\Bigr)\ge1
+\]
+for every threshold $s$ and radius $r$ at which it is counted, and it is not answered alone when the same quantity exceeds $1/4$.
+\end{failure}
+
+The quantity is $77\,n(s)P_g$ for a disc inside the zone, and $\NFA\ge77\,n(s)P_g$ by~\eqref{eq:nfa}. Table~\ref{tab:kmin} gives the smallest $k$ that passes, computed with the operator's own test on the zone of a training image of median area ($18\,800\mmq$), with the other objects placed uniformly \src{scripts/minimal\_group.py}. The number of objects per image has medians $n(-3)=91$, $n(-1.5)=23$, $n(0)=10$ and $n(1.5)=5$ over the $152$ images. Three faint objects, with scores under $-1.5$, are therefore three of about ninety. By the quantity above on the median zone, three objects within $1\mm$ are a group only if $n(s)\le98$, and are answered alone only if $n(s)\le62$; $99$ of the $152$ training images have $n(-3)\le98$ and one has $n(-3)\le62$. Three objects with $S\ge0$ within $2\mm$ are a group if $n(0)\le39$ and are answered alone if $n(0)\le25$, which the median image satisfies \src{scripts/derived\_numbers.py}. The cluster must be the tighter the fainter its calcifications are, and what decides is the number of objects of the whole image at the score of the third strongest calcification.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rcccc@{\qquad}cccc}
+\toprule
+ & \multicolumn{4}{c}{$\NFA<1$ (a group)} & \multicolumn{4}{c}{$\NFA\le1/4$ (answered alone)}\\
+$n(s)$ & $1\mm$ & $2\mm$ & $4\mm$ & $8\mm$ & $1\mm$ & $2\mm$ & $4\mm$ & $8\mm$\\
+\midrule
+$5$ & 3 & 3 & 3 & 5 & 3 & 3 & 4 & --\\
+$10$ & 3 & 3 & 4 & 5 & 3 & 3 & 4 & 6\\
+$20$ & 3 & 3 & 4 & 6 & 3 & 4 & 5 & 7\\
+$50$ & 3 & 4 & 5 & 7 & 3 & 4 & 6 & 8\\
+$100$ & 4 & 4 & 6 & 9 & 4 & 5 & 7 & 11\\
+$200$ & 4 & 5 & 7 & 11 & 4 & 5 & 8 & 12\\
+\bottomrule
+\end{tabular}
+\caption{Smallest number $k$ of objects, one at the centre and the others on a circle just inside the radius given, that the group test accepts, against the number $n(s)$ of objects of the image at the threshold. Zone of $18\,800\mmq$, the cluster at the point of the zone farthest from its border ($58\mm$); the $n(s)-k$ other objects uniform in the zone, median of $20$ draws. The other objects that fall in the disc are counted with the cluster, so an entry can lie under the value that the formula gives for the cluster alone.}\label{tab:kmin}
+\end{table}
+
+Two training targets are lost in this way. In w11 MLO the target holds three objects with $S\ge-3$, two of them under $-1.5$, within $1.11\mm$, in an image with $n(-3)=93$: the radius of the test that holds them is $1.4\mm$, where the quantity of the failure is $4.4$ for three objects and four are needed. In w03 MLO it holds three objects with $S\ge-1.5$ that need a disc of $5.1\mm$, in an image with $n(-1.5)=44$: at the radius $5.6\mm$ of the test the quantity is $54$ for three objects and five are needed. Both values are computed with the zone of the image \src{scripts/derived\_numbers.py}. The same count explains the targets that pass narrowly: w09 MLO (three objects, final score $0.23$) and both targets of w31 (three objects each, $\NFA$ between $1/4$ and $1$ in each view, answered through the pair only). Of the $39$ training targets, seven hold fewer than three objects with $S\ge0$ and five fewer than three with $S\ge-1.5$.
+
+\begin{failure}[Calcifications under $0.3\mm$]\label{F:small}
+A calcification of diameter $\delta$ pixels and contrast $C$ in the image has a height of at most $C\,(1-e^{-\delta^2/8})$ in $U$. A target whose calcifications are all under $0.3\mm$ ($4\px$) gives too few objects to be a group, unless they are several times denser than larger ones.
+\end{failure}
+
+The bound is the value at its centre of a disc of height $C$ and radius $\delta/2$ smoothed by $G_1$: $C\int_0^{\delta/2}\rho\,e^{-\rho^2/2}d\rho=C(1-e^{-\delta^2/8})$. At pixels of $0.07\mm$ the factor is $0.90$ at $0.3\mm$, $0.64$ at $0.2\mm$, $0.39$ at $0.14\mm$ and $0.23$ at $0.1\mm$; at pixels of $0.0652\mm$ it is $0.93$, $0.69$, $0.44$ and $0.26$ \src{scripts/derived\_numbers.py}. An object enters the group tests with $S\ge-3$, which needs a contrast of about $6$ noise units at octave~0 in the median image, and is answered alone at about $10.6$ (Section~\ref{sec:score}). If the noise of $I$ were white with standard deviation $\sigma_0$, a noise unit would be $0.19\,\sigma_0$, so the two levels are $C\ge1.1\,\sigma_0$ and $C\ge2.0\,\sigma_0$ divided by the factor above. The contrast of a calcification grows with its thickness, hence with $\delta$; the density needed thus grows as $\delta^{-3}$ for small $\delta$, and a calcification half as large must be eight times as dense. The detector noise is not white and I did not measure $\sigma_0$, so these are orders of magnitude. The paint agrees: $7\,\%$ of the strokes under $0.2\mm$ and $24\,\%$ of those between $0.2$ and $0.3\mm$ carry an answered calcification, against $60$ to $75\,\%$ between $0.3$ and $1.5\mm$ \src{scripts/m\_paint.py}. Every training target holds a stroke of $0.3\mm$ or more, so the training data hold no target of this kind.
+
+\begin{failure}[A large calcification with a soft, low or open border]\label{F:soft}
+A calcification wider than the thin element at octave~1 ($0.7\mm$) is an object only as a body. It is not a body when its height $h$ and the width $e$ of its border give $h/e<G_0+b_\Gamma\ln N_\Gamma$, about $6.3$ noise units per pixel in the median image, or when its level sets reach brighter tissue before they close around it.
+\end{failure}
+
+The threshold is $S_\Gamma\ge0$ with the medians $b_\Gamma=0.49$ and $N_\Gamma=780$ of Section~\ref{sec:body}; it is $7.2$ for the body to be answered alone. By Proposition~\ref{prop:step} the sharpness of a blurred step is $h/e$ with $e=2.51\,\varsigma$. The accepted bodies of the five images I examined have median borders of $1.9$, $2.5$, $2.6$, $3.2$ and $3.7\px$, for which the height needed is about $12$, $15.5$, $16.5$, $20$ and $23$ noise units; with a border of $5\px$ it is $31$. The sharpness of a ring is a harmonic mean along the level line (Proposition~\ref{prop:coarea}), so a border that is soft on one side fails as a whole, and a chain that leaks into adjacent tissue gets rings whose area grows outside the calcification. The grains of octaves $2$ and $3$ are not scored, so nothing else can make such a calcification an object. Four large painted calcifications of the prior images of w03, w26 and w35 are lost in this way, with $\Gamma^*$ between $3.7$ and $4.9$ against thresholds of $6.0$ to $6.9$ \src{scripts/h\_body\_loss.py}. None of them is in a target. A target made of large, soft calcifications would lose its objects and fall under failure~\ref{F:few}.
+
+\begin{failure}[A calcification on or beside a wide linear structure]\label{F:vessel}
+A grain of height $c$ on a strip of height $\alpha$ that the ring of radius $4$ to $6\px$ reads in directions outside the two windows of Proposition~\ref{prop:cross} has the corrected contrast $\max(c-\alpha,0)$ at the lengths the strip reaches. This is the case for a strip of three pixels or more through the grain.
+\end{failure}
+
+This is Proposition~\ref{prop:cross}(ii). The loss is partial, because the score is the largest over three lengths and the tails are estimated on the corrected contrasts. Measured with and without the correction, tails refitted, the fine objects at the paint are $304$ against $325$ at $S\ge-3$ and $25$ against $25$ at $S\ge\ln7$ \src{scripts/m\_cells.py}. The failure therefore removes about one faint calcification in sixteen from the group tests. Figure~\ref{fig:length} shows a case: a painted calcification of height $11.4$ beside a vessel has $T_{30}=9.2$ and $T^\times_{30}=7.1$. I can attribute no lost training target to this failure.
+
+\begin{failure}[The border of the field and the skin]\label{F:border}
+No grain of octave $k$ is found within $5\cdot2^k\px$ of the border of the working rectangle ($0.35$, $0.7$, $1.4$ and $2.8\mm$), to which up to $15\px$ of trimmed field are added at the bottom and at the right, nor at less than $2\mm+5\cdot2^k\px$ from the skin line. No object at less than $6\mm$ from the skin line enters a group. A grain joined above $h_1$ to either excluded band has its length contrasts taken above the level of the junction only.
+\end{failure}
+
+The first two sentences are the definitions of Sections~\ref{sec:tophat} and~\ref{sec:groups}. The third follows from the value $10^4$ given to the rim: a component that reaches the rim holds a higher maximum and a set of unbounded extent, so its dynamics and its $\gamma_L$ are the level at which it reaches the rim. The breast is cut by the field on the chest side in every image, so calcifications deep against the chest wall can lie in the band. One painted calcification of w19 CC lies within the $12\px$ excluded there at the border of the field and gives no grain. Fourteen of the $1330$ strokes of the training images have their centre in the excluded parts, and no target centroid does (Assumption~\ref{A:field}). A target in the $6\mm$ under the skin is lost by construction; the operator cannot tell it from the skin calcifications the band is meant to remove.
+
+\begin{failure}[A lesion that was already there]\label{F:present}
+A target whose calcifications are objects of the prior image at the same places is removed. In a registered pair of exams this happens when $P_e\le0.01$ and the new objects do not outnumber the lost ones at even odds. In an unregistered pair it happens when one shift carries every member onto a prior object within $1\mm$ and the scores have not risen.
+\end{failure}
+
+The rules are those of Section~\ref{sec:time}, and they do what they were made for; the failure is in Assumption~\ref{A:time}. The prior exams of the training women were read as normal or benign, and two of the $39$ targets are nevertheless found again in the prior image by the operator, object for object: w09 CC under the registered rule ($k=4$, $\nu=4$, no new member) and w08 CC under the rule of the frame (three members of three). They are two of the five targets not found (Figure~\ref{fig:missed}). Both women are diagnosed by the other view, w09 with a final score of $0.23$. A lesion that was present at the prior exam in both views, and has not gained objects that the operator sees, leaves its woman undiagnosed.
+
+\begin{failure}[Exams that do not register]\label{F:unreg}
+When $\NFA_{\mathrm{reg}}>1$ for a pair of exams, a group within $15\mm$, in the frame of the nipple, of a group of the prior image with a score at least as high is removed, whether or not the two are the same structure. No single new body is answered when $\NFA_{\mathrm{reg}}>0.01$.
+\end{failure}
+
+The registration needs calcifications that persist, at least a few of them, and breasts without them do not register: $42$ of the $76$ training pairs are above $1$ and $65$ above $0.01$. The rule of stability has no proved level (Section~\ref{sec:time}). On the training data it removes one group, outside any target (w30 CC). The case it cannot handle is a new lesion that appears within $15\mm$ of an older benign group: the new group is removed if the old one scored as high. No training target is lost in this way; the prediction rests on the rule alone.
+
+\begin{failure}[A lesion seen at different depths in the two views]\label{F:views}
+A lesion whose groups in the two views are at nipple distances that differ by more than $20\mm$ gets no pair, and each of its groups is answered only with $\NFA\le1/4$. A group with $\NFA$ between $1/4$ and $1$ is lost whenever its partner is lost, by any of the failures above.
+\end{failure}
+
+This is the definition of the band (Section~\ref{sec:views}). Four of the $19$ training lesions seen in both views are outside the band (w03, w07, w15, w19), one of them because the nipple of one view is poorly placed. Their groups all pass alone where they exist. The second sentence is the fragile case: both targets of w31 are answered through the pair only, and the loss of either group would lose both and leave the woman undiagnosed.
+
+\begin{failure}[Another detector, another population, an incomplete exam]\label{F:detector}
+The lengths of the front end are in pixels, and the tails $\bar G_c$, the priors $(b_{0c},\tau_c)$, $Q_{\mathrm{new}}$ and the spread $3.9$ were estimated on these $38$ women at pixels of $0.07$ and $0.0652\mm$. On images of another pixel size or noise texture the scores have no stated meaning. An image on which a step of the operator raises an error gets no answer, and the views that would be compared with it lose the pair or the rule of time.
+\end{failure}
+
+The shrinkage ties the scale of each image to the population value (Section~\ref{sec:score}): in each of the six cells the $5\,\%$ and $95\,\%$ quantiles of $b_c/b_{0c}$ over the training images lie between $0.91$ and $1.09$. An image whose own tails differ is scored with the wrong scale. At the threshold $\ln7$ the score moves by $0.24$ to $0.44$, according to the cell, when the scale is $5\,\%$ too high, and by $0.27$ to $0.48$ when it is $5\,\%$ too low \src{scripts/derived\_numbers.py}. The scores of the answered fine calcifications also rest on the extrapolated part of the tables. The operator was never run on an exam without its prior or with a single view, nor on an input that makes one of its steps fail. The code catches such an error in three places and prints a line, which nothing reads (Section~\ref{sec:decision}). An image whose analysis fails gets no calcification and no region; its other view then has no pair and is answered alone at $\NFA\le1$, and if it is the prior image the recent one is answered without any rule of time. If the step that forms the answer of an exam fails, both views of that exam get no region. A woman with a target can be left undiagnosed in this way with nothing in the output to show it. No image of the training data raises an error, in my runs or in the organiser's. With the prior exam ignored, the tables of the training run give one woman with a target left undiagnosed, four women without a target diagnosed, five targets not found and $18$ answer regions without a target, each count on its own \src{scripts/m\_notime.py}.
+
+\subsection{Answer regions where there is no target}
+
+A woman without a target is diagnosed as soon as one region is answered in one of her two recent images. In the recent images of the training women without targets there are $0.13\pm0.07$ groups per image with $\NFA\le1/4$ (Table~\ref{tab:groupnull}), and three of these $19$ women are diagnosed. The model does not bound this number: the nulls of the group test are false for tissue, and what follows are the ways in which they are false. I expect about one woman without a target in six to be diagnosed in the test, from this rate alone.
+
+\begin{failure}[One calcification counted as several]\label{F:rim}
+A large calcification that the operator breaks into three objects or more is a group. If it was there at the prior exam as one body, with no other trace at its members, the registered rule removes it only when every member lies within the radius of a prior body about that body's carried centre, with no allowance for the error of registration, and $2P_B\le0.01$, where $P_B$ is the bound of Proposition~\ref{prop:wasthere} for that event. This needs the prior bodies within $20\mm$ to cover at most $6.3\mmq$ in all.
+\end{failure}
+
+Rims, lucent centres and coarse textured calcifications give several seeds whose chains are not nested (Section~\ref{sec:body}), against Assumption~\ref{A:object}. Their objects have high scores, at which an image holds few objects, so three of them within $2\mm$ pass the test (Table~\ref{tab:kmin}). At the prior exam the calcification is one body. One trace vouches for one member only, so $\nu=1$ and $P_A=e_1(q)=\sum_iq_i$. Each $q_i$ is at least $\mathrm{RES}^2/R_{\mathrm{loc}}^2=0.01$, since the body is a trace within $20\mm$ and $|Q_c|\le\pi(20\mm)^2$; three members give $P_A\ge0.03$. The removal then rests on the event $B$, and two conditions stand in its way. The first is its size. The bound $P_B$ is at least the share $a/|Q_c|$ of the neighbourhood that the discs of the prior bodies cover, $a$ being their total area, and $|Q_c|\le\pi(20\mm)^2$, so $2P_B\le0.01$ needs $a\le6.3\mmq$. The factor $2$ is the equal division of the level between $\nu$ and $B$, which is a judgement (Section~\ref{sec:time}); a division that gave $B$ nine tenths of the level would allow $a\le11.3\mmq$. The second is its exactness. The event asks each member to lie within the radius $\sigma$ of the prior body about its carried centre, and the registration carries a landmark with a median residual of $0.84\mm$ (Assumption~\ref{A:time}), so a member at the edge of the calcification falls outside by chance. A tolerance is not a free repair, since it enlarges the discs and with them $P_B$ (Section~\ref{sec:time}).
+
+On the training data the case is w38, in both views, which is one of the three women without a target who are diagnosed \src{scripts/event\_B.py}. In the CC view $B$ holds. The prior body is $2.4\mm$ across and covers $4.5\mmq$, a second prior body within $20\mm$ brings the covered area to $10.6\mmq$, and $P_B=0.0084$, so $P_e=0.017$ and the group is kept; with nine tenths of the level given to $B$ it would be dismissed, and the outputs would be those of the lab's operator (Section~\ref{sec:changes}). In the MLO view one member lies $0.33\mm$ outside the radius, $B$ fails, and $P_e=2P_A=0.77$. The false region of w34 CC is one curved bright structure, not painted, counted as four objects, in an unregistered pair.
+
+\begin{failure}[Calcium that is not suspicious]\label{F:benign}
+A group of real calcifications that the radiologists do not judge suspicious is answered, unless it is removed by a rule of time. A single new benign calcification of $1\mmq$ or more is answered under the conditions of failure~\ref{F:few}.
+\end{failure}
+
+The operator has no description of a benign group other than ``it was there''. Calcifications along a vessel are the plain case: they are real, numerous and aligned, and they pass every test. Three of the $16$ answer regions without a target on the training data are of this kind in my reading of the images: two along a vessel in the two views of w23 and one in w14 MLO. Three more are made of painted calcium and fall under other failures: the two of w38 (failure~\ref{F:rim}) and a second region inside a target of w25 (failure~\ref{F:double}).
+
+\begin{failure}[Tissue objects along a line]\label{F:linear}
+Tissue objects that follow one fibre, vessel wall or edge are counted against a density per area. A structure that carries $k$ objects with $S\ge s$ along a length of $2r$ is a group when $k$ reaches the value of Table~\ref{tab:kmin} for $n(s)$ and $r$.
+\end{failure}
+
+Assumption~\ref{A:group} is false in this direction: the pair correlation of tissue objects is $3.4$ under $1\mm$ and still $1.7$ between $4$ and $8\mm$. A disc of $4\mm$ holds $0.24$ of the $91$ faint objects of a median image under the uniform law, and by the quantity of failure~\ref{F:sparse} five objects are a group there and six are answered alone \src{scripts/derived\_numbers.py}. Six of the $16$ false regions of the training data are of this kind in my reading of the images (w02 MLO, w17 MLO, w28 CC, and the three of w12): their members lie along one linear structure and at most one is at the paint (Figure~\ref{fig:false}). This is my reading and not a radiologist's.
+
+\begin{failure}[Two weak groups in band]\label{F:pair}
+Two groups with $\NFA<1$, one in each view, at nipple distances within $20\mm$, are both answered when the band holds at most half of the zone, whatever their scores.
+\end{failure}
+
+This is Corollary~\ref{cor:pairs}. Within a woman, groups outside targets pair about four times as often as between women (Section~\ref{sec:views}). Five of the $16$ false regions of the training data have $\NFA>1/4$ and are answered through the pair only. On the other side, $19$ of the $21$ targets found with a pair score would have been found alone; the rule finds two targets that nothing else finds, both of w31.
+
+\begin{failure}[Two regions in one target]\label{F:double}
+Two groups farther apart than $15\mm$ are answered as two regions. If both lie in one target, the second counts as an answer region that found none.
+\end{failure}
+
+The greedy selection merges groups within $15\mm$ only (Section~\ref{sec:groups}), and the problem counts one answer per target. A target wider than $15\mm$ with calcifications at both ends gives this error; one training target does (w25 MLO, $313\mmq$).
+\section{What I changed, and why}\label{sec:changes}
+
+I changed the operator in three places and the account in many. No change was chosen by running the operator against the targets. Each change to the code was decided on the code or on a proof, and its effect on the training data was measured afterwards and is reported whatever its sign. The file \code{CHANGES.md} lists the changes line by line.
+
+\subsection{Changes to the operator}
+
+\paragraph{Code that is never run.} The lab's files hold the switches and the branches of earlier rounds: a second breast mask, a second alignment of the pyramid, a negative binomial null for groups, half-contrast bodies, an unshrunk scale, a merging of octaves, an older nipple, and a form of the time rule without matching. With the delivered values of the switches none of these branches is reached. I removed them, so that the code that is read is the code that runs. The outputs are unchanged: the full run of the operator without them is identical, on the $152$ images, to the replay of the lab's saved tables through the changed back end \src{scripts/compare\_runs.py}.
+
+\paragraph{The probability in the registration index.} The lab computed $p=1-\exp(-n_q\pi\,\mathrm{RES}^2/|M_q|)$ in~\eqref{eq:nfareg}, the probability that a Poisson process of the same density has a point within $\mathrm{RES}$. The prior landmarks are not Poisson. They are thinned to a hard core of $2\,\mathrm{RES}$, their discs are disjoint, and the probability is the covered share $n_q\pi\,\mathrm{RES}^2/|M_q|$ exactly, which is larger. The lab's value made the index too small. I put the exact value. On the $76$ pairs of exams the index grows by a factor between $1.001$ and $1.07$, no pair changes side at either level, and no output changes \src{scripts/m\_time.py}. The index remains an index (Section~\ref{sec:time}).
+
+\paragraph{The test ``it was there''.} This is the one change that alters the answer. The lab's rule counted as old every member of a group that lay inside the extent of a prior body or had a trace of its own, and computed $P_e$ as the tail of a sum of independent indicators with probabilities $1-\exp(-\lambda\pi(\mathrm{RES}+\rho_i)^2)$, where $\lambda$ is the density of the prior traces. The proof given for it fails for the code in two ways. Several members inside one prior body were each counted, while under the null they fall there together, not independently. And the probability of a member took no account of the radii of the prior bodies, which decide how often a member falls inside one. The lab's argument that the matching ``can only lower'' the count bounds in the wrong direction once extents are added. I replaced the statistic by the two of Section~\ref{sec:time}, the number $\nu$ of members with distinct traces and the event $B$ that all members lie in prior bodies, each with a probability that Proposition~\ref{prop:wasthere} proves. The level is divided equally between the two, which is a judgement and not part of the proof. The areas were also corrected: a trace can lie only where an object can, so the null places it in the breast less the excluded band, not in the whole mask.
+
+The measured effect is on one woman. Of the $29$ groups that reach the rule, the lab's rule dismissed four and the proved one dismisses two \src{scripts/lab\_rule.py}. The other two are the groups of w38, one in each view: three objects on one large calcification that was one body at the prior exam (Figure~\ref{fig:wasthere}, third row). The lab's count gave three old members of three and $P_e=0.002$ and $0.0009$. The proved test gives $\nu=1$ in both views, with $P_e=0.017$ through $B$ in the CC view and $0.77$ in the MLO view, above the level. Both groups are kept, and both are answered through the pair. The errors on the training data move from $0$, $2$, $5$ and $14$ to $0$, $3$, $5$ and $16$ in the four kinds, taken in the order of Table~\ref{tab:result}: one more woman without a target is diagnosed and two more answer regions find none; the targets and the women with targets are unchanged. Every other output is identical \src{scripts/compare\_runs.py}.
+
+What loses w38 is the equal division of the level, and not the proof. In the CC view the three members lie inside one prior body and the proved bound of that event is $P_B=0.0084$, under the level; the group is kept because $P_e=2P_B=0.017$. Proposition~\ref{prop:wasthere} gives the same level to every division fixed in advance. With $w=0.1$, that is $0.001$ for $\nu$ and $0.009$ for $B$, the CC group of w38 is dismissed (criterion $0.0093$), the MLO group loses its partner and is not answered, and the outputs are identical to those of the lab's operator on the $152$ images, with errors $0$, $2$, $5$ and $14$ \src{scripts/replay.py, scripts/compare\_runs.py}. The whole cost of the change on the training data is thus the cost of $w=1/2$. I had not examined the division when I fixed it; the dependence was found in the review of this report. I keep $w=1/2$, because any other value chosen now would be chosen with w38 known. It is the default, and on these women it costs one woman without a target diagnosed and two answer regions without a target.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{all $2331$ foreign tests} & \multicolumn{2}{c}{registered foreign} & own pairs\\
+Rule & $P_e\le0.01$ & dismissed & $P_e\le0.01$ & dismissed & dismissed\\
+\midrule
+lab's rule & $26$ ($1.1\,\%$; $0.7$ to $1.6$) & $16$ & $3$ of $231$ & $1$ & $4$ of $29$\\
+proved, $w=1/2$ (delivered) & $2$ ($0.09\,\%$; $0.01$ to $0.31$) & $1$ & $0$ of $228$ & $0$ & $2$ of $29$\\
+proved, $w=0.1$ & $1$ ($0.04\,\%$; $0.00$ to $0.24$) & $1$ & $0$ of $228$ & $0$ & $3$ of $29$\\
+\bottomrule
+\end{tabular}
+\caption{The test ``it was there'' under three rules. Foreign tests: each of the $63$ groups of the recent training images against the prior image of each other woman, where every dismissal is false; a test is registered when the foreign pair passes $\NFA_{\mathrm{reg}}\le1$, and a group is dismissed when $P_e\le0.01$ and the count shows no growth. In brackets, the share and its exact $95\,\%$ interval in per cent, with the tests treated as independent, which they are not. Last column: groups dismissed in the women's own registered pairs \src{scripts/m\_time.py}.}\label{tab:foreign}
+\end{table}
+
+The level of the lab's rule is not proved, and I measured it as I measured the proved one (Table~\ref{tab:foreign}). Its small values are too small: $9$ of the $2331$ foreign tests have $P_e<0.001$, where a valid probability allows $2.3$ in expectation, and three have $P_e<10^{-5}$. At the threshold the operator uses, however, the lab's rule passes $1.1\,\%$ of the foreign tests, which is its nominal level. The proved rule passes $0.09\,\%$, about a tenth of its level. The choice is therefore between a proved rule that uses little of its level and an unproved rule that this control, the only one the data allow, does not show to err more often than stated. I kept the proved rule because the lab's proof fails for its code in the two ways given above. This is a reason of proof and not of measured error, and on the training data it has a cost. The rules \code{stable} and \code{old} are in the same position as the lab's rule, measured and not proved, and they are kept (Section~\ref{sec:time}); I did not replace them, having no proved rule to put in their place.
+
+Failure~\ref{F:rim} announces the loss. The right repair is in the objects, where one calcification should be one object, and I did not attempt it, because I had no way to choose it other than by its effect on the targets.
+
+One change that I prepared turned out void. Below the floor $T_0$ the code continues the tail as an exponential of scale one, which Proposition~\ref{prop:cell} does not cover. No object of the $152$ images is scored there: all $38\,826$ objects have their best cell above $T_0$ or are bodies \src{scripts/below\_t0.py}. I left the code as it is.
+
+\subsection{Corrections to the account}
+
+The lab's report and the code differ in the following places, and in each this report follows the code. The margin at the border of the field is one structuring element from the working rectangle, which can leave out $15$ pixels more, and not $2\mm$ (Section~\ref{sec:tophat}, failure~\ref{F:border}). A body is not ``a set with a border as sharp as the detector allows'': the code tests the ratio of height to border width against the other chains of the image, and never the width (Section~\ref{sec:body}). The matching between exams is one to one only among objects that are not inside an extent. The remark that every pair passes ``since $f\le0.45$'' is false as a number, since $f$ reaches $0.47$ in the training pairs; the true statement is Corollary~\ref{cor:pairs}.
+
+Four statements of the lab are false or unproved as stated. The registration index is not a bound on a number of false alarms, for the two reasons given in Section~\ref{sec:time}; I state it as an index and give its measured rate on foreign pairs. The claim that at most one tissue chain per image passes the body test is contradicted by the count: $1.7\pm0.5$ bodies per image in the $16$ images of the four women without any paint, where the exponential law allows one (Assumption~\ref{A:body}, Figure~\ref{fig:nopaint}). Whether those bodies are unpainted calcium I cannot decide. The proposition on crossings holds for two strips that the ring reads in two narrow windows; a single strip of three pixels or more is read outside them, and the correction then subtracts its height (Proposition~\ref{prop:cross}). The bound of the rule \code{old} is computed with the area of a disc that can exceed the breast part it stands for, and its threshold of $1$ does not restrict: three members matched gave $0.003$, $0.04$ and $0.2$ in the three training groups where it happened (Proposition~\ref{prop:old}) \src{scripts/m\_time.py}.
+
+Three points concern the origin of what the operator uses. The floor $T_0$ and the tolerance $\mathrm{RES}$ have no derivation in the lab's own figures and are judgements (Section~\ref{sec:constants}). Several rules said to be designed on material without targets were introduced after the errors on these women had been read, by the lab's own later statement; I report them as found by search. And the score of every answered fine calcification lies beyond the end of the estimated tails, on a linear continuation of their logarithm, which the lab's report does not mention (Section~\ref{sec:score}, Figure~\ref{fig:tail}).
+
+Two claims about what decides the answer are made precise by measurement. The count of new against lost objects, presented as one half of the rule, decides one group of the $29$ that reach it, in the lab's run and in mine: the strongest group of w23 CC, which is in a target and is kept \src{scripts/lab\_rule.py}. The pair rule, presented as the gain of the second view, finds two targets that nothing else finds, both in one woman, and answers five regions without a target that nothing else answers (failure~\ref{F:pair}).
+\section{Results on the training data}\label{sec:results}
+
+The numbers of this section come from one run of the final operator on the $38$ training women \src{scripts/run\_all.py}, counted as the problem card prescribes \src{scripts/evaluate.py}, and from the tables that run saved \src{scripts/m\_errors.py}. They describe the women on whom the constants were chosen. The organiser ran the delivered operator again on the same women, one fresh process per woman as the test will, and counted the same four numbers, with no error raised and no limit exceeded (\code{organiser\_run/summary.json}). The four kinds of error are given in turn and are not added.
+
+\subsection{Women with a suspicious region left undiagnosed}
+
+There is none among the $19$ women with targets. For each of them, the highest final score of an answer region that finds a target is $0.13$ (w18), $0.23$ (w09), $0.32$ (w03), $0.42$ (w31), $2.07$ (w01), $2.79$ (w08), $2.81$ (w19), $3.09$ (w34), $3.37$ (w27), $4.36$ (w11), and above $5$ for the other nine. The count of zero thus holds by a margin of less than one half in four women, each by a different rule: the new body in w18, a single group of three objects in one view in w09, a single group in one view in w03, and the pair in w31.
+
+\subsection{Women without a suspicious region who are diagnosed}
+
+There are three among $19$: w12, w13 and w38. In w12 three regions are answered, two along a vessel in the CC view and one on a fibre in the MLO view, with final scores of $0.63$, $0.13$ and $0.63$. In w13 one group of nine objects, counted at the lowest threshold, is answered with $2.05$, at $3.9\mm$ from the border of the field on the chest side, in a breast without any paint; the pair of exams is not registered, and neither rule of the frame removes the group. In w38 both views hold one large old calcification that is counted as three objects (failure~\ref{F:rim}); this is the woman added by the correction of the test ``it was there'', and by the equal division of its level in particular (Section~\ref{sec:changes}). The lab's operator diagnosed w12 and w13. Two other women without targets have a candidate just under the threshold, at $-0.30$ (w32) and $-0.29$ (w36).
+
+\subsection{Target regions not found}
+
+Five of the $39$ target regions are not found (Figure~\ref{fig:missed}, Table~\ref{tab:missed}). In each of the five women the target of the other view is found, so no woman is lost. Three are lost because the calcifications the operator sees there are too few or too faint for a group, and two because a rule of time removes a group that is in the target. None of the five holds three objects with $S\ge\ln7$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[height=0.8\textheight]{f_missed}
+\caption{The five target regions not found, one per row: w01 MLO, w03 MLO, w08 CC, w09 CC and w11 MLO. (a) The region (green) with the paint (magenta), the objects with $S\ge-3$ (red: $S\ge\ln7$; yellow: $0\le S<\ln7$; cyan: below $0$) and the groups (white dashed). (b) For w08 and w09, the prior image at the carried place with the carried region (dashed); for the others, an enlargement by three about the densest paint \src{scripts/fig\_back2.py}.}\label{fig:missed}
+\end{figure}
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llp{9.3cm}l}
+\toprule
+Region & Strokes & What the operator has there & Failure\\
+\midrule
+w01 MLO & 3 & two objects, both with $S\ge\ln7$; no group; exams not registered ($\NFA_{\mathrm{reg}}=21.6$), so no new body & \ref{F:few}\\
+w03 MLO & 3 & three objects with scores $5.9$, $-0.9$ and $-1.3$ in a disc of $5.1\mm$; no group & \ref{F:sparse}\\
+w11 MLO & 3 & three objects with scores $2.4$, $-2.2$ and $-2.8$ within $1.1\mm$, in an image with $93$ objects; no group & \ref{F:sparse}\\
+w08 CC & 5 & a group of three objects (score $1.62$), removed by the rule \code{old}: three of three matched in the prior image, scores not higher; exams not registered & \ref{F:present}\\
+w09 CC & 4 & a group of four objects (score $1.87$), removed by the registered rule: $\nu=4$, $P_e=2.3\times10^{-4}$, no new object & \ref{F:present}\\
+\bottomrule
+\end{tabular}
+\caption{The five target regions not found. Strokes: painted components that meet the region. Objects: those with $S\ge-3$ in the region or within $2\mm$ of it.}\label{tab:missed}
+\end{table}
+
+\subsection{Answer regions that found no target}
+
+There are $16$, in $11$ women (Figure~\ref{fig:false}, Table~\ref{tab:false}). Nine are answered as single groups and seven through a pair; none is a new body. The causes in the table are my reading of the images and of the paint, not a radiologist's. Six regions lie along one fibre, vessel wall or edge, with at most one member at the paint. Three are groups of painted calcifications that the radiologists did not circle. Three are one bright structure counted as three or four objects: a large painted calcification in each view of w38, and a curved structure without paint in w34. One is a second region inside a target that another region has found. For three I can name no cause: a group at crossing fibres (w09 CC), the group of w13 described above, and ten scattered objects in a disc of $8\mm$ (w23 CC), answered through the pair only.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_false_1}\\[1mm]
+\includegraphics[width=\textwidth]{f_false_2}
+\caption{The $16$ answer regions that found no target, by woman. Tiles of $15\mm$ about the centroid of the region. Cyan crosses: members of the group; magenta: paint; green: target. Under each tile: woman, view, final score, rule and number of members \src{scripts/fig\_back2.py}.}\label{fig:false}
+\end{figure}
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llrrlp{6.6cm}l}
+\toprule
+Region & Rule & Score & $k$ & At paint & What is there & Failure\\
+\midrule
+w02 MLO & single & $0.66$ & 7 & 0 & objects in a line beside an edge & \ref{F:linear}\\
+w09 CC & single & $0.90$ & 6 & 0 & crossing fibres; five of six objects new ($P_e=1$) & \\
+w12 CC & pair & $0.63$ & 5 & 0 & along a vessel; alone $0.19$ & \ref{F:linear}\\
+w12 CC & single & $0.13$ & 3 & 0 & on a vessel & \ref{F:linear}\\
+w12 MLO & pair & $0.63$ & 3 & 0 & on a fibre; alone $-0.33$ & \ref{F:linear}, \ref{F:pair}\\
+w13 CC & single & $2.05$ & 9 & 0 & objects at the lowest threshold, near the chest-side border & \\
+w14 MLO & single & $0.63$ & 4 & 3 & painted calcifications, not circled & \ref{F:benign}\\
+w17 MLO & single & $0.18$ & 7 & 1 & along a fibre & \ref{F:linear}\\
+w23 CC & single & $0.88$ & 11 & 7 & painted calcium along a vessel & \ref{F:benign}\\
+w23 CC & pair & $1.35$ & 10 & 0 & scattered in a disc of $8\mm$; alone $-0.32$ & \ref{F:pair}\\
+w23 MLO & pair & $1.35$ & 6 & 5 & painted calcium along a vessel; alone $-0.09$ & \ref{F:benign}, \ref{F:pair}\\
+w25 MLO & single & $1.25$ & 13 & 11 & inside a target found by another region & \ref{F:double}\\
+w28 CC & single & $0.65$ & 12 & 0 & in a line along a linear structure & \ref{F:linear}\\
+w34 CC & pair & $3.09$ & 4 & 0 & one curved bright structure, four objects; alone $-0.01$; paired with the target group of the MLO view & \ref{F:rim}, \ref{F:pair}\\
+w38 CC & pair & $0.86$ & 3 & 3 & one large calcification, three objects; alone $0.36$ & \ref{F:rim}\\
+w38 MLO & pair & $0.86$ & 3 & 3 & the same calcification; alone $-0.08$ & \ref{F:rim}, \ref{F:pair}\\
+\bottomrule
+\end{tabular}
+\caption{The $16$ answer regions that found no target. Score: final score. $k$: members of the group. At paint: members within $6\px$ of the paint. The description of each region is my reading of the image and of the paint, not a radiologist's. ``Alone'': the final score of the group without the pair.}\label{tab:false}
+\end{table}
+
+\subsection{What each rule contributes}
+
+Of the $34$ targets found, $21$ are found by a region with a pair score, $11$ by a single group and two by a new body. The contribution of a rule is measured by replaying the saved tables through the back end without it; nothing is refitted.
+
+Without the pair rule the four kinds of error are $1$, $3$, $7$ and $11$, against $0$, $3$, $5$ and $16$ with it \src{scripts/m\_nopair.py}. The rule finds the two targets of w31, who is otherwise undiagnosed, and answers five regions without a target; it changes no woman without a target. Nineteen of the $21$ targets found with a pair score are found alone as well.
+
+Without the prior exam the four kinds are $1$, $4$, $5$ and $18$ \src{scripts/m\_notime.py}. The rules of time find the two targets of w18 through the new body; without them w18 is undiagnosed. They lose the two targets of w08 CC and w09 CC. They remove three groups outside targets, in w25 CC, w30 CC and w34 CC. The first two would be answer regions, and that of w30 would be the only region of a woman without a target; the third would take the place of another group in the pair of w34. Of the $63$ groups of the recent images, five are removed by a rule of time, two of them in targets.
+
+The crossing correction was measured on objects only, by scoring the grains with and without it, the tails being refitted in each case \src{scripts/m\_cells.py}. With the correction $127$ fine objects have $S\ge\ln7$, against $134$ without; at the paint they are $25$ in both cases, and away from it $102$ against $108$. At $S\ge-3$ the fine objects at the paint are $304$ against $325$. In the women without targets the answered fine objects are $0.51\pm0.08$ per image against $0.57\pm0.08$. The correction removes a few tissue objects and a few faint painted ones, and the difference in tissue objects is within one standard error. I did not measure its effect on the regions, which would need the full chain run again with a changed front end.
+
+\subsection{Calcifications}
+
+The operator answers $1306$ calcifications on the $152$ images, $8.6$ per image; $664$ of them are at the paint \src{scripts/m\_paint.py}. No error is counted on the paint, which is not a complete map. In the $30$ images without any paint the operator answers $2.7$ calcifications per image, which bounds from above the rate of false ones there if those images hold no calcium. The share of the painted strokes that carry an answered calcification is $7\,\%$ under $0.2\mm$, $24\,\%$ from $0.2$ to $0.3\mm$, $60$ to $75\,\%$ from $0.3$ to $1.5\mm$ and $94\,\%$ above (Assumption~\ref{A:grain}).
+
+\subsection{Time and memory}
+
+In my run one woman took a median of $53$ seconds and at most $153$ seconds, in one process and one thread, with a peak memory of $0.8$ gigabytes in the median and $1.2$ at most, against limits of $30$ minutes and $4$ gigabytes \src{scripts/m\_errors.py}. Six women ran at once on one machine. In the organiser's run, one woman at a time, the median is $45$ seconds and the largest $101$, and the peak memory is $0.9$ gigabytes in the median and $1.3$ at most (w37). These are measurements on $38$ women and not bounds; I have derived no bound for either.
+\begin{thebibliography}{99}
+
+\bibitem{breenjones96} E.~J. Breen and R.~Jones. Attribute openings, thinnings, and granulometries. \emph{Computer Vision and Image Understanding} 64(3):377--389, 1996.
+
+\bibitem{cseh07} D.~Cohen-Steiner, H.~Edelsbrunner and J.~Harer. Stability of persistence diagrams. \emph{Discrete and Computational Geometry} 37(1):103--120, 2007. Read: pages 103 to 109 of this version, where the result used is the ``Main Theorem'' (p.~109), and the version of the \emph{Proc.\ 21st ACM Symposium on Computational Geometry}, 2005, pp.~263--271, where the same statement is the ``Main Theorem'' of Section~3.
+
+\bibitem{dmm08} A.~Desolneux, L.~Moisan and J.-M. Morel. \emph{From Gestalt Theory to Image Analysis: A Probabilistic Approach}. Interdisciplinary Applied Mathematics~34, Springer, New York, 2008.
+
+\bibitem{efronmorris73} B.~Efron and C.~Morris. Stein's estimation rule and its competitors: an empirical Bayes approach. \emph{Journal of the American Statistical Association} 68(341):117--130, 1973.
+
+\bibitem{evansgariepy92} L.~C. Evans and R.~F. Gariepy. \emph{Measure Theory and Fine Properties of Functions}. CRC Press, Boca Raton, 1992.
+
+\bibitem{fisher32} R.~A. Fisher. \emph{Statistical Methods for Research Workers}, 4th edition. Oliver and Boyd, Edinburgh, 1932.
+
+\bibitem{grimaud92} M.~Grimaud. New measure of contrast: the dynamics. In \emph{Image Algebra and Morphological Image Processing III}, Proc.\ SPIE 1769, pp.~292--305, 1992.
+
+\bibitem{hopcroftkarp73} J.~E. Hopcroft and R.~M. Karp. An $n^{5/2}$ algorithm for maximum matchings in bipartite graphs. \emph{SIAM Journal on Computing} 2(4):225--231, 1973.
+
+\bibitem{karssemeijer93} N.~Karssemeijer. Adaptive noise equalization and recognition of microcalcification clusters in mammograms. \emph{International Journal of Pattern Recognition and Artificial Intelligence} 7(6):1357--1376, 1993.
+
+\bibitem{meyer79} F.~Meyer. Iterative image transformations for an automatic screening of cervical smears. \emph{Journal of Histochemistry and Cytochemistry} 27(1):128--135, 1979.
+
+\bibitem{serra82} J.~Serra. \emph{Image Analysis and Mathematical Morphology}. Academic Press, London, 1982.
+
+\end{thebibliography}
+
+\noindent Of these works I read only the text of~\cite{cseh07}, in its conference version. The others are cited for the origin of a method or of a standard fact, on the evidence of their catalogue records and abstracts; no statement of this report rests on a detail of their text. The record is in \code{NOTES\_FOR\_AUTHORS.md}.
+
+\end{document}

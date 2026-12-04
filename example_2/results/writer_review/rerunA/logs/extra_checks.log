@@ -1,0 +1,11 @@
+run_lab_final {'morning': (np.int64(19), np.int64(42), np.int64(64)), 'all': (np.int64(90), np.int64(61), np.int64(142)), 'noon': (np.int64(50), np.int64(2), np.int64(29)), 'afternoon': (np.int64(21), np.int64(17), np.int64(49))}
+run_w2 {'morning': (np.int64(16), np.int64(41), np.int64(76)), 'all': (np.int64(80), np.int64(60), np.int64(163)), 'noon': (np.int64(45), np.int64(1), np.int64(32)), 'afternoon': (np.int64(19), np.int64(18), np.int64(55))}
+false points 163 border < 8: 21 <= 8: 21 < 9: 21
+share of pixels with border distance < 8: 0.0555 ; <= 8: 0.0623
+f0194 boxes 5 AT 5 median AT size 9.9
+f0195 boxes 3 AT 3 median AT size 7.7
+15 frames with the smallest median AT size: [('f0196', np.float64(6.9)), ('f0195', np.float64(7.7)), ('f0197', np.float64(8.8)), ('f0193', np.float64(9.2)), ('f0194', np.float64(9.9)), ('f0192', np.float64(10.0)), ('f0191', np.float64(10.2)), ('f0190', np.float64(11.0)), ('f0184', np.float64(11.7)), ('f0185', np.float64(12.0)), ('f0187', np.float64(12.0)), ('f0188', np.float64(12.0)), ('f0189', np.float64(12.2)), ('f0186', np.float64(12.7)), ('f0052', np.float64(13.4))]
+AT boxes by session {'morning': 579, 'noon': 483, 'afternoon': 302}
+run_lab_final false 142 border<8 9 border<=8 9
+run_w2 false 163 border<8 21 border<=8 21
+Counter({'January': 217})

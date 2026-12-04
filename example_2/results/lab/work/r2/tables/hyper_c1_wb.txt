@@ -1,0 +1,12 @@
+frames used: 194
+a_V: mean 0.085 sd 0.034 quartiles [0.064, 0.078, 0.105] -> Gamma(shape 6.41, rate 75.05)
+a_Th: mean 0.305 sd 0.267 quartiles [0.124, 0.176, 0.386] -> Gamma(shape 1.30, rate 4.28)
+q_V: mean 0.989 sd 0.043 quartiles [0.999, 0.999, 0.999] -> shrinkage to 0.989 with weight 4.7 objects
+q_Th: mean 0.845 sd 0.203 quartiles [0.752, 0.996, 0.999] -> shrinkage to 0.845 with weight 2.2 objects
+  morning (n=71): median a_V 0.109 q_V 1.00 a_Th 0.119 q_Th 1.00
+  noon (n=72): median a_V 0.066 q_V 1.00 a_Th 0.298 q_Th 0.77
+  afternoon (n=51): median a_V 0.073 q_V 1.00 a_Th 0.249 q_Th 0.86
+  pooled over frames, band 0 (n=147): a_Th 1.000 q_Th 0.55 ; a_V 0.128 q_V 1.00
+  pooled over frames, band 1 (n=490): a_Th 0.257 q_Th 0.53 ; a_V 0.074 q_V 1.00
+  pooled over frames, band 2 (n=870): a_Th 0.150 q_Th 0.93 ; a_V 0.069 q_V 1.00
+  pooled over frames, band 3 (n=247): a_Th 0.133 q_Th 1.00 ; a_V 0.107 q_V 1.00

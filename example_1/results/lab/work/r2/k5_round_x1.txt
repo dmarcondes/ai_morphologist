@@ -1,0 +1,65 @@
+=== A0 = 1 mm2 ===
+A. bodies of area >= A0 (S >= -3): n | with the form (share)
+   recent, in target regions (not design)       21 |  15 (0.71)
+   recent, painted, outside target regions      86 |  69 (0.80)
+   recent, not painted                          15 |   8 (0.53)
+   prior, painted                               78 |  66 (0.85)
+   prior, not painted                           25 |  13 (0.52)
+B. single-image groups of the recent images that are answers of work/r2/out_X1d: 46 (in a target region 33, not 13); members counted k differs in 8
+   groups holding a member with the form: in target regions 7, not 2; groups left with fewer than 3 members without them: in target regions 2, not 0
+   w01 CC_recent  (2127,2962) score  2.67 k  4 with the form 1 TARGET 
+   w09 MLO_recent (2023, 428) score  0.83 k  3 with the form 2 TARGET -> fewer than 3 left
+   w23 CC_recent  (1386,2475) score  7.18 k 11 with the form 2 TARGET 
+   w23 CC_recent  (2465,1164) score  1.49 k 11 with the form 1 not target 
+   w23 MLO_recent (1829,2113) score  9.34 k 14 with the form 5 TARGET 
+   w23 MLO_recent (2616, 950) score  0.52 k  6 with the form 2 not target 
+   w25 MLO_recent (2599,1099) score  1.85 k 13 with the form 1 TARGET 
+   w28 CC_recent  (2159, 631) score  4.89 k  7 with the form 1 TARGET 
+   w31 CC_recent  (1646,2658) score  0.43 k  3 with the form 1 TARGET -> fewer than 3 left
+C. bodies >= A0 inside the target regions of the must-not-lose women (w18: the body answered by the new-body rule):
+   w01 CC_recent  (2140,2963) area  1.18 mm2 S  11.5 elongation 1.7 filling 1.16 lucent 0 -> form YES
+   w01 MLO_recent (1420,2735) area  2.28 mm2 S   2.9 elongation 3.2 filling 1.90 lucent 0 -> form no
+   w09 CC_recent  ( 874, 180) area  1.29 mm2 S  10.5 elongation 2.2 filling 1.20 lucent 0 -> form no
+   w09 CC_recent  ( 906, 202) area  2.20 mm2 S   1.1 elongation 1.2 filling 1.15 lucent 0 -> form YES
+   w09 MLO_recent (1996, 419) area  1.07 mm2 S  23.2 elongation 1.9 filling 1.75 lucent 0 -> form YES
+   w09 MLO_recent (2032, 436) area  1.99 mm2 S  17.6 elongation 1.6 filling 1.08 lucent 0 -> form YES
+   w18 CC_recent  (1432,2055) area  7.96 mm2 S   7.3 elongation 1.6 filling 0.70 lucent 0 -> form no
+   w18 MLO_recent (2005,2211) area  9.09 mm2 S  17.5 elongation 2.1 filling 0.94 lucent 0 -> form no
+   w28 CC_recent  (2148, 596) area  1.00 mm2 S   8.4 elongation 1.8 filling 1.50 lucent 0 -> form YES
+=== A0 = 0.5 mm2 ===
+A. bodies of area >= A0 (S >= -3): n | with the form (share)
+   recent, in target regions (not design)       40 |  29 (0.72)
+   recent, painted, outside target regions     107 |  84 (0.79)
+   recent, not painted                          33 |  18 (0.55)
+   prior, painted                               95 |  82 (0.86)
+   prior, not painted                           50 |  29 (0.58)
+B. single-image groups of the recent images that are answers of work/r2/out_X1d: 46 (in a target region 33, not 13); members counted k differs in 8
+   groups holding a member with the form: in target regions 11, not 2; groups left with fewer than 3 members without them: in target regions 3, not 0
+   w01 CC_recent  (2127,2962) score  2.67 k  4 with the form 2 TARGET -> fewer than 3 left
+   w09 MLO_recent (2023, 428) score  0.83 k  3 with the form 2 TARGET -> fewer than 3 left
+   w19 MLO_recent (1352,2948) score  3.41 k  7 with the form 1 TARGET 
+   w23 CC_recent  (1386,2475) score  7.18 k 11 with the form 4 TARGET 
+   w23 CC_recent  (2465,1164) score  1.49 k 11 with the form 2 not target 
+   w23 MLO_recent (1829,2113) score  9.34 k 14 with the form 8 TARGET 
+   w23 MLO_recent (2616, 950) score  0.52 k  6 with the form 3 not target 
+   w25 MLO_recent (2536, 887) score  2.00 k 13 with the form 1 TARGET 
+   w25 MLO_recent (2599,1099) score  1.85 k 13 with the form 1 TARGET 
+   w28 CC_recent  (2159, 631) score  4.89 k  7 with the form 1 TARGET 
+   w28 MLO_recent (2230, 861) score  1.59 k  5 with the form 1 TARGET 
+   w31 CC_recent  (1646,2658) score  0.43 k  3 with the form 1 TARGET -> fewer than 3 left
+   w34 MLO_recent (2180,1460) score  3.03 k  4 with the form 1 TARGET 
+C. bodies >= A0 inside the target regions of the must-not-lose women (w18: the body answered by the new-body rule):
+   w01 CC_recent  (2134,2972) area  0.55 mm2 S  16.9 elongation 1.1 filling 1.63 lucent 0 -> form YES
+   w01 CC_recent  (2140,2963) area  1.18 mm2 S  11.5 elongation 1.7 filling 1.16 lucent 0 -> form YES
+   w01 MLO_recent (1420,2735) area  2.28 mm2 S   2.9 elongation 3.2 filling 1.90 lucent 0 -> form no
+   w08 CC_recent  (2799,1214) area  0.92 mm2 S   2.5 elongation 1.7 filling 0.93 lucent 0 -> form YES
+   w08 MLO_recent (2656,1384) area  0.76 mm2 S   3.7 elongation 1.2 filling 0.97 lucent 0 -> form YES
+   w09 CC_recent  ( 874, 180) area  1.29 mm2 S  10.5 elongation 2.2 filling 1.20 lucent 0 -> form no
+   w09 CC_recent  ( 906, 202) area  2.20 mm2 S   1.1 elongation 1.2 filling 1.15 lucent 0 -> form YES
+   w09 MLO_recent (1996, 419) area  1.07 mm2 S  23.2 elongation 1.9 filling 1.75 lucent 0 -> form YES
+   w09 MLO_recent (2032, 436) area  1.99 mm2 S  17.6 elongation 1.6 filling 1.08 lucent 0 -> form YES
+   w18 CC_recent  (1432,2055) area  7.96 mm2 S   7.3 elongation 1.6 filling 0.70 lucent 0 -> form no
+   w18 MLO_recent (2005,2211) area  9.09 mm2 S  17.5 elongation 2.1 filling 0.94 lucent 0 -> form no
+   w28 CC_recent  (2148, 596) area  1.00 mm2 S   8.4 elongation 1.8 filling 1.50 lucent 0 -> form YES
+   w28 MLO_recent (2211, 840) area  0.75 mm2 S  15.5 elongation 1.9 filling 1.23 lucent 0 -> form YES
+   w34 MLO_recent (2173,1440) area  0.56 mm2 S   7.7 elongation 1.7 filling 1.81 lucent 0 -> form YES

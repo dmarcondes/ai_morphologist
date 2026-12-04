@@ -1,0 +1,22 @@
+frames 73; operator writer/operator
+form reflect: ratio to the interior of the share of background pixels with V > ln10+2 / V > ln10+4
+   radius      Z0 (db<=1)        Z1 (1<db<=r/2)     Z2 (r/2<db<=r)
+     2.0     0.68 / 0.39         -  /   -        0.62 / 0.60    
+     3.1     0.67 / 0.47         -  /   -        0.58 / 0.54    
+     6.1     0.97 / 1.12       1.19 / 1.24       0.64 / 0.74    
+    11.9     1.38 / 1.83       1.89 / 2.78       0.88 / 0.88    
+    23.3     1.62 / 2.29       1.77 / 2.19       0.69 / 0.73    
+form arc: ratio to the interior of the share of background pixels with V > ln10+2 / V > ln10+4
+   radius      Z0 (db<=1)        Z1 (1<db<=r/2)     Z2 (r/2<db<=r)
+     2.0     1.73 / 1.71         -  /   -        0.62 / 0.60    
+     3.1     1.55 / 1.68         -  /   -        0.74 / 0.69    
+     6.1     1.43 / 1.83       1.41 / 1.48       0.76 / 0.80    
+    11.9     1.19 / 1.56       1.91 / 2.78       1.03 / 1.12    
+    23.3     1.50 / 1.96       1.44 / 1.81       0.78 / 0.78    
+form arc_zone: ratio to the interior of the share of background pixels with V > ln10+2 / V > ln10+4
+   radius      Z0 (db<=1)        Z1 (1<db<=r/2)     Z2 (r/2<db<=r)
+     2.0     1.03 / 0.86         -  /   -        0.62 / 0.61    
+     3.1     1.18 / 1.11         -  /   -        0.63 / 0.54    
+     6.1     1.11 / 1.10       1.27 / 1.24       0.79 / 0.86    
+    11.9     0.87 / 1.15       1.36 / 1.71       1.18 / 1.28    
+    23.3     1.26 / 1.36       1.23 / 1.38       1.15 / 1.15    

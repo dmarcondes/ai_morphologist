@@ -1,0 +1,8 @@
+frames: law applies in 178; fewer than 4 anchors in 27; irregular spacing in 12
+boxes: n=1620  m=-0.001  sigma=0.144  eta=0.083
+rho quantiles 5/25/50/75/95: all boxes [0.65, 0.9, 1.0, 1.1, 1.41] | answered boxes (the answer deleted) [0.68, 0.93, 1.0, 1.1, 1.42] | missed boxes [0.53, 0.71, 0.83, 1.08, 1.35]
+missed boxes (a mine the sensors did not answer): n=159  m=-0.180  sigma=0.292  eta=0.013
+answered boxes (an answer, the others as anchors): n=1461  m=0.002  sigma=0.126  eta=0.097
+  morning: n=586  median ln rho 0.006  sigma 0.120 ; missed: n=64 rho quantiles [0.61, 0.81, 1.0, 1.23, 1.4]
+  noon: n=660  median ln rho -0.007  sigma 0.162 ; missed: n=69 rho quantiles [0.52, 0.68, 0.81, 0.88, 1.24]
+  afternoon: n=374  median ln rho -0.002  sigma 0.198 ; missed: n=26 rho quantiles [0.43, 0.69, 0.82, 1.01, 1.27]

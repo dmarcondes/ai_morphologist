@@ -1,0 +1,4 @@
+misfire of the two-illuminant colours in morning frames (75 frames; operator with the gate bimodal AND morning; triples against the set's boxes)
+vis_green: test fires in 19 of 75 morning frames. Frames where it fires: switch off 1/29/10, on 1/29/18 ; frames where it does not fire: off 20/27/49, on 20/28/47 (identical statistics)
+vis_jpeg: test fires in 74 of 75 morning frames. Frames where it fires: switch off 25/90/62, on 26/72/58 ; frames where it does not fire: off 0/5/2, on 0/5/2 (identical statistics)
+frames as given, morning: off 20/41/58, on 11/43/62

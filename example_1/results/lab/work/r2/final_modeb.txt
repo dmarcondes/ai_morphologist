@@ -1,0 +1,8 @@
+w18 CC_recent mc 239 ref 239 same mc: True | regions 1 ref 1 scores [0.1317] [0.1317]
+w18 MLO_recent mc 240 ref 240 same mc: True | regions 1 ref 1 scores [0.1317] [0.1317]
+w18 CC_prior mc 256 ref 256 same mc: True | regions 0 ref 0 scores [] []
+w18 MLO_prior mc 253 ref 253 same mc: True | regions 0 ref 0 scores [] []
+w23 CC_recent mc 245 ref 245 same mc: True | regions 3 ref 3 scores [15.1726  0.8848  1.3499] [15.1726, 0.8848, 1.3499]
+w23 MLO_recent mc 263 ref 263 same mc: True | regions 2 ref 2 scores [15.1726  1.3499] [15.1726, 1.3499]
+w23 CC_prior mc 273 ref 273 same mc: True | regions 1 ref 1 scores [0.8513] [0.8513]
+w23 MLO_prior mc 263 ref 263 same mc: True | regions 1 ref 1 scores [0.8513] [0.8513]

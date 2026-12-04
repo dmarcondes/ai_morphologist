@@ -1,0 +1,4 @@
+g_base: 96 / 66 / 134 (296) [morning 19/46/67  noon 55/2/26  afternoon 22/18/41]
+final3: 90 / 66 / 148 (304) [morning 20/46/69  noon 49/2/30  afternoon 21/18/49]
+difference final3 - g_base at the threshold: sum +8 +- 10.4 ; AP -6 +- 4.2, AT +0 +- 6.0, no box +14 +- 6.9 ; by session +3 +- 7.6 / -2 +- 3.5 / +7 +- 6.1
+difference of misses at 138 answers on no box: +0.9 +- 8.9 (share of draws below 0: 0.43)

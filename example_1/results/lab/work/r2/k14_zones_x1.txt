@@ -1,0 +1,41 @@
+CC (57 images): A. by distance to the nipple (mm)
+  0-10 mm from the nipple            area     25 cm2 | S >= -3:  1.57 per cm2, ratio to the whole zone 3.25 (2.31-4.38) | S >= 0: 0.235 per cm2, ratio 6.08 (1.21-12.02)
+  10-20 mm from the nipple           area    161 cm2 | S >= -3:  1.74 per cm2, ratio to the whole zone 3.61 (3.01-4.29) | S >= 0: 0.230 per cm2, ratio 5.95 (4.35-7.60)
+  20-30 mm from the nipple           area    317 cm2 | S >= -3:  1.24 per cm2, ratio to the whole zone 2.56 (2.27-2.93) | S >= 0: 0.120 per cm2, ratio 3.09 (2.30-3.85)
+  30-50 mm from the nipple           area   1045 cm2 | S >= -3:  0.78 per cm2, ratio to the whole zone 1.61 (1.44-1.77) | S >= 0: 0.054 per cm2, ratio 1.38 (1.11-1.77)
+  50-80 mm from the nipple           area   2374 cm2 | S >= -3:  0.52 per cm2, ratio to the whole zone 1.08 (0.99-1.15) | S >= 0: 0.039 per cm2, ratio 1.00 (0.81-1.18)
+  80-300 mm from the nipple          area   6180 cm2 | S >= -3:  0.34 per cm2, ratio to the whole zone 0.71 (0.67-0.76) | S >= 0: 0.026 per cm2, ratio 0.68 (0.59-0.77)
+CC : B. by depth (fraction of the way from the nipple to the deepest point of the breast)
+  depth 0.00-0.33                    area   1803 cm2 | S >= -3:  0.91 per cm2, ratio to the whole zone 1.87 (1.75-1.99) | S >= 0: 0.088 per cm2, ratio 2.26 (2.00-2.60)
+  depth 0.33-0.66                    area   3712 cm2 | S >= -3:  0.46 per cm2, ratio to the whole zone 0.96 (0.91-1.01) | S >= 0: 0.041 per cm2, ratio 1.07 (0.91-1.20)
+  depth 0.66-0.85                    area   2472 cm2 | S >= -3:  0.35 per cm2, ratio to the whole zone 0.72 (0.66-0.78) | S >= 0: 0.021 per cm2, ratio 0.54 (0.43-0.67)
+  depth 0.85-1.01                    area   2115 cm2 | S >= -3:  0.32 per cm2, ratio to the whole zone 0.65 (0.58-0.72) | S >= 0: 0.013 per cm2, ratio 0.33 (0.23-0.46)
+MLO (57 images): A. by distance to the nipple (mm)
+  0-10 mm from the nipple            area     33 cm2 | S >= -3:  0.27 per cm2, ratio to the whole zone 0.71 (0.30-1.19) | S >= 0: 0.030 per cm2, ratio 0.95 (0.00-2.86)
+  10-20 mm from the nipple           area    175 cm2 | S >= -3:  0.60 per cm2, ratio to the whole zone 1.54 (1.22-1.86) | S >= 0: 0.074 per cm2, ratio 2.33 (1.44-3.25)
+  20-30 mm from the nipple           area    328 cm2 | S >= -3:  0.68 per cm2, ratio to the whole zone 1.77 (1.43-2.12) | S >= 0: 0.055 per cm2, ratio 1.71 (1.07-2.35)
+  30-50 mm from the nipple           area   1067 cm2 | S >= -3:  0.72 per cm2, ratio to the whole zone 1.86 (1.68-2.03) | S >= 0: 0.065 per cm2, ratio 2.02 (1.63-2.39)
+  50-80 mm from the nipple           area   2461 cm2 | S >= -3:  0.53 per cm2, ratio to the whole zone 1.37 (1.27-1.48) | S >= 0: 0.050 per cm2, ratio 1.55 (1.25-1.82)
+  80-300 mm from the nipple          area   9105 cm2 | S >= -3:  0.29 per cm2, ratio to the whole zone 0.76 (0.72-0.80) | S >= 0: 0.022 per cm2, ratio 0.68 (0.59-0.77)
+MLO : B. by depth (fraction of the way from the nipple to the deepest point of the breast)
+  depth 0.00-0.33                    area   2266 cm2 | S >= -3:  0.61 per cm2, ratio to the whole zone 1.59 (1.45-1.72) | S >= 0: 0.057 per cm2, ratio 1.79 (1.53-2.06)
+  depth 0.33-0.66                    area   5085 cm2 | S >= -3:  0.44 per cm2, ratio to the whole zone 1.13 (1.09-1.18) | S >= 0: 0.036 per cm2, ratio 1.13 (1.00-1.25)
+  depth 0.66-0.85                    area   3231 cm2 | S >= -3:  0.29 per cm2, ratio to the whole zone 0.74 (0.68-0.80) | S >= 0: 0.023 per cm2, ratio 0.71 (0.53-0.88)
+  depth 0.85-1.01                    area   2587 cm2 | S >= -3:  0.21 per cm2, ratio to the whole zone 0.55 (0.48-0.61) | S >= 0: 0.013 per cm2, ratio 0.41 (0.28-0.55)
+MLO: upper deep corner (above the nipple, depth >= 0.66: the place of the pectoral muscle) against the rest
+  upper deep corner                  area   3998 cm2 | S >= -3:  0.22 per cm2, ratio to the whole zone 0.56 (0.50-0.63) | S >= 0: 0.015 per cm2, ratio 0.47 (0.34-0.60)
+  rest                               area   9171 cm2 | S >= -3:  0.46 per cm2, ratio to the whole zone 1.19 (1.16-1.22) | S >= 0: 0.039 per cm2, ratio 1.23 (1.17-1.29)
+C. single-image groups (NFA < 1) of the run on the same images, by distance to the nipple: off paint | holding paint | share of the zone area | share of the objects S >= -3
+  CC   0- 10 mm:  0 off paint |  0 on paint | area 0.003 | objects 0.008
+  CC  10- 20 mm:  0 off paint |  0 on paint | area 0.016 | objects 0.057
+  CC  20- 30 mm:  0 off paint |  2 on paint | area 0.031 | objects 0.081
+  CC  30- 50 mm:  1 off paint |  1 on paint | area 0.103 | objects 0.166
+  CC  50- 80 mm:  4 off paint |  7 on paint | area 0.235 | objects 0.254
+  CC  80-300 mm:  4 off paint |  5 on paint | area 0.612 | objects 0.434
+  MLO   0- 10 mm:  0 off paint |  0 on paint | area 0.003 | objects 0.002
+  MLO  10- 20 mm:  0 off paint |  0 on paint | area 0.013 | objects 0.020
+  MLO  20- 30 mm:  0 off paint |  0 on paint | area 0.025 | objects 0.044
+  MLO  30- 50 mm:  0 off paint |  1 on paint | area 0.081 | objects 0.150
+  MLO  50- 80 mm:  4 off paint |  4 on paint | area 0.187 | objects 0.256
+  MLO  80-300 mm:  2 off paint |  2 on paint | area 0.691 | objects 0.527
+  MLO upper deep corner: 1 of the 6 off-paint groups

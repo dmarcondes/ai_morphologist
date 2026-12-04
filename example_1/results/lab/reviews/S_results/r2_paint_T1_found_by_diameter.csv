@@ -1,0 +1,25 @@
+location,diameter mm,n strokes,r1 found (3px),r1 frac,r1 found (1px),r1 frac (1px),r2 found (3px),r2 frac,r2 found (1px),r2 frac (1px)
+"recent, inside target region",<0.2,119,0,0.00,0,0.00,1,0.01,1,0.01
+"recent, inside target region",0.2-0.3,15,4,0.27,3,0.20,4,0.27,3,0.20
+"recent, inside target region",0.3-0.5,82,52,0.63,52,0.63,56,0.68,56,0.68
+"recent, inside target region",0.5-0.7,67,41,0.61,41,0.61,47,0.70,47,0.70
+"recent, inside target region",0.7-1.0,52,40,0.77,40,0.77,40,0.77,40,0.77
+"recent, inside target region",1.0-1.5,30,22,0.73,22,0.73,22,0.73,22,0.73
+"recent, inside target region",1.5-2.5,20,19,0.95,19,0.95,20,1.00,20,1.00
+"recent, inside target region",>=2.5,2,1,0.50,1,0.50,2,1.00,2,1.00
+"recent, outside target regions",<0.2,150,3,0.02,2,0.01,3,0.02,2,0.01
+"recent, outside target regions",0.2-0.3,13,1,0.08,1,0.08,1,0.08,1,0.08
+"recent, outside target regions",0.3-0.5,46,21,0.46,21,0.46,19,0.41,19,0.41
+"recent, outside target regions",0.5-0.7,42,21,0.50,21,0.50,20,0.48,20,0.48
+"recent, outside target regions",0.7-1.0,56,39,0.70,39,0.70,39,0.70,39,0.70
+"recent, outside target regions",1.0-1.5,42,31,0.74,31,0.74,32,0.76,32,0.76
+"recent, outside target regions",1.5-2.5,58,52,0.90,52,0.90,54,0.93,54,0.93
+"recent, outside target regions",>=2.5,13,11,0.85,10,0.77,13,1.00,13,1.00
+prior,<0.2,200,1,0.01,1,0.01,1,0.01,1,0.01
+prior,0.2-0.3,21,5,0.24,5,0.24,4,0.19,4,0.19
+prior,0.3-0.5,64,37,0.58,37,0.58,34,0.53,34,0.53
+prior,0.5-0.7,61,37,0.61,37,0.61,35,0.57,35,0.57
+prior,0.7-1.0,66,35,0.53,35,0.53,33,0.50,32,0.48
+prior,1.0-1.5,46,31,0.67,31,0.67,34,0.74,34,0.74
+prior,1.5-2.5,50,36,0.72,36,0.72,44,0.88,44,0.88
+prior,>=2.5,15,13,0.87,13,0.87,15,1.00,15,1.00

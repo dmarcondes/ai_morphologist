@@ -1,0 +1,26 @@
+\section{Task, data and result on the training data}\label{sec:task}
+
+The operator receives the four mammograms of one breast of one woman: the views CC and MLO at the recent screening and at the previous one, about two years earlier. Each image is a 12-bit array with its pixel size. For each image the operator returns the calcifications it finds, each with a score, and a labelled image of suspicious regions, each with a score. A woman is diagnosed when at least one region is answered on one of her two recent images. Two radiologists painted the calcifications they saw and circled the groups they judged suspicious; the circles are the target regions. The paint is evidence of calcium and not a complete map of it, and no error is counted on it.
+
+Four kinds of error are counted, and they are never added. In the order of the problem card: women with a suspicious region for whom no region is answered; women without one for whom a region is answered; target regions not found; answer regions that found no target. A target region is found when the centroid of an answer region lies inside it or within $2\mm$ of it, and each target is found by one answer region only.
+
+The training data are $38$ women ($152$ images): $19$ with target regions ($39$ regions) and $19$ without. The operator described here is the one the lab delivered, with the corrections of Section~\ref{sec:changes}. Table~\ref{tab:result} gives its errors on the training data next to those of the lab's operator \src{scripts/run\_all.py, scripts/evaluate.py}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Kind of error (training data) & lab's operator & corrected operator\\
+\midrule
+Women with a suspicious region left undiagnosed (of 19) & 0 & 0\\
+Women without one diagnosed (of 19) & 2 & 3\\
+Target regions not found (of 39) & 5 & 5\\
+Answer regions that found none & 14 & 16\\
+\bottomrule
+\end{tabular}
+\caption{Errors on the $38$ training women, each kind on its own. The corrected operator differs from the lab's on the two recent images of one woman (w38), where the corrected time rule, with its level divided equally between its two statistics, keeps a group that the lab's rule removed (Section~\ref{sec:changes}).}\label{tab:result}
+\end{table}
+
+These numbers are not an estimate of the errors on other women. The constants of the operator were estimated or chosen on these $38$ women, several of them after the lab had read the errors on them (Section~\ref{sec:constants}). What the report claims for other women is the content of Section~\ref{sec:failures}: the cases in which the operator must fail.
+
+The report follows the chain of the operator. Section~\ref{sec:model} states the image model as numbered assumptions, each with the measurement on the training data that supports or contradicts it. Section~\ref{sec:operator} derives each step from the model, proves what it computes, and says where the code departs from the mathematics. Section~\ref{sec:constants} lists the constants and their origin. Section~\ref{sec:failures} derives the failures. Section~\ref{sec:changes} lists what I changed in the lab's operator and in its account. Section~\ref{sec:results} gives the errors on the training data case by case. Section~\ref{sec:test}, written after the others were fixed, gives the errors on the sealed test and sets them against Section~\ref{sec:failures}.

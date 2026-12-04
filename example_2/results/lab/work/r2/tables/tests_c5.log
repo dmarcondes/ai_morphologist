@@ -1,0 +1,8 @@
+dev              frames 217  AP 105/399  AT 77/1364  FA 88  zero-answer frames 0  max 10.3s   [310 s elapsed]
+fewmine          frames 194  AP 30/93  AT 28/293  FA 76  zero-answer frames 10  max 17.6s   [639 s elapsed]
+minefree         frames 217  AP 0/0  AT 0/0  FA 106  zero-answer frames 152  max 17.1s   [1129 s elapsed]
+therm_const      frames 217  AP 107/399  AT 262/1364  FA 62  zero-answer frames 1  max 11.9s   [1562 s elapsed]
+c5: 106 answers in 65 frames
+   morning   unboxed mine 29  covered box 1  no site 24  unregistered 4
+   noon      unboxed mine 8  covered box 0  no site 13  unregistered 1
+   afternoon unboxed mine 4  covered box 1  no site 15  unregistered 6

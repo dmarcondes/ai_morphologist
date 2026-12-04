@@ -1,0 +1,7 @@
+A. priors of the candidate mixture (185 frames): state 0: a mean 0.094 sd 0.032 -> Gamma(8.45, 90.24), q mean 0.898 sd 0.145 -> Beta(4.01, 1.34); state 1: a mean 0.241 sd 0.209 -> Gamma(1.34, 5.54), q mean 0.517 sd 0.283 -> Beta(2.09, 2.02); state 2: a mean 0.303 sd 0.248 -> Gamma(1.49, 4.93), q mean 0.300 sd 0.259 -> Beta(1.64, 2.50)
+B. candidates per mine: assumed 4.00 -> measured 4.07
+B. candidates per mine: assumed 4.07 -> measured 4.07
+C. priors of the object mixture (185 frames): a mean 0.078 sd 0.018 -> Gamma(19.54, 251.04); q mean 0.923 sd 0.129 -> Beta(4.05, 1.25)
+   candidates per object of a boxed mine, by band (classes 1, 2, 3, 4, 5-6, 7-9, 10+): 0.00 0.01 0.01 0.02 0.12 0.29 0.55 | 0.00 0.00 0.00 0.00 0.02 0.07 0.91 | 0.00 0.00 0.00 0.00 0.01 0.01 0.98 | 0.00 0.00 0.00 0.00 0.00 0.00 0.99
+D. spacing law, answered boxes (n=884 in 100 frames; by border class [107, 103, 674]; rho quantiles 5/25/50/75/95/max [0.79, 0.95, 1.0, 1.08, 1.29, 2.01]): core LN(0.006, 0.074), wide LN(0.007, 0.240), weight of the wide part by border class [0.382, 0.377, 0.329]
+D. spacing law, missed boxes (n=143 in 100 frames; by border class [13, 18, 112]; rho quantiles 5/25/50/75/95/max [0.64, 0.77, 0.88, 1.12, 1.32, 1.63]): core LN(-0.097, 0.238), wide LN(-2.056, 0.238), weight of the wide part by border class [0.001, 0.001, 0.009]

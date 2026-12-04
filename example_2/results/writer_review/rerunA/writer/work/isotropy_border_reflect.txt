@@ -1,0 +1,10 @@
+frames: 73 (every third); operator: writer/operator; border of the ring: reflect
+(a,b) ring alignment A on background (centres > 30 px from every box); units of the weight (nats)
+radius   mean(A)  median(A)  sd interior   sd on the border / sd interior   sd in the strip (1, r/2] / sd interior
+   3.1  -0.0000   -0.0016     0.4650        0.805                           nan
+   6.1  -0.0003   +0.0021     0.3939        0.883                           0.946
+  11.9  +0.0003   +0.0021     0.3025        0.968                           0.999
+  23.3  +0.0012   +0.0023     0.2281        0.990                           1.018
+orientation of the visible gradient on background, weighted share in 8 bins of [0, pi) (uniform = 0.125): 0.131 0.121 0.121 0.132 0.131 0.118 0.118 0.130
+(c) boxes away from the border: 534; A at the box centre (best of 3 radii, 7x7 window) in background sd: median 11.7, 10% 5.2, 90% 20.8; share above 3 sd: 1.00
+(d) weight from the 4096-bin rank against the exact rank: max abs difference 0.004 nats (worst frame), mean 0.0001; share of pixels in the first bin: median 0.001, max 0.011

@@ -1,0 +1,140 @@
+m_cells.py: operator /lab_writer/writer/operator, runs /lab_writer/writer/work/runs/final, data /lab_writer/data
+images: 152; women: 38; women with targets (non-empty region_mask on a recent image): 19
+
+== check ==
+particles.objects(recomputed grain table, geo) equal (exactly: o, S, ib) to the saved object table: 152 / 152 images
+recomputed geo["bodies"] equal to the saved one: 152 / 152; recorded contrasts before the correction consistent with the table (W equal, max(Tb - l3, 0) == T_L for all grains with W >= TB, all calls accounted): 152 / 152; tail_fit values recomputed here == particles.score fits: 152 / 152
+
+== (a) cells: per image, quantiles over the images (min, 5, 25, 50, 75, 95, max %) ==
+-- cell octave 0, L = 8: b0 = 0.519, tau = 0.02, table of 23 values, last abscissa x_m = 11.0
+   N_c (T_L >= T0)        : 352 583 957 1262 1624 2540 3567  (n=152); images with N_c = 0: 0
+   b_image                : 0.450 0.478 0.507 0.520 0.537 0.568 0.624  (n=152); images at the floor 0.25: 0
+   w                      : 0.0636 0.1011 0.1558 0.1957 0.2386 0.3288 0.4076  (n=152)
+   b_c                    : 0.503 0.512 0.517 0.519 0.523 0.527 0.537  (n=152)
+   b_c / b0               : 0.969 0.986 0.996 1.000 1.007 1.016 1.034  (n=152)
+   S_c = ln7: x*           : 9.474 10.784 12.030 12.724 13.358 14.480 15.332  (n=152)
+              T* = T0+b_c x*: 8.914 9.608 10.236 10.596 10.971 11.501 11.960  (n=152); images with x* > x_m: 141 / 152
+   S_c =   0: x*           : 5.942 6.702 7.521 8.026 8.539 9.559 10.450  (n=152)
+              T* = T0+b_c x*: 7.081 7.481 7.896 8.180 8.456 8.953 9.423  (n=152); images with x* > x_m: 0 / 152
+   S_c =  -3: x*           : 2.716 3.185 3.648 3.901 4.156 4.650 5.037  (n=152)
+              T* = T0+b_c x*: 5.409 5.657 5.889 6.030 6.169 6.408 6.614  (n=152); images with x* > x_m: 0 / 152
+-- cell octave 0, L = 15: b0 = 0.639, tau = 0.03, table of 23 values, last abscissa x_m = 11.0
+   N_c (T_L >= T0)        : 951 1503 2468 3327 4367 6832 9879  (n=152); images with N_c = 0: 0
+   b_image                : 0.574 0.598 0.618 0.636 0.654 0.692 0.711  (n=152); images at the floor 0.25: 0
+   w                      : 0.2922 0.3947 0.5171 0.5908 0.6546 0.7478 0.8109  (n=152)
+   b_c                    : 0.597 0.615 0.627 0.637 0.647 0.664 0.679  (n=152)
+   b_c / b0               : 0.935 0.963 0.982 0.997 1.012 1.039 1.063  (n=152)
+   S_c = ln7: x*           : 10.017 10.714 11.352 11.779 12.169 12.809 13.336  (n=152)
+              T* = T0+b_c x*: 10.270 10.773 11.241 11.519 11.757 12.143 12.428  (n=152); images with x* > x_m: 134 / 152
+   S_c =   0: x*           : 6.971 7.726 8.570 8.995 9.332 10.063 10.643  (n=152)
+              T* = T0+b_c x*: 8.370 8.908 9.477 9.736 9.951 10.393 10.726  (n=152); images with x* > x_m: 0 / 152
+   S_c =  -3: x*           : 3.540 3.979 4.449 4.762 5.054 5.551 6.011  (n=152)
+              T* = T0+b_c x*: 6.221 6.535 6.863 7.038 7.211 7.526 7.799  (n=152); images with x* > x_m: 0 / 152
+-- cell octave 0, L = 30: b0 = 0.748, tau = 0.05, table of 22 values, last abscissa x_m = 10.5
+   N_c (T_L >= T0)        : 1284 2065 3374 4582 5941 9307 13531  (n=152); images with N_c = 0: 0
+   b_image                : 0.648 0.683 0.727 0.747 0.777 0.824 0.875  (n=152); images at the floor 0.25: 0
+   w                      : 0.6075 0.7134 0.8027 0.8467 0.8775 0.9182 0.9422  (n=152)
+   b_c                    : 0.673 0.694 0.729 0.747 0.772 0.811 0.841  (n=152)
+   b_c / b0               : 0.899 0.928 0.974 0.999 1.032 1.085 1.125  (n=152)
+   S_c = ln7: x*           : 9.862 10.424 11.034 11.415 11.737 12.295 12.761  (n=152)
+              T* = T0+b_c x*: 11.113 11.732 12.156 12.517 12.873 13.319 14.040  (n=152); images with x* > x_m: 142 / 152
+   S_c =   0: x*           : 7.352 7.963 8.640 9.084 9.413 9.899 10.343  (n=152)
+              T* = T0+b_c x*: 9.462 9.960 10.419 10.782 11.101 11.457 12.083  (n=152); images with x* > x_m: 0 / 152
+   S_c =  -3: x*           : 3.927 4.414 4.921 5.269 5.577 6.143 6.628  (n=152)
+              T* = T0+b_c x*: 6.931 7.325 7.706 7.923 8.215 8.537 9.021  (n=152); images with x* > x_m: 0 / 152
+-- cell octave 1, L = 8: b0 = 0.63, tau = 0.071, table of 15 values, last abscissa x_m = 7.0
+   N_c (T_L >= T0)        : 65 89 163 211 267 380 494  (n=152); images with N_c = 0: 0
+   b_image                : 0.419 0.510 0.576 0.618 0.665 0.741 0.813  (n=152); images at the floor 0.25: 0
+   w                      : 0.1365 0.1771 0.2835 0.3390 0.3938 0.4799 0.5456  (n=152)
+   b_c                    : 0.558 0.593 0.611 0.626 0.641 0.668 0.704  (n=152)
+   b_c / b0               : 0.885 0.942 0.969 0.994 1.017 1.060 1.117  (n=152)
+   S_c = ln7: x*           : 6.572 6.941 7.641 7.939 8.210 8.612 8.915  (n=152)
+              T* = T0+b_c x*: 8.204 8.369 8.697 8.973 9.172 9.491 9.941  (n=152); images with x* > x_m: 143 / 152
+   S_c =   0: x*           : 4.276 4.665 5.405 5.698 5.964 6.363 6.670  (n=152)
+              T* = T0+b_c x*: 6.758 6.992 7.353 7.577 7.746 8.059 8.378  (n=152); images with x* > x_m: 0 / 152
+   S_c =  -3: x*           : 1.119 1.412 2.003 2.278 2.527 2.895 3.181  (n=152)
+              T* = T0+b_c x*: 4.730 4.905 5.241 5.418 5.564 5.794 6.045  (n=152); images with x* > x_m: 0 / 152
+-- cell octave 1, L = 15: b0 = 0.821, tau = 0.044, table of 19 values, last abscissa x_m = 9.0
+   N_c (T_L >= T0)        : 200 318 511 685 874 1308 1721  (n=152); images with N_c = 0: 0
+   b_image                : 0.659 0.715 0.772 0.817 0.849 0.901 0.959  (n=152); images at the floor 0.25: 0
+   w                      : 0.1573 0.2291 0.3230 0.3901 0.4492 0.5497 0.6164  (n=152)
+   b_c                    : 0.748 0.780 0.804 0.819 0.832 0.851 0.864  (n=152)
+   b_c / b0               : 0.911 0.950 0.979 0.998 1.013 1.037 1.052  (n=152)
+   S_c = ln7: x*           : 8.189 8.832 9.472 9.902 10.259 10.851 11.255  (n=152)
+              T* = T0+b_c x*: 10.757 11.108 11.708 12.087 12.362 12.959 13.387  (n=152); images with x* > x_m: 139 / 152
+   S_c =   0: x*           : 5.534 6.179 6.733 7.042 7.377 8.060 8.546  (n=152)
+              T* = T0+b_c x*: 8.567 9.006 9.476 9.777 10.041 10.639 11.083  (n=152); images with x* > x_m: 0 / 152
+   S_c =  -3: x*           : 2.232 2.697 3.177 3.486 3.773 4.261 4.583  (n=152)
+              T* = T0+b_c x*: 5.842 6.188 6.637 6.869 7.101 7.482 7.780  (n=152); images with x* > x_m: 0 / 152
+-- cell octave 1, L = 30: b0 = 1.063, tau = 0.062, table of 18 values, last abscissa x_m = 8.5
+   N_c (T_L >= T0)        : 331 529 866 1126 1449 2220 2971  (n=152); images with N_c = 0: 0
+   b_image                : 0.847 0.933 0.998 1.062 1.118 1.180 1.215  (n=152); images at the floor 0.25: 0
+   w                      : 0.3803 0.4949 0.6162 0.6762 0.7287 0.8045 0.8463  (n=152)
+   b_c                    : 0.929 0.967 1.021 1.062 1.097 1.138 1.171  (n=152)
+   b_c / b0               : 0.874 0.909 0.961 0.999 1.032 1.071 1.102  (n=152)
+   S_c = ln7: x*           : 8.265 8.818 9.403 9.715 10.013 10.519 10.865  (n=152)
+              T* = T0+b_c x*: 12.503 13.013 13.764 14.232 14.762 15.493 16.541  (n=152); images with x* > x_m: 150 / 152
+   S_c =   0: x*           : 5.988 6.512 7.185 7.551 7.779 8.215 8.558  (n=152)
+              T* = T0+b_c x*: 10.243 10.715 11.487 11.894 12.362 12.944 13.850  (n=152); images with x* > x_m: 1 / 152
+   S_c =  -3: x*           : 2.715 3.201 3.719 3.992 4.273 4.731 5.038  (n=152)
+              T* = T0+b_c x*: 6.879 7.305 7.854 8.235 8.541 9.095 9.754  (n=152); images with x* > x_m: 0 / 152
+fine objects (ib < 0) of the saved runs with S >= ln 7: 127; best cell with x > x_m: 127 (100.0 %); max |S recomputed from the best cell - saved S| = 0
+   best cell octave 0, L = 8: 20 objects, x > x_m: 20; x quantiles 11.80 11.89 12.40 13.43 14.33 16.33 16.51  (n=20)
+   best cell octave 0, L = 15: 29 objects, x > x_m: 29; x quantiles 11.05 11.60 12.21 12.83 13.60 14.85 17.10  (n=29)
+   best cell octave 0, L = 30: 19 objects, x > x_m: 19; x quantiles 11.02 11.18 12.07 12.91 14.35 16.19 16.39  (n=19)
+   best cell octave 1, L = 8: 29 objects, x > x_m: 29; x quantiles 7.70 7.89 8.46 9.14 10.20 12.27 14.39  (n=29)
+   best cell octave 1, L = 15: 19 objects, x > x_m: 19; x quantiles 9.65 10.20 10.55 11.31 11.88 12.64 13.15  (n=19)
+   best cell octave 1, L = 30: 11 objects, x > x_m: 11; x quantiles 9.62 9.62 10.12 10.47 12.15 15.32 17.11  (n=11)
+
+== (b) crossing correction (detect.second_fibre), grains with W >= TB = 4 ==
+-- octave(s) (0,): grains evaluated per image: 1394 2324 3715 5082 6524 10159 14879  (n=152); total 821603
+   L =  8: share with l3 > 0: pooled 0.541, per image 0.486 0.502 0.521 0.536 0.551 0.571 0.589  (n=152)
+          share lowered by >= 1 unit: pooled 0.534, per image 0.481 0.495 0.515 0.529 0.545 0.562 0.579  (n=152)
+   L = 15: share with l3 > 0: pooled 0.291, per image 0.189 0.236 0.268 0.287 0.308 0.342 0.388  (n=152)
+          share lowered by >= 1 unit: pooled 0.291, per image 0.189 0.236 0.268 0.287 0.308 0.342 0.388  (n=152)
+   L = 30: share with l3 > 0: pooled 0.091, per image 0.027 0.054 0.072 0.089 0.105 0.139 0.180  (n=152)
+          share lowered by >= 1 unit: pooled 0.091, per image 0.027 0.054 0.072 0.089 0.105 0.139 0.180  (n=152)
+   T30 from >= T0 to < T0: pooled 28550 / 821603 = 0.035 of the grains evaluated (28550 / 774266 = 0.037 of those with T30 >= T0 before); per image share 0.009 0.019 0.027 0.033 0.040 0.057 0.075  (n=152)
+-- octave(s) (1,): grains evaluated per image: 381 660 1048 1408 1824 2699 3908  (n=152); total 226202
+   L =  8: share with l3 > 0: pooled 0.616, per image 0.522 0.554 0.592 0.612 0.629 0.660 0.687  (n=152)
+          share lowered by >= 1 unit: pooled 0.599, per image 0.507 0.541 0.575 0.595 0.614 0.643 0.657  (n=152)
+   L = 15: share with l3 > 0: pooled 0.452, per image 0.345 0.362 0.413 0.443 0.478 0.515 0.553  (n=152)
+          share lowered by >= 1 unit: pooled 0.451, per image 0.345 0.362 0.413 0.442 0.478 0.515 0.552  (n=152)
+   L = 30: share with l3 > 0: pooled 0.195, per image 0.085 0.113 0.155 0.186 0.215 0.285 0.303  (n=152)
+          share lowered by >= 1 unit: pooled 0.195, per image 0.085 0.113 0.155 0.186 0.215 0.285 0.303  (n=152)
+   T30 from >= T0 to < T0: pooled 18687 / 226202 = 0.083 of the grains evaluated (18687 / 202532 = 0.092 of those with T30 >= T0 before); per image share 0.032 0.046 0.063 0.076 0.093 0.123 0.146  (n=152)
+-- octave(s) (0, 1): grains evaluated per image: 1775 2986 4686 6452 8266 12822 18787  (n=152); total 1047805
+   L =  8: share with l3 > 0: pooled 0.557, per image 0.500 0.516 0.536 0.553 0.568 0.588 0.606  (n=152)
+          share lowered by >= 1 unit: pooled 0.548, per image 0.494 0.506 0.528 0.544 0.560 0.578 0.594  (n=152)
+   L = 15: share with l3 > 0: pooled 0.325, per image 0.232 0.267 0.303 0.321 0.342 0.378 0.421  (n=152)
+          share lowered by >= 1 unit: pooled 0.325, per image 0.232 0.267 0.303 0.321 0.342 0.377 0.421  (n=152)
+   L = 30: share with l3 > 0: pooled 0.113, per image 0.045 0.067 0.092 0.110 0.127 0.172 0.208  (n=152)
+          share lowered by >= 1 unit: pooled 0.113, per image 0.045 0.067 0.092 0.110 0.127 0.172 0.208  (n=152)
+   T30 from >= T0 to < T0: pooled 47237 / 1047805 = 0.045 of the grains evaluated (47237 / 976798 = 0.048 of those with T30 >= T0 before); per image share 0.017 0.026 0.034 0.043 0.051 0.071 0.090  (n=152)
+-- tail fits without the correction vs with (per image, all 152 images):
+   octave 0, L =  8: N_c(uncorr)/N_c(corr) 1.133 1.146 1.173 1.204 1.226 1.258 1.287  (n=152); b_c(uncorr)/b_c(corr) 0.9891 0.9948 0.9980 1.0002 1.0030 1.0060 1.0096  (n=152)
+   octave 0, L = 15: N_c(uncorr)/N_c(corr) 1.036 1.057 1.074 1.084 1.094 1.118 1.152  (n=152); b_c(uncorr)/b_c(corr) 0.9926 0.9975 1.0011 1.0042 1.0082 1.0128 1.0220  (n=152)
+   octave 0, L = 30: N_c(uncorr)/N_c(corr) 1.009 1.021 1.029 1.036 1.045 1.067 1.091  (n=152); b_c(uncorr)/b_c(corr) 0.9942 1.0038 1.0076 1.0116 1.0167 1.0260 1.0346  (n=152)
+   octave 1, L =  8: N_c(uncorr)/N_c(corr) 1.171 1.232 1.308 1.369 1.451 1.563 1.667  (n=152); b_c(uncorr)/b_c(corr) 0.9561 0.9817 1.0015 1.0153 1.0331 1.0614 1.1339  (n=152)
+   octave 1, L = 15: N_c(uncorr)/N_c(corr) 1.109 1.133 1.181 1.219 1.266 1.335 1.392  (n=152); b_c(uncorr)/b_c(corr) 0.9846 0.9976 1.0080 1.0154 1.0269 1.0421 1.0836  (n=152)
+   octave 1, L = 30: N_c(uncorr)/N_c(corr) 1.035 1.052 1.074 1.094 1.117 1.166 1.198  (n=152); b_c(uncorr)/b_c(corr) 0.9902 1.0003 1.0091 1.0197 1.0310 1.0474 1.1066  (n=152)
+-- fine objects (ib < 0): counts with the correction (as the operator) / without; all, at paint (<= 6 px), away (> 8 px)
+   S >= ln7, all images (152 images): with    127 (paint    25, away    102)   without    134 (paint    25, away    108)
+   S >= ln7, recent     ( 76 images): with     67 (paint    18, away     49)   without     74 (paint    17, away     56)
+   S >= ln7, prior      ( 76 images): with     60 (paint     7, away     53)   without     60 (paint     8, away     52)
+   S >=   0, all images (152 images): with    790 (paint    96, away    689)   without    808 (paint    97, away    706)
+   S >=   0, recent     ( 76 images): with    398 (paint    57, away    337)   without    407 (paint    58, away    345)
+   S >=   0, prior      ( 76 images): with    392 (paint    39, away    352)   without    401 (paint    39, away    361)
+   S >=  -3, all images (152 images): with  14055 (paint   304, away  13736)   without  13716 (paint   325, away  13374)
+   S >=  -3, recent     ( 76 images): with   6949 (paint   189, away   6748)   without   6817 (paint   202, away   6602)
+   S >=  -3, prior      ( 76 images): with   7106 (paint   115, away   6988)   without   6899 (paint   123, away   6772)
+-- per image, mean +- s.e. over the images of the women without targets
+   S >= ln7, all images ( 76 images): with all 0.51 +- 0.08, paint 0.03 +- 0.02, away 0.49 +- 0.08   without all 0.57 +- 0.08, paint 0.03 +- 0.02, away 0.53 +- 0.08
+   S >= ln7, recent     ( 38 images): with all 0.39 +- 0.10, paint 0.03 +- 0.03, away 0.37 +- 0.10   without all 0.53 +- 0.13, paint 0.03 +- 0.03, away 0.47 +- 0.12
+   S >= ln7, prior      ( 38 images): with all 0.63 +- 0.12, paint 0.03 +- 0.03, away 0.61 +- 0.12   without all 0.61 +- 0.11, paint 0.03 +- 0.03, away 0.58 +- 0.11
+   S >=   0, all images ( 76 images): with all 4.11 +- 0.30, paint 0.13 +- 0.04, away 3.96 +- 0.29   without all 3.97 +- 0.29, paint 0.13 +- 0.04, away 3.83 +- 0.27
+   S >=   0, recent     ( 38 images): with all 3.76 +- 0.33, paint 0.08 +- 0.04, away 3.66 +- 0.31   without all 3.89 +- 0.36, paint 0.05 +- 0.04, away 3.82 +- 0.35
+   S >=   0, prior      ( 38 images): with all 4.45 +- 0.50, paint 0.18 +- 0.06, away 4.26 +- 0.49   without all 4.05 +- 0.46, paint 0.21 +- 0.07, away 3.84 +- 0.43
+   S >=  -3, all images ( 76 images): with all 88.07 +- 1.44, paint 0.41 +- 0.10, away 87.64 +- 1.44   without all 85.91 +- 1.43, paint 0.50 +- 0.15, away 85.39 +- 1.42
+   S >=  -3, recent     ( 38 images): with all 86.11 +- 2.21, paint 0.37 +- 0.17, away 85.71 +- 2.20   without all 84.47 +- 2.20, paint 0.45 +- 0.24, away 84.00 +- 2.17
+   S >=  -3, prior      ( 38 images): with all 90.03 +- 1.83, paint 0.45 +- 0.12, away 89.58 +- 1.83   without all 87.34 +- 1.81, paint 0.55 +- 0.19, away 86.79 +- 1.82

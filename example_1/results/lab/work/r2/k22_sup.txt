@@ -1,0 +1,15 @@
+target regions on recent images: 39
+largest diameter of the drawn region, mm: quantiles 0 .25 .5 .75 .9 1: [10.4 15.7 19.  23.1 27.5 31.4]
+largest distance between two painted strokes inside a region, mm:       [ 0.   3.5  5.4 11.4 17.  27.1]
+regions whose strokes spread over more than 8, 10, 15, 16, 20 mm: [16, 14, 5, 5, 2]
+   w25 MLO_recent diameter 31.4 mm, strokes 40 spread 27.1 mm
+   w25 CC_recent diameter 27.4 mm, strokes 40 spread 20.7 mm
+   w17 MLO_recent diameter 27.9 mm, strokes 6 spread 18.0 mm
+   w25 CC_recent diameter 27.1 mm, strokes 30 spread 17.4 mm
+   w23 CC_recent diameter 23.8 mm, strokes 10 spread 16.9 mm
+   w19 MLO_recent diameter 28.8 mm, strokes 7 spread 14.6 mm
+   w25 MLO_recent diameter 21.6 mm, strokes 34 spread 13.5 mm
+   w23 MLO_recent diameter 25.2 mm, strokes 11 spread 11.9 mm
+pairs of distinct targets in one image: 2
+   w25 MLO_recent centroids 23.9 mm apart, smallest gap between the drawn regions 4.8 mm
+   w25 CC_recent centroids 36.9 mm apart, smallest gap between the drawn regions 12.3 mm

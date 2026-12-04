@@ -1,0 +1,106 @@
+\section{Constants and their origin}\label{sec:constants}
+
+Table~\ref{tab:constants} lists the constants of the operator with their values in the code: the named ones, and the literal numbers of the code that act on the answer. The last column gives its origin in three classes. E: estimated from the training data by a stated estimator. D: derived from another constant or from a count. J: set by judgement, with no derivation; for these the table says what the constant does, and the report makes no claim that the value is right.
+
+Three facts about the origins bear on every number of this report. First, all estimates were made by the lab on the same $38$ women on whom the errors are counted. I did not re-estimate them; I checked that the lab's scripts give the values in the code, and the material of each is given after the table. Second, the lab's report says of several rules that they were designed on material without targets. By the lab's own later statement \src{lab/reports/RESPONSE\_2.md} this is false for the rule of the new body, the one-to-one pairing, the rules of the frame and the extent of a body: they were introduced after reading the errors on these women. They are choices found by search on the targets, and the errors of Table~\ref{tab:result} are optimistic by an amount that only the test can show. Third, I chose no constant by running the operator against the targets (Section~\ref{sec:changes}).
+
+Two origins given by the lab are not supported by its own figures. The floor $T_0=4$ is said to be the level where the scale of the tail stops depending on the threshold; the lab's figures for the run that gave the priors (\code{lab/work/r2/k21\_front\_x1.txt}) show the scale at octave~0 higher by $17$ to $26\,\%$ with the floor at $3$ than at $4$, and still lower by $4$ to $9\,\%$ with the floor at $4.5$ or $5$, which does not single out $4$. The tolerance $2\mm$ of the registration is said to be a quantile of a fitted mixture; the fit was made on answers of the operator after the constant was in use. Both are class J here.
+
+{\small
+\begin{longtable}{@{}p{3.1cm}p{2.6cm}p{8.3cm}p{0.9cm}@{}}
+\caption{Constants of the operator. Lengths in pixels are pixels of the octave. Origin: E estimated, D derived, J judgement.}\label{tab:constants}\\
+\toprule
+Constant & Value & Role & Origin\\
+\midrule
+\endfirsthead
+\toprule
+Constant & Value & Role & Origin\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\emph{Field and noise} (Sections~\ref{sec:field}, \ref{sec:noise})}\\
+\code{L\_SAT} & $4000$ & grey level from which the detector is taken as clipped & J\\
+field & $1000$, $40$, $4090$ & air is the mode of the grey levels under $1000$; a tissue pixel lies between air $+40$ and $4090$ & J\\
+dead row & $0.5\,\%$ & a border row or column with a smaller share of tissue pixels is outside the field & J\\
+\code{HOLE\_MM2} & $1\mmq$ & holes of the mask smaller than this are filled & J\\
+\code{MARGIN\_MM} & $2\mm$ & skin band without grains & J\\
+level classes & $24$; $200$ & classes of grey level for the noise scale $\sigma(g)$; a class with fewer than $200$ sampled pixels is skipped & J\\
+erosion & $\max(4,\lfloor30/2^k\rfloor)$ & pixels by which the breast is eroded for the estimate of the noise scale & J\\
+\code{N\_OCT} & $4$ & octaves, pixel $2^k$ times the pixel of the image & J\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Grains and contrasts} (Sections~\ref{sec:tophat}--\ref{sec:length})}\\
+\code{W\_SE} & $5\px$ & diameter of the disc of the thin opening & J\\
+\code{H1} & $1.5$ & floor of the connected operators, in noise units & J\\
+\code{H0} & $2.5$ & least dynamics of a grain & J\\
+\code{LS} & $8$, $15$, $30\px$ & lengths of the diameter openings & J\\
+ring & $4,5,6\px$; $15^\circ$ & samples of the crossing correction; arms at $60^\circ$ or more, third reading at $30^\circ$ or more & J\\
+\code{BIG} & $10^4$ & value of the excluded band in the connected operators & J\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Scores of grains and bodies} (Sections~\ref{sec:score}, \ref{sec:body}, \ref{sec:objects})}\\
+\code{T0} & $4$ & floor of the tail of a length contrast & J\\
+\code{B\_PRIOR} & $12$ pairs $(b_0,\tau)$ & prior of the scale of the tail, per octave and length & E\\
+\code{G\_SHAPE} & $6$ tables & shape of the tail in octaves $0$ and $1$, step $0.5$ & E\\
+$1.44$ & $1/\ln2$ & standard error of $\ln$ of a median of exponentials, times $\sqrt N$ & D\\
+floor of $b$ & $0.25$ & least scale of an image before shrinkage & J\\
+\code{G0} & $3$ & floor of the tail of the sharpness & J\\
+scale of $\Gamma^*$ & $0.25$; $0.5$ & least scale $b_\Gamma$; its value in an image with fewer than $30$ chains above \code{G0} & J\\
+$0.761$ & $2\mathcal N(\sqrt{2\ln2})-1$ & share of the height of a Gaussian step that lies across its edge (Proposition~\ref{prop:step}) & D\\
+rings & $600$ & largest number of rings of one chain & J\\
+\code{BODY\_MAX\_MM} & $5\mm$ & largest body; rings up to the area $\pi(2.5\mm)^2$ & J\\
+\code{CROFTON} & $\pi/4$ & length of a digital contour from its edge count & D\\
+\code{TB} & $4$ & grains with $W\ge4$ seed bodies and can score & J\\
+\code{SMIN} & $-4$ & grains with a lower score are dropped & J\\
+\code{N\_CELLS} & $7$ & families of object tests: $2$ octaves $\times$ $3$ lengths, and the body & D\\
+\code{MC\_THRESHOLD} & $\ln7$ & score of an answered calcification & D\\
+\code{EXTENT} & $1$ & extent of a body: largest set of its chain that is a body & J\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Groups} (Section~\ref{sec:groups})}\\
+\code{S\_GROUP} & $-3$ & lowest score of an object that enters the group tests & J\\
+\code{D\_ZONE} & $6\mm$ & band at the breast edge left out of the zone & J\\
+\code{RADII} & $1$ to $8\mm$, ratio $\sqrt2$ & radii of the discs ($7$) & J\\
+\code{THS} & $-3$ to $12$, step $1.5$ & thresholds on the score ($11$) & J\\
+\code{RLOC} & $20\mm$ & neighbourhood of the local null & J\\
+cap of $p_g$ & $1/2$ & largest global probability of a disc (Section~\ref{sec:groups}) & J\\
+\code{KMIN} & $3$ & least number of objects of a group & J\\
+\code{SUP}, \code{CLEAR} & $15\mm$, $10\mm$ & two groups nearer than \code{SUP} are one; objects cleared around a group & J\\
+\code{MU\_MAX} & $1$ & expected tissue objects allowed in the disc of a group when its members are promoted & J\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Time} (Section~\ref{sec:time})}\\
+\code{RES} & $2\mm$ & two objects are the same after the displacement & J\\
+\code{T\_MAX}, \code{A\_MAX} & $15\mm$, $20^\circ$ & largest shift and rotation searched & J\\
+$N_T$ & $9225$ & $(2\cdot15/2)^2\cdot41$ displacements counted by the index & D\\
+\code{LEVELS} & $\ln7$, $0$, $-1.5$ & scores of the landmarks; the index is multiplied by $3$ & J\\
+\code{EPS\_GROUP} & $1$ & index under which a pair is registered & J\\
+\code{EPS\_NEW} & $0.01$ & index under which a body can be new & J\\
+\code{S\_TRACE} & $-3$ & least score of a trace & J\\
+\code{ALPHA\_E} & $0.01$ & level of the test ``it was there'' & J\\
+division $w$ & $1/2$ & share of the level \code{ALPHA\_E} given to $\nu$; the rest goes to $B$ & J\\
+\code{R\_LOC} & $20\mm$ & neighbourhood of the local null of that test & J\\
+growth & $P_c\le0.5$; $(u_R+\tfrac12)/(u_R+u_Q+1)$ & even odds on the count of new against lost objects; the estimate of the share of recent objects among the unmatched & J\\
+\code{A\_NEW} & $1\mmq$ & least area of a body tested as new & J\\
+\code{FAC} & $3$ & two bodies are of like size & J\\
+\code{Q\_NEW} & $1.5/65$ & chance that a tested body is falsely new; one event in $64$ & E\\
+\code{TOL\_T} & $15\mm$ & the same place in two frames of the nipple & J\\
+\code{RHO} & $1\mm$ & deformation of a group between exams & J\\
+threshold of \code{old} & $1$ & largest $\NFA_{\mathrm{match}}$ of a constellation taken as old & J\\
+\code{SD\_S} & $3.9$ & spread of the score of one calcification between exams ($1.4826$ MAD) & E\\
+\code{Z\_INC} & $1.645$ & one-sided $5\,\%$ level of the test of increase & D\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Views and decision} (Sections~\ref{sec:views}, \ref{sec:decision})}\\
+\code{TOL\_V} & $20\mm$ & tolerance on the nipple distance between views & J\\
+\code{E\_SINGLE}, \code{E\_PAIR}, \code{E\_NEW} & $0.5$ each & allowances of false regions per exam under the nulls & J\\
+\code{ONE\_TO\_ONE} & true & a group enters one pair at most & J\\
+\code{REGION\_THRESHOLD} & $0$ & final score of an answered region: each kind at its allowance & D\\
+\code{RHO\_MIN} & $2\mm$; $3\px$ & least radius of a drawn region; its floor after the cuts & J\\
+\code{GRID} & $16\px$ & pitch of the map of the distance to the breast edge and of the areas & J\\
+\end{longtable}
+}
+
+The four estimates of class E are the lab's. I had the lab's scripts run again, unchanged but for their paths, from the lab's saved grain caches, which were not regenerated. They give the $24$ numbers of \code{B\_PRIOR}, the $120$ entries of \code{G\_SHAPE}, the counts of \code{Q\_NEW} and the value $3.91$ of \code{SD\_S} \src{scripts/lab\_estimates.sh}. This checks the arithmetic and the origin of the values, not the caches. The lab's folder holds outputs of earlier runs under other names, with other values; the files named here are the ones that equal the code.
+
+\code{B\_PRIOR} is from \code{k21\_front.py x1} (output \code{lab/work/r2/k21\_front\_x1.txt}). For each cell, $b_{0c}$ is the median over images of the scale of the image, and $\tau_c^2$ is the variance of its logarithm less the sampling part. The images are the $76$ prior ones, all of which have the $30$ grains above $T_0$ that the estimate asks for in the six cells of octaves $0$ and $1$, the only cells that enter a score. Every grain of the cell is used, the painted ones included; the first version of this report said that the paint was left out, which is true of \code{G\_SHAPE} only. \code{G\_SHAPE} is from \code{k21\_shape.py x1} (output \code{lab/work/r2/k21\_shape\_x1.txt}). It is the pooled tail of the scaled excess over the tissue grains of the same $76$ images, at $8\px$ or more from the paint and outside bodies, between $16\,276$ and $368\,994$ grains per cell. The excess is scaled by the shrunk scale of the image, so the tables are conditional on \code{B\_PRIOR}, and each ends at the last abscissa that $20$ grains exceed (Section~\ref{sec:score}).
+
+\code{Q\_NEW} is $(k+\tfrac12)/(n+1)$ with $k=1$ event in $n=64$ trials, counted by \code{k10\_new.py b3} (output \code{lab/work/r2/k10\_new\_b3.txt}) on a cache earlier than the final one; the lab did not estimate it again on the final cache, where its own file gives $1$ of $40$ exchanged and $0$ or $2$ of $37$ forward according to the form of the rule. \code{SD\_S} is from \code{time14.py} (output \code{lab/work/time14.txt}), and the second estimate of $11.9$ is in \code{lab/work/time13.txt}. The material and the weakness of both are stated where they are used (Section~\ref{sec:time}). Neither was estimated on the $76$ prior images, and both rest on bodies and objects of women with targets.
+
+What the answer depends on among the constants of class J can be said for the decisive ones from the training cases. The threshold \code{KMIN} and the lowest score \code{S\_GROUP} decide the targets that have fewer than three objects or three faint ones (failures~\ref{F:few} and~\ref{F:sparse}). The allowance \code{E\_PAIR} decides nothing as long as the band fraction is under $1/2$ (Corollary~\ref{cor:pairs}). The level \code{EPS\_GROUP} decides which of the two sets of time rules a pair of exams receives, and two of the five targets not found were removed by a time rule, one under each set. The woman with the smallest margin, w18, is diagnosed by the rule of the new body alone, with a score of $0.13$ on $8$ bodies tested; the score is negative from $11$ bodies tested, or if \code{Q\_NEW} is raised by more than $35\,\%$. The trials with the exams exchanged, taken alone, would raise it by $59$ or $86\,\%$ (Section~\ref{sec:time}).

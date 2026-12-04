@@ -1,0 +1,4 @@
+held out morning  : 19 | 44 | 74   (constants of all three sessions: 18 | 39 | 69)
+held out noon     : 50 | 2 | 37   (constants of all three sessions: 49 | 2 | 29)
+held out afternoon: 19 | 17 | 54   (constants of all three sessions: 17 | 17 | 53)
+all three held out: 88 | 63 | 165   (constants of all three sessions: 84 | 58 | 151)

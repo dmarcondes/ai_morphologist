@@ -1,0 +1,674 @@
+--- lab_final/detect.py
++++ now/detect.py
+@@ -1,9 +1,10 @@
+ """Detector: image field -> breast mask -> per octave: noise-equalising anamorphosis J -> thin top-hat W (width < w)
+ -> grains = regional maxima of W with dynamics >= h0 -> per grain, length-limited contrasts T_L = W - gamma^diam_L(W)
+-at the peak, and its half-contrast body in J. All image operators after the anamorphosis are flat."""
++at the peak (less the height of a second fibre through the place); at octave 0, the body of each grain with W >= TB
++(body.py). All image operators after the anamorphosis are flat."""
+ import numpy as np
+ from scipy import ndimage as ndi
+-from morpho import diam_open, dynamics, bodies
++from morpho import diam_open, dynamics
+ import body
+ 
+ N_OCT = 4          # octaves 0..3: pixel 2^k * px, objects thinner than W_SE * 2^k pixels
+@@ -13,21 +14,17 @@
+ MARGIN_MM = 2.0    # skin band where no grain is sought
+ LS = (8.0, 15.0, 30.0)   # lengths (px at the octave) of the diameter openings
+ TB = 4.0           # bodies are computed for grains with W >= TB (the only ones that can score)
+-RB = 24            # body window half-size (px at the octave)
+ GRID = 16          # pitch (px) of the low-resolution map of the distance to the breast edge
+-FINE_MASK = True   # K14: breast mask at the resolution of the skin line, air holes kept
+ SAT_BORDER = True  # K14: clipped sets touching the field border are not image
+ ATTACH = True      # K14: the excluded band (skin, field border) is a long structure: what continues into it is part of it
+ L_SAT = 4000       # grey level from which the detector is clipped (full scale 4095)
+ BODY_MAX_MM = 5.0  # largest calcified body of the model (M3)
+ HOLE_MM2 = 1.0     # holes of the mask smaller than this are noise, larger ones are air
+ BIG = 1e4          # value given to the excluded band in the connected operators
+-ABS_GRID = True    # K6: the pyramid is aligned on the field (multiples of 2^N_OCT), not on the breast's bounding box
+ CROSS = True       # K15: the contrast T_L is taken against the additive reference (a second fibre through the place is subtracted)
+ BODY = True        # K1: bodies (sharpest level sets at octave 0) of the grains with W >= TB
+ EXTENT = 1         # K2: extent of a body (body.select): 0 none, 1 the largest set of its chain that is itself a body, 2 hierarchical bar
+-COLS = ['y', 'x', 'oct', 'W', 'dyn', 'T8', 'T15', 'T30', 'dskin', 'gray', 'cg', 'barea', 'bext', 'leak',
+-        'h0', 'h1', 'h2', 'h3', 'G', 'body', 'sy', 'sx']
++COLS = ['y', 'x', 'oct', 'W', 'dyn', 'T8', 'T15', 'T30', 'dskin', 'gray', 'cg', 'G', 'body', 'sy', 'sx']
+ C = {c: i for i, c in enumerate(COLS)}
+ 
+ 
+@@ -50,16 +47,9 @@
+     """Breast = largest connected component of {5x5 mean > air value + 40}, holes smaller than HOLE_MM2 filled (larger
+     holes are air: skin folds), minus the part of the field that is not image: connected sets of clipped pixels
+     (>= L_SAT) that touch the border of the field and are longer than BODY_MAX_MM (the thorax entering the field at the
+-    chest side). FINE_MASK=False gives the mask of round 1 (31x31 mean, all holes filled)."""
++    chest side). The mask is computed at the resolution of the skin line (5x5 mean; components and holes at half resolution)."""
+     hist = np.bincount(a[::8, ::8].ravel().astype(np.int64), minlength=4096)
+     bgv = int(np.argmax(hist[:1000]))
+-    if not FINE_MASK:
+-        m = ndi.uniform_filter(a.astype(np.float32), 31) > bgv+40
+-        lab, n = ndi.label(m[::4, ::4])
+-        if n == 0: return m
+-        sizes = ndi.sum(np.ones_like(lab), lab, range(1, n+1))
+-        big = ndi.binary_fill_holes(lab == 1+np.argmax(sizes))
+-        return np.kron(big, np.ones((4, 4), bool))[:a.shape[0], :a.shape[1]] & m
+     m = ndi.uniform_filter(a.astype(np.float32), 5) > bgv+40
+     if SAT_BORDER:
+         lab, n = ndi.label(a >= L_SAT)
+@@ -119,17 +109,10 @@
+ 
+ 
+ def _fit(lo, hi, n, q):
+-    """extend [lo,hi) to a multiple of q inside [0,n) (into the air side when possible), else trim.
+-    ABS_GRID: the interval of the grid of pitch q (from 0) that covers [lo,hi), trimmed to the last whole cell inside n."""
+-    if ABS_GRID:
+-        a = (lo//q)*q
+-        return a, max(min(-(-hi//q)*q, (n//q)*q), a)
+-    size = -(-(hi-lo)//q)*q
+-    if size <= n:
+-        if lo+size <= n: return lo, lo+size
+-        return n-size, n
+-    size = ((hi-lo)//q)*q
+-    return lo, lo+size
++    """the interval of the grid of pitch q (from 0) that covers [lo,hi), trimmed to the last whole cell inside n: the
++    pyramid is aligned on the field (multiples of 2^N_OCT), not on the bounding box of the breast."""
++    a = (lo//q)*q
++    return a, max(min(-(-hi//q)*q, (n//q)*q), a)
+ 
+ 
+ _ANG = np.deg2rad(np.arange(0, 360, 15)); _RING = (4.0, 5.0, 6.0)      # K15: the ring around a grain (px of the octave; the grain is thinner than W_SE)
+@@ -165,7 +148,7 @@
+     w = W_SE; q = 2**N_OCT
+     y0, y1 = _fit(ys.min(), ys.max()+1, a.shape[0], q); x0, x1 = _fit(xs.min(), xs.max()+1, a.shape[1], q)
+     c = a[y0:y1, x0:x1]; mm = m[y0:y1, x0:x1]
+-    rows = []; bmaps = []; pos = []; off = [0]; geo = None; J0 = None
++    rows = []; geo = None; J0 = None
+     for k in range(N_OCT):
+         f = 2**k
+         J, S, (gg, sgi, Phi) = anamorphosis(c, mm, erode=max(4, 30//f))
+@@ -176,11 +159,9 @@
+             geo = dict(off=(r0+y0, c0+x0), q=GRID*px, d=dsk[GRID//2::GRID, GRID//2::GRID].astype(np.float32),
+                        area=float(m.sum())*px*px)
+         band = dsk < MARGIN_MM+w*f*px                  # skin band, and the SE must fit inside the breast
+-        # at a border of the image field the objects are censored: exclude one SE width
+-        if y0 == 0 or ABS_GRID: band[:w] = True          # (a crop edge in air changes nothing; one that cuts the breast censors)
+-        if x0 == 0 or ABS_GRID: band[:, :w] = True
+-        if y1 == a.shape[0] or ABS_GRID: band[-w:] = True
+-        if x1 == a.shape[1] or ABS_GRID: band[:, -w:] = True
++        # at a border of the crop the objects are censored: exclude one SE width (a crop edge in air changes nothing; one
++        # that cuts the breast, the border of the field, censors)
++        band[:w] = True; band[:, :w] = True; band[-w:] = True; band[:, -w:] = True
+         Wt[band] = 0
+         if ATTACH: Wt[band & ndi.binary_dilation(~band, structure=np.ones((3, 3), bool))] = BIG   # the rim of the band stands for it
+         g = dynamics(Wt, H1, H0)
+@@ -192,23 +173,12 @@
+             gam = diam_open(Wt, H1, L) if n else None; t = g[:, 2]-gam[py, px_] if n else np.zeros(0)
+             if CROSS and nb: t[:nb] = np.maximum(t[:nb]-second_fibre(gam, py[:nb], px_[:nb], g[:nb, 2]), 0)
+             Ts.append(t)
+-        ar, ex, lk, ho, bmap = bodies(J, py[:nb], px_[:nb], g[:nb, 2].astype(np.float32), RB)
+-        pad = lambda v, fill: np.concatenate([v, np.full(n-nb, fill)])
+         gray = S[py, px_]
+         rows.append(np.column_stack([(py+0.5)*f-0.5+y0+r0, (px_+0.5)*f-0.5+x0+c0, np.full(n, k), g[:, 2], g[:, 3], *Ts,
+-                                     dsk[py, px_], gray, g[:, 2]*np.interp(gray, gg, sgi), pad(ar*f*f, 0), pad(ex*f, 0),
+-                                     pad(lk, 0), pad(np.where(ho >= 0, ho+off[-1], -1), -1), *[np.full(n, -1.0)]*3,
+-                                     *[np.zeros(n)]*4]))
+-        bmaps.append(bmap); pos.append((py, px_)); off.append(off[-1]+n)
++                                     dsk[py, px_], gray, g[:, 2]*np.interp(gray, gg, sgi), *[np.zeros(n)]*4]))
+         if k < N_OCT-1:
+             c = down2(c); mm = down2(mm.astype(np.float32)) > 0.99
+     out = np.concatenate(rows)
+-    hc = C['h1']
+-    for j in range(N_OCT):                      # hosts at coarser octaves: the body (if any) holding the grain's peak
+-        py, px_ = pos[j]
+-        for k in range(j+1, N_OCT):
+-            hid = bmaps[k][py >> (k-j), px_ >> (k-j)]
+-            out[off[j]:off[j+1], hc+k-j-1] = np.where(hid > 0, hid-1+off[k], -1)
+     geo['bodies'] = np.zeros((0, len(body.MB))); geo['gfit'] = (1, 0.5, np.inf)
+     if BODY and len(out):
+         oy, ox = r0+y0, c0+x0; s = np.nonzero(out[:, C['W']] >= TB)[0]
+--- lab_final/groups.py
++++ now/groups.py
+@@ -5,15 +5,9 @@
+   local null : the other m-1 points of the disc D(c,R) fall uniformly in D(c,R)∩Z:   P_l = P(Bin(m-1, |D(c,r)∩Z|/|D(c,R)∩Z|) >= k-1)
+ NFA = Ntests(s) * max(P_g, P_l), Ntests(s) = n(s) * #radii * #thresholds (each threshold has n(s) centres and
+ receives an equal share of the expected number of false alarms).
+-
+-Clustered local null (null='cox'). Tissue grains are not uniform inside D(c,R): their intensity is modulated by the
+-tissue. With rho = (mean intensity in D(c,r)) / (mean intensity in D(c,R)) ~ Gamma of mean 1 and squared coefficient of
+-variation c2(r), a disc centred on a grain sees the size-biased rho (Gamma, shape 1/c2 + 1, mean 1 + c2), and its number of
+-other grains is negative binomial with shape 1/c2 + 1 and mean e (1 + c2), e = (m-1) |D(c,r)∩Z| / |D(c,R)∩Z|.
+-c2(r) is the excess of the local K-function of the grains of the prior images (work/scripts/disp2.py), a parameter
+-of normal tissue; c2 = 0 gives back the binomial."""
++"""
+ import numpy as np
+-from scipy.stats import binom, nbinom
++from scipy.stats import binom
+ from scipy.spatial import cKDTree
+ from scipy import ndimage as ndi
+ 
+@@ -22,8 +16,6 @@
+ THS = tuple(-3.0+1.5*j for j in range(11))                         # -3 .. 12, step 1.5
+ KMIN = 3
+ SUP = 15.0; CLEAR = 10.0                                           # mm
+-# c2(r): median over the 76 prior images of sum_i (k_i - 1) / sum_i e_i - 1 at s = -3 (work/disp2.txt), floored at 0
+-C2 = {1.0: 0.0, 1.4: 0.0, 2.0: 0.14, 2.8: 0.31, 4.0: 0.31, 5.6: 0.27, 8.0: 0.19}
+ 
+ 
+ def disc_areas(Z, q, radii):
+@@ -36,7 +28,7 @@
+     return out
+ 
+ 
+-def best_discs(P, S, Z, q, areas, local=True, null='bin'):
++def best_discs(P, S, Z, q, areas, local=True):
+     """P (n,2) mm, S scores; returns per centre: min log10 NFA, r, s, k, and mu = expected number of points of the
+     disc under the nulls (the larger of the two expectations)."""
+     radii = RADII; ths = THS
+@@ -59,12 +51,7 @@
+                 lp = binom.logsf(k-2, ns-1, pg[i]); mu = (ns-1)*pg[i]
+                 if local:
+                     m = int(ok[nbR[i]].sum())
+-                    c2 = C2[r] if null == 'cox' else 0.0
+-                    if c2 > 0:
+-                        e = (m-1)*pl[i]*(1+c2); a = 1/c2+1
+-                        lp = max(lp, nbinom.logsf(k-2, a, a/(a+e)) if e > 0 else -np.inf)
+-                    else:
+-                        lp = max(lp, binom.logsf(k-2, m-1, pl[i]))
++                    lp = max(lp, binom.logsf(k-2, m-1, pl[i]))
+                     mu = max(mu, (m-1)*pl[i])
+                 lp = lp/l10+np.log10(ns*len(radii)*len(ths))
+                 if lp < res[i, 0]: res[i] = (lp, r, s, k, mu)
+@@ -87,7 +74,7 @@
+     return np.zeros(0, int), np.nan
+ 
+ 
+-def regions(P, S, Z, q, eps=0.0, local=True, null='bin', mu_max=1.0):
++def regions(P, S, Z, q, eps=0.0, local=True, mu_max=1.0):
+     """greedy: most significant disc -> region (centroid of its members); remove the points within CLEAR mm of it;
+     regions closer than SUP mm to an accepted centroid are not created. Returns dicts cen (mm), lp (log10 NFA), r, s, k,
+     mem (indices of the members), mu (expected number of points of the disc under the nulls), cal, mu1 (see members)."""
+@@ -96,7 +83,7 @@
+     areas = disc_areas(Z, q, tuple(RADII)+(RLOC,))
+     while alive.sum() >= KMIN:
+         idx = np.nonzero(alive)[0]
+-        res = best_discs(P[idx], S[idx], Z, q, areas, local=local, null=null)
++        res = best_discs(P[idx], S[idx], Z, q, areas, local=local)
+         j = int(np.argmin(res[:, 0]))
+         if not res[j, 0] < eps: break
+         lp, r, s, k, mu = res[j]; c = P[idx[j]]
+--- lab_final/morpho.py
++++ now/morpho.py
+@@ -2,8 +2,7 @@
+ diam_open : diameter (Feret-extent) attribute opening
+             gamma_L(W')(p) = sup{ v : the connected component of {W' >= v} containing p has Feret extent >= L },
+             W' = W * 1[W >= h1]; extent = max over the 4 directions (y, x, (x+y)/sqrt2, (x-y)/sqrt2).
+-dynamics  : regional maxima with their dynamics (Grimaud).
+-bodies    : half-contrast bodies of the grains."""
++dynamics  : regional maxima with their dynamics (Grimaud)."""
+ import os
+ import numpy as np
+ from numba import njit
+@@ -140,39 +139,3 @@
+             i = order[k]
+             out[j, 0] = ys[i]; out[j, 1] = xs[i]; out[j, 2] = vs[i]; out[j, 3] = dyn[k]; j += 1
+     return out
+-
+-
+-@njit(cache=CACHE)
+-def bodies(J, py, px, W, R):
+-    """Half-contrast body of each grain i (given in decreasing W): the 8-connected component of {J >= J[p_i]-W_i/2}
+-    containing p_i, inside the window |dy|,|dx| <= R. Returns per grain: area, Feret extent (max of the y and x extents),
+-    leak (the component continues beyond the window), host (index of the brighter grain whose body holds p_i, -1 if none);
+-    and the map of bodies (index+1 of the first, i.e. brightest, claimant)."""
+-    H, Wd = J.shape; n = len(py)
+-    stamp = np.zeros((H, Wd), np.int32); bmap = np.zeros((H, Wd), np.int32)
+-    area = np.zeros(n); ext = np.zeros(n); leak = np.zeros(n); host = np.full(n, -1.0)
+-    st = np.empty((2*R+1)*(2*R+1)*2+16, np.int32)
+-    for i in range(n):
+-        y0 = py[i]; x0 = px[i]; lev = J[y0, x0]-W[i]/2
+-        if bmap[y0, x0] > 0: host[i] = bmap[y0, x0]-1
+-        sp = 0; st[0] = y0; st[1] = x0; sp = 1; stamp[y0, x0] = i+1
+-        a = 0; ymin = y0; ymax = y0; xmin = x0; xmax = x0; lk = 0
+-        while sp > 0:
+-            sp -= 1; y = st[2*sp]; x = st[2*sp+1]
+-            a += 1
+-            if bmap[y, x] == 0: bmap[y, x] = i+1
+-            if y < ymin: ymin = y
+-            if y > ymax: ymax = y
+-            if x < xmin: xmin = x
+-            if x > xmax: xmax = x
+-            for dy in range(-1, 2):
+-                for dx in range(-1, 2):
+-                    yy = y+dy; xx = x+dx
+-                    if yy < 0 or xx < 0 or yy >= H or xx >= Wd: continue
+-                    if stamp[yy, xx] == i+1: continue
+-                    if J[yy, xx] < lev: continue
+-                    if abs(yy-y0) > R or abs(xx-x0) > R:
+-                        lk = 1; continue
+-                    stamp[yy, xx] = i+1; st[2*sp] = yy; st[2*sp+1] = xx; sp += 1
+-        area[i] = a; ext[i] = max(ymax-ymin, xmax-xmin)+1; leak[i] = lk
+-    return area, ext, leak, host, bmap
+--- lab_final/operator.py
++++ now/operator.py
+@@ -1,13 +1,14 @@
+-"""Final operator (round 2). run(unit) -> per image: mc, region_labels, region_scores, mc_threshold, region_threshold.
++"""Final operator (the lab's operator of round 2, corrected: see CHANGES.md). run(unit) -> per image: mc, region_labels, region_scores, mc_threshold, region_threshold.
+ 
+-Chain (each step is derived in reports/FINAL_REPORT.md):
++Chain (each step is derived in REPORT.tex):
+   detect.grains        field, breast (fine mask, clipped border sets), anamorphosis, thin top-hat, grains, additive length contrasts
+   particles.objects    score S of each grain (tail scale shrunk to the cell's prior, pooled tail shape); the body of each grain at
+                        the sharpest ring of its chain of level sets (body.py); one object per body; 7 families of tests: ln 7
+   groups.regions       a-contrario groups of objects (global and local null) in the zone away from the breast edge
+   temporal.register_exams   the two exams of a view registered on their own objects (rotation about the nipple and shift), with
+                        the number of false alarms of the registration; where it is <= EPS_GROUP:
+-      Pair.unchanged   a recent group whose objects were there and that shows no more new objects than lost ones: no answer
++      Pair.unchanged   a recent group that was there (tested against prior traces placed independently of it) and that shows
++                       no more new objects than lost ones: no answer
+       Pair.new_bodies  (registration <= EPS_NEW) a body >= A_NEW with no trace in the prior exam is an answer by itself
+   temporal.stable, temporal.old   the two time rules in the nipple frames, only where the exams do not register
+   views.pairs          groups seen in both views at the same nipple distance are tested as pairs, one to one (null: independent views)
+@@ -173,7 +174,7 @@
+             if rs is not None:
+                 o, S, alive = rs['o'], rs['S'], rs['alive']
+                 if len(o):
+-                    Sm = S.copy()                                # members of a significant group: score ln 12 - ln mu
++                    Sm = S.copy()                                # members of a significant group: score ln 7 - ln mu
+                     for g in calc.get(name, []):
+                         if len(g['cal']): Sm[g['cal']] = np.maximum(Sm[g['cal']], MC_THRESHOLD-math.log(max(g['mu1'], 1e-3)))
+                     mc = np.column_stack([o[alive, 0], o[alive, 1], Sm[alive]])
+--- lab_final/particles.py
++++ now/particles.py
+@@ -11,25 +11,20 @@
+ height from a higher one is part of it; grains of the coarse octaves (2-3) are seeds of bodies only. Seven families of
+ tests per image (2 octaves x 3 lengths, and the sharpness of the body): an object is a calcification at S >= ln 7."""
+ import numpy as np
+-from scipy.spatial import cKDTree
+ from detect import C, N_OCT, TB
+ from body import B
+ 
+ TL = ('T8', 'T15', 'T30')
+ T0 = 4.0
+ SMIN = -4.0       # grains below SMIN are not considered further
+-RAD_MERGE = 4.0   # px at the coarser octave
+-DELTA_COARSE = 3.45   # size-class prior (work/scripts/octpaint.py): a coarse particle (octaves 2-3) of score S is as often calcium as a fine one of score S - 3.45
+-S_OBJ = np.log(12.0)   # a host is an object when it is itself a detected calcification (S >= ln 12, operator.MC_THRESHOLD)
+ 
+-
+-SHRINK = True     # K6: the scale b of a cell is shrunk towards the cell's value over the population of images (B_PRIOR)
++# the scale b of a cell is shrunk towards the cell's value over the population of images
+ B_PRIOR = {(0, 0): (0.519, 0.020), (0, 1): (0.639, 0.030), (0, 2): (0.748, 0.050),
+            (1, 0): (0.630, 0.071), (1, 1): (0.821, 0.044), (1, 2): (1.063, 0.062),
+            (2, 0): (0.756, 0.000), (2, 1): (0.946, 0.000), (2, 2): (1.238, 0.066),
+            (3, 0): (1.047, 0.000), (3, 1): (1.039, 0.140), (3, 2): (1.372, 0.106)}   # (octave, length): b0, tau from the 76 priors (k21_front.py x1)
+ 
+-SHAPE = True      # K21: the tail of a cell has the pooled shape G_SHAPE instead of the exponential
++# the tail of a cell has the pooled shape G_SHAPE (octaves 0-1); the exponential elsewhere
+ G_STEP = 0.5      # ln G(x) per cell at x = 0, 0.5, 1, ...: share of the tissue grains above T0 with normalised excess (T - T0) / b >= x, pooled over
+                   # the 76 prior images (grains away from paint and not held by a body; work/scripts/k21_shape.py). Exponential: ln G = -x.
+ G_SHAPE = {(0, 0): (0.000, -0.498, -1.009, -1.548, -2.087, -2.630, -3.172, -3.701, -4.249, -4.709, -5.146, -5.594, -5.899, -6.226, -6.578, -6.852,
+@@ -47,22 +42,19 @@
+ 
+ def ln_tail(x, cell):
+     """ln of the share of the cell's grains above T0 whose normalised excess is at least x."""
+-    if not SHAPE or cell not in G_SHAPE: return -x
++    if cell not in G_SHAPE: return -x
+     g = np.asarray(G_SHAPE[cell]); xm = G_STEP*(len(g)-1); slope = (g[-5]-g[-1])/(4*G_STEP)      # beyond the table: its slope over the last two units
+     return np.where(x <= 0, -x, np.where(x <= xm, np.interp(x, G_STEP*np.arange(len(g)), g), g[-1]-slope*(x-xm)))
+ 
+ 
+-def tail_fit(v, t0=T0, cell=None):
+-    """N grains above t0 and the scale b of their exponential excess: b = median excess / ln 2 (relative sampling error 1.44 / sqrt N).
+-    SHRINK: ln b = w ln b_image + (1 - w) ln b0, w = tau^2 / (tau^2 + 1.44^2 / N) (the posterior mean of ln b under ln b ~ N(ln b0, tau^2))."""
++def tail_fit(v, cell, t0=T0):
++    """N grains above t0 and the scale b of their excess: b_image = median excess / ln 2 (relative sampling error 1.44 / sqrt N),
++    shrunk: ln b = w ln b_image + (1 - w) ln b0, w = tau^2 / (tau^2 + 1.44^2 / N) (the posterior mean of ln b under ln b ~ N(ln b0, tau^2))."""
+     e = v[v >= t0]-t0
+-    if SHRINK and cell is not None:
+-        b0, tau = B_PRIOR[cell]
+-        if len(e) == 0: return 1, b0
+-        w = tau*tau/(tau*tau+1.44**2/len(e))
+-        return len(e), float(np.exp(w*np.log(max(np.median(e)/np.log(2), 0.25))+(1-w)*np.log(b0)))
+-    if len(e) < 30: return max(len(e), 1), np.nan
+-    return len(e), max(np.median(e)/np.log(2), 0.25)
++    b0, tau = B_PRIOR[cell]
++    if len(e) == 0: return 1, b0
++    w = tau*tau/(tau*tau+1.44**2/len(e))
++    return len(e), float(np.exp(w*np.log(max(np.median(e)/np.log(2), 0.25))+(1-w)*np.log(b0)))
+ 
+ 
+ def score(o):
+@@ -71,52 +63,10 @@
+         ok = o[:, C['oct']] == k
+         for j, L in enumerate(TL):
+             v = o[ok, C[L]]
+-            N, b = tail_fit(v, cell=(k, j))
+-            if np.isnan(b): b = fits[(k-1, L)][1]*1.25 if k > 0 else 0.6     # too few grains: scale from the finer octave
++            N, b = tail_fit(v, (k, j))
+             fits[(k, L)] = (N, b)
+             s[ok, j] = -ln_tail((v-T0)/b, (k, j))-np.log(N)
+     return s.max(1), fits
+-
+-
+-def merge_octaves(o, S, rad=RAD_MERGE):
+-    """among grains of different octaves closer than rad*2^oct px keep the one with the highest S."""
+-    order = np.argsort(-S)
+-    y, x, f = o[:, 0], o[:, 1], 2.0**o[:, 2]
+-    tr = cKDTree(np.c_[y, x]); alive = np.ones(len(o), bool); rmax = rad*f.max() if len(o) else 0
+-    for i in order:
+-        if not alive[i]: continue
+-        for j in tr.query_ball_point([y[i], x[i]], rmax):
+-            if j != i and alive[j] and o[j, 2] != o[i, 2] and np.hypot(y[i]-y[j], x[i]-x[j]) <= rad*max(f[i], f[j]):
+-                alive[j] = False
+-    return alive
+-
+-
+-def particles(o, same='res', cross='sig'):
+-    """returns S and alive (the grain is a particle)."""
+-    S, fits = score(o)
+-    pre = S >= SMIN
+-    alive = np.zeros(len(o), bool)
+-    if pre.any(): alive[pre] = merge_octaves(o[pre], S[pre])
+-    ab = np.zeros(len(o), bool)
+-    if same == 'res':
+-        ab |= o[:, C['dyn']] < o[:, C['W']]/2
+-    elif same == 'body':
+-        h = o[:, C['h0']].astype(int); ab |= (h >= 0) & (o[h, C['leak']] == 0)
+-    if cross in ('S', 'sig'):
+-        smin = S_OBJ if cross == 'sig' else -np.inf
+-        for c in ('h1', 'h2', 'h3'):
+-            h = o[:, C[c]].astype(int)
+-            ab |= (h >= 0) & (S[h] >= S) & (S[h] >= smin) & (o[h, C['leak']] == 0)
+-    return S, alive & ~ab, fits
+-
+-
+-def evidence(o, S, delta=DELTA_COARSE):
+-    """score of the particle as a calcification: S for fine particles (octaves 0-1), S - delta for coarse ones."""
+-    return S-delta*(o[:, C['oct']] >= 2)
+-
+-
+-COARSE = 'body'   # K3. 'body': the coarse objects are the significant bodies (grains of octaves 2-3 are only seeds);
+-                  # 'delta': round 1, grains of octaves 2-3 not held by a body remain objects with the size-class shift
+ 
+ 
+ def objects(o, geo):
+@@ -130,8 +80,7 @@
+     T = geo['bodies']; nb = len(T)
+     S, fits = score(o)
+     oc = o[:, C['oct']]
+-    if COARSE == 'body': S = np.where(oc <= 1, S, -np.inf)
+-    else: S = S-DELTA_COARSE*(oc >= 2)
++    S = np.where(oc <= 1, S, -np.inf)                # grains of octaves 2-3 are seeds of bodies only
+     bid = o[:, C['body']].astype(np.int64); cand = o[:, C['W']] >= TB
+     rows = []; So = []; ib = []
+     if nb:
+--- lab_final/temporal.py
++++ now/temporal.py
+@@ -1,35 +1,32 @@
+ """Time: is a group of the recent exam already in the prior exam?
+ 
+ Frame. The two exams of a view are compared in the nipple frame: chest side = the vertical border of the image with
+-more breast; nipple = centre of the breast points farthest from the chest border (within 1 mm of the maximal depth);
+-coordinates = (y - y_nipple, depth from the nipple), in mm. Measured on stable calcium (work/scripts/time8.py) the frame
+-carries a point from one exam to the other with a median error of about 6 mm, 84 % within 15 mm.
+-
+-Stability. The prior exam was read as normal or benign: every group it holds is benign. A recent group is stable when
+-the prior image of the same view holds, within TOL_T of the same place, a group at least as significant (score_prior >=
+-score_recent): nothing has been added to it since an exam in which it was not suspicious. A stable group is not an
+-answer. New and increasing groups (no prior group there, or a less significant one) are kept.
+-
+-Constellation. Between two exams a group is displaced as a whole by the positioning (by at most TOL_T in the nipple
+-frame) and deformed a little by the compression (relative positions kept to RHO). A recent group of k members is OLD
+-when one shift t, |t| <= TOL_T, sends every member to within RHO of a different particle of the prior image, and this is
+-not chance: with the m prior particles of B = D(centroid, TOL_T + 3 r_g + RHO) (r_g = radius of the group about its
+-centroid) independent and uniform on the breast part of B, of area A, the expected number of (member, prior particle)
+-anchors under which j - 1 other members are matched one-to-one is at most
++more breast; nipple = apex of the most prominent bulge of the breast silhouette (nipple()); coordinates = (y - y_nipple,
++depth from the nipple), in mm.
++
++Registration (register, register_exams). The two exams of a view are registered on their own objects: rotation about the
++nipple (|angle| <= A_MAX) and shift (<= T_MAX per coordinate); landmarks = objects thinned to a hard core of 2 RES at
++three score levels; a landmark has a counterpart when a prior landmark lies within RES;
++NFA_reg = 3 N_T P(Bin(n_r, p) >= m), p = the share of the prior breast covered by the discs of radius RES about the prior
++landmarks. NFA_reg is an index, not a proved bound (the report, section on the registration): its false rate is measured.
++
++Where the exams register (NFA_reg <= EPS_GROUP), Pair.unchanged(): a recent group is not an answer when it was there and
++shows no more new objects than lost ones (P_e <= ALPHA_E and P_c > 1/2). "It was there" is tested against "the prior
++traces are placed independently of the members" by two statistics, each at the level ALPHA_E / 2: the number of distinct
++prior traces at the places of the members, and "every member lies inside the extent of a prior body" (Pair.group).
++Pair.new_bodies(): under NFA_reg <= EPS_NEW a body >= A_NEW with no trace within T_MAX, not lucent-centred, is new.
++
++Where the exams do not register, the two rules of the nipple frames:
++Stability (stable). A recent group is stable when the prior image of the same view holds, within TOL_T of the same place
++in the nipple frame, a group at least as significant (score_prior >= score_recent). A stable group is not an answer.
++Constellation (old). A recent group of k members is OLD when one shift t, |t| <= TOL_T, sends every member to within RHO
++of a different object of the prior image, and this is not chance: with the m prior objects of B = D(centroid, TOL_T +
++3 r_g + RHO) (r_g = radius of the group about its centroid) independent and uniform on the breast part of B, of area A,
++the expected number of (member, prior object) anchors under which j - 1 other members are matched one-to-one is at most
+     NFA_match(j) = k m P(Bin(m - 1, (k - 1) pi RHO^2 / A) >= j - 1)
+-(the j - 1 matched particles are distinct and lie in the union of k - 1 discs of radius RHO). An old group has not
+-INCREASED when the mean difference dS of the scores of its members and of their matched prior particles is not
+-significantly positive: z = dS sqrt(k) / SD_S < Z_INC, SD_S = spread of the score of one calcification between two
+-exams (work/scripts/time14.py, from the images). An old group that has not increased is stable: not an answer.
+-
+-Round 2 (K7-K10). nipple(): the point of the skin line of largest prominence of the depth profile. register(): the two
+-exams of a view are registered on their own objects: rotation about the nipple (|angle| <= 20 deg) and shift (<= 15 mm);
+-landmarks = objects thinned to a hard core of 2 RES at three score levels; a landmark has a counterpart when a prior
+-object lies within RES; NFA_reg = N_T P(Bin(n_r, p) >= m) with p the area fraction covered by the discs of radius RES.
+-Pair.unchanged(): a recent group under a registration of NFA <= EPS_GROUP is not an answer when its objects have traces
+-in the prior exam (one to one) and it shows no more new objects than lost ones (P_e <= ALPHA_E and P_c > 1/2).
+-Pair.new_bodies(): under NFA <= EPS_NEW a body >= A_NEW with no trace within T_MAX, not lucent-centred, is new.
+-The frame rules above (stable, old) are used only where the exams do not register."""
++(the j - 1 matched objects are distinct and lie in the union of k - 1 discs of radius RHO). An old group has not
++INCREASED when the mean difference dS of the scores of its members and of their matched prior objects is not
++significantly positive: z = dS sqrt(k) / SD_S < Z_INC. An old group that has not increased is not an answer."""
+ import numpy as np
+ from scipy.optimize import linear_sum_assignment
+ from scipy.stats import binom
+@@ -40,16 +37,6 @@
+ RHO = 1.0      # mm: deformation of a group between two exams (residual of matched calcifications after the shift)
+ SD_S = 3.9     # spread of the score difference of one calcification between two exams (1.4826 MAD, work/scripts/time14.py)
+ Z_INC = 1.645  # one-sided 5 % level of the test of increase
+-OLD_NIPPLE = False   # round 1: deepest breast points (K7 ablation)
+-
+-
+-def nipple_deepest(M, q):
+-    """round 1: centre of the breast points farthest from the chest border (within 1 mm of the maximal depth)."""
+-    left = M[:, :3].sum() >= M[:, -3:].sum()
+-    xs = np.arange(M.shape[1]); depth = xs if left else (M.shape[1]-1-xs)
+-    D = np.where(M, depth[None, :], -1)
+-    dmax = D.max(); ys, xs_ = np.nonzero(D >= dmax-max(1, int(round(1.0/q))))
+-    return np.array([(ys.mean()+0.5)*q, (xs_.mean()+0.5)*q]), (1 if left else -1)
+ 
+ 
+ def nipple(M, q, full=False):
+@@ -60,7 +47,6 @@
+     depth of the bulge that holds max p. A silhouette that only deepens towards an end of the image (axilla, a breast
+     cut by the field) has no prominence there. Returns the nipple (y, x) in mm, the side (+1 if chest at x = 0), and
+     with full=True the prominence (mm) and the rows of the bulge."""
+-    if OLD_NIPPLE and not full: return nipple_deepest(M, q)
+     left = M[:, :3].sum() >= M[:, -3:].sum()
+     xs = np.arange(M.shape[1]); depth = (xs+1) if left else (M.shape[1]-xs)
+     d = np.where(M, depth[None, :], 0).max(1).astype(float)*q
+@@ -112,6 +98,14 @@
+     return ((np.c_[yy, xx]+0.5)*q-nip)*np.array([1.0, side]), q*q
+ 
+ 
++def object_points(geo):
++    """cells of the breast grid where an object can lie (at least the skin band and one structuring element from the breast
++    edge: detect.grains), in the nipple frame (mm), and the area of a cell (mm2)."""
++    from detect import MARGIN_MM, W_SE, GRID
++    q = geo['q']; nip, side = nipple(geo['d'] > 0, q); yy, xx = np.nonzero(geo['d'] >= MARGIN_MM+W_SE*q/GRID)
++    return ((np.c_[yy, xx]+0.5)*q-nip)*np.array([1.0, side]), q*q
++
++
+ def constellation(P, SP, Q, SQ, G, cell, tol=TOL_T, rho=RHO):
+     """P (k, 2), SP: members of a recent group and their scores; Q (m, 2), SQ: particles of the prior image; G, cell:
+     breast_points of the prior image; all in nipple frames (mm). Returns (j, NFA_match(j), dS): the largest number of
+@@ -156,12 +150,12 @@
+ 
+ 
+ def register(Pr, Pq, area, res=RES):
+-    """Pr, Pq: objects of the recent and of the prior image in their nipple frames (mm); area: of the prior breast (mm2).
+-    Searches the rotation alpha about the nipple (1 degree steps, |alpha| <= A_MAX) and the shift t (|t_y|, |t_x| <=
+-    T_MAX) under which the largest number m of recent objects have a prior object within res; ties: the smallest
+-    total residual. Null: the prior objects are independent of the recent ones, uniform in the breast with their own density:
+-    under one displacement a recent object is matched with probability p = 1 - exp(-n_q pi res^2 / area), and the
+-    number of distinguishable displacements is N_T = (2 T_MAX / res)^2 (2 A_MAX + 1):
++    """Pr, Pq: landmarks of the recent and of the prior image in their nipple frames (mm), each thinned to a hard core of
++    2 res; area: of the prior breast (mm2). Searches the rotation alpha about the nipple (1 degree steps, |alpha| <= A_MAX)
++    and the shift t (|t_y|, |t_x| <= T_MAX) under which the largest number m of recent landmarks have a prior landmark within
++    res; ties: the smallest total residual. Index of the match: under one displacement, a recent landmark placed uniformly
++    in the prior breast has a counterpart with probability p = n_q pi res^2 / area (the discs of radius res about the prior
++    landmarks are disjoint), and N_T = (2 T_MAX / res)^2 (2 A_MAX + 1) displacements are counted:
+         NFA_reg(m) = N_T P(Bin(n_r, p) >= m).
+     Returns dict(m, nfa, alpha, t) (t refined: median displacement of the matched pairs) or None when nothing matches."""
+     from scipy import ndimage as ndi
+@@ -181,7 +175,7 @@
+         if best is None or m > best[0] or (m == best[0] and e < best[1]): best = (m, e, a, t)
+     if best is None or best[0] == 0: return None
+     m, e, a, t = best; al = np.deg2rad(a)
+-    p = 1-np.exp(-nq*np.pi*res*res/max(area, 1.0)); nt = (2*T_MAX/res)**2*(2*A_MAX+1)
++    p = min(1.0, nq*np.pi*res*res/max(area, 1.0)); nt = (2*T_MAX/res)**2*(2*A_MAX+1)
+     return dict(m=m, nfa=float(nt*binom.sf(m-1, nr, p)), alpha=al, t=t)
+ 
+ 
+@@ -197,12 +191,11 @@
+ # ---- the objects of the two exams of a view: places, landmarks, what was there and what is new (K8, K9, K10) ----
+ LEVELS = (float(np.log(7.0)), 0.0, -1.5)   # scores of the objects used as landmarks: the answers, and two lower levels (NFA multiplied by 3)
+ S_TRACE = -3.0     # an object of the other exam at the same place, down to the lowest score of the group tests, is a trace of the object
+-ALPHA_E = 0.01     # level of the test "the group was there": one new group in a hundred may be taken for an old one
++ALPHA_E = 0.01     # level of the test "the group was there" (two statistics, each at ALPHA_E / 2)
+ A_NEW = 1.0        # mm2: bodies tested as new (false-new rate of the smaller ones measured 2/10 and 2/12 under strict registration, k10_new.py)
+ FAC = 3.0          # two bodies are of like size when their areas are within this factor (spread of the area of one body between exams, k9_size.py)
+ EPS_GROUP = 1.0    # NFA of the registration under which the group rule is applied (a false registration leaves a group "new": no answer is lost)
+ EPS_NEW = 0.01     # ... and under which a body can be called new (a false or loose registration makes false new bodies, k10_new.py)
+-ONE_TO_ONE = True  # K11 between exams: an object has its own trace in the other exam (False: its place was occupied, the first form of the rule, run C1)
+ Q_NEW = 1.5/65     # false-new rate of a body >= A_NEW under strict registration: 1 of 64 (forward outside target regions and reversed), (k + 1/2)/(n + 1)
+ 
+ 
+@@ -221,7 +214,7 @@
+ 
+ def thin(P, S, d=2*RES):
+     """landmarks: by decreasing score an object is kept when no kept object is within d: a cluster is one landmark, and
+-    the matches of the registration are one-to-one (its binomial null is then exact)."""
++    a landmark has at most one counterpart within RES."""
+     keep = []
+     for i in np.argsort(-S, kind='stable'):
+         if all((P[i, 0]-P[j, 0])**2+(P[i, 1]-P[j, 1])**2 >= d*d for j in keep): keep.append(i)
+@@ -272,11 +265,22 @@
+     return out
+ 
+ 
+-def _pb_tail(p, n):
+-    """P(sum of independent Bernoulli(p_i) >= n)."""
+-    f = np.zeros(len(p)+1); f[0] = 1.0
+-    for x in p: f[1:] = f[1:]*(1-x)+f[:-1]*x; f[0] *= 1-x
+-    return float(f[n:].sum())
++def _distinct(Pa, ra, Pb, rb):
++    """the largest number of objects of a that can be paired with distinct objects of b at their place (distance of the
++    places, less the larger radius, within RES): the size of a maximum matching."""
++    if len(Pa) == 0 or len(Pb) == 0: return 0
++    D = np.hypot(Pa[:, None, 0]-Pb[None, :, 0], Pa[:, None, 1]-Pb[None, :, 1])
++    E = D-np.maximum(ra[:, None], rb[None, :]) <= RES
++    if not E.any(): return 0
++    return int((maximum_bipartite_matching(csr_matrix(E), perm_type='column') >= 0).sum())
++
++
++def _esym_min(q, n):
++    """min over 1 <= j <= n of e_j(q), capped at 1; e_j = the j-th elementary symmetric polynomial of the q_i."""
++    if n < 1: return 1.0
++    e = np.zeros(len(q)+1); e[0] = 1.0
++    for x in q: e[1:] = e[1:]+e[:-1]*x
++    return float(min(1.0, e[1:n+1].min()))
+ 
+ 
+ class Pair:
+@@ -286,47 +290,61 @@
+         self.Pq = carry(Q['P'], reg)                                  # prior objects in the recent frame
+         self.inR = inside(_rot(R['P']-reg['t'], -reg['alpha']), Q['geo'])   # recent objects whose place is in the prior breast
+         self.inQ = inside(self.Pq, R['geo'])
+-        tr = R['S'] >= S_TRACE; tq = Q['S'] >= S_TRACE
+-        self.oldR = occupied(R['P'], R['rad'], self.Pq[tq], Q['rad'][tq])   # the place of the recent object was occupied
+-        self.oldQ = occupied(self.Pq, Q['rad'], R['P'][tr], R['rad'][tr])   # the place of the prior object is still occupied
+-        self.lam = tq.sum()/max(breast_area(Q['geo']), 1.0)           # prior traces per mm2
++        tq = Q['S'] >= S_TRACE
++        self.oldR = occupied(R['P'], R['rad'], self.Pq[tq], Q['rad'][tq])   # the place of the recent object was occupied (new_bodies)
++        self.GQ, self.cellQ = object_points(Q['geo'])                 # where a prior trace can lie
++        self.areaQ = max(self.cellQ*len(self.GQ), 1.0)
+ 
+     def group(self, c, r, s):
+         """the group of the recent image in the disc D(c, r) (nipple frame of the recent, mm) at the threshold s.
+-        Its k members (score >= s) are OLD when they have their own trace in the prior exam (matched: one object is not two;
+-        ONE_TO_ONE = False: when their place was occupied), NEW otherwise; the prior objects (score >= s) of D without their
+-        own recent trace are GONE.
+-        was there: under "the group is new" a member falls on a prior trace by chance, with probability
+-            p_i = 1 - exp(-lam pi (RES + r_i)^2), lam = the larger of the density of the prior traces in the breast and within R_LOC of c;
+-            P_e = P(Poisson-binomial(p) >= n_old).
+-        changed: under "nothing changed" the two exams are exchangeable: an object of D without its trace in the other
+-            exam is of the recent exam with the probability pi measured in the same way on the rest of the pair,
++        Its k members are the recent objects of D of score >= s whose place lies in the prior breast; the prior traces are
++        the prior objects of score >= S_TRACE.
++        was there: against the hypothesis "the prior traces are placed independently of the members, with their own density",
++            two statistics, each at the level ALPHA_E / 2.
++            (A) nu = the largest number of members that have distinct prior traces at their places (maximum matching). The
++                expected number of prior traces at the place of member i is q_i = (pi / area) sum_j (RES + max(r_i, r_j))^2
++                (area: where an object can lie; the larger of the value over the prior breast and of the value within
++                R_LOC of c), and
++                P(nu >= n) <= min_{j <= n} e_j(q) =: P_A.
++            (B) every member lies inside the extent of a prior body (within r_j of its centre): the members are parts of
++                bodies that were there. A given member does with probability at most the share of the area covered by the
++                extents of the prior bodies (the larger of the share in the prior breast and within R_LOC of c) =: P_B.
++            P_e = min(1, 2 min(P_A, P_B)).
++        changed: a member is OLD when it has its own trace in the prior exam (matched: inside the extent of a prior body,
++            or paired one to one), NEW otherwise; the prior objects (score >= s) of D without their own recent trace are GONE.
++            Under "nothing changed" the two exams are exchangeable: an object of D without its trace in the other exam is of
++            the recent exam with the probability pi measured in the same way on the rest of the pair,
+             P_c = P(Bin(n_new + n_gone, pi) >= n_new).
+-        Returns dict(k, n_old, pe, n_new, n_gone, pi, pc)."""
++        Returns dict(k, n_old, pe, n_new, n_gone, pi, pc, nu, pa, pb)."""
+         R, Q = self.R, self.Q
+         dR = np.hypot(R['P'][:, 0]-c[0], R['P'][:, 1]-c[1]) <= r; dQ = np.hypot(self.Pq[:, 0]-c[0], self.Pq[:, 1]-c[1]) <= r
+         sR = (R['S'] >= s) & self.inR; sQ = (Q['S'] >= s) & self.inQ
+         tr = R['S'] >= S_TRACE; tq = Q['S'] >= S_TRACE
+-        if ONE_TO_ONE:
+-            oldR = np.zeros(len(sR), bool); oldQ = np.zeros(len(sQ), bool)
+-            for a in (dR & sR, ~dR & sR): oldR[a] = matched(R['P'][a], R['rad'][a], self.Pq[tq], Q['rad'][tq])
+-            for a in (dQ & sQ, ~dQ & sQ): oldQ[a] = matched(self.Pq[a], Q['rad'][a], R['P'][tr], R['rad'][tr])
+-        else: oldR, oldQ = self.oldR, self.oldQ
++        oldR = np.zeros(len(sR), bool); oldQ = np.zeros(len(sQ), bool)
++        for a in (dR & sR, ~dR & sR): oldR[a] = matched(R['P'][a], R['rad'][a], self.Pq[tq], Q['rad'][tq])
++        for a in (dQ & sQ, ~dQ & sQ): oldQ[a] = matched(self.Pq[a], Q['rad'][a], R['P'][tr], R['rad'][tr])
+         mem = dR & sR; k = int(mem.sum()); n_old = int((mem & oldR).sum()); n_new = k-n_old
+         n_gone = int((dQ & sQ & ~oldQ).sum())
+-        near = np.hypot(self.Pq[tq, 0]-c[0], self.Pq[tq, 1]-c[1]) <= R_LOC
+-        G, cell = breast_points(Q['geo']); cq = _rot(np.asarray(c, float).reshape(1, 2)-self.reg['t'], -self.reg['alpha'])[0]
+-        a_loc = cell*(np.hypot(G[:, 0]-cq[0], G[:, 1]-cq[1]) <= R_LOC).sum()
+-        lam = max(self.lam, near.sum()/a_loc if a_loc > 0 else 0.0)
+-        p = 1-np.exp(-lam*np.pi*(RES+R['rad'][mem])**2)
+-        pe = _pb_tail(p, n_old) if k else 1.0
++        Pt = self.Pq[tq]; rt = Q['rad'][tq]; near = np.hypot(Pt[:, 0]-c[0], Pt[:, 1]-c[1]) <= R_LOC
++        cq = _rot(np.asarray(c, float).reshape(1, 2)-self.reg['t'], -self.reg['alpha'])[0]
++        a_loc = self.cellQ*(np.hypot(self.GQ[:, 0]-cq[0], self.GQ[:, 1]-cq[1]) <= R_LOC).sum()
++        pe, nu, pa, pb = 1.0, 0, 1.0, 1.0
++        if k and len(Pt):
++            Pm = R['P'][mem]; rm = R['rad'][mem]
++            reach = (RES+np.maximum(rm[:, None], rt[None, :]))**2                       # (member, trace)
++            q = np.pi*np.maximum(reach.sum(1)/self.areaQ, reach[:, near].sum(1)/a_loc if a_loc > 0 else 0.0)
++            nu = _distinct(Pm, rm, Pt, rt); pa = _esym_min(q, nu)
++            D = np.hypot(Pm[:, None, 0]-Pt[None, :, 0], Pm[:, None, 1]-Pt[None, :, 1])
++            if ((D <= rt[None, :]) & (rt[None, :] > 0)).any(1).all():
++                pb = float(min(1.0, np.pi*max((rt**2).sum()/self.areaQ, (rt[near]**2).sum()/a_loc if a_loc > 0 else 0.0)))
++            pe = min(1.0, 2*min(pa, pb))
+         uR = int((sR & ~dR & ~oldR).sum()); uQ = int((sQ & ~dQ & ~oldQ).sum()); pi = (uR+0.5)/(uR+uQ+1.0)
+         pc = float(binom.sf(n_new-1, n_new+n_gone, pi)) if n_new > 0 else 1.0
+-        return dict(k=k, n_old=n_old, pe=pe, n_new=n_new, n_gone=n_gone, pi=pi, pc=pc)
++        return dict(k=k, n_old=n_old, pe=pe, n_new=n_new, n_gone=n_gone, pi=pi, pc=pc, nu=nu, pa=pa, pb=pb)
+ 
+     def unchanged(self, c, r, s):
+-        """the group was there (P_e <= ALPHA_E) and shows no more new objects than lost ones (P_c > 1/2: the even-odds
+-        decision; a tie goes to "changed")."""
++        """the group was there (P_e <= ALPHA_E) and shows no more new objects than lost ones (P_c > 1/2: an even-odds
++        decision, not a test)."""
+         g = self.group(c, r, s)
+         return g['pe'] <= ALPHA_E and g['pc'] > 0.5, g
+ 

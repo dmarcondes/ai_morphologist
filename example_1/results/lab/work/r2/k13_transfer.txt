@@ -1,0 +1,112 @@
+null: 29421 discs holding no paint on the 76 prior images; quantiles of z: 0.9 1.35, 0.99 2.66, 0.999 3.97, max 5.14
+women with target regions: 19; without: 19
+
+A. one view: the top disc of an image, NFA1 = n_image G(z_top); and the best disc of each target region
+  prior: 76 images; top disc with NFA1 <= 0.5: 36 (holding paint 12, in a target region 0); <= 0.05: 10 (paint 7, target region 0)
+      w14 CC_prior   (1821,1351) z 5.6 NFA1 0.00812 paint 
+      w14 MLO_prior  (2320,1339) z 5.4 NFA1 0.0111 paint 
+      w27 MLO_prior  (2297,2585) z 5.8 NFA1 0.0113 paint 
+      w15 CC_prior   (1470,2320) z 6.0 NFA1 0.0118 paint 
+      w38 MLO_prior  (2409,2648) z 5.5 NFA1 0.0122 paint 
+      w38 CC_prior   (1723,2254) z 5.1 NFA1 0.0168 
+      w13 CC_prior   (1342, 629) z 4.8 NFA1 0.0226 
+      w11 CC_prior   (2716, 868) z 4.7 NFA1 0.0414 paint 
+      w15 MLO_prior  (1990,2208) z 4.9 NFA1 0.0424 paint 
+      w28 CC_prior   (2958, 406) z 5.1 NFA1 0.0434 
+      w19 MLO_prior  (1490,2831) z 4.6 NFA1 0.0658 
+      w07 CC_prior   (3074,  21) z 4.3 NFA1 0.0857 
+      w36 MLO_prior  ( 544, 754) z 4.7 NFA1 0.0878 
+      w16 MLO_prior  (1695,2376) z 4.6 NFA1 0.145 
+      w37 MLO_prior  (2425, 637) z 4.7 NFA1 0.148 
+      w24 CC_prior   ( 860,2938) z 4.2 NFA1 0.151 
+      w05 CC_prior   (3346, 168) z 4.2 NFA1 0.172 
+      w28 MLO_prior  (2977, 146) z 4.4 NFA1 0.181 
+      w25 CC_prior   (2612,1121) z 4.4 NFA1 0.184 paint 
+      w36 CC_prior   (1202, 306) z 3.9 NFA1 0.197 
+      w18 CC_prior   (2142,2225) z 3.9 NFA1 0.247 
+      w21 CC_prior   (2944, 962) z 4.1 NFA1 0.249 paint 
+      w20 CC_prior   ( 957,2849) z 4.2 NFA1 0.254 
+      w37 CC_prior   (2509, 231) z 4.6 NFA1 0.288 
+      w17 CC_prior   (3446,2195) z 4.1 NFA1 0.294 
+      w21 MLO_prior  (2782, 303) z 4.1 NFA1 0.306 paint 
+      w03 MLO_prior  (2557, 624) z 4.1 NFA1 0.309 
+      w01 CC_prior   (2242,2260) z 3.8 NFA1 0.348 
+      w08 CC_prior   (2640,1133) z 4.3 NFA1 0.351 paint 
+      w30 CC_prior   (2239, 963) z 3.7 NFA1 0.356 paint 
+      w02 MLO_prior  (1060, 125) z 3.8 NFA1 0.385 
+      w22 MLO_prior  (2213,1295) z 4.0 NFA1 0.414 
+      w20 MLO_prior  ( 666,2547) z 4.1 NFA1 0.418 
+      w34 CC_prior   (2493,1491) z 4.0 NFA1 0.42 
+      w23 MLO_prior  ( 322,2418) z 4.2 NFA1 0.422 
+      w34 MLO_prior  (2600,1514) z 4.0 NFA1 0.462 
+  recent, woman without targets: 38 images; top disc with NFA1 <= 0.5: 15 (holding paint 3, in a target region 0); <= 0.05: 4 (paint 2, target region 0)
+      w35 MLO_recent (1788,2821) z 5.4 NFA1 0.0174 paint 
+      w37 CC_recent  (1787, 938) z 5.1 NFA1 0.0293 paint 
+      w24 CC_recent  (1634,2683) z 4.8 NFA1 0.0375 
+      w10 CC_recent  (3036,1881) z 4.8 NFA1 0.0414 
+      w12 CC_recent  (1338,2613) z 4.6 NFA1 0.0884 
+      w38 CC_recent  (2157,2357) z 4.3 NFA1 0.109 paint 
+      w26 CC_recent  (2623,1502) z 4.6 NFA1 0.119 
+      w33 CC_recent  (1771,1733) z 4.3 NFA1 0.139 
+      w26 MLO_recent ( 139, 409) z 4.5 NFA1 0.194 
+      w20 MLO_recent (2945,1234) z 4.6 NFA1 0.208 
+      w32 CC_recent  (1058,2853) z 3.9 NFA1 0.261 
+      w33 MLO_recent (2875,2272) z 4.1 NFA1 0.305 
+      w13 CC_recent  (3072,  66) z 3.7 NFA1 0.341 
+      w38 MLO_recent ( 315,3003) z 4.0 NFA1 0.386 
+      w30 MLO_recent ( 913, 760) z 3.7 NFA1 0.496 
+  recent, woman with targets: 38 images; top disc with NFA1 <= 0.5: 21 (holding paint 19, in a target region 18); <= 0.05: 18 (paint 17, target region 16)
+      w19 CC_recent  ( 972,3292) z 5.7 NFA1 0.00435 paint TARGET
+      w27 CC_recent  (1805,1785) z 5.7 NFA1 0.00578 paint TARGET
+      w19 MLO_recent (1361,2956) z 9.1 NFA1 0.00721 paint TARGET
+      w02 MLO_recent (1958, 537) z 6.0 NFA1 0.00816 paint TARGET
+      w14 CC_recent  (1959, 422) z 10.7 NFA1 0.00829 paint TARGET
+      w03 CC_recent  (3045,  48) z 5.4 NFA1 0.00965 
+      w14 MLO_recent (2669, 316) z 8.7 NFA1 0.011 paint TARGET
+      w15 CC_recent  (1426,2478) z 7.8 NFA1 0.0114 paint TARGET
+      w07 MLO_recent (2608, 110) z 9.9 NFA1 0.0126 paint TARGET
+      w17 CC_recent  (1695,1506) z 6.9 NFA1 0.0136 paint TARGET
+      w15 MLO_recent (2113,3275) z 5.8 NFA1 0.0145 paint 
+      w21 MLO_recent (1922, 449) z 8.3 NFA1 0.0149 paint TARGET
+      w25 CC_recent  (1910, 899) z 11.2 NFA1 0.0152 paint TARGET
+      w17 MLO_recent (2531,1454) z 8.6 NFA1 0.0168 paint TARGET
+      w25 MLO_recent (2272, 874) z 7.8 NFA1 0.0168 paint TARGET
+      w34 MLO_recent (2176,1454) z 10.0 NFA1 0.02 paint TARGET
+      w23 CC_recent  (1363,2466) z 6.5 NFA1 0.0212 paint TARGET
+      w23 MLO_recent (1834,2097) z 21.0 NFA1 0.0254 paint TARGET
+      w28 CC_recent  ( 773, 109) z 4.4 NFA1 0.148 
+      w21 CC_recent  (1283, 491) z 4.2 NFA1 0.173 paint TARGET
+      w07 CC_recent  (1658, 249) z 3.6 NFA1 0.38 paint TARGET
+
+B. the transfer between the views of one exam
+   w05 CC_prior   answer (1962,1388) at  35.3 mm -> MLO_prior  band  55 discs, top (2253,1419) z   2.8 NFA 0.471 TRANSFER 
+   w08 CC_prior   answer (2633,1140) at 101.1 mm -> MLO_prior  band 163 discs, top (3089,1832) z   3.8 NFA 0.271 TRANSFER 
+   w10 CC_prior   answer (1315,2142) at  91.7 mm -> MLO_prior  band 111 discs, top (2298,2400) z   2.7 NFA 1 - 
+   w11 CC_prior   answer (2717, 843) at  49.9 mm -> MLO_prior  band  84 discs, top (2185, 737) z   1.7 NFA 4.62 - 
+   w21 CC_prior   answer (2268,1341) at  24.2 mm -> MLO_prior  band  32 discs, top (3040,1287) z   3.6 NFA 0.0609 TRANSFER paint 
+   w21 MLO_prior  answer (1906, 486) at 103.7 mm -> CC_prior   band 149 discs, top (1275, 916) z   3.1 NFA 0.689 - 
+   w25 CC_prior   answer (2250, 924) at  82.3 mm -> MLO_prior  band 129 discs, top (2180,1009) z   2.2 NFA 2.94 - 
+   w26 CC_prior   answer (1671,1465) at  60.3 mm -> MLO_prior  band 107 discs, top (2409,1556) z   3.3 NFA 0.356 TRANSFER 
+   w27 CC_prior   answer (2155,2930) at  52.7 mm -> MLO_prior  band  84 discs, top (2297,2585) z   5.8 NFA 0.00286 TRANSFER paint 
+   w36 CC_prior   answer (1126, 332) at  89.6 mm -> MLO_prior  band 134 discs, top (3022, 173) z   2.4 NFA 2.31 - paint 
+   w36 MLO_prior  answer (1728, 944) at  52.5 mm -> CC_prior   band  84 discs, top (1480, 614) z   3.9 NFA 0.0971 TRANSFER 
+  priors (every transfer off a target region; design material): women with targets: 6 answers with an empty band on the other view, 3 transfers, 0 in a target region | women without: 5, 3, 0
+   w01 CC_recent  answer (2127,2962) at  74.1 mm -> MLO_recent band 130 discs, top (1068,2482) z   3.1 NFA 0.535 - 
+   w03 CC_recent  answer (1209, 287) at 106.6 mm -> MLO_recent band 162 discs, top ( 969, 536) z   2.7 NFA 1.59 - 
+   w07 CC_recent  answer (1660, 256) at  73.6 mm -> MLO_recent band 130 discs, top (1566, 488) z   3.2 NFA 0.526 - paint 
+   w07 MLO_recent answer (2612,  97) at  96.3 mm -> CC_recent  band  82 discs, top (2778, 156) z   2.4 NFA 1.28 - 
+   w08 MLO_recent answer (2623,1320) at 104.5 mm -> CC_recent  band 166 discs, top (3237,1828) z   4.0 NFA 0.147 TRANSFER 
+   w09 CC_recent  answer (1812,1463) at  18.0 mm -> MLO_recent band  25 discs, top (2811,1472) z   1.5 NFA 1.89 - 
+   w09 MLO_recent answer (2023, 428) at 111.0 mm -> CC_recent  band 139 discs, top (3021, 443) z   2.7 NFA 1.35 - 
+   w11 CC_recent  answer (2514, 833) at  44.4 mm -> MLO_recent band  77 discs, top (1606, 647) z   2.3 NFA 1.54 - 
+   w12 CC_recent  answer (3320,2845) at 112.9 mm -> MLO_recent band 138 discs, top ( 867,2423) z   2.1 NFA 3.85 - 
+   w13 CC_recent  answer (3088,  55) at 107.5 mm -> MLO_recent band  91 discs, top ( 787, 279) z   2.8 NFA 0.739 - 
+   w14 MLO_recent answer (2758,1057) at  38.3 mm -> CC_recent  band  61 discs, top (2289,1160) z   3.3 NFA 0.199 TRANSFER 
+   w15 CC_recent  answer (1420,2464) at  79.3 mm -> MLO_recent band 132 discs, top (1586,2410) z   2.6 NFA 1.68 - 
+   w15 MLO_recent answer (1758,2259) at  54.6 mm -> CC_recent  band  90 discs, top (2424,2023) z   2.4 NFA 1.41 - 
+   w17 MLO_recent answer (1501,1854) at  69.4 mm -> CC_recent  band 106 discs, top (1268,1905) z   2.4 NFA 1.63 - 
+   w19 CC_recent  answer ( 971,3291) at  87.8 mm -> MLO_recent band  87 discs, top (2225,3302) z   2.4 NFA 1.54 - 
+   w19 MLO_recent answer (1352,2948) at  42.2 mm -> CC_recent  band  78 discs, top (1570,3103) z   1.7 NFA 4.41 - 
+   w23 CC_recent  answer (2465,1164) at  37.1 mm -> MLO_recent band  69 discs, top (2439,1394) z   2.8 NFA 0.504 - 
+   w28 CC_recent  answer (2184, 127) at 133.8 mm -> MLO_recent band 146 discs, top ( 969, 712) z   2.5 NFA 2.04 - 
+  recent exams: women with targets: 16 answers with an empty band on the other view, 2 transfers, 0 in a target region | women without: 2, 0, 0

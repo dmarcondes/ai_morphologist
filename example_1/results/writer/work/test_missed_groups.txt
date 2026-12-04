@@ -1,0 +1,88 @@
+target regions not found: the group test of the operator on the objects of the target (S >= -3, zone, within 2 mm of the region)
+tst06 CC #1: 6 objects; first pass, two nulls: NFA 0.306 (r 4.0 s -3.0 k 6 expected 0.48); global null alone: NFA 0.245 (r 2.8 s -3.0 k 5)
+    local null at the disc of 'two nulls': 13 objects with S >= -3.0 within 20 mm of its centre, 6 of them objects of this target
+    local null at the disc of 'global null alone': 13 objects with S >= -3.0 within 20 mm of its centre, 6 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    6 object(s): member, step 1: group NFA 0.306 k 6 r 4.0 s -3.0, centroid at 0.0 mm from the target, kept
+tst12 CC #1: 2 objects (fewer than 3: no test can hold the target alone)
+tst12 CC #1: 2 objects; first pass, two nulls: NFA 1e+09 (r nan s nan k nan expected nan); global null alone: NFA 1e+09 (r nan s nan k nan)
+    local null at the disc of 'two nulls': 0 objects with S >= nan within 20 mm of its centre, 0 of them objects of this target
+    local null at the disc of 'global null alone': 0 objects with S >= nan within 20 mm of its centre, 0 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    2 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 1e+09
+tst17 CC #1: 1 objects (fewer than 3: no test can hold the target alone)
+tst17 CC #1: 1 objects; first pass, two nulls: NFA 2.01e+03 (r 5.6 s -3.0 k 3 expected 0.94); global null alone: NFA 1.19e+03 (r 5.6 s -3.0 k 3)
+    local null at the disc of 'two nulls': 13 objects with S >= -3.0 within 20 mm of its centre, 1 of them objects of this target
+    local null at the disc of 'global null alone': 13 objects with S >= -3.0 within 20 mm of its centre, 1 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    1 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 1.8e+03
+tst33 CC #1: 19 objects; first pass, two nulls: NFA 0.000666 (r 8.0 s -1.5 k 14 expected 2.88); global null alone: NFA 1.6e-11 (r 8.0 s -1.5 k 14)
+    local null at the disc of 'two nulls': 19 objects with S >= -1.5 within 20 mm of its centre, 14 of them objects of this target
+    local null at the disc of 'global null alone': 19 objects with S >= -1.5 within 20 mm of its centre, 14 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    14 object(s): member, step 1: group NFA 0.000666 k 14 r 8.0 s -1.5, centroid at 0.0 mm from the target, kept
+    3 object(s): cleared, step 1: group NFA 0.000666 k 14 r 8.0 s -1.5, centroid at 0.0 mm from the target, kept
+    2 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 1e+09
+tst44 CC #1: 8 objects; first pass, two nulls: NFA 128 (r 4.0 s -1.5 k 4 expected 0.72); global null alone: NFA 7.9 (r 8.0 s -1.5 k 7)
+    local null at the disc of 'two nulls': 19 objects with S >= -1.5 within 20 mm of its centre, 4 of them objects of this target
+    local null at the disc of 'global null alone': 19 objects with S >= -1.5 within 20 mm of its centre, 4 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    8 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 9.01
+tst44 MLO #1: 7 objects; first pass, two nulls: NFA 3.48 (r 2.8 s -1.5 k 4 expected 0.18); global null alone: NFA 1.5 (r 2.8 s -1.5 k 4)
+    local null at the disc of 'two nulls': 10 objects with S >= -1.5 within 20 mm of its centre, 4 of them objects of this target
+    local null at the disc of 'global null alone': 10 objects with S >= -1.5 within 20 mm of its centre, 4 of them objects of this target
+    selection followed: 3 groups, equal to those the operator saved
+    7 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 2.32
+tst49 MLO #1: 3 objects; first pass, two nulls: NFA 479 (r 8.0 s -3.0 k 3 expected 0.48); global null alone: NFA 479 (r 8.0 s -3.0 k 3)
+    local null at the disc of 'two nulls': 4 objects with S >= -3.0 within 20 mm of its centre, 3 of them objects of this target
+    local null at the disc of 'global null alone': 9 objects with S >= -3.0 within 20 mm of its centre, 3 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    3 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 432
+tst50 CC #1: 8 objects; first pass, two nulls: NFA 728 (r 4.0 s -1.5 k 4 expected 1.27); global null alone: NFA 25.6 (r 8.0 s -1.5 k 8)
+    local null at the disc of 'two nulls': 32 objects with S >= -1.5 within 20 mm of its centre, 6 of them objects of this target
+    local null at the disc of 'global null alone': 31 objects with S >= -1.5 within 20 mm of its centre, 6 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    8 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 132
+tst51 MLO #1: 11 objects; first pass, two nulls: NFA 33.9 (r 4.0 s -3.0 k 5 expected 0.68); global null alone: NFA 0.809 (r 8.0 s -1.5 k 5)
+    local null at the disc of 'two nulls': 18 objects with S >= -3.0 within 20 mm of its centre, 10 of them objects of this target
+    local null at the disc of 'global null alone': 12 objects with S >= -1.5 within 20 mm of its centre, 7 of them objects of this target
+    selection followed: 0 groups, equal to those the operator saved
+    11 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 33.9
+tst53 CC #2: 5 objects; first pass, two nulls: NFA 0.898 (r 2.0 s -3.0 k 5 expected 0.26); global null alone: NFA 0.0882 (r 2.0 s -3.0 k 5)
+    local null at the disc of 'two nulls': 27 objects with S >= -3.0 within 20 mm of its centre, 5 of them objects of this target
+    local null at the disc of 'global null alone': 27 objects with S >= -3.0 within 20 mm of its centre, 5 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    5 object(s): member, step 2: group NFA 0.179 k 5 r 2.0 s -3.0, centroid at 0.0 mm from the target, not kept (within 15 mm of an earlier group)
+tst53 CC #3: 3 objects; first pass, two nulls: NFA 1.41 (r 8.0 s -1.5 k 6 expected 1.06); global null alone: NFA 0.142 (r 8.0 s -1.5 k 6)
+    local null at the disc of 'two nulls': 7 objects with S >= -1.5 within 20 mm of its centre, 2 of them objects of this target
+    local null at the disc of 'global null alone': 7 objects with S >= -1.5 within 20 mm of its centre, 2 of them objects of this target
+    selection followed: 1 groups, equal to those the operator saved
+    2 object(s): cleared, step 2: group NFA 0.179 k 5 r 2.0 s -3.0, centroid at 4.3 mm from the target, not kept (within 15 mm of an earlier group)
+    1 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 72.3
+tst53 MLO #2: 5 objects; first pass, two nulls: NFA 1.38 (r 1.4 s -1.5 k 3 expected 0.04); global null alone: NFA 0.149 (r 1.4 s -3.0 k 4)
+    local null at the disc of 'two nulls': 9 objects with S >= -1.5 within 20 mm of its centre, 3 of them objects of this target
+    local null at the disc of 'global null alone': 26 objects with S >= -3.0 within 20 mm of its centre, 5 of them objects of this target
+    selection followed: 2 groups, equal to those the operator saved
+    1 object(s): cleared, step 3: group NFA 0.305 k 4 r 1.4 s -3.0, centroid at 0.0 mm from the target, not kept (within 15 mm of an earlier group)
+    4 object(s): member, step 3: group NFA 0.305 k 4 r 1.4 s -3.0, centroid at 0.0 mm from the target, not kept (within 15 mm of an earlier group)
+tst53 MLO #3: 4 objects; first pass, two nulls: NFA 1.11e+03 (r 8.0 s -3.0 k 6 expected 2.90); global null alone: NFA 186 (r 8.0 s -3.0 k 6)
+    local null at the disc of 'two nulls': 14 objects with S >= -3.0 within 20 mm of its centre, 4 of them objects of this target
+    local null at the disc of 'global null alone': 14 objects with S >= -3.0 within 20 mm of its centre, 4 of them objects of this target
+    selection followed: 2 groups, equal to those the operator saved
+    4 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 92.1
+tst58 CC #1: 5 objects; first pass, two nulls: NFA 86.1 (r 1.0 s -3.0 k 3 expected 0.14); global null alone: NFA 86.1 (r 1.0 s -3.0 k 3)
+    local null at the disc of 'two nulls': 22 objects with S >= -3.0 within 20 mm of its centre, 5 of them objects of this target
+    local null at the disc of 'global null alone': 22 objects with S >= -3.0 within 20 mm of its centre, 5 of them objects of this target
+    selection followed: 3 groups, equal to those the operator saved
+    5 object(s): never taken
+    after the selection, the smallest NFA of a disc centred on an object of the target that remains: 11.6

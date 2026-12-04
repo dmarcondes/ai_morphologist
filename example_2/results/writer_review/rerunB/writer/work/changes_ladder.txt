@@ -1,0 +1,27 @@
+== lab operator (organiser's run reproduced)
+AP not found 90 | AT not found 61 | answer points that found no mine 142 | frames without an answer 3
+== writer's code with the four changes switched off (must equal the lab)
+AP not found 90 | AT not found 61 | answer points that found no mine 142 | frames without an answer 3
+B - A: AP +0 +- 0.0 | AT +0 +- 0.0 | false +0 +- 0.0 ; frames whose errors differ: 0
+== change 1 alone: thermal tail shapes re-estimated on the delivered statistics
+AP not found 88 | AT not found 60 | answer points that found no mine 143 | frames without an answer 3
+B - A: AP -2 +- 1.4 | AT -1 +- 1.0 | false +1 +- 2.2 ; frames whose errors differ: 9
+== change 2 alone: c = 2.96 (its fixed point for the lab's configuration)
+AP not found 92 | AT not found 59 | answer points that found no mine 142 | frames without an answer 3
+B - A: AP +2 +- 1.9 | AT -2 +- 1.3 | false +0 +- 2.4 ; frames whose errors differ: 12
+== change 3 alone: number of mines integrated out in the object posterior
+AP not found 82 | AT not found 57 | answer points that found no mine 155 | frames without an answer 2
+B - A: AP -8 +- 3.0 | AT -4 +- 2.3 | false +13 +- 4.3 ; frames whose errors differ: 24
+== change 4 alone: rings cut by the frame (arc normalisation)
+AP not found 81 | AT not found 64 | answer points that found no mine 155 | frames without an answer 3
+B - A: AP -9 +- 3.9 | AT +3 +- 3.8 | false +13 +- 6.8 ; frames whose errors differ: 53
+== all four (writer's operator)
+AP not found 80 | AT not found 60 | answer points that found no mine 163 | frames without an answer 2
+   morning    16 |  41 |  76
+   noon       45 |   1 |  32
+   afternoon  19 |  18 |  55
+B - A: AP -10 +- 4.5 | AT -1 +- 2.9 | false +21 +- 7.0 ; frames whose errors differ: 50
+== border account
+ev_lab                       border boxes found 84 of 104 | other boxes found 1528 of 1659 | false points: within 8 px of the border 9, 8-30 px 8, beyond 125
+ev_c4                        border boxes found 91 of 104 | other boxes found 1527 of 1659 | false points: within 8 px of the border 20, 8-30 px 9, beyond 126
+ev_writer                    border boxes found 91 of 104 | other boxes found 1532 of 1659 | false points: within 8 px of the border 21, 8-30 px 9, beyond 133

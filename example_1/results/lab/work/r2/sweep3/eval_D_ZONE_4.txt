@@ -1,0 +1,27 @@
+5 missed / 15 false / 0 women missed [] / 3 false women ['w10', 'w12', 'w13'] / 30 regions on priors
+  MISS  w01 MLO_recent: 1 of 1 targets
+  FALSE w02 MLO_recent (445,508) score 0.42
+  MISS  w03 MLO_recent: 1 of 1 targets
+  MISS  w08 CC_recent: 1 of 1 targets
+  MISS  w09 CC_recent: 1 of 1 targets
+  FALSE w09 CC_recent (1812,1464) score 1.02
+  FALSE w10 MLO_recent (704,2419) score 0.21
+  MISS  w11 MLO_recent: 1 of 1 targets
+  FALSE w12 CC_recent (1332,2607) score 0.61
+  FALSE w12 CC_recent (3320,2846) score 0.12
+  FALSE w12 MLO_recent (2566,2646) score 0.61
+  FALSE w13 CC_recent (3095,57) score 2.22
+  FALSE w14 MLO_recent (2759,1058) score 0.59
+  FALSE w17 MLO_recent (1501,1854) score 0.07
+  FALSE w23 CC_recent (1987,1229) score 1.49
+  FALSE w23 CC_recent (2466,1165) score 0.55
+  FALSE w23 MLO_recent (2616,951) score 1.49
+  FALSE w25 MLO_recent (2599,1100) score 1.24
+  FALSE w28 CC_recent (2184,128) score 0.64
+  FALSE w34 CC_recent (2069,1566) score 3.04
+time per woman (s): median 1 max 2
+  + w02 MLO_recent (445,508) 0.42
+  - w02 MLO_recent (225,481) 0.66
+  + w05 CC_prior (2222,1570) 0.70
+  + w10 MLO_recent (704,2419) 0.21
+  - w11 CC_prior (2717,844) 0.04

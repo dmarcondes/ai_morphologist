@@ -1,0 +1,60 @@
+A. image-cells (152 images x 3 lengths per octave) with fewer than 30 grains above T0 = 4 (the switch of round 1 took b from the finer octave there)
+  octave 0:   0 of 456 cells; N above T0: median  2876, q05  818, min 352
+  octave 1:   0 of 456 cells; N above T0: median   633, q05  132, min  65
+  octave 2:  13 of 456 cells; N above T0: median   182, q05   35, min  15
+  octave 3: 144 of 456 cells; N above T0: median    55, q05   11, min   3
+   (in round 2 only octaves 0-1 give scores: the coarse objects are bodies)
+
+B. plateau: median over images of b(T0)/b(4), cells with N >= 30 at both thresholds (exponential tail: 1 everywhere)
+  cell (octave, length) | T0 = 3.0 | 3.5 | 4.0 | 4.5 | 5.0 | 6.0
+  (0, T8) | 1.173 (n 152) | 1.015 (n 152) | 1.000 (n 152) | 0.932 (n 152) | 0.962 (n 152) | 1.367 (n 53)
+  (0, T15) | 1.259 (n 152) | 1.095 (n 152) | 1.000 (n 152) | 0.930 (n 152) | 0.906 (n 152) | 1.005 (n 151)
+  (0, T30) | 1.213 (n 152) | 1.099 (n 152) | 1.000 (n 152) | 0.937 (n 152) | 0.927 (n 152) | 1.009 (n 152)
+  (1, T8) | 0.990 (n 152) | 0.891 (n 152) | 1.000 (n 152) | 0.976 (n 152) | 1.182 (n 116) | 1.476 (n 3)
+  (1, T15) | 1.071 (n 152) | 0.999 (n 152) | 1.000 (n 152) | 0.982 (n 152) | 1.008 (n 152) | 1.105 (n 139)
+  (1, T30) | 1.059 (n 152) | 1.030 (n 152) | 1.000 (n 152) | 0.969 (n 152) | 0.964 (n 152) | 1.017 (n 152)
+
+C. b per cell over the 76 prior images (N >= 30): median, spread of ln b (1.4826 MAD), sampling part sqrt(mean 1.44^2/N), tau; weight of the image's own b at N = 10, 30, 100, 300
+  (0, T8): b median 0.519 | sd ln b 0.048 | sampling 0.043 | tau 0.020 | weights 0.00 0.01 0.02 0.05 (n 76)
+  (0, T15): b median 0.639 | sd ln b 0.040 | sampling 0.027 | tau 0.030 | weights 0.00 0.01 0.04 0.11 (n 76)
+  (0, T30): b median 0.748 | sd ln b 0.055 | sampling 0.023 | tau 0.050 | weights 0.01 0.03 0.11 0.26 (n 76)
+  (1, T8): b median 0.630 | sd ln b 0.127 | sampling 0.106 | tau 0.071 | weights 0.02 0.07 0.19 0.42 (n 76)
+  (1, T15): b median 0.821 | sd ln b 0.073 | sampling 0.058 | tau 0.044 | weights 0.01 0.03 0.09 0.22 (n 76)
+  (1, T30): b median 1.063 | sd ln b 0.076 | sampling 0.045 | tau 0.062 | weights 0.02 0.05 0.15 0.35 (n 76)
+  (2, T8): b median 0.756 | sd ln b 0.184 | sampling 0.193 | tau 0.000 | weights 0.00 0.00 0.00 0.00 (n 70)
+  (2, T15): b median 0.946 | sd ln b 0.104 | sampling 0.109 | tau 0.000 | weights 0.00 0.00 0.00 0.00 (n 76)
+  (2, T30): b median 1.238 | sd ln b 0.105 | sampling 0.082 | tau 0.066 | weights 0.02 0.06 0.17 0.38 (n 76)
+  (3, T8): b median 1.047 | sd ln b 0.218 | sampling 0.231 | tau 0.000 | weights 0.00 0.00 0.00 0.00 (n 10)
+  (3, T15): b median 1.039 | sd ln b 0.233 | sampling 0.186 | tau 0.140 | weights 0.09 0.22 0.49 0.74 (n 70)
+  (3, T30): b median 1.372 | sd ln b 0.181 | sampling 0.147 | tau 0.106 | weights 0.05 0.14 0.35 0.62 (n 74)
+  is the model "ln b of an image ~ Normal(ln b0, tau^2 + 1.44^2/N)" right? standardised residuals z of ALL 152 images, cells of octaves 0-1:
+    priors: n 456 | sd 1.00 | share |z| > 2: 0.044 (normal 0.046) | > 3: 0.007 (0.003) | > 4: 0.000 | max |z| 4.0
+    recent: n 456 | sd 1.05 | share |z| > 2: 0.059 (normal 0.046) | > 3: 0.004 (0.003) | > 4: 0.000 | max |z| 3.3
+
+D. pooled shape of the tail on tissue grains: share of the grains above T0 with normalised excess x >= value, against exp(-x)
+  cell | n | x>=1 | x>=2 | x>=3 | x>=4 | x>=5 | x>=6 | x>=8 | x>=10   (first line: the images without any paint; second: priors, grains >= 8 px from paint)
+  exponential | - | 0.3679 | 0.1353 | 0.0498 | 0.0183 | 0.0067 | 0.0025 | 0.0003 | 0.0000
+  (0, T8) |  38813 | 0.3657 | 0.1261 | 0.0427 | 0.0154 | 0.0062 | 0.0029 | 0.0014 | 0.0006
+  (0, T8) |  82905 | 0.3632 | 0.1230 | 0.0424 | 0.0156 | 0.0071 | 0.0040 | 0.0019 | 0.0013
+  (0, T15) | 102932 | 0.3593 | 0.1185 | 0.0387 | 0.0129 | 0.0047 | 0.0022 | 0.0007 | 0.0004
+  (0, T15) | 218982 | 0.3602 | 0.1198 | 0.0391 | 0.0140 | 0.0056 | 0.0027 | 0.0011 | 0.0006
+  (0, T30) | 140535 | 0.3611 | 0.1209 | 0.0408 | 0.0144 | 0.0055 | 0.0024 | 0.0006 | 0.0003
+  (0, T30) | 298506 | 0.3598 | 0.1219 | 0.0413 | 0.0153 | 0.0062 | 0.0030 | 0.0010 | 0.0004
+  (1, T8) |   6003 | 0.3653 | 0.1361 | 0.0616 | 0.0268 | 0.0150 | 0.0062 | 0.0027 | 0.0007
+  (1, T8) |  13268 | 0.3547 | 0.1303 | 0.0537 | 0.0243 | 0.0125 | 0.0081 | 0.0038 | 0.0021
+  (1, T15) |  19834 | 0.3649 | 0.1331 | 0.0513 | 0.0220 | 0.0092 | 0.0045 | 0.0012 | 0.0005
+  (1, T15) |  44276 | 0.3612 | 0.1300 | 0.0490 | 0.0211 | 0.0094 | 0.0051 | 0.0019 | 0.0009
+  (1, T30) |  33715 | 0.3652 | 0.1263 | 0.0473 | 0.0182 | 0.0074 | 0.0033 | 0.0009 | 0.0003
+  (1, T30) |  73355 | 0.3610 | 0.1262 | 0.0485 | 0.0197 | 0.0084 | 0.0041 | 0.0012 | 0.0004
+
+E. calibration of the object score (S = max over the 7 families of -ln NFA): objects with S >= s per image, against the bound 7 exp(-s)
+  s | bound | 30 images without paint | priors with paint, objects >= 8 px from paint (59 images) | recent likewise
+  -3.00 |  140.60 |  94.17 |  96.17 |  92.84
+  -1.50 |   31.37 |  22.03 |  25.12 |  23.90
+   0.00 |    7.00 |   6.63 |   9.05 |   8.94
+   1.00 |    2.58 |   3.30 |   5.15 |   4.98
+   1.95 |    1.00 |   1.97 |   3.54 |   3.19
+   3.00 |    0.35 |   1.20 |   2.44 |   2.11
+   4.00 |    0.13 |   0.90 |   1.76 |   1.41
+   6.00 |    0.02 |   0.40 |   1.00 |   0.75
+   8.00 |    0.00 |   0.20 |   0.69 |   0.57

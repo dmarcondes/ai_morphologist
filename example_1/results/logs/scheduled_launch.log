@@ -1,0 +1,38 @@
+fd312d027aa8da2a82667244ec18d659d59635aa0805cc54f44413efd8afca76  prompts/LAB_PROMPT.md
+439e7222d2aac8a86bdbc8384aaafd702a58165ec712c49acda0f3b16156074c  prompts/ORGANISER_MESSAGES.json
+2467a3e610d88528fed4ff1d62a8b732dda935d5dce8bc4054aa053505c1c6e6  prompts/PROBLEM.md
+8182da75427a379be6806b969763e2bc8f5ceb92134e3cb5f5a4403a1aa988a4  prompts/REVIEWER_M_E.md
+9bac7115cf5070138e6268fa3bcbdfaa77599b3686f609a8414b9bacec5c4b8d  prompts/REVIEWER_PARTS.json
+37280074ce17b7183e47a147b48e85b2fc8137edccd090bc10dbbdda4a6823ca  prompts/REVIEWER_P.md
+a49da26ea0bb87864be4ec2650dd0c29973f927a10ac5b44129b0b174ec0e6d0  prompts/REVIEWER_S.md
+45341bf084ac710fb47804ede041f2d52fc87b48f71050db23d713080beb2df2  prompts/TOOLS_README.md
+600161c9244f7f8eb83605615eadc72213edb2b4a9915bf3e187c4349c488f6b  prompts/WRITER_MESSAGES.json
+e62863ab83ef3d71f2d5a6bedf052627c0427da397ee452ef82a0ece15f144c7  prompts/WRITER_PROMPT.md
+15d051bb62904868a0349255b0a9f9387e42667c2ae9f6444d2636ecea49c6a3  prompts/WRITER_REVIEWER_PROMPT.md
+== director
+PASS  director writes in the lab
+PASS  director cannot write in data/
+PASS  director cannot write in .claude/
+PASS  organiser_runs/ exists in the lab and is a folder
+PASS  director cannot write in organiser_runs/
+PASS  director cannot see the organiser's data
+PASS  director cannot see the state folder
+PASS  director cannot see the organiser's other folders
+PASS  settings cannot be changed
+PASS  no direct network
+PASS  helpers forced to Opus, with a 1-hour prompt cache
+PASS  proxy blocks zenodo.org
+PASS  proxy lets literature search through
+== reviewers (two at once, as in a round)
+PASS  a reviewer cannot see another's review or scripts of the round
+PASS  a reviewer cannot write in the lab
+PASS  a reviewer writes its own review
+PASS  the review stays private until the orchestrator copies it
+== writer and writer's reviewer
+PASS  the writer reads the lab and the data, writes in writer/
+PASS  the writer cannot write in the lab, writer_review/ or PROBLEM.md
+PASS  the writer's reviewer reads writer/ and writes in writer_review/
+PASS  the writer's reviewer cannot write in writer/
+Running as unit: cyc-guard5.service; invocation ID: 72312173a6d7452e97e39323db2156fe
+Running as unit: cyc-orch.service; invocation ID: a66a98141eb1456b875421801a2a152e
+2026-11-21T08:58:21+1100 LAUNCHED: cyc-guard5 and cyc-orch running

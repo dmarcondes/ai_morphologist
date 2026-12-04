@@ -1,0 +1,323 @@
+id	frame	time	class	radius_px	u_V	u_Th	log_odds	category	remark	id_in_catalogue
+M000	f0001	morning	ap_metal	9.2	3.96	1.34	-3.93	M-border	small greenish disc cut by bottom border; thermal faint warm	M000
+M001	f0002	morning	at_plastic	15.2	1.57	6.61	-0.71	M-border	large disc cut by left border; thermal hot crescent	M001
+M002	f0003	morning	at_plastic	13.4	3.06	4.59	-1.39	M-border	large disc cut by left border; thermal hot crescent	M002
+M003	f0005	morning	ap_metal	6.7	0.0	0.23	-7.27	M-lowcontrast	faint small grey disc in grass; thermal nothing	M003
+M004	f0008	morning	ap_metal	9.0	0.0	8.06	-2.44	M-clear	small dark-rimmed disc, pale centre; thermal hot blob	M004
+M005	f0009	morning	ap_metal	8.2	1.32	0.0	-7.71	M-lowcontrast	pale elongated rectangle, grass tone (zoomed); white dot beside; thermal flat	M005
+M006	f0009	morning	ap_metal	7.5	0.0	5.46	-4.08	M-clear	small dark-rimmed disc; thermal hot blob	M006
+M007	f0014	morning	at_metal	12.4	0.72	2.23	-5.38	M-invisible	no object seen in grass; thermal small hot dot	M007
+M008	f0016	morning	ap_plastic	7.7	7.67	0.46	-1.21	M-lowcontrast	dark disc inside dark shadow strip; thermal cold disc	M008
+M009	f0016	morning	ap_metal	6.0	2.21	6.15	-1.2	M-lowcontrast	faint pale-yellow blob, grass-like tone (zoomed); thermal strong hot blob	M009
+M010	f0017	morning	ap_plastic	6.7	3.86	0.7	-4.53	M-lowcontrast	dark object in shadow strip; thermal faint cold spot	M010
+M011	f0018	morning	at_metal	11.2	6.16	2.66	-0.03	M-clear	grey metallic disc with highlight; thermal ring	M011
+M012	f0018	morning	ap_plastic	7.9	3.14	1.26	-4.2	M-lowcontrast	dark square-ish object in shadow; thermal cold spot	M012
+M013	f0019	morning	ap_plastic	7.3	1.49	0.0	-6.39	M-lowcontrast	dark object in shadow strip; thermal faint cold	M013
+M014	f0020	morning	ap_plastic	8.0	6.47	0.0	-1.63	M-lowcontrast	dark disc in shadow strip; thermal cold disc	M014
+M015	f0021	morning	at_metal	12.2	4.95	2.56	-1.12	M-clear	grey metallic disc; thermal ring	M015
+M016	f0021	morning	at_metal	11.0	0.11	5.49	-2.63	M-border	disc cut by top border; thermal ring	M016
+M017	f0022	morning	ap_metal	8.0	6.99	0.0	-2.67	M-clear	small ring with pale centre; thermal nothing	M017
+M018	f0023	morning	at_metal	12.5	5.54	2.85	-0.74	M-clear	grey metallic disc with highlight; thermal ring	M018
+M019	f0024	morning	ap_metal	7.2	6.25	0.0	-3.51	M-border	small ring at top border; thermal nothing	M019
+M020	f0025	morning	ap_metal	6.7	4.36	0.0	-4.94	M-border	small ring near top border; thermal nothing	M020
+M021	f0026	morning	at_plastic	8.7	5.77	0.56	-3.02	M-border	dark ringed disc cut by left border; thermal faint ring	M021
+M022	f0026	morning	at_metal	12.0	6.0	2.73	-0.7	M-clear	grey metallic disc; thermal ring	M022
+M023	f0026	morning	at_plastic	6.9	0.64	0.0	-8.33	M-border	at corner, no object resolvable; thermal nothing	M023
+M024	f0030	morning	ap_plastic	8.2	5.58	0.0	-2.81	M-clear	dark square in shadow patch, distinct; thermal nothing clear	M024
+M025	f0030	morning	at_plastic	7.2	2.86	0.0	-5.2	M-border	bright blue object cut by bottom border; thermal nothing	M025
+M026	f0030	morning	at_metal	13.2	3.88	2.02	-2.56	M-clear	grey metallic disc with highlight; thermal ring	M026
+M027	f0031	morning	at_metal	13.2	7.36	0.0	-1.27	M-clear	grey metallic disc with highlight; thermal nothing	M027
+M028	f0031	morning	ap_plastic	7.9	3.24	0.0	-5.5	M-lowcontrast	dark square-ish object in shadow; thermal faint warm dot	M028
+M029	f0032	morning	at_metal	12.5	5.1	2.66	-0.99	M-clear	grey metallic disc; thermal ring	M029
+M030	f0033	morning	at_plastic	10.5	1.06	6.42	-1.15	M-clear	concentric-ring disc, dark centre; thermal hot blob offset	M030
+M031	f0034	morning	at_metal	8.7	2.7	0.69	-4.76	M-clear	grey disc, moderate contrast; thermal weak ring	M031
+M032	f0034	morning	at_plastic	9.2	1.1	6.73	-0.93	M-clear	concentric-ring disc; thermal hot blob	M032
+M033	f0035	morning	at_metal	9.0	2.28	0.0	-5.8	M-clear	grey disc with highlight; thermal nothing	M033
+M034	f0036	morning	at_metal	8.7	2.02	1.9	-4.32	M-clear	grey disc with highlight; thermal faint ring	M034
+M035	f0037	morning	at_metal	10.5	3.55	0.87	-3.77	M-clear	grey disc with highlight; thermal nothing	M035
+M036	f0037	morning	at_plastic	10.7	3.2	4.65	-0.77	M-clear	concentric-ring disc; thermal hot crescent	M036
+M037	f0038	morning	at_metal	8.0	3.04	0.17	-4.6	M-clear	grey disc with highlight; thermal nothing	M037
+M038	f0038	morning	ap_plastic	5.5	2.14	0.0	-5.84	M-lowcontrast	small dark object in shadow patch; thermal nothing	M038
+M039	f0038	morning	at_plastic	9.7	2.66	3.27	-2.23	M-clear	dark concentric-ring disc; thermal hot crescent	M039
+M040	f0039	morning	at_plastic	11.0	0.0	8.77	-0.26	M-clear	concentric-ring disc in shadow; thermal hot blob	M040
+M041	f0040	morning	at_metal	9.2	3.29	0.0	-4.5	M-clear	grey disc with highlight; thermal nothing	M041
+M042	f0040	morning	at_plastic	10.2	0.02	8.17	-0.56	M-clear	concentric-ring disc; thermal hot blob	M042
+M043	f0041	morning	at_metal	8.0	4.45	0.0	-3.93	M-clear	grey disc with highlight; thermal nothing	M043
+M044	f0041	morning	at_plastic	11.0	0.0	7.87	-0.74	M-clear	concentric-ring disc; thermal hot crescent	M044
+M045	f0042	morning	at_plastic	11.7	0.0	9.2	-0.12	M-clear	concentric-ring disc, slightly faint; thermal hot blob	M045
+M046	f0042	morning	at_metal	9.2	3.19	0.0	-4.81	M-clear	grey disc with highlight; thermal nothing	M046
+M047	f0042	morning	at_metal	5.5	5.02	0.0	-3.6	M-border	pale object cut by top border; thermal nothing	M047
+M048	f0043	morning	at_metal	9.4	6.14	0.0	-2.06	M-clear	yellowish ringed disc; thermal hot blob just above	M048
+M049	f0043	morning	at_plastic	8.0	0.95	8.17	-0.57	uncatalogued-miss		
+M050	f0043	morning	at_plastic	9.4	4.09	1.08	-3.55	M-clear	concentric-ring disc near bottom edge; thermal hot blob	M049
+M051	f0043	morning	at_plastic	11.0	0.79	10.04	-0.23	uncatalogued-miss		
+M052	f0044	morning	at_metal	7.5	5.22	0.0	-3.31	M-border	pale disc next to bottom border; thermal nothing	M050
+M053	f0044	morning	ap_plastic	9.0	1.82	1.7	-4.56	M-lowcontrast	grey oval, shadow-like tone, borderline clear (zoomed); thermal cluttered	M051
+M054	f0044	morning	at_plastic	8.7	4.54	2.88	-1.23	M-clear	concentric-ring disc; thermal hot blob	M052
+M055	f0044	morning	at_plastic	8.2	2.0	3.92	-2.54	M-clear	dark ringed disc; thermal hot blob	M053
+M056	f0045	morning	at_metal	9.2	4.52	0.0	-3.73	M-clear	small pale disc; thermal nothing	M055
+M057	f0045	morning	at_plastic	9.0	1.91	6.06	-0.51	M-clear	dark disc in grass; thermal hot blob	M056
+M058	f0046	morning	at_plastic	8.7	0.78	5.22	-2.32	M-clear	dark ringed disc; thermal hot blob	M057
+M059	f0046	morning	at_metal	8.2	4.79	0.0	-3.51	M-clear	pale disc in shadow patch; thermal nothing	M058
+M060	f0047	morning	at_plastic	8.2	1.25	5.91	-1.31	M-clear	dark ringed disc, moderate contrast; thermal hot blob	M059
+M061	f0047	morning	at_metal	8.7	4.73	0.0	-3.5	M-clear	pale disc in shadow patch; thermal nothing	M060
+M062	f0048	morning	at_plastic	8.0	1.2	0.0	-6.5	M-lowcontrast	pale grey patch in shadow, outline unclear (zoomed, uncertain); thermal nothing	M062
+M063	f0048	morning	at_plastic	7.7	0.7	6.68	-0.99	M-lowcontrast	dark faint disc; thermal hot blob	M063
+M064	f0048	morning	at_metal	7.9	4.69	0.0	-3.65	M-clear	pale disc in shadow; thermal nothing	M064
+M065	f0049	morning	at_plastic	9.0	0.95	5.67	-1.9	M-clear	dark ringed disc; thermal hot blob	M065
+M066	f0049	morning	at_metal	6.2	5.81	0.0	-2.74	M-clear	small pale disc; thermal nothing	M066
+M067	f0049	morning	ap_plastic	4.2	4.26	0.0	-5.31	M-tiny	small dark blob in shadow (zoomed); thermal nothing	M067
+M068	f0050	morning	at_plastic	6.9	0.0	5.13	-2.65	M-clear	dark disc; thermal hot blob	M068
+M069	f0050	morning	at_plastic	7.0	0.63	5.96	-1.51	M-lowcontrast	beige square-ish patch, grass tone (zoomed); thermal hot blob	M069
+M070	f0050	morning	at_metal	7.5	2.82	3.73	-1.55	M-lowcontrast	faint dark spot among grass, uncertain (zoomed); thermal hot streak	M070
+M071	f0050	morning	at_metal	6.2	7.22	0.0	-2.25	M-clear	pale disc with dark rim; thermal nothing	M071
+M072	f0051	morning	at_plastic	8.2	0.02	8.91	-0.05	uncatalogued-miss		
+M073	f0051	morning	at_plastic	8.2	0.0	6.4	-1.72	M-lowcontrast	beige square, same tone as dry grass (zoomed); thermal strong hot blob	M072
+M074	f0051	morning	at_plastic	7.5	0.0	5.45	-2.4	M-lowcontrast	beige square with dark edge, grass tone (zoomed); thermal hot blob	M073
+M075	f0051	morning	at_metal	7.0	1.31	5.09	-1.87	M-lowcontrast	yellow-green square-ish blob, soft (zoomed); thermal hot blob	M074
+M076	f0051	morning	at_metal	7.0	6.91	0.0	-4.02	M-clear	small pale disc with dark rim (zoomed); thermal nothing	M075
+M077	f0052	morning	at_plastic	6.4	0.04	6.12	-1.84	M-lowcontrast	beige square, grass tone (zoomed); thermal strong hot blob	M076
+M078	f0052	morning	at_metal	6.2	7.42	0.0	-2.12	M-clear	small pale disc with dark rim; thermal nothing	M077
+M079	f0052	morning	at_metal	6.5	1.44	4.97	-1.71	M-lowcontrast	faint yellowish blob (zoomed); thermal hot blob	M078
+M080	f0053	morning	at_plastic	6.4	0.13	4.93	-2.96	M-lowcontrast	dark soft blob in shadow (zoomed); thermal hot blob	M079
+M081	f0053	morning	at_plastic	7.5	0.38	5.73	-2.2	M-lowcontrast	beige square in grass, grass tone (zoomed); thermal hot blob	M080
+M082	f0053	morning	at_metal	7.2	2.62	5.31	-0.61	M-lowcontrast	dark greenish blob, soft outline; thermal hot blob	M081
+M083	f0053	morning	at_metal	6.0	6.7	0.0	-2.4	M-clear	small pale disc with dark rim; thermal nothing	M082
+M084	f0054	morning	at_plastic	6.7	0.33	7.25	-0.25	M-lowcontrast	beige square, grass tone (zoomed); thermal hot blob	M083
+M085	f0054	morning	at_metal	5.2	5.75	0.0	-4.47	M-clear	small pale disc, r5; thermal nothing	M084
+M086	f0055	morning	at_plastic	8.7	0.74	5.75	-1.63	M-lowcontrast	faint beige square, grass tone (zoomed); thermal hot blob	M085
+M087	f0055	morning	at_metal	7.0	2.02	3.58	-2.41	M-lowcontrast	dark greenish blob; thermal hot streak	M086
+M088	f0055	morning	at_metal	7.0	6.42	0.0	-2.59	M-clear	small pale disc with dark rim (zoomed); thermal nothing	M087
+M089	f0056	morning	ap_plastic	6.6	5.91	0.0	-3.22	M-clear	dark square in shadow; thermal nothing	M089
+M090	f0056	morning	at_metal	12.5	4.49	3.1	-0.77	M-clear	grey metallic disc; thermal ring	M090
+M091	f0057	morning	ap_plastic	7.0	5.26	0.2	-2.43	M-clear	dark square in shadow; thermal nothing	M091
+M092	f0058	morning	at_metal	12.7	5.71	3.43	-0.13	M-clear	grey metallic disc; thermal ring	M092
+M093	f0058	morning	ap_plastic	7.9	5.14	0.0	-4.41	M-clear	dark square in shadow; thermal nothing	M093
+M094	f0059	morning	ap_plastic	6.7	2.85	0.0	-5.38	M-clear	dark square in shadow; thermal nothing	M094
+M095	f0059	morning	at_metal	13.2	6.25	1.63	-0.98	M-clear	grey metallic disc; thermal faint ring	M095
+M096	f0061	morning	at_metal	9.2	2.28	0.89	-5.17	M-clear	grey metallic disc; thermal nothing	M096
+M097	f0062	morning	at_metal	9.2	2.33	1.7	-4.27	M-clear	grey metallic disc; thermal faint/nothing	M097
+M098	f0062	morning	at_plastic	10.2	2.9	5.32	-0.5	M-clear	concentric-ring disc; thermal hot blob	M098
+M099	f0063	morning	at_metal	8.5	3.67	0.89	-3.89	M-clear	grey metallic disc; thermal nothing	M099
+M100	f0064	morning	at_metal	11.2	2.82	0.0	-6.3	M-border	grey disc next to bottom border; thermal nothing	M100
+M101	f0065	morning	at_plastic	13.7	2.3	5.52	-1.14	M-clear	large rotated beige square, sharp shadowed edges (zoomed); thermal hot corner	M101
+M102	f0065	morning	at_metal	10.7	6.47	0.2	-2.2	M-clear	grey metallic disc; thermal nothing	M102
+M103	f0066	morning	at_metal	7.2	3.74	0.0	-4.39	M-clear	grey metallic disc; thermal nothing	M103
+M104	f0066	morning	at_plastic	8.0	1.37	6.16	-0.74	M-clear	dark ringed disc; thermal hot blob	M104
+M105	f0067	morning	at_plastic	10.0	1.49	5.59	-1.29	M-clear	dark ringed disc; thermal hot blob	M106
+M106	f0067	morning	at_metal	8.2	4.79	0.0	-3.48	M-clear	grey metallic disc; thermal nothing	M107
+M107	f0068	morning	at_metal	7.7	4.6	0.0	-3.8	M-clear	grey metallic disc; thermal nothing	M108
+M108	f0068	morning	at_plastic	8.2	0.45	5.56	-2.4	M-clear	dark disc, moderate contrast; thermal hot blob	M109
+M109	f0069	morning	at_metal	7.2	4.49	0.0	-3.85	M-clear	grey disc; thermal nothing	M110
+M110	f0070	morning	at_plastic	8.5	0.64	5.53	-2.07	M-clear	dark ringed disc; thermal hot blob	M112
+M111	f0070	morning	at_plastic	9.2	1.95	6.68	-0.17	M-clear	beige square, grass tone but shadowed edges (zoomed); thermal hot blob	M113
+M112	f0070	morning	at_metal	9.0	3.81	0.0	-4.24	M-clear	grey metallic disc; thermal nothing	M114
+M113	f0070	morning	at_metal	8.2	1.62	6.06	-1.07	M-lowcontrast	dark-greenish soft blob in shadow (zoomed); thermal hot crescent	M115
+M114	f0077	noon	ap_metal	8.9	6.17	0.45	-3.15	M-clear	pale disc with two dark dots, pale-grass scene; thermal cold disc	M116
+M115	f0089	noon	ap_metal	11.2	2.49	2.44	-3.88	M-clear	pale disc with dark dots; thermal cold disc	M117
+M116	f0091	noon	ap_metal	9.4	6.35	0.0	-4.04	M-border	pale disc next to top border; thermal nothing	M118
+M117	f0092	noon	ap_metal	10.5	7.54	0.0	-3.46	M-clear	pale disc with two dark dots; thermal nothing	M119
+M118	f0098	noon	ap_plastic	5.6	4.62	1.76	-5.31	M-border	pale blue object cut by right border; thermal faint warm	M120
+M119	f0106	noon	ap_metal	5.7	9.09	0.0	-0.82	M-clear	small pale disc with two dark dots (button-like); thermal cold disc	M124
+M120	f0107	noon	ap_metal	5.7	1.8	3.41	-3.67	M-clear	small pale disc with dark dots; thermal cold disc	M125
+M121	f0108	noon	ap_metal	6.0	7.49	0.0	-3.52	M-clear	small pale disc with dark dots, fainter; thermal cold patch	M126
+M122	f0109	noon	ap_metal	6.7	8.46	0.0	-1.34	M-clear	small pale disc with dark dots; thermal cold disc	M127
+M123	f0110	noon	ap_metal	6.0	8.38	0.0	-2.35	M-border	small disc next to bottom border; thermal cold patch	M128
+M124	f0111	noon	ap_metal	5.7	7.08	0.0	-2.73	M-clear	small pale disc with dark dots; thermal cold disc	M129
+M125	f0112	noon	at_plastic	6.3	0.0	4.58	-4.6	M-border	pale disc cut by bottom border; thermal hot blob	M130
+M126	f0112	noon	ap_metal	6.2	7.0	0.0	-2.72	M-clear	small pale disc with dark dots; thermal cold disc	M131
+M127	f0113	noon	at_plastic	8.5	7.08	0.0	-1.02	M-border	disc cut by top border; thermal nothing	M132
+M128	f0117	noon	ap_plastic	4.5	6.16	0.0	-2.73	M-tiny	faint pale dot; thermal cluttered, nothing	M133
+M129	f0117	noon	ap_plastic	4.2	7.74	0.0	-0.9	M-tiny	white dot; thermal cluttered, nothing	M134
+M130	f0118	noon	ap_metal	3.0	7.46	0.0	-2.65	M-tiny	small pale dot; thermal nothing	M135
+M131	f0118	noon	ap_plastic	3.2	3.99	0.0	-3.96	M-tiny	faint pale dot; thermal nothing	M136
+M132	f0118	noon	ap_plastic	3.0	3.52	0.57	-3.81	M-tiny	white dot; thermal cluttered, nothing	M137
+M133	f0118	noon	ap_metal	4.0	4.17	0.0	-3.72	M-tiny	tiny ring; thermal cluttered, nothing	M138
+M134	f0119	noon	ap_metal	3.7	3.68	0.0	-4.35	M-tiny	tiny ring; thermal cluttered, maybe cold spot	M139
+M135	f0120	noon	ap_metal	4.2	4.31	0.0	-4.71	M-tiny	tiny ring; thermal cluttered, maybe cold spot	M140
+M136	f0121	noon	ap_metal	4.5	6.78	0.0	-1.71	M-tiny	tiny ring; thermal cluttered, nothing clear	M141
+M137	f0121	noon	at_plastic	5.6	1.01	0.0	-7.15	M-border	faint disc at top border; thermal nothing	M142
+M138	f0122	noon	ap_metal	5.0	7.43	0.0	-0.16	M-tiny	small ring ~10 px, borderline resolvable; thermal cluttered	M143
+M139	f0123	noon	ap_metal	5.2	6.58	0.0	-1.87	M-lowcontrast	small faint disc ~8 px with dots (zoomed); thermal cluttered cold patches	M144
+M140	f0124	noon	ap_metal	4.7	5.21	0.0	-4.07	M-lowcontrast	small faint disc with dots; thermal cluttered cold patches	M145
+M141	f0125	noon	ap_metal	3.5	7.65	0.0	-1.44	M-tiny	pale dot; thermal nothing	M146
+M142	f0125	noon	ap_plastic	2.5	5.51	0.0	-3.82	M-tiny	pale dot, r2; thermal hot streaks only	M147
+M143	f0125	noon	ap_plastic	3.0	6.76	0.0	-2.34	M-tiny	pale dot; another mine-like disc at tile top; thermal streaks	M148
+M144	f0125	noon	ap_metal	2.2	2.53	0.0	-4.45	M-tiny	pale dot, r2; thermal streaks only	M149
+M145	f0126	noon	ap_plastic	3.7	3.88	0.0	-3.28	M-tiny	small pale disc ~6 px (zoomed); thermal nothing	M150
+M146	f0126	noon	ap_plastic	2.7	6.83	0.0	-2.33	M-tiny	pale dot; another disc at tile top; thermal streaks	M151
+M147	f0126	noon	ap_plastic	2.7	4.84	0.0	-2.1	M-tiny	pale dot; thermal nothing	M152
+M148	f0126	noon	ap_metal	2.7	5.13	0.0	-4.17	M-tiny	pale dot; thermal streaks only	M153
+M149	f0127	noon	ap_metal	3.0	6.64	0.0	-1.44	M-tiny	pale dot near left border; thermal nothing	M154
+M150	f0130	noon	ap_plastic	4.2	5.89	0.0	-1.05	M-clear	small elongated pale rectangle with dark outline; thermal streaks only	M155
+M151	f0132	noon	ap_plastic	4.7	6.54	0.0	-0.36	M-clear	elongated pale rectangle ~9x4 px, dark outline (zoomed); thermal nothing	M156
+M152	f0132	noon	ap_plastic	3.0	1.93	0.0	-4.57	M-tiny	faint pale dot; thermal streaks only	M157
+M153	f0133	noon	ap_plastic	5.0	4.56	0.0	-2.33	M-clear	elongated pale rectangle, dark outline (zoomed); thermal nothing	M158
+M154	f0133	noon	ap_plastic	4.2	7.12	0.0	-0.27	M-tiny	small pale disc ~6 px (zoomed); thermal nothing	M159
+M155	f0133	noon	ap_plastic	2.7	4.43	0.0	-4.84	M-tiny	faint dot; thermal streaks only	M160
+M156	f0134	noon	ap_plastic	3.7	2.73	0.0	-4.88	M-tiny	faint dot; thermal nothing	M161
+M157	f0134	noon	at_metal	8.5	7.76	0.0	-0.58	M-clear	pale metallic disc; thermal nothing	M162
+M158	f0135	noon	ap_plastic	3.5	7.23	0.25	-0.53	M-tiny	faint pale dot; thermal nothing	M163
+M159	f0135	noon	ap_plastic	2.5	4.55	0.0	-5.25	M-tiny	pale dot, r2; thermal nothing	M164
+M160	f0136	noon	ap_plastic	4.7	4.09	3.64	-0.76	M-clear	small elongated pale rectangle; thermal faint warm spot	M165
+M161	f0136	noon	ap_plastic	3.7	4.29	0.96	-2.62	M-tiny	pale dot; thermal streaks only	M166
+M162	f0136	noon	ap_plastic	3.0	5.54	0.16	-3.82	M-tiny	barely visible dot (uncertain); thermal streaks only	M167
+M163	f0136	noon	at_metal	7.2	7.65	0.0	-0.12	M-clear	pale disc, small dark object touching top (zoomed); thermal faint cold	M168
+M164	f0137	noon	at_metal	6.5	7.07	0.7	-0.31	M-clear	pale disc, dark object at top; thermal cold disc	M169
+M165	f0137	noon	at_plastic	8.7	7.56	0.0	-0.4	M-clear	disc with pale bar across (handle?); thermal nothing	M170
+M166	f0138	noon	at_metal	6.7	6.73	0.22	-0.91	M-clear	pale disc, dark object at top; thermal cold disc	M171
+M167	f0138	noon	ap_plastic	4.7	3.27	2.1	-2.61	M-clear	small elongated pale rectangle; thermal cluttered	M172
+M168	f0138	noon	ap_plastic	3.7	3.02	0.17	-4.42	M-tiny	faint dot; thermal streaks only	M173
+M169	f0138	noon	ap_plastic	3.0	3.74	0.0	-6.16	M-tiny	faint dot; thermal streaks only	M174
+M170	f0139	noon	ap_plastic	5.2	7.98	0.27	-0.75	M-tiny	bright white dot with dark rim; thermal streaks only	M175
+M171	f0140	noon	ap_metal	6.0	6.9	0.0	-2.41	M-lowcontrast	faint pale disc with dots, soil tone (zoomed); thermal cold disc	M176
+M172	f0140	noon	ap_plastic	5.2	6.93	0.0	-4.39	M-tiny	white dot near top border; another disc below; thermal cluttered	M177
+M173	f0141	noon	ap_metal	7.5	9.06	0.0	-0.16	M-clear	pale disc with dark outline (zoomed); thermal cold disc	M178
+M174	f0142	noon	ap_metal	5.7	7.54	0.0	-2.18	M-clear	pale disc with shadow side; thermal cold disc	M179
+M175	f0142	noon	ap_plastic	4.5	8.97	0.0	-2.91	M-tiny	bright white dot; thermal cluttered	M180
+M176	f0144	noon	ap_metal	3.0	4.51	0.0	-2.61	M-tiny	tiny dot, r3; thermal nothing	M181
+M177	f0144	noon	ap_plastic	6.2	7.29	0.14	-0.29	M-clear	small elongated pale rectangle; thermal nothing	M182
+M178	f0144	noon	ap_plastic	4.2	3.64	0.0	-3.72	M-tiny	faint dot; thermal nothing	M183
+M179	f0145	noon	ap_plastic	4.2	2.83	0.0	-4.55	M-tiny	faint dot; thermal nothing	M184
+M180	f0145	noon	ap_metal	4.0	4.5	0.51	-2.64	M-tiny	small dark-rimmed dot; thermal nothing	M185
+M181	f0146	noon	ap_metal	4.2	4.49	0.0	-3.78	M-tiny	faint dot; thermal cluttered	M186
+M182	f0146	noon	ap_plastic	6.1	6.55	0.47	-1.66	M-clear	small elongated pale rectangle; thermal nothing	M187
+M183	f0146	noon	ap_plastic	5.0	5.71	0.0	-2.9	M-tiny	small faint disc ~7 px (zoomed); thermal nothing	M188
+M184	f0146	noon	ap_plastic	4.0	5.53	0.0	-4.69	M-tiny	faint dot; thermal nothing	M189
+M185	f0148	noon	ap_metal	5.2	5.15	0.89	-2.23	M-lowcontrast	faint small disc, soil tone (zoomed); thermal cold blob	M190
+M186	f0149	noon	ap_plastic	5.9	3.71	2.1	-2.37	M-clear	small elongated pale rectangle; thermal nothing	M191
+M187	f0149	noon	ap_plastic	4.0	3.98	0.64	-3.27	M-tiny	faint small disc; thermal streaks only	M192
+M188	f0149	noon	ap_plastic	3.2	3.83	0.0	-6.85	M-tiny	faint dot; thermal streaks only	M193
+M189	f0150	noon	at_metal	6.9	6.55	0.32	-1.25	M-clear	pale disc, dark dot above; thermal cold disc	M194
+M190	f0150	noon	ap_plastic	5.5	2.84	2.7	-2.75	M-clear	small elongated pale rectangle; thermal warm streak nearby	M195
+M191	f0150	noon	ap_plastic	2.7	0.23	0.0	-7.23	M-tiny	faint dot; thermal streaks only	M196
+M192	f0150	noon	ap_plastic	3.5	4.64	0.63	-2.91	M-tiny	faint dot; thermal streaks only	M197
+M193	f0151	noon	ap_plastic	5.2	3.97	0.0	-3.58	M-clear	small elongated pale rectangle; thermal warm spot nearby	M198
+M194	f0151	noon	ap_plastic	5.4	5.3	0.0	-2.51	M-tiny	faint small disc; thermal streaks only	M199
+M195	f0151	noon	ap_plastic	5.0	1.28	0.0	-6.03	M-tiny	small faint dot (zoomed); thermal nothing	M200
+M196	f0151	noon	ap_metal	5.7	2.59	0.0	-4.74	M-lowcontrast	small faint disc with dots, soil tone (zoomed); thermal nothing	M201
+M197	f0152	noon	ap_plastic	5.4	4.88	3.94	-0.17	M-clear	small elongated pale rectangle; thermal faint warm spot	M202
+M198	f0152	noon	ap_plastic	5.2	5.78	0.97	-1.62	M-tiny	small faint disc; thermal streaks only	M203
+M199	f0152	noon	ap_plastic	3.9	3.0	1.88	-6.25	M-tiny	faint dot; thermal streaks only	M204
+M200	f0153	noon	ap_plastic	5.7	2.38	2.59	-3.11	M-clear	small elongated pale rectangle; thermal faint warm spot	M205
+M201	f0153	noon	ap_plastic	4.5	4.24	0.87	-2.86	M-tiny	faint dot; thermal nothing	M206
+M202	f0153	noon	ap_plastic	4.2	0.0	0.21	-7.49	M-invisible	no object resolvable at centre (zoomed, uncertain); thermal nothing	M207
+M203	f0154	noon	ap_metal	8.5	9.41	0.0	-1.34	M-clear	disc with dark outline and two holes; similar disc beside; thermal faint cold	M208
+M204	f0155	noon	ap_metal	7.7	6.86	0.0	-2.8	M-clear	disc with dark outline; similar object beside; thermal nothing	M209
+M205	f0160	afternoon	ap_metal	6.5	8.37	0.0	-3.32	M-clear	bright white oval/lumpy object on grey grass (zoomed); thermal nothing	M210
+M206	f0161	afternoon	ap_metal	5.9	10.64	0.0	-0.06	M-clear	bright white lumpy object near left border; thermal nothing	M211
+M207	f0163	afternoon	ap_metal	5.7	10.5	0.0	-0.66	M-clear	bright white lumpy object; thermal nothing	M212
+M208	f0164	afternoon	ap_metal	3.5	0.45	1.17	-3.29	M-tiny	small pale-cyan dot; thermal nothing	M213
+M209	f0164	afternoon	ap_metal	3.7	2.92	0.0	-3.57	M-tiny	small white dot; thermal nothing	M214
+M210	f0166	afternoon	ap_metal	5.9	11.55	0.0	-0.64	M-clear	bright white lumpy object; thermal nothing	M215
+M211	f0167	afternoon	ap_metal	5.2	10.33	0.0	-2.28	M-clear	small bright white square-ish object in grass (zoomed); thermal nothing	M216
+M212	f0167	afternoon	ap_metal	5.5	5.55	0.0	-6.72	M-lowcontrast	white object on pale grass, soft contrast; thermal nothing	M217
+M213	f0168	afternoon	ap_metal	4.5	2.66	0.56	-5.39	M-tiny	small white dot in dark grass; thermal nothing	M218
+M214	f0172	afternoon	at_plastic	7.9	2.12	0.0	-6.69	M-border	disc cut by top border; thermal nothing	M219
+M215	f0180	afternoon	ap_metal	4.0	4.32	0.0	-4.1	M-border	white dot next to top border; thermal nothing	M221
+M216	f0181	afternoon	ap_plastic	4.9	9.18	0.0	-1.16	M-clear	small grey-white rectangular object, near top edge (zoomed); thermal nothing	M222
+M217	f0183	afternoon	at_plastic	8.9	4.81	2.18	-1.23	M-lowcontrast	faint ring outline, interior soil tone; thermal warm crescent	M223
+M218	f0184	afternoon	ap_plastic	6.0	4.92	1.14	-1.82	M-lowcontrast	faint ring outline; thermal warm blob	M224
+M219	f0184	afternoon	ap_plastic	3.0	7.13	0.0	-1.35	M-tiny	white dot near top edge; thermal nothing	M225
+M220	f0185	afternoon	ap_plastic	6.0	5.31	1.66	-1.13	M-lowcontrast	faint ring outline; thermal warm blob	M226
+M221	f0186	afternoon	ap_plastic	6.0	2.16	0.19	-4.58	M-lowcontrast	very faint ring outline (zoomed); thermal warm blob, offset left	M227
+M222	f0187	afternoon	at_plastic	7.7	7.0	0.0	-0.09	M-clear	grey square with shadow; thermal nothing	M228
+M223	f0187	afternoon	ap_plastic	3.0	3.28	0.0	-3.28	M-tiny	white dot; thermal warm blob below centre	M229
+M224	f0187	afternoon	at_plastic	6.2	5.69	0.0	-1.3	M-lowcontrast	faint ring outline; thermal hot streaks	M230
+M225	f0188	afternoon	ap_plastic	6.7	2.59	0.38	-3.53	M-lowcontrast	very faint ring outline; thermal warm crescent	M231
+M226	f0189	afternoon	ap_plastic	6.7	3.8	1.73	-2.12	M-lowcontrast	faint ring outline; thermal warm blob	M232
+M227	f0189	afternoon	ap_metal	3.0	4.78	0.0	-1.98	M-tiny	white dot; thermal warm blob below	M233
+M228	f0190	afternoon	ap_plastic	5.7	1.32	0.0	-4.66	M-lowcontrast	faint ring outline, soil tone (zoomed); thermal warm blob offset left	M234
+M229	f0190	afternoon	at_plastic	5.5	6.01	0.0	-0.5	M-lowcontrast	ring outline, moderate; thermal warm blob	M235
+M230	f0190	afternoon	ap_metal	3.5	6.94	0.0	-0.32	uncatalogued-miss		
+M231	f0191	afternoon	at_plastic	5.2	0.71	3.97	-3.37	M-clear	small white oval (zoomed); thermal faint warm, offset left	M236
+M232	f0191	afternoon	at_plastic	5.0	1.09	1.44	-3.37	M-border	white dot near top border; thermal nothing	M237
+M233	f0192	afternoon	at_plastic	5.0	1.34	4.11	-3.4	M-clear	small white oval; thermal nothing	M238
+M234	f0194	afternoon	at_plastic	5.2	7.83	0.0	-1.22	M-clear	white elongated oval; thermal nothing	M239
+M235	f0194	afternoon	at_plastic	4.5	5.51	0.0	-3.04	M-tiny	white dot, image blurred; thermal flat, faint warm dot	M240
+M236	f0194	afternoon	at_plastic	4.7	6.18	1.88	-2.45	M-tiny	white oval, blurred image; thermal flat	M241
+M237	f0194	afternoon	at_plastic	5.2	5.71	0.0	-3.08	M-lowcontrast	faint blurred pale rectangle (zoomed); thermal flat	M242
+M238	f0195	afternoon	at_plastic	4.5	8.42	0.06	-3.53	M-tiny	white dot; thermal flat	M243
+M239	f0195	afternoon	at_plastic	3.5	3.73	0.0	-3.53	M-tiny	small ring dot near top edge; thermal flat	M244
+M240	f0195	afternoon	at_plastic	3.9	1.21	1.07	-3.36	M-border	white ring dot at top border; thermal flat	M245
+M241	f0196	afternoon	at_plastic	3.5	10.36	0.0	-3.63	M-tiny	white dot; thermal flat	M246
+M242	f0196	afternoon	at_plastic	4.5	9.09	0.0	-3.63	M-tiny	small ring dot; thermal flat	M247
+M243	f0196	afternoon	at_plastic	3.5	6.4	0.0	-3.63	M-tiny	white dot near top edge; thermal flat	M248
+M244	f0196	afternoon	at_plastic	2.7	6.76	0.0	-3.63	M-tiny	faint dot, r3; thermal flat	M249
+M245	f0197	afternoon	at_plastic	4.4	3.28	1.25	-5.31	M-tiny	blurred white dash; thermal flat	M250
+M246	f0197	afternoon	at_plastic	4.4	0.0	2.62	-4.89	M-tiny	white oval ~6 px, blurred; thermal flat	M251
+M247	f0197	afternoon	at_plastic	4.6	3.48	1.46	-4.49	M-tiny	blurred white oval near top edge; thermal flat	M252
+M248	f0197	afternoon	at_plastic	4.0	0.1	1.27	-5.4	M-lowcontrast	faint blurred pale patch (zoomed); thermal flat	M253
+M249	f0198	afternoon	ap_metal	4.0	8.75	0.0	-3.36	M-tiny	white dot with shadow; thermal cluttered	M254
+M250	f0200	afternoon	ap_plastic	5.5	6.62	0.0	-2.17	M-clear	dark disc ~10 px with bright white centre (zoomed); thermal nothing	M255
+M251	f0201	afternoon	ap_plastic	6.2	6.8	0.0	-1.69	M-clear	dark disc with bright white centre (zoomed); thermal nothing	M256
+M252	f0202	afternoon	ap_plastic	6.5	10.14	0.0	-1.11	M-clear	dark disc with white centre, near right edge; thermal nothing	M257
+M253	f0204	afternoon	ap_plastic	5.0	5.84	0.0	-2.32	M-tiny	white dot, weak dark rim; thermal cluttered	M258
+M254	f0204	afternoon	ap_plastic	5.5	7.6	0.0	-0.75	M-tiny	white dot; thermal cluttered	M259
+M255	f0204	afternoon	ap_plastic	6.0	6.13	0.0	-2.04	M-clear	dark disc with bright white centre (zoomed); thermal nothing	M260
+M256	f0205	afternoon	ap_metal	5.2	7.56	0.0	-3.02	M-tiny	white dot; thermal nothing	M261
+M257	f0205	afternoon	ap_plastic	6.4	7.4	0.0	-0.81	M-clear	dark disc with white centre; thermal nothing	M262
+M258	f0205	afternoon	ap_plastic	6.0	8.11	0.0	-2.59	M-tiny	white dot; thermal nothing	M263
+M259	f0206	afternoon	ap_plastic	6.2	5.32	0.0	-2.7	M-clear	white centre in small dark disc; thermal nothing	M264
+M260	f0206	afternoon	ap_plastic	4.7	3.66	0.0	-4.17	M-tiny	white dot; thermal nothing	M265
+M261	f0206	afternoon	at_plastic	9.5	6.24	1.51	-0.31	M-clear	ring with pale bar across; thermal warm blob offset left	M266
+M262	f0206	afternoon	at_plastic	5.0	4.05	0.0	-3.77	M-tiny	white dot with dark rim; thermal nothing	M267
+M263	f0208	afternoon	ap_plastic	5.2	7.26	0.0	-2.14	M-clear	white centre in small dark disc; thermal nothing	M271
+M264	f0208	afternoon	ap_plastic	8.2	3.1	7.08	-0.04	M-clear	ring with pale bar across; thermal warm blob offset left	M272
+M265	f0208	afternoon	ap_plastic	5.4	7.03	0.0	-2.54	M-tiny	white dot; thermal nothing	M273
+M266	f0208	afternoon	at_metal	7.5	6.03	0.76	-1.04	M-lowcontrast	grey disc with thin ring outline, grey on grey (zoomed); thermal warm spot below	M274
+M267	f0209	afternoon	ap_plastic	5.0	6.11	0.0	-3.41	M-tiny	white dot with dark rim; thermal nothing	M275
+M268	f0209	afternoon	ap_plastic	5.5	5.64	0.0	-3.79	M-tiny	small dark ring with white centre ~7 px (zoomed); thermal nothing	M276
+M269	f0210	afternoon	ap_plastic	4.8	6.07	0.65	-0.73	M-clear	ring with pale bar across; thermal warm blob offset left	M277
+M270	f0210	afternoon	ap_plastic	4.5	6.19	0.0	-1.53	M-tiny	faint white dot; thermal nothing	M278
+M271	f0211	afternoon	at_plastic	8.7	4.12	0.0	-3.43	M-lowcontrast	faint ring with bright bar (zoomed); thermal warm blob below-left	M279
+M272	f0212	afternoon	ap_plastic	7.0	5.26	1.16	-1.73	M-tiny	small white dot with dark rim; thermal nothing	M280
+M273	f0213	afternoon	ap_plastic	5.2	10.19	0.0	-2.15	M-clear	small white object in grass; thermal nothing	M281
+M274	f0213	afternoon	ap_plastic	6.6	3.22	0.0	-5.53	M-clear	pale oval in pale grass, moderate contrast (zoomed); thermal nothing	M282
+M275	f0217	afternoon	at_plastic	20.2	4.39	5.14	-0.18	M-border	very large pale disc touching left frame edge (flag 0); thermal hot crescent	M283
+M276	f0217	afternoon	ap_metal	6.2	7.38	0.0	-3.19	M-clear	small white object in grass near top edge; thermal nothing	M284
+F000	f0006	morning	-	9.5	4.67	9.44	4.36	F-mine	dark green marked disc; thermal hot ring; same-looking object as F018/F020	F000
+F001	f0006	morning	-	7.6	2.08	6.97	0.11	uncatalogued-fa		
+F002	f0009	morning	-	3.1	12.88	0.0	0.64	F-border	bright blue-white dot ~5 px from left edge (zoomed)	F001
+F003	f0014	morning	-	23.3	2.71	7.79	0.6	F-vegetation	large pale grass tuft; thermal warm patch	F002
+F004	f0020	morning	-	6.1	10.8	0.0	1.42	F-mine	yellow-green ringed disc, like M048 type (uncertain, zoomed); thermal nothing	F003
+F005	f0026	morning	-	3.9	3.0	8.64	1.52	F-hole	dark round hole in grass (zoomed); thermal strong hot blob	F004
+F006	f0032	morning	-	4.9	7.77	7.29	4.14	F-thermal	faint yellowish speck; strong hot blob, at-plastic-like (zoomed)	F005
+F007	f0043	morning	-	11.9	15.13	8.67	12.25	F-other	pale animal/person part on dark blue equipment; thermal body-hot	F006
+F008	f0043	morning	-	4.9	10.77	0.0	2.41	F-other	dark blue equipment/case with red item at frame corner area	F007
+F009	f0057	morning	-	9.5	11.02	0.0	2.46	F-mine	yellow-green ringed disc, mine-like (uncertain, zoomed); thermal nothing	F008
+F010	f0058	morning	-	3.1	0.0	4.48	0.89	F-thermal	nothing distinct in visible; thermal hot blob	F009
+F011	f0060	morning	-	23.3	4.61	4.52	0.25	F-vegetation	grass tufts, large candidate r23; thermal cluttered	F010
+F012	f0063	morning	-	6.1	9.48	0.0	0.31	F-mine	yellow-green ringed blob, mine-like (uncertain, zoomed); thermal nothing	F011
+F013	f0066	morning	-	7.6	3.94	12.94	7.14	F-thermal	faint greenish speck at shadow edge; strong hot blob (zoomed)	F012
+F014	f0066	morning	-	6.1	0.12	6.94	3.24	F-mine	beige square-ish patch like missed atp squares (zoomed); thermal hot blob	F013
+F015	f0067	morning	-	7.6	2.33	13.03	5.78	F-thermal	faint greenish speck; strong hot blob; same spot as F012	F014
+F016	f0068	morning	-	4.9	8.4	6.75	5.38	F-thermal	faint greenish speck; strong hot blob; recurring spot	F015
+F017	f0069	morning	-	9.5	2.7	6.43	0.2	F-vegetation	grass tuft; thermal cluttered	F016
+F018	f0070	morning	-	4.9	6.75	7.35	4.71	F-thermal	faint greenish speck; strong hot blob; recurring spot	F017
+F019	f0071	morning	-	7.6	5.14	17.65	11.25	F-mine	dark green marked disc; thermal hot ring	F018
+F020	f0072	morning	-	9.5	5.99	9.84	5.92	F-mine	yellowish cylinder beside dark hole (zoomed); thermal hot blob	F019
+F021	f0072	morning	-	7.6	2.08	9.84	2.58	F-mine	dark green marked disc; thermal hot crescent	F020
+F022	f0074	morning	-	7.6	3.28	8.38	2.08	F-mine	pale ringed disc with dark centre (zoomed); thermal hot blob	F021
+F023	f0075	morning	-	7.6	5.59	4.85	1.2	F-hole	dark holes in shadow; thermal nothing	F022
+F024	f0095	noon	-	4.9	8.52	0.0	0.71	F-stone	pale stone-like object on grass; thermal cluttered	F023
+F025	f0096	noon	-	6.1	7.08	3.59	0.55	F-stone	pale flat stone/leaf on grass; thermal warm cluster	F024
+F026	f0097	noon	-	7.6	8.66	4.89	3.12	F-stone	pale flat stone/leaf (same object as F024?); thermal warm cluster	F025
+F027	f0107	noon	-	7.6	7.72	3.19	1.63	F-soil	soil/grass texture, nothing distinct (uncertain, zoomed); thermal cluttered	F026
+F028	f0143	noon	-	3.1	8.36	0.0	0.88	F-stone	small white fleck on grass (zoomed); thermal cluttered	F027
+F029	f0147	noon	-	3.1	4.07	0.0	0.8	F-mine	small round disc with dots, like ap_metal type (zoomed); thermal cluttered	F028
+F030	f0157	noon	-	14.9	3.9	6.4	0.48	uncatalogued-fa		
+F031	f0160	afternoon	-	7.6	0.0	10.71	1.29	F-hole	dark hole in grass (zoomed); thermal hot blob	F030
+F032	f0161	afternoon	-	6.1	0.0	8.6	2.29	F-hole	dark hole in grass; thermal hot blob; same hole as F030	F031
+F033	f0162	afternoon	-	7.6	0.0	11.44	1.48	F-hole	dark hole in grass; thermal hot blob; recurring	F032
+F034	f0163	afternoon	-	7.6	0.0	10.19	0.36	F-hole	dark hole in grass; thermal hot blob; recurring	F033
+F035	f0171	afternoon	-	3.1	13.33	0.0	1.95	F-mine	white rectangular object with shadow, man-made look (uncertain, zoomed)	F034
+F036	f0176	afternoon	-	3.1	8.92	0.0	0.77	F-stone	small pale stone near bottom edge; thermal nothing	F035
+F037	f0187	afternoon	-	4.9	7.28	0.21	0.22	F-mine	disc with ring outline, like faint-ring app (zoomed); thermal nothing	F036
+F038	f0197	afternoon	-	7.6	1.28	13.26	5.25	F-thermal	blurred frame, nothing visible; thermal warm spot	F037
+F039	f0197	afternoon	-	7.6	0.0	9.66	1.96	uncatalogued-fa		
+F040	f0207	afternoon	-	4.9	8.88	0.0	0.49	F-mine	small blue-grey rectangle with shadow (uncertain, zoomed)	F038
+F041	f0213	afternoon	-	6.1	0.0	7.35	0.83	F-thermal	faint dark patch only near top edge; thermal hot blob (zoomed)	F039
+F042	f0213	afternoon	-	6.1	0.0	5.67	0.67	F-soil	brownish bare soil patch; thermal warm blob	F040
+F043	f0216	afternoon	-	7.6	3.5	10.84	3.71	F-mine	olive-green disc in grass, white curved debris beside (zoomed); thermal hot blob	F041
+F044	f0217	afternoon	-	9.5	7.46	11.28	7.34	F-border	olive mine-like disc cut by bottom border; thermal hot	F042

@@ -1,0 +1,7 @@
+c84c58c08d911aa8b487e207f00e3418  operators/final/detect.py
+9fdd7f70e570cac1265c5c7c0d4cfe69  operators/final/groups.py
+bb670df0b5f1760c25b0a4b430dc2799  operators/final/morpho.py
+398232428dd730efc3db650f62b632c3  operators/final/operator.py
+3c15abc6c511ddbae5749a7bf4a86cc8  operators/final/particles.py
+c968313563acd9333e38c04d39d13d15  operators/final/temporal.py
+634a6ea6940aa1c0e33d5bad72d3da47  operators/final/views.py

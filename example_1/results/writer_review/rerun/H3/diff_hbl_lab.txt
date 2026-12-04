@@ -1,0 +1,4 @@
+1c1
+< # h_body_loss: five painted calcifications without an object; operator /lab_writer/writer/work/variants/lab
+---
+> # h_body_loss: five painted calcifications without an object; operator /lab_writer/writer_review/rerun/op_H3_lab

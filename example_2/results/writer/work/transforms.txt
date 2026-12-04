@@ -1,0 +1,78 @@
+== grey_scalar
+AP not found 84 | AT not found 58 | answer points that found no mine 150 | frames without an answer 2
+   morning    18 |  39 |  66
+   noon       48 |   2 |  30
+   afternoon  18 |  17 |  54
+B - A: AP +0 +- 2.4 | AT +0 +- 1.4 | false -1 +- 2.6 ; frames whose errors differ: 13
+== grey_arc
+AP not found 81 | AT not found 61 | answer points that found no mine 149 | frames without an answer 2
+   morning    18 |  43 |  59
+   noon       45 |   2 |  33
+   afternoon  18 |  16 |  57
+B - A: AP -3 +- 3.0 | AT +3 +- 5.6 | false -2 +- 8.5 ; frames whose errors differ: 58
+== grey_arc_inverted
+AP not found 81 | AT not found 61 | answer points that found no mine 149 | frames without an answer 2
+   morning    18 |  43 |  59
+   noon       45 |   2 |  33
+   afternoon  18 |  16 |  57
+B - A: AP -3 +- 3.0 | AT +3 +- 5.1 | false -2 +- 8.5 ; frames whose errors differ: 56
+== flip_lr
+AP not found 88 | AT not found 61 | answer points that found no mine 155 | frames without an answer 2
+   morning    17 |  43 |  67
+   noon       50 |   2 |  32
+   afternoon  21 |  16 |  56
+B - A: AP +4 +- 4.1 | AT +3 +- 4.7 | false +4 +- 4.1 ; frames whose errors differ: 30
+== thermal_constant
+AP not found 101 | AT not found 243 | answer points that found no mine 96 | frames without an answer 3
+   morning    24 | 211 |  33
+   noon       56 |   2 |  18
+   afternoon  21 |  30 |  45
+B - A: AP +17 +- 9.6 | AT +185 +- 55.8 | false -55 +- 13.7 ; frames whose errors differ: 138
+== visible_constant
+AP not found 360 | AT not found 638 | answer points that found no mine 495 | frames without an answer 47
+   morning    32 |  91 | 352
+   noon      220 | 360 |  29
+   afternoon 108 | 187 | 114
+B - A: AP +276 +- 46.8 | AT +580 +- 108.1 | false +344 +- 88.1 ; frames whose errors differ: 215
+== thermal_shift12
+AP not found 88 | AT not found 69 | answer points that found no mine 160 | frames without an answer 2
+   morning    20 |  49 |  73
+   noon       49 |   2 |  35
+   afternoon  19 |  18 |  52
+B - A: AP +4 +- 3.4 | AT +11 +- 4.5 | false +9 +- 5.8 ; frames whose errors differ: 54
+== half
+AP not found 125 | AT not found 101 | answer points that found no mine 234 | frames without an answer 5
+   morning    12 |  57 | 105
+   noon       63 |   6 |  71
+   afternoon  50 |  38 |  58
+B - A: AP +41 +- 14.8 | AT +43 +- 14.8 | false +83 +- 17.7 ; frames whose errors differ: 149
+== wb_a
+AP not found 85 | AT not found 75 | answer points that found no mine 163 | frames without an answer 1
+   morning    22 |  56 |  58
+   noon       45 |   2 |  45
+   afternoon  18 |  17 |  60
+B - A: AP +1 +- 5.4 | AT +17 +- 7.2 | false +12 +- 10.9 ; frames whose errors differ: 79
+== wb_c
+AP not found 86 | AT not found 91 | answer points that found no mine 222 | frames without an answer 0
+   morning    28 |  73 |  54
+   noon       44 |   2 | 105
+   afternoon  14 |  16 |  63
+B - A: AP +2 +- 9.2 | AT +33 +- 15.8 | false +71 +- 27.2 ; frames whose errors differ: 120
+== bright130
+AP not found 98 | AT not found 70 | answer points that found no mine 174 | frames without an answer 5
+   morning    20 |  46 |  84
+   noon       59 |   3 |  37
+   afternoon  19 |  21 |  53
+B - A: AP +14 +- 5.5 | AT +12 +- 7.2 | false +23 +- 11.3 ; frames whose errors differ: 107
+== dark060
+AP not found 85 | AT not found 60 | answer points that found no mine 169 | frames without an answer 1
+   morning    19 |  40 |  77
+   noon       47 |   2 |  33
+   afternoon  19 |  18 |  59
+B - A: AP +1 +- 5.1 | AT +2 +- 3.4 | false +18 +- 5.5 ; frames whose errors differ: 50
+== gamma07
+AP not found 92 | AT not found 55 | answer points that found no mine 161 | frames without an answer 3
+   morning    12 |  34 |  83
+   noon       57 |   2 |  23
+   afternoon  23 |  19 |  55
+B - A: AP +8 +- 6.7 | AT -3 +- 4.8 | false +10 +- 12.9 ; frames whose errors differ: 92

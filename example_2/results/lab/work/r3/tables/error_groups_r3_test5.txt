@@ -1,0 +1,16 @@
+frames from above about 25 m: 21
+group | boxes | missed (round 3) | missed (round 2)
+slips of the targets (box on no mine)                      |    3 |   3 |   3
+boxes touching the frame border                            |   93 |  19 |  20
+frames from above about 25 m (AT box below 13 px)          |  163 |  23 |  15
+morning:10 (AT metal dome)                                 |   41 |  28 |  25
+morning:12 (AP plastic)                                    |   15 |  11 |  10
+morning:6 (AT plastic)                                     |   41 |   3 |   4
+noon:1 (AP plastic)                                        |   37 |  14 |  13
+noon:15 (AP metal, cold disc)                              |   26 |  14 |  14
+other boxes, half-size 4-6 px, AP                          |   98 |  15 |  19
+other boxes, half-size 4-6 px, AT                          |    8 |   1 |   1
+other boxes, half-size above 6 px, AP                      |  164 |   9 |  13
+other boxes, half-size above 6 px, AT                      | 1046 |   2 |   4
+other boxes, half-size below 4 px, AP                      |   28 |  14 |  12
+all                                                        | 1763 | 156 | 153

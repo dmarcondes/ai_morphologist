@@ -1,0 +1,42 @@
+
+[morning] sites seen in >=2 frames: 19; extent along principal axis 19.3 AT (5.8 m), across 10.1 AT (3.0 m)
+  NN distance (AT units): min 0.93 p25 1.92 median 2.84 p75 3.13 max 3.65 -> metres median 0.85 (min 0.28, max 1.10)
+  AT-to-AT NN: median 3.11 AT (0.93 m), range 0.93-4.44
+  k=1 lanes: centres [0.72] sizes [19] pooled within-lane sd 2.69 AT
+  k=2 lanes: centres [-1.48, 3.16] sizes [10, 9] pooled within-lane sd 1.36 AT
+  k=3 lanes: centres [-2.49, 0.09, 3.64] sizes [5, 7, 7] pooled within-lane sd 1.11 AT
+  k=4 lanes: centres [-2.49, -0.47, 1.73, 4.31] sizes [5, 5, 4, 5] pooled within-lane sd 0.74 AT
+  across-axis coordinate sorted: [-3.5, -3.2, -2.4, -1.7, -1.6, -0.9, -0.7, -0.4, -0.3, -0.1, 1.4, 1.6, 1.9, 2.0, 3.1, 3.8, 3.8, 4.2, 6.6]
+  using k=3 lanes: 3 with centres [-2.5, 0.1, 3.6] and sizes [5, 7, 7]
+    lane 0: n=5 along-axis spacings (AT) [2.5, 5.3, 1.8, 1.6] median 2.14 (0.64 m)
+    lane 1: n=7 along-axis spacings (AT) [5.3, 2.9, 4.0, 2.8, 0.9, 3.4] median 3.13 (0.94 m)
+    lane 2: n=7 along-axis spacings (AT) [3.7, 1.6, 1.8, 5.4, 2.9, 1.1] median 2.33 (0.70 m)
+  along-axis spacing of all sites (sorted x): median 1.04 AT, cv 0.54
+
+[noon] sites seen in >=2 frames: 20; extent along principal axis 23.3 AT (7.0 m), across 6.6 AT (2.0 m)
+  NN distance (AT units): min 0.91 p25 1.59 median 2.83 p75 3.26 max 3.87 -> metres median 0.85 (min 0.27, max 1.16)
+  AT-to-AT NN: median 3.31 AT (0.99 m), range 3.05-6.86
+  k=1 lanes: centres [-0.12] sizes [20] pooled within-lane sd 2.06 AT
+  k=2 lanes: centres [-2.57, 1.21] sizes [7, 13] pooled within-lane sd 1.00 AT
+  k=3 lanes: centres [-3.12, -0.46, 1.79] sizes [5, 6, 9] pooled within-lane sd 0.57 AT
+  k=4 lanes: centres [-3.12, -0.46, 1.19, 2.08] sizes [5, 6, 3, 6] pooled within-lane sd 0.50 AT
+  across-axis coordinate sorted: [-4.1, -3.3, -3.1, -2.9, -2.1, -1.4, -1.0, -0.3, -0.2, -0.1, 0.2, 0.9, 1.2, 1.4, 1.7, 1.7, 1.7, 2.3, 2.5, 2.5]
+  using k=3 lanes: 3 with centres [-3.1, -0.5, 1.8] and sizes [5, 6, 9]
+    lane 0: n=5 along-axis spacings (AT) [4.3, 3.2, 6.4, 2.9] median 3.72 (1.11 m)
+    lane 1: n=6 along-axis spacings (AT) [2.8, 3.5, 7.9, 2.5, 6.5] median 3.51 (1.05 m)
+    lane 2: n=9 along-axis spacings (AT) [3.4, 6.1, 4.2, 1.7, 0.8, 2.0, 1.2, 0.2] median 1.82 (0.55 m)
+  along-axis spacing of all sites (sorted x): median 0.97 AT, cv 0.87
+
+[afternoon] sites seen in >=2 frames: 19; extent along principal axis 24.8 AT (7.4 m), across 11.8 AT (3.5 m)
+  NN distance (AT units): min 1.43 p25 2.78 median 3.05 p75 3.72 max 5.13 -> metres median 0.92 (min 0.43, max 1.54)
+  AT-to-AT NN: median 4.25 AT (1.27 m), range 3.26-7.34
+  k=1 lanes: centres [-0.18] sizes [19] pooled within-lane sd 3.46 AT
+  k=2 lanes: centres [-3.32, 2.65] sizes [9, 10] pooled within-lane sd 1.76 AT
+  k=3 lanes: centres [-3.63, 0.25, 4.07] sizes [8, 5, 6] pooled within-lane sd 1.08 AT
+  k=4 lanes: centres [-4.16, -1.63, 0.51, 4.07] sizes [6, 3, 4, 6] pooled within-lane sd 0.90 AT
+  across-axis coordinate sorted: [-5.6, -4.7, -4.4, -3.6, -3.4, -3.3, -2.1, -2.0, -0.8, 0.1, 0.2, 0.5, 1.3, 2.6, 3.2, 3.2, 4.0, 5.1, 6.2]
+  using k=3 lanes: 3 with centres [-3.6, 0.3, 4.1] and sizes [8, 5, 6]
+    lane 0: n=8 along-axis spacings (AT) [2.1, 0.5, 7.4, 4.6, 3.5, 2.7, 1.3] median 2.66 (0.80 m)
+    lane 1: n=5 along-axis spacings (AT) [6.6, 4.2, 6.1, 7.9] median 6.34 (1.90 m)
+    lane 2: n=6 along-axis spacings (AT) [1.4, 3.7, 5.9, 6.2, 1.3] median 3.65 (1.10 m)
+  along-axis spacing of all sites (sorted x): median 1.30 AT, cv 0.61

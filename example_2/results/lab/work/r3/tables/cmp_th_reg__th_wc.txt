@@ -1,0 +1,4 @@
+th_reg: 90 / 60 / 153 (303) [morning 20/46/68  noon 51/2/28  afternoon 19/12/57]
+th_wc: 134 / 111 / 102 (347) [morning 20/74/66  noon 67/9/10  afternoon 47/28/26]
+difference th_wc - th_reg at the threshold: sum +44 +- 18.1 ; AP +44 +- 5.8, AT +51 +- 19.3, no box -51 +- 15.1 ; by session +26 +- 13.3 / +5 +- 9.8 / +13 +- 8.1
+difference of misses at 138 answers on no box: +63.7 +- 14.7 (share of draws below 0: 0.00)

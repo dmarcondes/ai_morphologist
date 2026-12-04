@@ -1,0 +1,67 @@
+(1) identified triples: 33 | mean score difference of a triple (recent - prior): median 4.58 quartiles 0.97 5.86 | 1.4826 median|.| = 6.87 -> SD_S = sqrt(3) x that = 11.90 | operator uses SD_S = 3.9
+(2) recent groups (single-view score >= 0): constellation in the prior image of the same view
+    w01 CC  TARGET score  2.74 k  4 s  3.0 | matched  1 | NFA_match       20 | dS  10.15 z   5.20 
+    w01 MLO TARGET score  2.47 k  3 s  0.0 | matched  1 | NFA_match        6 | dS   5.37 z   2.39 
+    w02 CC  TARGET score  0.39 k  5 s  0.0 | matched  2 | NFA_match       18 | dS   7.48 z   4.29 
+    w02 MLO TARGET score  3.69 k  6 s -1.5 | matched  2 | NFA_match      2.9 | dS   3.91 z   2.46 
+    w02 MLO false  score  3.72 k 16 s -3.0 | matched  2 | NFA_match       23 | dS  -0.14 z  -0.14 
+    w03 CC  TARGET score  1.59 k  6 s -3.0 | matched  2 | NFA_match      4.3 | dS  -6.52 z  -4.10 
+    w07 CC  TARGET score  6.56 k  6 s -1.5 | matched  3 | NFA_match     0.46 | dS   3.60 z   2.26 
+    w07 MLO TARGET score 12.23 k 11 s -1.5 | matched  2 | NFA_match       18 | dS   7.65 z   6.50 
+    w08 CC  TARGET score  2.59 k  4 s -3.0 | matched  1 | NFA_match       12 | dS   6.62 z   3.39 
+    w08 MLO TARGET score  1.03 k  3 s -3.0 | matched  1 | NFA_match        9 | dS -20.95 z  -9.30 
+    w09 CC  false  score  2.41 k  7 s -3.0 | matched  3 | NFA_match      3.6 | dS  -0.70 z  -0.48 
+    w09 MLO TARGET score  0.68 k  3 s  1.5 | matched  3 | NFA_match    0.002 | dS  12.40 z   5.51 | OLD, increased
+    w10 MLO false  score  0.68 k 11 s -3.0 | matched  4 | NFA_match     0.12 | dS  -4.55 z  -3.87 
+    w11 CC  TARGET score  3.47 k  5 s -3.0 | matched  3 | NFA_match     0.24 | dS  -6.26 z  -3.59 
+    w12 CC  false  score  1.34 k  3 s  0.0 | matched  2 | NFA_match      5.4 | dS   2.29 z   1.02 
+    w14 CC  TARGET score 12.33 k 15 s -3.0 | matched  2 | NFA_match       37 | dS   2.51 z   2.49 
+    w14 MLO TARGET score  2.62 k  7 s -1.5 | matched  4 | NFA_match   0.0037 | dS   4.21 z   2.85 
+    w14 MLO false  score  1.10 k  6 s -1.5 | matched  1 | NFA_match  1.2e+02 | dS  13.90 z   8.73 
+    w14 MLO false  score  1.19 k  4 s  3.0 | matched  2 | NFA_match      3.3 | dS  -1.53 z  -0.78 
+    w15 CC  TARGET score 11.72 k 15 s -3.0 | matched  9 | NFA_match  1.7e-07 | dS   1.15 z   1.14 
+    w15 MLO TARGET score  7.46 k 12 s -3.0 | matched  7 | NFA_match  7.9e-06 | dS   1.28 z   1.14 
+    w17 CC  TARGET score  1.77 k  9 s -3.0 | matched  4 | NFA_match      4.7 | dS  -3.81 z  -2.93 
+    w17 MLO TARGET score  2.12 k  6 s -3.0 | matched  4 | NFA_match      2.1 | dS  -0.67 z  -0.42 
+    w17 MLO false  score  0.76 k 13 s -1.5 | matched  4 | NFA_match       14 | dS  -0.61 z  -0.56 
+    w17 MLO TARGET score  0.45 k  4 s -3.0 | matched  4 | NFA_match      0.8 | dS   5.07 z   2.60 | OLD, increased
+    w18 MLO false  score  1.08 k  3 s  4.5 | matched  2 | NFA_match      0.7 | dS  -3.52 z  -1.56 
+    w18 MLO TARGET score  1.14 k  4 s -1.5 | matched  1 | NFA_match       16 | dS   1.07 z   0.55 
+    w19 CC  TARGET score  2.39 k  5 s  4.5 | matched  2 | NFA_match       15 | dS  15.49 z   8.88 
+    w19 MLO TARGET score  7.65 k 11 s -1.5 | matched  4 | NFA_match      3.3 | dS  11.32 z   9.62 
+    w21 CC  TARGET score  1.93 k 11 s -3.0 | matched  2 | NFA_match       32 | dS  -0.69 z  -0.59 
+    w21 MLO TARGET score  7.74 k 14 s -3.0 | matched  0 | NFA_match      inf | dS   0.00 z   0.00 
+    w21 MLO false  score  1.43 k  3 s  1.5 | matched  0 | NFA_match      inf | dS   0.00 z   0.00 
+    w23 CC  TARGET score  5.39 k  9 s -1.5 | matched  2 | NFA_match     0.46 | dS   4.23 z   3.25 
+    w23 MLO TARGET score 11.51 k 16 s -3.0 | matched  3 | NFA_match    0.044 | dS   2.43 z   2.50 
+    w23 MLO false  score  2.23 k  8 s  3.0 | matched  2 | NFA_match      9.1 | dS   6.51 z   4.72 
+    w25 CC  TARGET score 13.36 k 17 s -1.5 | matched  5 | NFA_match     0.59 | dS   2.77 z   2.93 
+    w25 CC  TARGET score  4.46 k 14 s -1.5 | matched  7 | NFA_match   0.0091 | dS   2.38 z   2.28 
+    w25 CC  false  score  3.71 k  5 s  0.0 | matched  5 | NFA_match    0.027 | dS   4.03 z   2.31 | OLD, increased
+    w25 MLO TARGET score  6.89 k 10 s -1.5 | matched  3 | NFA_match      2.5 | dS   2.59 z   2.10 
+    w25 MLO TARGET score  3.39 k 19 s -3.0 | matched  4 | NFA_match      1.8 | dS  -3.24 z  -3.62 
+    w27 CC  TARGET score  2.51 k  6 s -1.5 | matched  2 | NFA_match       19 | dS  10.75 z   6.75 
+    w27 MLO TARGET score  0.87 k  3 s  4.5 | matched  2 | NFA_match     0.35 | dS   7.63 z   3.39 
+    w28 CC  TARGET score  4.42 k  8 s -3.0 | matched  1 | NFA_match       40 | dS   1.30 z   0.94 
+    w28 CC  false  score  1.04 k  9 s -3.0 | matched  2 | NFA_match      2.1 | dS   4.79 z   3.69 
+    w28 MLO TARGET score  3.24 k  7 s -3.0 | matched  1 | NFA_match       21 | dS   4.36 z   2.96 
+    w30 CC  false  score  2.26 k  3 s  3.0 | matched  3 | NFA_match    0.036 | dS  -2.15 z  -0.96 | OLD, not increased
+    w31 CC  TARGET score  0.43 k  3 s  3.0 | matched  1 | NFA_match       15 | dS  12.09 z   5.37 
+    w31 MLO false  score  3.61 k  4 s -1.5 | matched  1 | NFA_match       24 | dS   5.92 z   3.04 
+    w31 MLO TARGET score  0.43 k  3 s  6.0 | matched  1 | NFA_match       12 | dS  22.72 z  10.09 
+    w34 CC  false  score  1.95 k 16 s -3.0 | matched  4 | NFA_match        5 | dS   0.97 z   1.00 
+    w34 CC  false  score  1.33 k  3 s  3.0 | matched  2 | NFA_match     0.49 | dS   0.11 z   0.05 
+    w34 CC  false  score  0.41 k  4 s -3.0 | matched  1 | NFA_match       32 | dS   1.23 z   0.63 
+    w34 MLO TARGET score  2.85 k  4 s  1.5 | matched  2 | NFA_match     0.34 | dS  12.75 z   6.54 
+    w35 MLO false  score  4.81 k  5 s -3.0 | matched  5 | NFA_match  3.8e-07 | dS   2.65 z   1.52 | OLD, not increased
+    w36 MLO false  score  0.51 k  4 s -3.0 | matched  2 | NFA_match      1.4 | dS  -1.13 z  -0.58 
+    w38 CC  false  score  1.26 k  3 s  3.0 | matched  1 | NFA_match       12 | dS  16.33 z   7.25 
+    w38 CC  false  score  0.67 k  3 s  1.5 | matched  3 | NFA_match    0.069 | dS   0.05 z   0.02 | OLD, not increased
+(3) full rule
+    rho None Z_INC 0: missed 4 false 18 women missed 0 [] false women 4 ['w10', 'w12', 'w30', 'w38']
+    rho 1.0 Z_INC 1.645: missed 4 false 15 women missed 0 [] false women 3 ['w10', 'w12', 'w38']
+    rho 1.0 Z_INC 1.0: missed 4 false 15 women missed 0 [] false women 3 ['w10', 'w12', 'w38']
+    rho 1.0 Z_INC 2.33: missed 4 false 15 women missed 0 [] false women 3 ['w10', 'w12', 'w38']
+    rho 1.0 Z_INC 99: missed 5 false 15 women missed 0 [] false women 3 ['w10', 'w12', 'w38']
+    rho 0.75 Z_INC 1.645: missed 4 false 16 women missed 0 [] false women 3 ['w10', 'w12', 'w38']
+    rho 1.5 Z_INC 1.645: missed 4 false 15 women missed 0 [] false women 3 ['w10', 'w12', 'w38']

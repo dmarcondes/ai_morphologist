@@ -1,0 +1,4 @@
+d_ref: 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54]
+d_both: 137 / 53 / 861 (1051) [morning 23/39/233  noon 77/2/288  afternoon 37/12/340]
+difference d_both - d_ref at the threshold: sum +753 +- 64.3 ; AP +44 +- 9.6, AT -11 +- 10.4, no box +720 +- 65.4 ; by session +167 +- 34.7 / +286 +- 28.9 / +300 +- 47.0
+difference of misses at 138 answers on no box: +130.2 +- 20.7 (share of draws below 0: 0.00)

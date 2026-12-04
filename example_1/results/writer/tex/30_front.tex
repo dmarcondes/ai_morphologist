@@ -1,0 +1,169 @@
+\section{The operator, step by step}\label{sec:operator}
+
+The operator is a chain. Each image gives a table of \emph{objects} with scores (Sections~\ref{sec:field} to \ref{sec:objects}). The objects of an image are tested for groups (Section~\ref{sec:groups}). The groups of a recent image are compared with the prior image of the same view (Section~\ref{sec:time}) and with the other view of the same exam (Section~\ref{sec:views}), and the answer follows (Section~\ref{sec:decision}). File and function names in brackets refer to \code{writer/operator/}.
+
+\subsection{Field and breast}\label{sec:field}
+
+The first step separates what carries tissue from air, labels and the clipped chest band, because every later statistic is taken over the breast only.
+
+The air value $g_{\mathrm{air}}$ is the mode of the grey levels below $1000$. A pixel is a tissue pixel when $g_{\mathrm{air}}+40<I<4090$. A border row or column is dead when fewer than $0.5\,\%$ of its pixels are tissue pixels or when its pixels at $4090$ or above outnumber them. The \emph{field} is the rectangle of live rows and columns \src{detect.field}. The \emph{breast} $M$ is the largest 4-connected component, at half resolution, of the set where the $5\times5$ mean of $I$ exceeds $g_{\mathrm{air}}+40$, after removal of the connected sets of pixels at $4000$ or above that touch the border of the field and are at least $5\mm$ long, and with holes under $1\mmq$ filled \src{detect.breast\_mask}. Under Assumption~\ref{A:field} this is the breast. The distance $d(x)$ of a pixel to the breast edge is the Euclidean distance to the complement of $M$, computed with the mask continued beyond the border of the working rectangle, so that a border of the field that cuts the breast is not an edge.
+
+The working rectangle is the bounding box of $M$ moved outwards to multiples of $16\px$ where the field allows it and inwards otherwise; up to $15$ rows or columns of the field can be left out on a side where the breast is cut by the field \src{detect.\_fit}. Figure~\ref{fig:field} shows the field, the breast and the two bands defined below on two images.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_field}
+\caption{Field, breast and bands on two images: (a) w25 CC recent (pixel $0.07\mm$), (b) w11 MLO recent ($0.0652\mm$). Whole arrays, shown as $4\times4$ block means. Yellow dashed: the field. Cyan: the breast $M$. Orange: $d=2\mm$. Magenta dashed: $d=6\mm$, the limit of the zone of the group tests. Red: target regions. Green cross: the nipple of Section~\ref{sec:time}. In (a) the burned-in label and the clipped band at the lower left are outside the field and outside the breast \src{scripts/fig\_front1.py}.}\label{fig:field}
+\end{figure}
+
+
+\subsection{Noise equalisation}\label{sec:noise}
+
+Thresholds on contrast have a meaning only in units of the local noise. Under Assumption~\ref{A:noise} the noise scale depends on the grey level only, so one grey-level transform equalises it over the image. This is the noise equalisation of Karssemeijer~\cite{karssemeijer93}, done here with a robust scale.
+
+At each octave let $U=G_1*I$, $\bar U=G_8*I$ and $H=G_1*I-G_2*I$. On the breast eroded by $\max(4,\lfloor30/2^k\rfloor)\px$ the level $\bar U$ is cut into $24$ classes of equal count. In each class $\sigma$ is $1.4826$ times the median absolute deviation of $H$. The function $\sigma(g)$ is the linear interpolation of these values at the class centres, constant beyond the first and the last centre, and never under $10^{-3}$. Then
+\begin{equation}\label{eq:phi}
+\Phi(g)=\sum_{g'=0}^{g-1}\frac1{\sigma(g')},\qquad J=\Phi(U),
+\end{equation}
+with $\Phi$ interpolated linearly between integers \src{detect.anamorphosis}. A \emph{noise unit} is therefore one robust standard deviation of the band $H$ at the local grey level; for white noise it is $0.67$ of the standard deviation of $G_1*I$.
+
+All operators applied after this step are built from minima, maxima and level sets. They commute with $\Phi$, which gives $J$-contrasts a meaning in the original grey levels.
+
+\begin{proposition}[Flat operators commute with $\Phi$]\label{prop:flat}
+Let $\phi:\R\to\R$ be non-decreasing and let $B$ be a finite structuring element. For every image $f$, the erosion $\varepsilon_Bf(x)=\min_{y\in B_x}f(y)$, the dilation $\delta_Bf(x)=\max_{y\in B_x}f(y)$ and the opening $\gamma_B=\delta_{\check B}\varepsilon_B$ satisfy $\psi(\phi\circ f)=\phi\circ\psi(f)$. Consequently the thin top-hat $W=J-\gamma_BJ$ of $J=\Phi(U)$ is
+\begin{equation}\label{eq:W}
+W(x)=\Phi\bigl(U(x)\bigr)-\Phi\bigl(\gamma_BU(x)\bigr)=\int_{\gamma_BU(x)}^{U(x)}\frac{dg}{\sigma(g)}\quad\text{(the integral read as the interpolated sum \eqref{eq:phi})}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+A non-decreasing map commutes with the minimum and with the maximum of finitely many numbers: $\phi(\min_i t_i)=\min_i\phi(t_i)$. Hence it commutes with $\varepsilon_B$ and $\delta_B$, and with their composition. Equation~\eqref{eq:W} is this identity for $\phi=\Phi$.
+\end{proof}
+
+Equation~\eqref{eq:W} says that $W$ is the grey-level contrast of $U$ over its opening, each grey level being counted in units of the noise at that level. It is exact in the code: linear interpolation of an increasing table and rounding to single precision are non-decreasing maps. The statement about the noise is only approximate. If $U=m+\sigma(m)\xi$ with a slowly varying level $m$, then $J=\Phi(m)+\xi+O(\xi^2\sigma')$, so the fine band of $J$ has unit scale to first order. The measured scale of the band $J-G_{\sqrt3}*J$ (the band $H$ taken on $J$, since $G_2=G_{\sqrt3}*G_1$) has median $1.014$ over the $152$ images at octave~0 (5th to 95th percentile $1.006$ to $1.032$) and $1.031$ at octave~1 ($1.017$ to $1.061$) \src{scripts/m\_noise.py}. What the equalisation leaves is described under Assumption~\ref{A:noise}. Figure~\ref{fig:noise} shows $\sigma(g)$ for six images and the effect of $\Phi$ on one.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{f_noise}
+\caption{Noise equalisation. (a) The noise scale $\sigma(g)$ at octave~0 for six images; within one image it varies by a factor of $2.9$ to $8.9$. (b) $I$ and (c) $J$ on a patch of $20\mm$ of w25 CC recent, the patch of that image in which $\sigma$ varies most (factor $3.1$); each is shown in a window of four robust standard deviations about its median. (d) Robust scale of the fine band in blocks of $5\mm$ before the equalisation (left, band $H$ of $I$) and after it (right, the same band of $J$), each divided by its median, on one logarithmic colour scale from $0.5$ to $2$; blocks with paint or within $2\mm$ of the breast edge are grey. The ratio of the 95th to the 5th percentile of the block scales falls from $2.45$ to $1.33$ \src{scripts/fig\_front1.py}.}\label{fig:noise}
+\end{figure}
+
+
+\subsection{Thin top-hat}\label{sec:tophat}
+
+A small calcification is brighter than the tissue around it and thinner than most tissue structures. The top-hat by opening, introduced by Meyer~\cite{meyer79} (see Serra~\cite{serra82}), keeps what is brighter than its surroundings and too thin to hold the structuring element. The element $B$ is the digital disc of diameter $W_{\mathrm{SE}}=5\px$ ($21$ pixels), used at the four octaves: $W=J-\gamma_BJ\ge0$ keeps structures thinner than $0.35$, $0.7$, $1.4$ and $2.8\mm$ at $a=0.07\mm$ \src{detect.grains}.
+
+\begin{proposition}[The top-hat reproduces a thin additive object]\label{prop:tophat}
+Let $J=b+c$ with $c\ge0$, and let $K=\{c>0\}$ contain no translate of $B$. Put $\omega=b-\gamma_Bb\ge0$ and $\kappa(x)=\max\{b(y):|y-x|\le\delta_B\}-b(x)\ge0$, where $\delta_B$ is the largest distance between two pixels of $B$. Then for every pixel $x$
+\[
+c(x)-\kappa(x)\;\le\;W(x)\;\le\;c(x)+\omega(x).
+\]
+\end{proposition}
+\begin{proof}
+The opening is increasing, and $J\ge b$, so $\gamma_BJ\ge\gamma_Bb=b-\omega$ and $W=J-\gamma_BJ\le c+\omega$. For the lower bound write $\gamma_BJ(x)=\max\{\min_{B_y}J:\ B_y\ni x\}$. Every translate $B_y$ holds a pixel $z\notin K$, where $J(z)=b(z)$; hence $\min_{B_y}J\le b(z)$. As $z$ and $x$ lie in the same translate, $|z-x|\le\delta_B$ and $b(z)\le b(x)+\kappa(x)$. So $\gamma_BJ(x)\le b(x)+\kappa(x)$ and $W(x)\ge c(x)-\kappa(x)$.
+\end{proof}
+
+The two error terms are properties of the background alone: $\omega$ is its own top-hat (its thin bright structures: fibres, vessel walls, noise) and $\kappa$ its rise within $4.5\px$. The proposition needs the additivity of Assumption~\ref{A:add} only on the support of the object. An object that holds a translate of $B$ at octave $k$ is not reproduced there; it is left to the coarser octaves and, above $2.8\mm$, to the bodies of Section~\ref{sec:body}.
+
+\paragraph{Where no grain is sought.} $W$ is set to zero where $d<2\mm+5\px$ (the skin band plus one structuring element) and within $5\px$ of the border of the working rectangle. The rim of this excluded set is given the value $10^4$, so that a structure continuing into it is treated as attached to an unbounded one. The $2\mm$ are a judgement. The consequence at the border of the field is derived in Section~\ref{sec:failures} (failure~\ref{F:border}).
+
+\subsection{Grains: maxima selected by their dynamics}\label{sec:grains}
+
+The top-hat has a maximum at every noise peak. The dynamics of Grimaud~\cite{grimaud92} measures how far a maximum stands above the pass to a higher one, and a threshold on it removes the maxima that a small perturbation creates.
+
+Let $W'=W\cdot\one[W\ge h_1]$ with the floor $h_1=1.5$. A regional maximum of $W'$ at $p$ with value $v$ has \emph{dynamics} $\mathrm{dyn}(p)=v-m(p)$, where $m(p)$ is the highest level $t$ at which $C_t(W',p)$ holds a pixel with a value above $v$, and $m(p)=0$ when there is none. A \emph{grain} is a regional maximum with $\mathrm{dyn}\ge h_0=2.5$ outside the excluded set \src{morpho.dynamics}. Among equal maxima of one plateau or of one component, the union-find keeps one. Figure~\ref{fig:tophat} shows the top-hat at two octaves and the grains on a target region.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{f_tophat}
+\caption{Thin top-hat and grains on a target region of w25 CC recent (window of $12\mm$). (a) $J$ at octave~0. (b) $W$ at octave~0 and (c) at octave~1, on a scale of $0$ to $10$ noise units. (d) The grains of the four octaves on $J$: octave~0 cyan, 1 yellow, 2 green, 3 magenta; each circle has the diameter of the structuring element; thick circles have $W\ge4$. Paint contours in red. The window holds $193$ grains of octave~0, of which $72$ have $W\ge4$ and $30$ are at the paint \src{scripts/fig\_front1.py}.}\label{fig:tophat}
+\end{figure}
+
+
+\begin{proposition}[Stability of the dynamics]\label{prop:dyn}
+Let $f,g$ be two images on the same grid with $\max|f-g|\le\epsilon$, and let dynamics be taken with respect to the superlevel components (no floor, the global maximum excepted). Then there is a one-to-one correspondence between a subset of the maxima of $f$ and a subset of the maxima of $g$ such that corresponding maxima have values and pass levels that differ by at most $\epsilon$, hence dynamics that differ by at most $2\epsilon$, and such that every maximum of $f$ or of $g$ without a correspondent has dynamics at most $2\epsilon$. Consequently, for every $d\ge0$, a maximum of $f$ with dynamics above $d+2\epsilon$ corresponds to a maximum of $g$ with dynamics above $d$, and a maximum of $g$ with dynamics above $d+2\epsilon$ corresponds to a maximum of $f$ with dynamics above $d$.
+\end{proposition}
+\begin{proof}
+The grid with 8-adjacency is a finite graph, and $f$ extends linearly on its edges to a tame function on a triangulable space whose superlevel components are those of the pixel sets. The pairs (value of a maximum, level of its pass) are the points of the 0-dimensional persistence diagram of $-f$, and the dynamics is the persistence. A piecewise linear function on a finite complex is tame. The Main Theorem of Cohen-Steiner, Edelsbrunner and Harer~\cite[p.~109]{cseh07} bounds the bottleneck distance of the two diagrams by $\max|f-g|\le\epsilon$. The diagrams have finitely many points off the diagonal, so the bound is attained: there is a bijection between the two diagrams, the diagonal included, that moves no point by more than $\epsilon$ in the maximum norm. The correspondence of the statement is this bijection restricted to the pairs of points that both lie off the diagonal. A point without a correspondent is sent to the diagonal; its distance to the diagonal is half its persistence, which is therefore at most $2\epsilon$. The last sentence follows: a point of persistence above $d+2\epsilon\ge2\epsilon$ has a correspondent, whose persistence is above $d$.
+\end{proof}
+
+With $f$ the top-hat of the noise-free image and $g$ that of the observed one, a calcification whose maximum has dynamics above $h_0+2\epsilon$ yields a grain. In the other direction, a grain of $g$ corresponds to a maximum of $f$ with dynamics above $h_0-2\epsilon$. A perturbation bounded by $\epsilon<h_0/2$ therefore makes no more grains than $f$ has maxima with dynamics above $h_0-2\epsilon$, and it can make a grain from a maximum of $f$ whose dynamics lies between $h_0-2\epsilon$ and $h_0$. The proposition does not bound the dynamics of the maxima of $g$ by $2\epsilon$ when their correspondent in $f$ is itself below $2\epsilon$: they can reach $4\epsilon$. The profiles $(10,5,7)$ and $(10,4,8)$ on a floor of $2$ differ by $\epsilon=1$, and their second maximum has dynamics $2$ in the first and $4$ in the second; with $h_0=2.5$ the first has one grain and the second two \src{scripts/check\_dynamics.py}. The noise is not bounded, so this does not bound the number of noise grains; that number is handled by the tail model of Section~\ref{sec:score}.
+
+\paragraph{Code and mathematics.} The code computes the dynamics on $W'$, not on $W$. For a maximum of value $v\ge h_1$ with pass level $m$ in $W$: if $m\ge h_1$ the two dynamics agree; if $m<h_1$ the code returns $v$ instead of $v-m$. So the code's dynamics $\mathrm{dyn}'$ satisfies $\mathrm{dyn}\le\mathrm{dyn}'<\mathrm{dyn}+h_1$: every maximum with true dynamics at least $h_0$ is kept, and the highest maximum of a component of $\{W\ge h_1\}$ is kept as soon as its value reaches $h_0$. The values $h_1$ and $h_0$ are judgements; they set how many grains enter the tail fits, and the scores of Section~\ref{sec:score} are normalised by that number.
+
+\subsection{Length contrasts}\label{sec:length}
+
+A grain on a fibre or on a vessel wall is as high as an isolated grain, but it is part of a long bright structure. The length contrast measures the height of a grain above the level at which it becomes part of something long. It uses the attribute openings of Breen and Jones~\cite{breenjones96} with the Feret extent as attribute.
+
+For $L\in\{8,15,30\}\px$ the \emph{diameter opening} is
+\[
+\gamma_L(p)=\max\bigl\{t\ge h_1:\ \operatorname{ext}C_t(W',p)\ge L\bigr\}\quad(0\text{ if there is no such }t),
+\]
+where $\operatorname{ext}$ of a set is the largest of its extents in the directions $0^\circ$, $90^\circ$ (in pixels, plus one) and $\pm45^\circ$ (the extent of $x\pm y$ times $0.7071$, plus one) \src{morpho.diam\_open}. The \emph{length contrast} of a pixel is $T_L(p)=W'(p)-\gamma_L(p)$. Since a component long at $L'$ is long at every $L\le L'$, $\gamma_8\ge\gamma_{15}\ge\gamma_{30}$ and
+\begin{equation}\label{eq:Tmono}
+0\le T_8\le T_{15}\le T_{30}\le W'.
+\end{equation}
+Figure~\ref{fig:length} shows the residues $W'-\gamma_L$ on a vessel that carries calcifications.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{f_length}
+\caption{Length contrasts on a vessel that carries calcifications (w25 CC recent, window of $12\mm$). (a) $J$. (b) $W$ at octave~0. (c) to (e) The residue $W'-\gamma_L$ for $L=8$, $15$ and $30\px$, on a scale of $0$ to $10$. (f) The grains of octaves $0$ and $1$ with their $T^\times_{30}$: white numbers are read from the table of objects, yellow numbers are recomputed for grains with $W\ge6$ that are not objects. The vessel leaves the residue at every $L$: its grains, with $W$ from $6.8$ to $11.2$, have $T^\times_{30}\le1.4$. Three painted calcifications keep their whole height ($13.6$ to $18.3$); a fourth, beside the vessel, keeps $7.1$ of $11.4$ \src{scripts/fig\_front1.py}.}\label{fig:length}
+\end{figure}
+
+\begin{proposition}[What the length contrast measures]\label{prop:length}
+Let $p$ be a pixel with $W'(p)>0$.
+\begin{enumerate}
+\item[(i)] If $p$ lies in a connected set $R$ of extent at least $L$ on which $W'\ge\alpha\ge h_1$, then $T_L(p)\le W'(p)-\alpha$.
+\item[(ii)] If $p$ lies in a connected set $K$ of extent less than $L$ and $\beta$ is the maximum of $W'$ over the pixels outside $K$ that are 8-adjacent to $K$, then $T_L(p)\ge W'(p)-\beta$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $R\subset C_\alpha(W',p)$, so the extent of $C_\alpha(W',p)$ is at least $L$ and $\gamma_L(p)\ge\alpha$. (ii) For $t>\beta$ the component $C_t(W',p)$ cannot leave $K$, since leaving it means passing through an adjacent pixel where $W'\le\beta<t$. Its extent is then less than $L$, so $\gamma_L(p)\le\beta$.
+\end{proof}
+
+Under the additive model, a grain of height $c$ on a fibre of constant height $\alpha$ and length at least $L$ has $T_L=c$ by (i) and (ii) with $\beta=\alpha$, and a point of a fibre without a calcification has $T_L$ equal to the fluctuation of the fibre's own height. An isolated grain has $\beta=0$ and $T_L=W'$. The three lengths ($0.56$, $1.05$ and $2.1\mm$ at octave~0) are a judgement.
+
+The contrasts are computed only at the grains. The next proposition shows that the selection by dynamics loses none of them.
+
+\begin{proposition}[No contrast is lost by the selection]\label{prop:select}
+Let $p$ be a pixel with $T_L(p)\ge h_0$. Then there is a regional maximum $q$ of $W'$ with $\mathrm{dyn}(q)\ge T_L(p)$ and $T_L(q)\ge T_L(p)$; in particular $q$ is a grain.
+\end{proposition}
+\begin{proof}
+Let $\lambda=\gamma_L(p)$ and let $t$ be the smallest value taken by $W'$ above $\lambda$; $t\le W'(p)$ since $T_L(p)>0$. Let $C=C_t(W',p)$ and let $q$ be a pixel of $C$ where $W'$ is largest. By the definition of $\lambda$, $\operatorname{ext}C<L$. For $u\ge t$, $C_u(W',q)\subset C$, so $\gamma_L(q)\le\lambda$ and $T_L(q)\ge W'(q)-\lambda\ge W'(p)-\lambda=T_L(p)$. A pixel with a value above $W'(q)$ lies outside $C$, so no component $C_u(W',q)$ with $u\ge t$ holds one: the pass level of $q$ is at most $\lambda$, and $\mathrm{dyn}(q)\ge W'(q)-\lambda\ge T_L(p)$.
+\end{proof}
+
+\paragraph{Crossings.} Where two fibres cross, their heights add (Assumption~\ref{A:add}), and the crossing stands above each fibre by the height of the other without any calcium. The operator estimates the height of the second fibre on a ring around the grain and subtracts it \src{detect.second\_fibre}. For each grain with $W\ge4$, $\gamma_L$ is read at the pixels nearest to the points of radius $4$, $5$ and $6\px$ in $24$ directions; for each direction the largest of the three readings is kept, capped at $W(p)$. Arm~1 is the direction of the largest value; arm~2 the largest at $60^\circ$ or more from arm~1; $\ell_3$ is the largest value at $30^\circ$ or more from both. The corrected contrast is
+\[
+T_L^{\times}(p)=\max\bigl(T_L(p)-\ell_3(p),\,0\bigr)\ \le\ T_L(p).
+\]
+
+Write $g(\theta)$ for the reading in the direction $\theta$. By its definition $\ell_3$ is the largest reading outside the two windows of three directions $\{\theta_i-15^\circ,\theta_i,\theta_i+15^\circ\}$ about arm~1 and arm~2. The next proposition says what that is in the case the correction was made for, and in general.
+
+\begin{proposition}[What the correction subtracts]\label{prop:cross}
+\begin{enumerate}
+\item[(i)] Let $R_1,R_2$ be two straight strips through $p$ of extent at least $L$, whose directions differ by $60^\circ$ or more, and let $K\ni p$ be a set of extent less than $L$ inside the disc of radius $4\px$ about $p$ that contains $R_1\cap R_2$. Suppose that near $p$
+\[
+W'=\alpha_1\one_{R_1}+\alpha_2\one_{R_2}+c,\qquad \alpha_1\ge\alpha_2\ge h_1,\quad c\ge0\ \text{supported in }K,
+\]
+and that each of the four arms of $R_1\cup R_2$ outside $K$ is read in one direction or in two adjacent ones, within $15^\circ$ of the arm, and in no other. Then $T_L(p)=\alpha_2+c(p)$ and $T_L^\times(p)=c(p)$. If there is one strip only, $\ell_3=0$ and $T^\times_L(p)=T_L(p)=c(p)$.
+\item[(ii)] For any image, if $g\ge\lambda$ in three directions that are pairwise $60^\circ$ or more apart, or in four consecutive directions, then $\ell_3\ge\lambda$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) At levels $t\le\alpha_1$ the component of $p$ holds $R_1$, of extent at least $L$; at levels above $\alpha_1$ it lies in $K$. So $\gamma_L(p)=\alpha_1$ and $T_L(p)=W'(p)-\alpha_1=\alpha_2+c(p)$. On the arms of $R_1$ outside $K$, $\gamma_L=\alpha_1$; on the arms of $R_2$ outside $K$ the component at level $\alpha_2$ holds $R_2$ and $\gamma_L=\alpha_2$; off the strips $\gamma_L=0$. Suppose $\alpha_1>\alpha_2$. Arm~1 is then a direction that reads an arm of $R_1$. The directions that read the opposite arm of $R_1$ are at $150^\circ$ or more from it and have the value $\alpha_1$, so arm~2 is one of them. Any other direction that reads $R_1$ is adjacent to arm~1 or to arm~2 and lies in their windows. The directions that read $R_2$ are within $15^\circ$ of an arm of $R_2$, which is at $60^\circ$ or more from the arms of $R_1$, and arm~1 and arm~2 are within $15^\circ$ of those: they are at $30^\circ$ or more from both, outside the windows, with the value $\alpha_2$. Every other reading is zero. So $\ell_3=\alpha_2$. If $\alpha_1=\alpha_2$ the two arms may be taken on different strips; a direction of each remaining arm is outside the windows by the same count, and $\ell_3=\alpha_2$ again. With one strip all positive readings lie in the two windows.
+
+(ii) Arm~2 is at $60^\circ$ or more from arm~1, so the two windows are disjoint and at least one direction lies between them on each side. Two directions in one window are at most $30^\circ$ apart. Of three directions pairwise $60^\circ$ apart, each window holds at most one, so one is outside both. Four consecutive directions cannot lie in one window of three, and they cannot be shared between the two windows without holding a direction between them, which is outside both.
+\end{proof}
+
+Part (ii) shows that the correction does more than its name says. A strip three or four pixels wide through the grain is read in three directions on each side, since the ring pixel at radius $4$ and $15^\circ$ is one pixel off the axis. Unless arm~1 and arm~2 fall on the middle direction of each side, an outer direction is outside the windows and $\ell_3$ is the level of the strip itself. A grain of height $c$ on a vessel of height $\alpha$ then has $T^\times_L=\max(c-\alpha,0)$ instead of $c$. The same happens to a grain beside a long structure that the ring meets away from its two arms. The lab's report states the case (i) alone, with crossing angles from $30^\circ$; with the code's windows the proof needs $60^\circ$, or strips that lie exactly on the sampled directions.
+
+On the training images the general case is the common one \src{scripts/fig\_front1.py, scripts/m\_cells.py}. Over the $1.05$ million grains with $W\ge4$ of octaves $0$ and $1$, $\ell_3>0$ for $56\,\%$ at $L=8$, $33\,\%$ at $L=15$ and $11\,\%$ at $L=30$, far more than there are crossings. In one image examined grain by grain (w25 CC), of the $220$ grains of octave $0$ that lose $3$ units or more at some length, $218$ have $\ell_3$ at $30^\circ$ to $45^\circ$ from one of the two arms, which is the same structure read beside the arm, and two have a third arm at $60^\circ$ or more from both. Figure~\ref{fig:crossing} shows a grain at a branching, the designed case. The corrected contrast is therefore the height of a grain above every long structure within $6\px$ of it that is not confined to two narrow arms. Under the model of tissue this changes nothing in what follows, because the tails of Section~\ref{sec:score} are estimated on $T^\times_L$ itself. For calcium it is a loss: a calcification on a vessel of three pixels or more, or beside one, is credited with less than its height (failure~\ref{F:vessel}). I left the operator as it is, because a different correction could only be chosen by its effect on the targets; the measured effect of this one is given in Section~\ref{sec:results}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_crossing}
+\caption{The crossing correction at a branching of three vessel segments (w25 CC recent; grain of octave~0 with $W=8.1$, not at the paint). (a) $J$, (b) $W$ and (c) $\gamma_{15}$ in a window of $5\mm$, on a scale of $0$ to $10$. (d) $W$ in a window of $2\mm$ with the ring of radii $4$, $5$ and $6\px$ in $24$ directions; the area of a dot grows with $\gamma_{15}$ at the ring point. Arm~1 cyan, arm~2 green, the direction of $\ell_3$ red. Here $\ell_3=3.9$ at $L=8$ and $15$ and $3.4$ at $L=30$; the three contrasts go from $3.2$, $3.7$ and $4.7$ to $0$, $0$ and $1.3$ \src{scripts/fig\_front1.py}.}\label{fig:crossing}
+\end{figure}
+
+
+\paragraph{Code and mathematics.} The extent over four directions is between $\cos22.5^\circ=0.92$ and $1$ times the largest Feret diameter (plus the one-pixel convention), so ``length at least $L$'' is tested within $8\,\%$. The ring is read at the pixels nearest to its $72$ sample points, which are $68$ distinct pixels, and each reading is capped at $W(p)$. The correction can only lower a contrast. Proposition~\ref{prop:select} holds for $T_L$ and not for $T_L^\times$, because $\ell_3$ is read on the ring of each maximum separately: a maximum beside the selected one may have had the larger corrected contrast.

@@ -1,0 +1,20 @@
+== 1. ladder (the sensor stage is that of final3)
+no spacing law                                             117 / 98 / 114 (329) [morning 22/77/56  noon 62/2/29  afternoon 33/19/29] applied in 0 frames; admitted boxed/unboxed mine/no mine/unknown 0/0/0/0; removed 0/0/0/0
+gate of round 2 (cv < 0.5), no foreign body                87 / 64 / 136 (287) [morning 19/43/63  noon 47/3/23  afternoon 21/18/50] applied in 186 frames; admitted boxed/unboxed mine/no mine/unknown 80/30/44/1; removed 16/10/43/0
+test of regularity at 5%, no foreign body                  90 / 66 / 148 (304) [morning 20/46/69  noon 49/2/30  afternoon 21/18/49] applied in 117 frames; admitted boxed/unboxed mine/no mine/unknown 67/27/25/0; removed 8/3/15/0
+test at 5%, foreign bodies 8e-4 per mine                   90 / 66 / 148 (304) [morning 20/46/69  noon 49/2/30  afternoon 21/18/49] applied in 117 frames; admitted boxed/unboxed mine/no mine/unknown 67/27/25/0; removed 8/3/15/0
+same, one weight for all border classes (no edge)          90 / 66 / 149 (305) [morning 20/46/70  noon 49/2/30  afternoon 21/18/49] applied in 117 frames; admitted boxed/unboxed mine/no mine/unknown 67/27/26/0; removed 8/3/15/0
+   gate -> test at 5%: difference of the equal-cost count +17 +- 7.4; by session +10 +- 3.4 / +8 +- 6.0 / -1 +- 3.3
+   no law -> law with the test: difference of the equal-cost count -25 +- 18.6; by session -20 +- 16.7 / -12 +- 6.8 / +7 +- 4.4
+   foreign body: difference of the equal-cost count +0 +- 0.0; by session +0 +- 0.0 / +0 +- 0.0 / +0 +- 0.0
+   edge classes (with - without): difference of the equal-cost count -1 +- 0.9; by session -1 +- 0.9 / +0 +- 0.0 / +0 +- 0.0
+   the person of f0043 (30, 482): sensors 12.82; with the law, no foreign body -17.18; with the foreign body -22.87; law applied in f0043: True ()
+== 2. boxed objects the sensors do not answer, by distance to the border in spacings (final configuration): admitted / all
+   with edge classes: border < 0.5 d0: 3/11; 0.5-1: 7/15; > 1: 57/116
+   one weight: border < 0.5 d0: 3/11; 0.5-1: 7/15; > 1: 57/116
+== 3. anchors without a pattern (law with the test at 5% and the foreign body; unanswered objects stay where they are unless said)
+true positions                                             90 / 66 / 148 (304) [morning 20/46/69  noon 49/2/30  afternoon 21/18/49] applied in 117 frames; admitted boxed/unboxed mine/no mine/unknown 67/27/25/0; removed 8/3/15/0
+anchors moved to random non-overlapping places             118 / 100 / 117 (335) [morning 22/77/56  noon 63/4/32  afternoon 33/19/29] applied in 9 frames; admitted boxed/unboxed mine/no mine/unknown 0/0/3/0; removed 3/0/0/0
+anchors sheared and staggered                              112 / 102 / 125 (339) [morning 22/76/56  noon 58/6/36  afternoon 32/20/33] applied in 29 frames; admitted boxed/unboxed mine/no mine/unknown 10/11/6/0; removed 9/3/3/0
+unanswered objects mirrored through the centre (M)         121 / 96 / 131 (348) [morning 23/75/62  noon 65/2/31  afternoon 33/19/38] applied in 117 frames; admitted boxed/unboxed mine/no mine/unknown 7/5/30/0; removed 9/3/15/0
+random anchors under the round-2 gate (cv < 0.5)           145 / 195 / 126 (466) [morning 23/126/56  noon 77/31/38  afternoon 45/38/32] applied in 117 frames; admitted boxed/unboxed mine/no mine/unknown 8/4/36/0; removed 133/8/19/1

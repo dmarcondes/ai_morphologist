@@ -1,0 +1,61 @@
+[nopaint] operator /lab_writer/writer/operator  runs /lab_writer/writer/work/runs/final  data /lab_writer/data
+f_bodies_nopaint:
+  w04 CC_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w04 MLO_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w04 CC_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w04 MLO_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w06 CC_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w06 MLO_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w06 CC_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w06 MLO_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w13 CC_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w13 MLO_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w13 CC_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w13 MLO_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w29 CC_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w29 MLO_recent: mc_mask painted pixels 0, region_mask pixels 0
+  w29 CC_prior: mc_mask painted pixels 0, region_mask pixels 0
+  w29 MLO_prior: mc_mask painted pixels 0, region_mask pixels 0
+  objects with a body (ib >= 0): 27 in the 16 images; shown: 27
+  check w06 CC_prior: objects of the recomputed grains == runs table: True (258 vs 258 objects)
+  check w06 CC_recent: objects of the recomputed grains == runs table: True (245 vs 245 objects)
+  check w06 MLO_recent: objects of the recomputed grains == runs table: True (261 vs 261 objects)
+  check w06 MLO_prior: objects of the recomputed grains == runs table: True (270 vs 270 objects)
+  check w29 MLO_recent: objects of the recomputed grains == runs table: True (253 vs 253 objects)
+  check w29 CC_recent: objects of the recomputed grains == runs table: True (230 vs 230 objects)
+  check w04 CC_prior: objects of the recomputed grains == runs table: True (234 vs 234 objects)
+  check w29 MLO_prior: objects of the recomputed grains == runs table: True (263 vs 263 objects)
+  check w04 CC_recent: objects of the recomputed grains == runs table: True (250 vs 250 objects)
+  check w29 CC_prior: objects of the recomputed grains == runs table: True (263 vs 263 objects)
+  check w13 MLO_recent: objects of the recomputed grains == runs table: True (268 vs 268 objects)
+  tile: rank, woman, image, seed (y, x), tile centre (y, x) = centre of the extent bbox, S (object), S_G (sharpest of its bodies), extent filled area mm2, body filled area mm2, lc, check (extent = a whole-component prefix of the recomputed chain, exact inside the window), G* of the body table and of the unstopped chain, display window median +- 6 x 1.4826 MAD of the tile
+     1 w06 CC_prior   seed (1075, 1671) centre (1074, 1670) S   9.55 S_G   9.55 Aext 0.216 Abody 0.083 lc 0 chk True G* 10.841/10.841
+     2 w06 CC_recent  seed (1250, 1549) centre (1250, 1549) S   7.95 S_G   7.95 Aext 0.103 Abody 0.049 lc 0 chk True G* 9.758/9.758
+     3 w06 MLO_recent seed (1901, 2687) centre (1902, 2687) S   7.18 S_G   6.10 Aext 0.157 Abody 0.049 lc 0 chk True G* 9.117/9.117
+     4 w06 MLO_recent seed (2035, 1252) centre (2035, 1252) S   5.44 S_G   5.44 Aext 0.157 Abody 0.083 lc 0 chk True G* 8.815/8.815
+     5 w06 CC_recent  seed (2661, 3000) centre (2662, 3000) S   4.93 S_G   4.93 Aext 0.083 Abody 0.083 lc 0 chk True G* 8.394/8.394
+     6 w06 CC_prior   seed (2731, 3033) centre (2730, 3033) S   4.40 S_G   4.40 Aext 0.152 Abody 0.049 lc 0 chk True G* 8.394/8.394
+     7 w06 MLO_prior  seed (1532, 2622) centre (1532, 2622) S   4.13 S_G   2.72 Aext 0.152 Abody 0.049 lc 0 chk True G* 8.137/8.137
+     8 w06 CC_recent  seed (3571, 2400) centre (3571, 2400) S   4.03 S_G   4.03 Aext 0.049 Abody 0.049 lc 0 chk True G* 7.989/7.989
+     9 w06 MLO_prior  seed (1777, 1124) centre (1776, 1124) S   3.99 S_G   1.38 Aext 0.103 Abody 0.025 lc 0 chk True G* 7.446/7.446
+    10 w06 CC_prior   seed (2732, 1721) centre (2732, 1721) S   3.95 S_G   3.95 Aext 0.083 Abody 0.083 lc 0 chk True G* 8.179/8.179
+    11 w06 MLO_recent seed (2469, 1415) centre (2469, 1414) S   3.04 S_G   3.04 Aext 0.088 Abody 0.088 lc 0 chk True G* 7.725/7.725
+    12 w29 MLO_recent seed (2648, 2840) centre (2648, 2840) S   2.87 S_G   0.29 Aext 0.049 Abody 0.049 lc 0 chk True G* 6.312/6.312
+    13 w06 MLO_recent seed (3043, 1576) centre (3042, 1574) S   2.63 S_G   0.25 Aext 0.132 Abody 0.132 lc 0 chk True G* 6.459/6.459
+    14 w06 CC_recent  seed (1965, 1501) centre (1962, 1502) S   2.52 S_G   1.47 Aext 0.686 Abody 0.392 lc 0 chk True G* 6.836/6.836
+    15 w29 CC_recent  seed (1067, 2395) centre (1067, 2396) S   2.45 S_G   2.45 Aext 0.083 Abody 0.083 lc 0 chk True G* 7.076/7.076
+    16 w04 CC_prior   seed (2392, 1681) centre (2392, 1682) S   1.49 S_G   1.49 Aext 0.196 Abody 0.196 lc 0 chk True G* 6.912/6.912
+    17 w06 MLO_prior  seed (1759, 2109) centre (1760, 2110) S   1.29 S_G   1.29 Aext 0.216 Abody 0.216 lc 0 chk True G* 7.403/7.403
+    18 w29 MLO_prior  seed (330, 2565) centre (330, 2566) S   1.21 S_G   1.21 Aext 0.093 Abody 0.093 lc 0 chk True G* 7.138/7.138
+    19 w04 CC_recent  seed (829, 2782) centre (829, 2782) S   0.92 S_G   0.92 Aext 0.049 Abody 0.049 lc 0 chk True G* 6.298/6.298
+    20 w06 MLO_prior  seed (3378, 2623) centre (3378, 2622) S   0.87 S_G   0.87 Aext 0.083 Abody 0.083 lc 0 chk True G* 7.185/7.185
+    21 w06 MLO_prior  seed (277, 2094) centre (278, 2094) S   0.80 S_G   0.80 Aext 0.191 Abody 0.191 lc 0 chk True G* 7.148/7.148
+    22 w04 CC_prior   seed (2750, 1750) centre (2750, 1751) S   0.67 S_G   0.67 Aext 0.137 Abody 0.137 lc 0 chk True G* 6.505/6.505
+    23 w29 CC_prior   seed (3075, 2897) centre (3076, 2896) S   0.58 S_G   0.58 Aext 0.353 Abody 0.353 lc 0 chk True G* 6.648/6.648
+    24 w29 CC_prior   seed (3249, 2626) centre (3248, 2628) S   0.40 S_G   0.04 Aext 0.270 Abody 0.270 lc 0 chk True G* 6.382/6.382
+    25 w06 MLO_recent seed (3383, 1843) centre (3383, 1842) S   0.33 S_G   0.33 Aext 0.186 Abody 0.186 lc 0 chk True G* 6.496/6.496
+    26 w13 MLO_recent seed (2198, 763) centre (2198, 764) S   0.16 S_G   0.16 Aext 0.137 Abody 0.137 lc 0 chk True G* 5.780/5.780
+    27 w06 MLO_prior  seed (3037, 1646) centre (3038, 1646) S   0.10 S_G   0.10 Aext 0.118 Abody 0.118 lc 0 chk True G* 6.786/6.786
+  bodies per image: w04 CC_recent: 1, w04 MLO_recent: 0, w04 CC_prior: 2, w04 MLO_prior: 0, w06 CC_recent: 4, w06 MLO_recent: 5, w06 CC_prior: 3, w06 MLO_prior: 6, w13 CC_recent: 0, w13 MLO_recent: 1, w13 CC_prior: 0, w13 MLO_prior: 0, w29 CC_recent: 1, w29 MLO_recent: 1, w29 CC_prior: 2, w29 MLO_prior: 1
+  S >= ln 7: 15; S_G >= ln 7: 11
+  wrote writer/figs/f_bodies_nopaint.png

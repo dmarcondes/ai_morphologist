@@ -1,0 +1,8 @@
+K0 eps 0 missed 2 false 28 women missed 0 [] false 8 | regions on priors: 40
+K0 eps 0.5 missed 6 false 27 women missed 0 [] false 8 | regions on priors: 29
+K0 eps 1 missed 10 false 17 women missed 0 [] false 4 | regions on priors: 20
+K0 eps 1.5 missed 15 false 11 women missed 2 ['w03', 'w27'] false 3 | regions on priors: 17
+K0 eps 2 missed 16 false 8 women missed 4 ['w03', 'w08', 'w17', 'w27'] false 3 | regions on priors: 16
+K0 eps 3 missed 24 false 3 women missed 10 ['w03', 'w08', 'w09', 'w11', 'w17', 'w18', 'w27', 'w28', 'w31', 'w34'] false 1 | regions on priors: 11
+K0 eps 4 missed 26 false 0 women missed 11 ['w02', 'w03', 'w08', 'w09', 'w11', 'w17', 'w18', 'w27', 'w28', 'w31', 'w34'] false 0 | regions on priors: 8
+K0 eps 6 missed 28 false 0 women missed 11 ['w02', 'w03', 'w08', 'w09', 'w11', 'w17', 'w18', 'w27', 'w28', 'w31', 'w34'] false 0 | regions on priors: 2

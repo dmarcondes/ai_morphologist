@@ -1,0 +1,4 @@
+final3: 90 / 66 / 148 (304) [morning 20/46/69  noon 49/2/30  afternoon 21/18/49]
+g_two2: 86 / 63 / 184 (333) [morning 12/43/102  noon 52/2/31  afternoon 22/18/51]
+difference g_two2 - final3 at the threshold: sum +29 +- 12.7 ; AP -4 +- 5.5, AT -3 +- 9.4, no box +36 +- 8.3 ; by session +22 +- 12.3 / +4 +- 2.8 / +3 +- 1.2
+difference of misses at 138 answers on no box: +3.2 +- 11.1 (share of draws below 0: 0.37)

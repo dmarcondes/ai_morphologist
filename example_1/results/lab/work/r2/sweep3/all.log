@@ -1,0 +1,68 @@
+23:20:52 done base
+23:21:30 done E_SINGLE_0.25
+23:22:14 done E_SINGLE_1.0
+23:22:58 done E_PAIR_0.25
+23:23:53 done E_PAIR_1.0
+23:24:50 done E_NEW_0.25
+23:25:39 done E_NEW_1.0
+23:26:19 done E_ALL_0.25
+23:27:04 done E_ALL_1.0
+23:27:52 done MU_MAX_0.5
+23:28:42 done MU_MAX_2.0
+23:29:30 done D_ZONE_4
+23:30:19 done D_ZONE_8
+23:31:09 done RHO_MIN_1
+23:31:57 done RHO_MIN_3
+23:32:47 done VIEW_PAIRS_any
+23:33:32 done RLOC_15
+23:34:41 done RLOC_30
+23:35:28 done KMIN_4
+23:35:48 done SUP_10
+23:36:08 done SUP_20
+FAILED CLEAR_7
+23:36:18 done CLEAR_7
+FAILED CLEAR_14
+23:36:29 done CLEAR_14
+23:37:07 done TOL_V_15
+23:37:43 done TOL_V_25
+23:38:27 done RES_1.5
+23:39:15 done RES_3.0
+23:40:03 done T_MAX_10
+23:40:51 done T_MAX_20
+23:41:41 done A_MAX_10
+23:42:27 done A_MAX_30
+23:43:16 done R_LOC_15
+23:44:03 done R_LOC_30
+23:44:51 done S_TRACE_-4
+23:45:39 done S_TRACE_-2
+23:46:30 done ALPHA_E_0.001
+23:47:30 done ALPHA_E_0.05
+23:48:31 done A_NEW_0.5
+23:49:10 done A_NEW_2.0
+23:49:52 done FAC_2
+23:50:38 done FAC_4
+23:51:19 done EPS_GROUP_0.1
+23:52:09 done EPS_GROUP_10
+23:52:50 done EPS_NEW_0.001
+23:53:28 done EPS_NEW_0.1
+23:54:04 done Q_NEW_half
+23:54:33 done Q_NEW_double
+23:55:04 done TIME_PAIRS_any
+23:55:34 done TOL_T_10
+23:56:05 done TOL_T_20
+23:56:33 done RHO_0.5
+23:57:06 done RHO_2.0
+23:57:33 done SD_S_2.9
+23:58:02 done SD_S_4.9
+23:58:34 done Z_INC_1.28
+23:59:06 done Z_INC_2.33
+23:59:34 done OLD_NIPPLE
+23:59:57 done no_REGISTERED
+00:00:19 done no_NEW_BODY
+00:00:42 done FRAME_never
+00:01:05 done FRAME_always
+00:01:05 ALL DONE
+00:03:40 done SUP_10 (copy)
+00:04:03 done SUP_20 (copy)
+00:04:28 done CLEAR_7 (copy)
+00:04:53 done CLEAR_14 (copy)

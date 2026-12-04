@@ -1,0 +1,20 @@
+maximum of the thin top-hat (noise units) over the stroke dilated by 0 px
+   all strokes under 0.2 mm                       n 466 controls 899 | AUC 0.493 (90 % 0.466 - 0.521) | above control 95th pct: 0.071 | median 0.48 vs 0.57
+   not isolated                                   n 311 controls 593 | AUC 0.479 (90 % 0.447 - 0.512) | above control 95th pct: 0.045 | median 0.46 vs 0.57
+   isolated                                       n 155 controls 306 | AUC 0.521 (90 % 0.471 - 0.567) | above control 95th pct: 0.123 | median 0.57 vs 0.56
+   isolated, 1 px                                 n  71 controls 140 | AUC 0.525 (90 % 0.462 - 0.597) | above control 95th pct: 0.070 | median 0.33 vs 0.23
+   isolated, 2-3 px                               n  55 controls 108 | AUC 0.497 (90 % 0.417 - 0.575) | above control 95th pct: 0.073 | median 0.34 vs 0.53
+   isolated, 4 px or more                         n  29 controls  58 | AUC 0.578 (90 % 0.459 - 0.688) | above control 95th pct: 0.276 | median 1.62 vs 1.18
+   isolated, recent images                        n  83 controls 306 | AUC 0.518 (90 % 0.460 - 0.575) | above control 95th pct: 0.108 | median 0.47 vs 0.56
+   isolated, in a target region                   n  27 controls 306 | AUC 0.555 (90 % 0.457 - 0.650) | above control 95th pct: 0.111 | median 0.87 vs 0.56
+   isolated, outside target regions               n 128 controls 306 | AUC 0.514 (90 % 0.463 - 0.568) | above control 95th pct: 0.125 | median 0.47 vs 0.56
+maximum of the thin top-hat (noise units) over the stroke dilated by 2 px
+   all strokes under 0.2 mm                       n 468 controls 890 | AUC 0.498 (90 % 0.472 - 0.525) | above control 95th pct: 0.062 | median 1.94 vs 2.01
+   not isolated                                   n 312 controls 588 | AUC 0.485 (90 % 0.453 - 0.519) | above control 95th pct: 0.045 | median 1.91 vs 2.02
+   isolated                                       n 156 controls 302 | AUC 0.524 (90 % 0.475 - 0.574) | above control 95th pct: 0.109 | median 2.00 vs 1.95
+   isolated, 1 px                                 n  71 controls 138 | AUC 0.511 (90 % 0.441 - 0.575) | above control 95th pct: 0.056 | median 1.87 vs 1.66
+   isolated, 2-3 px                               n  56 controls 106 | AUC 0.522 (90 % 0.442 - 0.604) | above control 95th pct: 0.107 | median 1.92 vs 2.01
+   isolated, 4 px or more                         n  29 controls  58 | AUC 0.577 (90 % 0.470 - 0.700) | above control 95th pct: 0.241 | median 3.21 vs 2.31
+   isolated, recent images                        n  84 controls 302 | AUC 0.500 (90 % 0.433 - 0.554) | above control 95th pct: 0.095 | median 1.79 vs 1.95
+   isolated, in a target region                   n  27 controls 302 | AUC 0.516 (90 % 0.419 - 0.611) | above control 95th pct: 0.111 | median 1.98 vs 1.95
+   isolated, outside target regions               n 129 controls 302 | AUC 0.526 (90 % 0.470 - 0.582) | above control 95th pct: 0.109 | median 2.03 vs 1.95

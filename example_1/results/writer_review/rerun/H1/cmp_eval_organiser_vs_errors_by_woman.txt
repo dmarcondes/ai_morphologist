@@ -1,0 +1,2 @@
+women in mine 38 in organiser 38 only mine [] only organiser []
+38 women compared on ['target_regions', 'target_regions_not_found', 'false_regions', 'has_suspicious_region', 'diagnosed', 'woman_missed', 'woman_false']; 0 differ

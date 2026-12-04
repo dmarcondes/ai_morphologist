@@ -1,0 +1,80 @@
+s_MASK_WIN_45 w02 grains {'CC_recent': 10484, 'MLO_recent': 14951, 'CC_prior': 10605, 'MLO_prior': 16858} 16 s
+s_MASK_WIN_45 w01 grains {'CC_recent': 20504, 'MLO_recent': 19309, 'CC_prior': 16759, 'MLO_prior': 21467} 25 s
+s_MASK_WIN_45 w03 grains {'CC_recent': 22753, 'MLO_recent': 33285, 'CC_prior': 24917, 'MLO_prior': 31128} 33 s
+s_MASK_WIN_45 w04 grains {'CC_recent': 30060, 'MLO_recent': 35520, 'CC_prior': 29700, 'MLO_prior': 36242} 48 s
+s_MASK_WIN_45 w05 grains {'CC_recent': 21031, 'MLO_recent': 35609, 'CC_prior': 23174, 'MLO_prior': 30441} 55 s
+s_MASK_WIN_45 w07 grains {'CC_recent': 13606, 'MLO_recent': 25191, 'CC_prior': 14007, 'MLO_prior': 24240} 42 s
+s_MASK_WIN_45 w06 grains {'CC_recent': 47698, 'MLO_recent': 57556, 'CC_prior': 43282, 'MLO_prior': 50392} 99 s
+s_MASK_WIN_45 w09 grains {'CC_recent': 27206, 'MLO_recent': 39365, 'CC_prior': 29501, 'MLO_prior': 36577} 60 s
+s_MASK_WIN_45 w10 grains {'CC_recent': 41608, 'MLO_recent': 39586, 'CC_prior': 41783, 'MLO_prior': 40649} 81 s
+s_MASK_WIN_45 w11 grains {'CC_recent': 17672, 'MLO_recent': 27492, 'CC_prior': 18119, 'MLO_prior': 26204} 40 s
+s_MASK_WIN_45 w08 grains {'CC_recent': 50812, 'MLO_recent': 58374, 'CC_prior': 58321, 'MLO_prior': 61257} 119 s
+s_MASK_WIN_45 w13 grains {'CC_recent': 15402, 'MLO_recent': 25084, 'CC_prior': 13703, 'MLO_prior': 23441} 34 s
+s_MASK_WIN_45 w12 grains {'CC_recent': 26607, 'MLO_recent': 36730, 'CC_prior': 29389, 'MLO_prior': 36872} 62 s
+s_MASK_WIN_45 w14 grains {'CC_recent': 20709, 'MLO_recent': 26296, 'CC_prior': 20847, 'MLO_prior': 27732} 47 s
+s_MASK_WIN_45 w15 grains {'CC_recent': 25523, 'MLO_recent': 29612, 'CC_prior': 27561, 'MLO_prior': 32656} 51 s
+s_MASK_WIN_45 w16 grains {'CC_recent': 27608, 'MLO_recent': 42187, 'CC_prior': 20609, 'MLO_prior': 30907} 41 s
+s_MASK_WIN_45 w19 grains {'CC_recent': 9464, 'MLO_recent': 17402, 'CC_prior': 8648, 'MLO_prior': 19329} 16 s
+s_MASK_WIN_45 w18 grains {'CC_recent': 16385, 'MLO_recent': 19699, 'CC_prior': 16319, 'MLO_prior': 20620} 23 s
+s_MASK_WIN_45 w17 grains {'CC_recent': 37471, 'MLO_recent': 44335, 'CC_prior': 43977, 'MLO_prior': 44805} 56 s
+s_MASK_WIN_45 w21 grains {'CC_recent': 20729, 'MLO_recent': 27643, 'CC_prior': 26211, 'MLO_prior': 32719} 34 s
+s_MASK_WIN_45 w22 grains {'CC_recent': 25941, 'MLO_recent': 35499, 'CC_prior': 22237, 'MLO_prior': 30503} 34 s
+s_MASK_WIN_45 w20 grains {'CC_recent': 39596, 'MLO_recent': 48955, 'CC_prior': 32320, 'MLO_prior': 45864} 49 s
+s_MASK_WIN_45 w24 grains {'CC_recent': 33215, 'MLO_recent': 44117, 'CC_prior': 34797, 'MLO_prior': 40696} 42 s
+s_MASK_WIN_45 w23 grains {'CC_recent': 53540, 'MLO_recent': 60145, 'CC_prior': 53821, 'MLO_prior': 56924} 70 s
+s_MASK_WIN_45 w25 grains {'CC_recent': 37616, 'MLO_recent': 40265, 'CC_prior': 45364, 'MLO_prior': 50142} 54 s
+s_MASK_WIN_45 w26 grains {'CC_recent': 33418, 'MLO_recent': 39572, 'CC_prior': 34056, 'MLO_prior': 39902} 54 s
+s_MASK_WIN_45 w27 grains {'CC_recent': 13087, 'MLO_recent': 22108, 'CC_prior': 13555, 'MLO_prior': 25370} 26 s
+s_MASK_WIN_45 w28 grains {'CC_recent': 29573, 'MLO_recent': 40301, 'CC_prior': 27977, 'MLO_prior': 36437} 48 s
+s_MASK_WIN_45 w31 grains {'CC_recent': 21660, 'MLO_recent': 29579, 'CC_prior': 21217, 'MLO_prior': 28764} 31 s
+s_MASK_WIN_45 w30 grains {'CC_recent': 22325, 'MLO_recent': 30107, 'CC_prior': 19428, 'MLO_prior': 27856} 32 s
+s_MASK_WIN_45 w29 grains {'CC_recent': 33830, 'MLO_recent': 40838, 'CC_prior': 31249, 'MLO_prior': 39112} 48 s
+s_MASK_WIN_45 w32 grains {'CC_recent': 15985, 'MLO_recent': 26175, 'CC_prior': 16931, 'MLO_prior': 26956} 31 s
+s_MASK_WIN_45 w33 grains {'CC_recent': 23486, 'MLO_recent': 32764, 'CC_prior': 23874, 'MLO_prior': 30331} 39 s
+s_MASK_WIN_45 w35 grains {'CC_recent': 30135, 'MLO_recent': 42276, 'CC_prior': 26637, 'MLO_prior': 38941} 43 s
+s_MASK_WIN_45 w34 grains {'CC_recent': 37720, 'MLO_recent': 42301, 'CC_prior': 37902, 'MLO_prior': 42652} 56 s
+s_MASK_WIN_45 w36 grains {'CC_recent': 16732, 'MLO_recent': 25349, 'CC_prior': 13831, 'MLO_prior': 26781} 27 s
+s_MASK_WIN_45 w38 grains {'CC_recent': 18396, 'MLO_recent': 29803, 'CC_prior': 18952, 'MLO_prior': 27689} 28 s
+s_MASK_WIN_45 w37 grains {'CC_recent': 77997, 'MLO_recent': 84389, 'CC_prior': 74888, 'MLO_prior': 66591} 82 s
+grains s_MASK_WIN_45: 507 s wall
+s_MASK_WIN_45 w04 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w05 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w03 time 1 s regions {'CC_recent': 1, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 1}
+s_MASK_WIN_45 w01 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w02 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w06 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 1}
+s_MASK_WIN_45 w08 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w07 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w11 time 0 s regions {'CC_recent': 1, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w09 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 1, 'MLO_prior': 2}
+s_MASK_WIN_45 w12 time 0 s regions {'CC_recent': 1, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w13 time 0 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w10 time 1 s regions {'CC_recent': 0, 'MLO_recent': 2, 'CC_prior': 1, 'MLO_prior': 1}
+s_MASK_WIN_45 w16 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w14 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 2, 'MLO_prior': 2}
+s_MASK_WIN_45 w15 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 1, 'MLO_prior': 1}
+s_MASK_WIN_45 w17 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 1, 'MLO_prior': 1}
+s_MASK_WIN_45 w18 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 2}
+s_MASK_WIN_45 w20 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w19 time 0 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 1}
+s_MASK_WIN_45 w22 time 0 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w24 time 0 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w21 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 0, 'MLO_prior': 1}
+s_MASK_WIN_45 w26 time 0 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 1, 'MLO_prior': 0}
+s_MASK_WIN_45 w23 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w29 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w27 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w28 time 1 s regions {'CC_recent': 2, 'MLO_recent': 1, 'CC_prior': 1, 'MLO_prior': 0}
+s_MASK_WIN_45 w25 time 2 s regions {'CC_recent': 2, 'MLO_recent': 4, 'CC_prior': 3, 'MLO_prior': 1}
+s_MASK_WIN_45 w32 time 0 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w33 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w30 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 1, 'MLO_prior': 1}
+s_MASK_WIN_45 w31 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 1, 'MLO_prior': 0}
+s_MASK_WIN_45 w35 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 1}
+s_MASK_WIN_45 w37 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w34 time 1 s regions {'CC_recent': 3, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 0}
+s_MASK_WIN_45 w36 time 1 s regions {'CC_recent': 0, 'MLO_recent': 1, 'CC_prior': 2, 'MLO_prior': 0}
+s_MASK_WIN_45 w38 time 1 s regions {'CC_recent': 1, 'MLO_recent': 0, 'CC_prior': 2, 'MLO_prior': 3}
+run s_MASK_WIN_45: 40 s wall
+eval s_MASK_WIN_45: 238 s wall
+done s_MASK_WIN_45

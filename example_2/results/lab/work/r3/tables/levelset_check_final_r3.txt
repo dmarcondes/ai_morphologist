@@ -1,0 +1,25 @@
+border boxes missed by the final operator     19 boxes; with a level-set chain of persistence >= 1 nat: 15 (0.79); >= 3 nats: 5 (0.26)
+border boxes found                            74 boxes; with a level-set chain of persistence >= 1 nat: 72 (0.97); >= 3 nats: 30 (0.41)
+border boxes missed, AT                       13 boxes; with a level-set chain of persistence >= 1 nat: 10 (0.77); >= 3 nats: 3 (0.23)
+border boxes missed, AP                        6 boxes; with a level-set chain of persistence >= 1 nat: 5 (0.83); >= 3 nats: 2 (0.33)
+M152 (f0215 box 1, at_plastic; found by the final operator: True): persistence of the best chain in the box: hot side 2.07 nats, cold side 4.48 nats
+missed border boxes, one per line: frame box class hot cold
+  f0001 4 ap_metal 1.03 0.64
+  f0003 3 at_plastic 2.50 1.08
+  f0021 11 at_metal 2.57 0.73
+  f0025 4 ap_metal 1.86 0.83
+  f0026 0 at_plastic 2.86 0.00
+  f0026 7 at_plastic 1.39 1.57
+  f0030 10 at_plastic 2.21 1.09
+  f0042 9 at_metal 3.32 0.00
+  f0044 1 at_metal 1.20 0.00
+  f0064 0 at_metal 1.39 2.46
+  f0073 1 ap_metal 4.34 5.81
+  f0091 1 ap_metal 0.00 2.61
+  f0098 1 ap_plastic 5.74 1.04
+  f0112 3 at_plastic 3.44 0.00
+  f0121 7 at_plastic 0.00 0.97
+  f0172 4 at_plastic 1.21 4.14
+  f0180 3 ap_metal 0.00 0.94
+  f0191 1 at_plastic 0.00 0.75
+  f0195 2 at_plastic 0.00 0.00

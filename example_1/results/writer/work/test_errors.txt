@@ -1,0 +1,198 @@
+(0) control of scripts/test_recent.py: the operator on the recent exam alone, on 6 training women (w08 w09 w18 w25 w30 w34), against the replay of the training tables without the prior exam (work/runs/v_notime): 12 images, 0 differ
+
+(a) the four kinds of error, each on its own (never added). Training: 38 women, 19 with targets, 39 target regions.
+    Test: 60 women, 30 with targets, 64 target regions. Order: women with a suspicious region left undiagnosed / women without one diagnosed / target regions not found / answer regions that found none
+    test      lab, round 1  : 2 / 7 / 21 / 54 | crashes 0, over 30 min 0, over 4 GB 0, longest 72.6 s, largest memory 1180 MB
+    test      lab, final    : 0 / 10 / 14 / 44 | crashes 0, over 30 min 0, over 4 GB 0, longest 96.7 s, largest memory 1277 MB
+    test      writer        : 0 / 10 / 14 / 47 | crashes 0, over 30 min 0, over 4 GB 0, longest 81.8 s, largest memory 1247 MB
+    training  lab, round 1  : 0 / 3 / 4 / 15
+    training  lab, final    : 0 / 2 / 5 / 14
+    training  writer        : 0 / 3 / 5 / 16
+    writer on the test: time per woman median 37.9 s, max 81.8 s; peak memory median 836 MB, max 1247 MB
+
+(b) rates of the writer operator: test, with exact 95 % intervals; training; Fisher exact test of training against test (two-sided)
+    women with a suspicious region left undiagnosed: test 0/30 = 0.000 [0.000, 0.116]; training 0/19 = 0.000 [0.000, 0.176]; Fisher p = 1.000
+    women without one diagnosed: test 10/30 = 0.333 [0.173, 0.528]; training 3/19 = 0.158 [0.034, 0.396]; Fisher p = 0.205
+    target regions not found: test 14/64 = 0.219 [0.125, 0.340]; training 5/39 = 0.128 [0.043, 0.274]; Fisher p = 0.303
+    women without a target diagnosed: P(X >= 10 | n = 30, p = 1/6) = 0.0197; with p = 3/19: 0.0137; expected at 1/6: 5.0; at 3/19: 4.7
+    answer regions that found none: 47 on 120 recent images = 0.392 per image (training 16 on 76 = 0.211);
+      in women without targets 14 on 60 images = 0.233 per image (training 6 on 38 = 0.158); in women with targets 33 on 60 = 0.550 (training 10 on 38 = 0.263)
+      women without targets: false regions per woman mean 0.47 +- 0.14 (s.e. over women); women with at least one: 10 of 30; distribution [20, 7, 2, 1]
+      women with targets: false regions per woman mean 1.10 +- 0.35 (s.e. over women); women with at least one: 12 of 30; distribution [18, 4, 4, 1, 0, 2, 0, 0, 1]
+      images of women without targets with at least one answer region: 13/60 = 0.217 [0.121, 0.342] (training: 5 of 38)
+      final scores of the 14 regions of women without targets: 0.02 0.03 0.12 0.14 0.34 0.49 0.59 1.02 1.26 3.11 6.08 6.08 8.31 8.31
+      women without targets, highest final score per diagnosed woman: tst02:3.11 tst07:0.49 tst18:8.31 tst19:0.34 tst20:6.08 tst24:0.12 tst26:1.26 tst39:0.02 tst41:0.59 tst56:0.14
+
+(c) women with targets: highest final score of an answer region that found a target (the margin of the diagnosis)
+    tst44:-inf tst06:0.47 tst55:0.53 tst50:0.82 tst17:1.00 tst37:1.41 tst47:1.53 tst12:1.65 tst10:1.67 tst33:1.76 tst49:2.03 tst48:3.40 tst28:3.60 tst22:4.69 tst57:5.34 tst51:5.92 tst46:6.20 tst04:6.51 tst34:6.66 tst43:6.73 tst59:7.26 tst53:7.91 tst58:8.82 tst45:9.16 tst42:9.19 tst29:10.23 tst60:10.59 tst16:11.19 tst36:12.13 tst54:14.12
+    women whose best region on a target scores under 0.5: 2 of 30; under 1: 5; women found in one view only: 9; women diagnosed by a region off the targets only: 1
+    targets per woman: [0, 1, 27, 1, 0, 0, 1] (index = number of target regions); women with a target not found: 10; with all but one not found: 9
+
+(d) writer against the lab's final operator on the 120 recent images (answer regions, by centroid within 3 px and score)
+    tst18 MLO_recent: only writer [(2998, 2159, 1.02)]; only lab []; score changed []
+    tst57 CC_recent: only writer [(2299, 1501, 1.92)]; only lab []; score changed []
+    tst58 MLO_recent: only writer [(1327, 134, 2.1)]; only lab []; score changed []
+    recent images whose regions differ: 3 of 120
+
+cases given: 27 women (17 with targets, 10 without)
+recount of the cases with scripts/evaluate.py: agrees with the organiser on every image
+
+(e) target regions not found: 14 (organiser: 14); found in the cases: 25
+    objects: those with S >= -3 within 2 mm of the region; zone = at 6 mm or more from the skin. F2 = smallest value over the tests of
+    77 n(s) P(Bin(n(s)-1, pi r^2/|Z|) >= k-1), k counted about an object of the target (all objects of the zone in the disc); (s, r, k, n(s)).
+  tst06 CC #1 NOT FOUND: area 178 mm2, skin 39.8 mm; strokes 6 (diam mm: 1.57 0.90 0.65 0.57 0.10 0.07); objects 6 (0 in the band); in zone k(-3) 6 k(-1.5) 2 k(0) 0 k(ln7) 0; r3(-3) 0.97 mm; scores -0.3 -1.3 -1.5 -2.3 -2.3 -2.7
+      F2 = 0.245 at (-3.0, 2.8, 5, 62); groups at the target: NFA 0.306 (alone -0.09) k=6 s=-3.0 r=4.0 dn=43 mm, without time answered 0.86, scored no, partners in band [(1.07, 'kept')]; nearest scored region inf mm; nearest group 0.0 mm
+  tst12 CC #1 NOT FOUND: area 100 mm2, skin 62.0 mm; strokes 3 (diam mm: 1.80 1.01 0.16); objects 2 (0 in the band); in zone k(-3) 2 k(-1.5) 2 k(0) 2 k(ln7) 2; r3(-3) nan mm; scores 20.0 10.3
+      F2 = inf at None; groups at the target: none; nearest scored region 144.7 mm; nearest group 144.7 mm
+  tst17 CC #1 NOT FOUND: area 292 mm2, skin 46.1 mm; strokes 3 (diam mm: 1.33 1.28 0.79); objects 1 (0 in the band); in zone k(-3) 1 k(-1.5) 0 k(0) 0 k(ln7) 0; r3(-3) nan mm; scores -2.2
+      F2 = 1.19e+03 at (-3.0, 5.6, 3, 108); groups at the target: none; nearest scored region inf mm; nearest group 106.7 mm
+  tst33 CC #1 NOT FOUND: area 272 mm2, skin 54.3 mm; strokes 14 (diam mm: 1.24 1.14 0.54 0.52 0.52 0.49 0.46 0.44 ...); objects 19 (0 in the band); in zone k(-3) 19 k(-1.5) 14 k(0) 11 k(ln7) 10; r3(-3) 0.66 mm; scores 15.6 13.9 11.4 9.4 7.5 3.4 3.3 3.1
+      F2 = 1.6e-11 at (-1.5, 8.0, 14, 50); groups at the target: NFA 0.000666 (alone 2.57) k=14 s=-1.5 r=8.0 dn=116 mm, without time answered 4.50, scored no, partners in band [(2.36, 'kept')]; nearest scored region inf mm; nearest group 0.0 mm
+  tst44 CC #1 NOT FOUND: area 149 mm2, skin 22.8 mm; strokes 5 (diam mm: 1.35 1.18 1.04 0.89 0.08); objects 8 (0 in the band); in zone k(-3) 8 k(-1.5) 4 k(0) 2 k(ln7) 1; r3(-3) 1.86 mm; scores 7.3 1.9 -0.6 -1.5 -2.0 -2.6 -2.9 -3.0
+      F2 = 7.9 at (-1.5, 8.0, 7, 50); groups at the target: none; nearest scored region inf mm; nearest group 15.4 mm
+  tst44 MLO #1 NOT FOUND: area 157 mm2, skin 36.5 mm; strokes 9 (diam mm: 1.16 1.13 0.87 0.87 0.73 0.73 0.69 0.14 ...); objects 7 (0 in the band); in zone k(-3) 7 k(-1.5) 4 k(0) 1 k(ln7) 1; r3(-3) 1.22 mm; scores 4.3 -0.3 -0.6 -0.7 -1.9 -2.8 -2.8
+      F2 = 1.5 at (-1.5, 2.8, 4, 78); groups at the target: none; nearest scored region 66.7 mm; nearest group 30.7 mm
+  tst49 MLO #1 NOT FOUND: area 318 mm2, skin 43.9 mm; strokes 3 (diam mm: 1.04 0.70 0.08); objects 3 (0 in the band); in zone k(-3) 3 k(-1.5) 2 k(0) 2 k(ln7) 2; r3(-3) 6.89 mm; scores 11.8 7.4 -2.5
+      F2 = 479 at (-3.0, 8.0, 3, 80); groups at the target: none; nearest scored region inf mm; nearest group 7.0 mm
+  tst50 CC #1 NOT FOUND: area 160 mm2, skin 52.9 mm; strokes 3 (diam mm: 0.85 0.69 0.64); objects 8 (0 in the band); in zone k(-3) 8 k(-1.5) 6 k(0) 2 k(ln7) 1; r3(-3) 2.90 mm; scores 7.5 0.9 -0.3 -0.8 -1.5 -1.5 -1.8 -2.3
+      F2 = 25.6 at (-1.5, 8.0, 8, 71); groups at the target: none; nearest scored region 10.4 mm; nearest group 10.4 mm
+  tst51 MLO #1 NOT FOUND: area 385 mm2, skin 61.8 mm; strokes 13 (diam mm: 2.04 0.90 0.59 0.59 0.57 0.57 0.56 0.49 ...); objects 11 (0 in the band); in zone k(-3) 11 k(-1.5) 7 k(0) 1 k(ln7) 0; r3(-3) 1.96 mm; scores 0.8 -0.2 -0.3 -0.3 -0.9 -1.2 -1.3 -2.6
+      F2 = 0.809 at (-1.5, 8.0, 5, 33); groups at the target: none; nearest scored region inf mm; nearest group inf mm
+  tst53 CC #2 NOT FOUND: area 37 mm2, skin 27.5 mm; strokes 7 (diam mm: 1.33 0.42 0.35 0.34 0.13 0.10 0.07); objects 5 (0 in the band); in zone k(-3) 5 k(-1.5) 3 k(0) 1 k(ln7) 0; r3(-3) 1.33 mm; scores 0.3 -0.5 -1.1 -2.0 -2.6
+      F2 = 0.0882 at (-3.0, 2.0, 5, 93); groups at the target: none; nearest scored region 10.5 mm; nearest group 10.5 mm
+  tst53 CC #3 NOT FOUND: area 47 mm2, skin 19.7 mm; strokes 6 (diam mm: 0.65 0.44 0.36 0.33 0.13 0.10); objects 3 (0 in the band); in zone k(-3) 3 k(-1.5) 2 k(0) 2 k(ln7) 0; r3(-3) 6.01 mm; scores 1.0 0.2 -2.9
+      F2 = 0.142 at (-1.5, 8.0, 6, 21); groups at the target: none; nearest scored region 18.1 mm; nearest group 18.1 mm
+  tst53 MLO #2 NOT FOUND: area 52 mm2, skin 26.2 mm; strokes 6 (diam mm: 1.22 0.42 0.16 0.16 0.15 0.10); objects 5 (0 in the band); in zone k(-3) 5 k(-1.5) 3 k(0) 0 k(ln7) 0; r3(-3) 1.11 mm; scores -0.5 -1.0 -1.5 -1.7 -2.1
+      F2 = 0.149 at (-3.0, 1.4, 4, 100); groups at the target: none; nearest scored region 8.4 mm; nearest group 8.4 mm
+  tst53 MLO #3 NOT FOUND: area 73 mm2, skin 12.4 mm; strokes 4 (diam mm: 0.92 0.81 0.13 0.10); objects 4 (0 in the band); in zone k(-3) 4 k(-1.5) 2 k(0) 0 k(ln7) 0; r3(-3) 6.77 mm; scores -1.1 -1.5 -2.9 -2.9
+      F2 = 186 at (-3.0, 8.0, 6, 100); groups at the target: none; nearest scored region 19.2 mm; nearest group 19.2 mm
+  tst58 CC #1 NOT FOUND: area 82 mm2, skin 33.0 mm; strokes 1 (diam mm: 1.16); objects 5 (0 in the band); in zone k(-3) 5 k(-1.5) 2 k(0) 1 k(ln7) 0; r3(-3) 0.38 mm; scores 0.0 -0.7 -1.9 -2.2 -2.6
+      F2 = 86.1 at (-3.0, 1.0, 3, 119); groups at the target: none; nearest scored region 20.9 mm; nearest group 20.9 mm
+
+    the targets that are found, for comparison:
+  tst04 CC #1 found 6.51: area 188 mm2, skin 98.1 mm; strokes 4 (diam mm: 2.26 0.68 0.14 0.11); objects 6 (0 in the band); in zone k(-3) 6 k(-1.5) 6 k(0) 5 k(ln7) 4; r3(-3) 1.03 mm; scores 7.9 7.8 5.7 3.4 0.8 -0.7
+      F2 = 3.5e-08 at (-1.5, 2.0, 6, 38); groups at the target: NFA 1.74e-06 (alone 5.16) k=6 s=-1.5 r=2.0 dn=110 mm, without time answered 14.32, scored yes, partners in band [(9.98, 'not in the scored answer'), (1.85, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst04 MLO #1 found 6.51: area 219 mm2, skin 57.9 mm; strokes 8 (diam mm: 1.44 1.35 0.65 0.18 0.16 0.11 0.08 0.08); objects 7 (0 in the band); in zone k(-3) 7 k(-1.5) 5 k(0) 4 k(ln7) 4; r3(-3) 1.39 mm; scores 14.5 13.6 5.7 2.9 -0.7 -1.6 -2.7
+      F2 = 0.00169 at (-1.5, 8.0, 6, 29); groups at the target: NFA 0.0143 (alone 1.24) k=8 s=-3.0 r=8.0 dn=114 mm, without time answered 3.50, scored yes, partners in band [(5.76, 'kept'), (2.53, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst06 MLO #1 found 0.47: area 106 mm2, skin 37.3 mm; strokes 3 (diam mm: 0.68 0.65 0.55); objects 9 (0 in the band); in zone k(-3) 9 k(-1.5) 4 k(0) 3 k(ln7) 2; r3(-3) 1.00 mm; scores 6.7 4.1 1.3 -1.5 -1.8 -2.6 -2.7 -2.8
+      F2 = 0.00418 at (-3.0, 4.0, 7, 74); groups at the target: NFA 0.0854 (alone 0.47) k=7 s=-3.0 r=4.0 dn=51 mm, without time answered 0.86, scored yes, partners in band [(0.51, 'not in the scored answer')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst12 MLO #1 found 1.65: area 249 mm2, skin 90.7 mm; strokes 7 (diam mm: 1.69 1.34 1.16 0.86 0.70 0.11 0.08); objects 5 (0 in the band); in zone k(-3) 5 k(-1.5) 4 k(0) 4 k(ln7) 4; r3(-3) 1.77 mm; scores 14.5 11.5 6.5 5.0 -2.9
+      F2 = 7.19e-06 at (4.5, 2.8, 4, 6); groups at the target: NFA 0.00565 (alone 1.65) k=4 s=4.5 r=2.8 dn=109 mm, without time answered 1.65, scored yes, partners in band []; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst17 MLO #1 found 1.00: area 343 mm2, skin 57.3 mm; strokes 2 (diam mm: 1.77 1.01); objects 7 (0 in the band); in zone k(-3) 7 k(-1.5) 6 k(0) 4 k(ln7) 2; r3(-3) 1.42 mm; scores 9.1 8.0 0.6 0.1 -0.7 -1.5 -2.1
+      F2 = 0.00306 at (-1.5, 2.0, 4, 33); groups at the target: NFA 0.025 (alone 1.00) k=4 s=-1.5 r=2.0 dn=58 mm, without time answered 1.00, scored yes, partners in band []; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst33 MLO #1 found 1.76: area 342 mm2, skin 83.4 mm; strokes 18 (diam mm: 1.15 0.84 0.69 0.67 0.65 0.56 0.56 0.55 ...); objects 16 (0 in the band); in zone k(-3) 16 k(-1.5) 14 k(0) 11 k(ln7) 10; r3(-3) 0.95 mm; scores 13.3 12.6 12.1 9.6 8.2 6.0 5.3 4.9
+      F2 = 8.03e-07 at (-3.0, 8.0, 14, 121); groups at the target: NFA 0.00435 (alone 1.76) k=14 s=-3.0 r=8.0 dn=98 mm, without time answered 4.50, scored yes, partners in band [(3.18, 'not in the scored answer')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst37 CC #1 found 1.41: area 150 mm2, skin 31.5 mm; strokes 16 (diam mm: 1.42 1.30 0.74 0.67 0.52 0.48 0.48 0.19 ...); objects 13 (0 in the band); in zone k(-3) 13 k(-1.5) 9 k(0) 5 k(ln7) 4; r3(-3) 1.60 mm; scores 11.5 7.0 5.5 3.8 0.5 -0.0 -0.5 -0.6
+      F2 = 1.91e-05 at (-1.5, 8.0, 10, 35); groups at the target: NFA 0.365 (alone -0.16) k=3 s=3.0 r=2.0 dn=101 mm, without time answered 1.41, scored yes, partners in band [(1.71, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst37 MLO #1 found 1.41: area 227 mm2, skin 54.7 mm; strokes 17 (diam mm: 1.22 1.16 0.77 0.75 0.69 0.69 0.61 0.57 ...); objects 13 (0 in the band); in zone k(-3) 13 k(-1.5) 9 k(0) 7 k(ln7) 6; r3(-3) 1.75 mm; scores 23.6 11.5 10.9 9.0 4.9 4.1 0.5 -0.1
+      F2 = 1.3e-06 at (3.0, 4.0, 5, 7); groups at the target: NFA 0.0194 (alone 1.11) k=5 s=3.0 r=4.0 dn=88 mm, without time answered 1.41, scored yes, partners in band [(0.44, 'kept'), (0.48, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst47 CC #1 found 1.53: area 456 mm2, skin 73.5 mm; strokes 10 (diam mm: 1.20 1.11 0.87 0.87 0.74 0.71 0.70 0.69 ...); objects 17 (0 in the band); in zone k(-3) 17 k(-1.5) 8 k(0) 5 k(ln7) 0; r3(-3) 1.10 mm; scores 1.6 0.6 0.3 0.2 0.1 -1.0 -1.4 -1.4
+      F2 = 5.81e-05 at (-3.0, 8.0, 13, 107); groups at the target: NFA 0.0383 (alone 0.81) k=13 s=-3.0 r=8.0 dn=99 mm, without time answered 1.53, scored yes, partners in band [(0.85, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst47 MLO #1 found 1.53: area 377 mm2, skin 62.2 mm; strokes 10 (diam mm: 1.32 1.31 1.20 1.14 0.88 0.85 0.72 0.72 ...); objects 8 (0 in the band); in zone k(-3) 8 k(-1.5) 2 k(0) 2 k(ln7) 1; r3(-3) 2.29 mm; scores 5.8 0.2 -1.6 -2.4 -2.6 -2.6 -2.7 -3.0
+      F2 = 0.0717 at (-3.0, 5.6, 7, 115); groups at the target: NFA 0.14 (alone 0.25) k=7 s=-3.0 r=5.6 dn=105 mm, without time answered 1.53, scored yes, partners in band [(1.42, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst48 CC #1 found 1.47: area 716 mm2, skin 37.2 mm; strokes 4 (diam mm: 1.15 1.10 0.67 0.19); objects 9 (0 in the band); in zone k(-3) 9 k(-1.5) 5 k(0) 4 k(ln7) 3; r3(-3) 1.38 mm; scores 5.6 2.5 2.4 0.8 -0.6 -1.7 -2.7 -2.8
+      F2 = 0.0011 at (-1.5, 4.0, 5, 43); groups at the target: NFA 0.00848 (alone 1.47) k=5 s=-1.5 r=4.0 dn=124 mm, without time answered 1.47, scored yes, partners in band []; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst48 MLO #1 found 3.40: area 879 mm2, skin 51.3 mm; strokes 6 (diam mm: 1.44 1.38 0.97 0.84 0.84 0.08); objects 10 (0 in the band); in zone k(-3) 10 k(-1.5) 4 k(0) 4 k(ln7) 3; r3(-3) 1.28 mm; scores 10.2 8.7 2.0 1.9 -1.9 -2.2 -2.3 -2.7
+      F2 = 0.00027 at (-3.0, 2.0, 5, 103); groups at the target: NFA 0.00867 (alone 1.46) k=5 s=-3.0 r=2.0 dn=67 mm, without time answered 3.40, scored yes, partners in band [(1.84, 'kept'), (1.23, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst49 CC #1 found 2.03: area 334 mm2, skin 95.4 mm; strokes 2 (diam mm: 1.69 0.89); objects 4 (0 in the band); in zone k(-3) 4 k(-1.5) 4 k(0) 2 k(ln7) 0; r3(-3) 0.88 mm; scores 1.6 1.5 -1.0 -1.1
+      F2 = 0.000574 at (-1.5, 2.0, 4, 30); groups at the target: NFA 0.00231 (alone 2.03) k=4 s=-1.5 r=2.0 dn=114 mm, without time answered 2.03, scored yes, partners in band []; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst50 MLO #1 found 0.82: area 86 mm2, skin 26.7 mm; strokes 2 (diam mm: 1.74 0.52); objects 9 (0 in the band); in zone k(-3) 9 k(-1.5) 7 k(0) 6 k(ln7) 3; r3(-3) 0.78 mm; scores 6.0 2.9 2.6 0.5 0.3 0.3 -1.1 -2.1
+      F2 = 2.67e-08 at (-1.5, 8.0, 15, 71); groups at the target: NFA 0.127 (alone 0.29) k=12 s=0.0 r=8.0 dn=38 mm, without time answered 0.82, scored yes, partners in band [(0.44, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst51 CC #1 found 5.92: area 220 mm2, skin 73.6 mm; strokes 20 (diam mm: 0.91 0.72 0.66 0.65 0.59 0.57 0.56 0.54 ...); objects 21 (0 in the band); in zone k(-3) 21 k(-1.5) 12 k(0) 8 k(ln7) 1; r3(-3) 0.59 mm; scores 4.4 1.5 1.5 1.0 0.6 0.6 0.5 0.4
+      F2 = 4.09e-11 at (-3.0, 5.6, 17, 135); groups at the target: NFA 3e-07 (alone 5.92) k=14 s=-3.0 r=4.0 dn=88 mm, without time answered 5.92, scored yes, partners in band []; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst53 CC #1 found 7.91: area 67 mm2, skin 38.9 mm; strokes 6 (diam mm: 0.63 0.53 0.50 0.16 0.15 0.07); objects 8 (0 in the band); in zone k(-3) 8 k(-1.5) 5 k(0) 3 k(ln7) 1; r3(-3) 1.15 mm; scores 3.4 0.8 0.2 -0.7 -1.1 -1.6 -2.2 -2.8
+      F2 = 0.000545 at (-1.5, 2.8, 5, 21); groups at the target: NFA 0.00884 (alone 1.45) k=7 s=-3.0 r=2.8 dn=46 mm, without time answered 7.91, scored yes, partners in band [(7.16, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst53 MLO #1 found 7.91: area 68 mm2, skin 36.7 mm; strokes 10 (diam mm: 0.60 0.53 0.44 0.42 0.36 0.34 0.34 0.15 ...); objects 10 (0 in the band); in zone k(-3) 10 k(-1.5) 3 k(0) 2 k(ln7) 0; r3(-3) 0.47 mm; scores 0.7 0.1 -1.0 -1.5 -1.6 -2.0 -2.3 -2.7
+      F2 = 6.17e-09 at (-3.0, 2.8, 10, 100); groups at the target: NFA 6.93e-08 (alone 6.56) k=10 s=-3.0 r=2.8 dn=50 mm, without time answered 7.91, scored yes, partners in band [(2.05, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst57 CC #1 found 5.34: area 389 mm2, skin 82.5 mm; strokes 11 (diam mm: 1.64 1.37 1.36 1.17 0.89 0.71 0.71 0.65 ...); objects 8 (0 in the band); in zone k(-3) 8 k(-1.5) 7 k(0) 7 k(ln7) 6; r3(-3) 1.25 mm; scores 9.1 8.5 6.6 6.4 3.0 2.1 1.9 -3.0
+      F2 = 1.3e-05 at (1.5, 2.0, 5, 31); groups at the target: NFA 0.000237 (alone 3.02) k=6 s=-3.0 r=2.0 dn=87 mm, without time answered 5.34, scored yes, partners in band [(2.8, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst57 MLO #1 found 5.34: area 421 mm2, skin 70.8 mm; strokes 6 (diam mm: 2.03 1.55 1.28 1.08 0.91 0.71); objects 7 (0 in the band); in zone k(-3) 7 k(-1.5) 6 k(0) 6 k(ln7) 6; r3(-3) 2.24 mm; scores 11.6 8.8 8.4 7.6 3.7 3.3 -2.9
+      F2 = 2.41e-07 at (3.0, 5.6, 6, 9); groups at the target: NFA 0.0016 (alone 2.19) k=6 s=3.0 r=5.6 dn=88 mm, without time answered 5.34, scored yes, partners in band [(3.63, 'kept'), (1.26, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst58 MLO #1 found 8.82: area 57 mm2, skin 17.1 mm; strokes 5 (diam mm: 1.57 1.29 0.67 0.52 0.15); objects 16 (0 in the band); in zone k(-3) 16 k(-1.5) 13 k(0) 12 k(ln7) 9; r3(-3) 0.67 mm; scores 11.9 10.1 7.7 6.6 6.0 4.9 3.8 3.4
+      F2 = 4.96e-08 at (1.5, 2.8, 9, 47); groups at the target: NFA 1.2e-07 (alone 6.32) k=9 s=1.5 r=2.8 dn=39 mm, without time answered 8.82, scored yes, partners in band [(3.53, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst59 CC #1 found 7.26: area 194 mm2, skin 38.6 mm; strokes 3 (diam mm: 2.00 1.35 0.65); objects 9 (0 in the band); in zone k(-3) 9 k(-1.5) 8 k(0) 8 k(ln7) 5; r3(-3) 0.60 mm; scores 20.7 14.6 12.9 6.7 2.3 1.5 0.8 0.7
+      F2 = 1.57e-12 at (0.0, 2.0, 7, 26); groups at the target: NFA 1.39e-08 (alone 7.26) k=7 s=0.0 r=2.0 dn=129 mm, without time answered 7.26, scored yes, partners in band []; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst59 MLO #1 found 1.70: area 87 mm2, skin 63.0 mm; strokes 11 (diam mm: 1.64 0.97 0.67 0.65 0.60 0.53 0.18 0.18 ...); objects 6 (0 in the band); in zone k(-3) 6 k(-1.5) 5 k(0) 5 k(ln7) 4; r3(-3) 0.75 mm; scores 5.4 4.2 2.5 2.2 1.8 -1.6
+      F2 = 0.000138 at (1.5, 5.6, 5, 17); groups at the target: NFA 0.00503 (alone 1.70) k=5 s=-3.0 r=2.8 dn=91 mm, without time answered 1.70, scored yes, partners in band []; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst60 CC #1 found 3.42: area 470 mm2, skin 41.9 mm; strokes 9 (diam mm: 1.57 1.41 0.72 0.71 0.69 0.69 0.69 0.14 ...); objects 15 (0 in the band); in zone k(-3) 15 k(-1.5) 10 k(0) 9 k(ln7) 6; r3(-3) 1.29 mm; scores 18.8 18.7 10.6 7.1 4.6 4.3 1.6 0.7
+      F2 = 0.000674 at (7.5, 1.4, 3, 6); groups at the target: NFA 0.11 (alone 0.36) k=3 s=7.5 r=1.4 dn=49 mm, without time answered 3.42, scored yes, partners in band [(7.28, 'kept'), (3.23, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst60 MLO #1 found 10.59: area 232 mm2, skin 44.4 mm; strokes 5 (diam mm: 1.44 1.14 1.06 0.69 0.08); objects 9 (0 in the band); in zone k(-3) 9 k(-1.5) 9 k(0) 9 k(ln7) 6; r3(-3) 0.82 mm; scores 22.1 18.8 13.7 8.5 7.7 2.4 0.5 0.4
+      F2 = 1.09e-12 at (0.0, 2.8, 8, 25); groups at the target: NFA 5.3e-08 (alone 6.67) k=7 s=0.0 r=2.0 dn=47 mm, without time answered 10.59, scored yes, partners in band [(4.45, 'kept'), (0.96, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+  tst60 MLO #2 found 2.48: area 250 mm2, skin 18.3 mm; strokes 3 (diam mm: 1.84 1.62 0.11); objects 6 (0 in the band); in zone k(-3) 6 k(-1.5) 6 k(0) 4 k(ln7) 4; r3(-3) 0.75 mm; scores 12.8 10.5 10.0 9.4 -1.3 -1.4
+      F2 = 0.000214 at (-1.5, 1.0, 4, 52); groups at the target: NFA 0.000836 (alone 2.48) k=4 s=-1.5 r=1.0 dn=69 mm, without time answered 2.48, scored yes, partners in band [(4.45, 'kept')]; nearest scored region 0.0 mm; nearest group 0.0 mm
+
+(f) answer regions that found none: 47 (organiser: 47)
+    rule: single (NFA <= 1/4 alone), pair, new body. k members; S>=ln7: members answered alone; paint: members within 6 px of the paint;
+    bodies: members that are bodies; extent, rms: largest distance between members and rms distance to their best line (mm); ratio of the principal s.d.;
+    strokes15: painted strokes in the tile of 15 mm; target: distance to the nearest target (mm); lab: also answered by the lab's final operator.
+  tst02 MLO score 3.11 single alone 3.11 k=4 s=6.0 r=1.4 | S>=ln7 4 paint 0 bodies 4 (4 distinct) | extent 1.3 rms 0.39 ratio 0.80 | strokes15 0 skin 30.6 target inf lab True | without time yes
+  tst04 CC score 1.93 single alone 1.93 k=6 s=-3.0 r=2.8 | S>=ln7 2 paint 6 bodies 6 (3 distinct) | extent 4.5 rms 0.37 ratio 0.24 | strokes15 3 skin 55.4 target 59.7 lab True | without time yes
+  tst04 MLO score 2.15 single alone 2.15 k=4 s=-1.5 r=2.0 | S>=ln7 2 paint 4 bodies 4 (4 distinct) | extent 2.1 rms 0.58 ratio 0.71 | strokes15 3 skin 36.0 target 33.3 lab True | without time yes
+  tst07 CC score 0.49 single alone 0.49 k=3 s=-1.5 r=1.0 | S>=ln7 0 paint 0 bodies 3 (1 distinct) | extent 1.0 rms 0.37 ratio 0.91 | strokes15 0 skin 15.1 target inf lab True | without time yes
+  tst12 CC score 0.89 single alone 0.89 k=3 s=1.5 r=2.0 | S>=ln7 3 paint 0 bodies 3 (3 distinct) | extent 1.6 rms 0.18 ratio 0.28 | strokes15 0 skin 6.7 target 144.7 lab True | without time yes
+  tst18 CC score 8.31 pair   alone 1.94 k=19 s=-3.0 r=8.0 | S>=ln7 3 paint 10 bodies 19 (4 distinct) | extent 14.3 rms 2.89 ratio 0.72 | strokes15 10 skin 61.0 target inf lab True | without time yes
+  tst18 MLO score 8.31 pair   alone 6.10 k=11 s=-1.5 r=2.8 | S>=ln7 7 paint 3 bodies 11 (8 distinct) | extent 4.9 rms 1.05 ratio 0.67 | strokes15 4 skin 27.0 target inf lab True | without time yes
+  tst18 MLO score 1.02 single alone 1.02 k=6 s=-1.5 r=4.0 | S>=ln7 0 paint 0 bodies 6 (1 distinct) | extent 5.3 rms 1.37 ratio 0.81 | strokes15 0 skin 39.2 target inf lab False | without time yes
+  tst19 CC score 0.03 single alone 0.03 k=4 s=-1.5 r=1.4 | S>=ln7 0 paint 2 bodies 4 (1 distinct) | extent 1.9 rms 0.29 ratio 0.39 | strokes15 3 skin 77.9 target inf lab True | without time yes
+  tst19 MLO score 0.34 single alone 0.34 k=4 s=0.0 r=2.0 | S>=ln7 2 paint 0 bodies 4 (3 distinct) | extent 2.7 rms 0.21 ratio 0.20 | strokes15 0 skin 18.3 target inf lab True | without time yes
+  tst20 CC score 6.08 pair   alone 4.56 k=5 s=0.0 r=2.0 | S>=ln7 4 paint 0 bodies 5 (5 distinct) | extent 2.1 rms 0.34 ratio 0.44 | strokes15 0 skin 82.7 target inf lab True | without time yes
+  tst20 MLO score 6.08 pair   alone 1.42 k=4 s=-3.0 r=1.4 | S>=ln7 0 paint 0 bodies 4 (1 distinct) | extent 2.1 rms 0.22 ratio 0.26 | strokes15 0 skin 24.0 target inf lab True | without time yes
+  tst24 CC score 0.12 single alone 0.12 k=6 s=-3.0 r=2.8 | S>=ln7 0 paint 0 bodies 6 (1 distinct) | extent 4.8 rms 0.99 ratio 0.67 | strokes15 0 skin 18.1 target inf lab True | without time yes
+  tst26 MLO score 1.26 single alone 1.26 k=5 s=-1.5 r=4.0 | S>=ln7 0 paint 0 bodies 5 (1 distinct) | extent 7.0 rms 0.18 ratio 0.07 | strokes15 0 skin 6.3 target inf lab True | without time yes
+  tst37 CC score 2.03 pair   alone -0.13 k=3 s=-1.5 r=1.0 | S>=ln7 2 paint 0 bodies 3 (2 distinct) | extent 1.0 rms 0.00 ratio 0.00 | strokes15 0 skin 26.0 target 11.5 lab True | without time yes
+  tst37 MLO score 2.03 pair   alone 1.81 k=3 s=0.0 r=1.0 | S>=ln7 2 paint 2 bodies 3 (3 distinct) | extent 1.5 rms 0.19 ratio 0.31 | strokes15 2 skin 50.4 target 11.1 lab True | without time yes
+  tst39 CC score 0.02 single alone 0.02 k=6 s=-3.0 r=4.0 | S>=ln7 1 paint 0 bodies 6 (3 distinct) | extent 6.3 rms 0.63 ratio 0.27 | strokes15 0 skin 25.7 target inf lab True | without time yes
+  tst41 CC score 0.59 single alone 0.59 k=4 s=-1.5 r=1.4 | S>=ln7 2 paint 4 bodies 4 (2 distinct) | extent 2.0 rms 0.27 ratio 0.38 | strokes15 3 skin 44.5 target inf lab True | without time yes
+  tst44 MLO score 0.01 single alone 0.01 k=4 s=-1.5 r=1.4 | S>=ln7 1 paint 0 bodies 4 (1 distinct) | extent 1.9 rms 0.25 ratio 0.36 | strokes15 0 skin 29.6 target 66.7 lab True | without time yes
+  tst47 CC score 0.57 single alone 0.57 k=7 s=-3.0 r=4.0 | S>=ln7 0 paint 0 bodies 7 (2 distinct) | extent 7.5 rms 1.21 ratio 0.43 | strokes15 0 skin 39.2 target 42.8 lab True | without time yes
+  tst47 CC score 0.26 single alone 0.26 k=3 s=0.0 r=2.0 | S>=ln7 0 paint 1 bodies 3 (2 distinct) | extent 2.0 rms 0.39 ratio 0.45 | strokes15 2 skin 37.3 target 27.4 lab True | without time yes
+  tst47 CC score 0.10 single alone 0.10 k=5 s=-1.5 r=2.8 | S>=ln7 1 paint 3 bodies 5 (3 distinct) | extent 2.5 rms 0.77 ratio 0.91 | strokes15 3 skin 8.9 target 67.7 lab True | without time yes
+  tst48 CC score 3.40 pair   alone 1.24 k=5 s=-1.5 r=2.8 | S>=ln7 2 paint 4 bodies 5 (3 distinct) | extent 2.9 rms 0.77 ratio 0.65 | strokes15 1 skin 52.1 target 67.7 lab True | without time yes
+  tst48 CC score 2.81 pair   alone 0.63 k=4 s=1.5 r=4.0 | S>=ln7 4 paint 4 bodies 4 (4 distinct) | extent 4.1 rms 1.09 ratio 0.68 | strokes15 2 skin 29.4 target 106.5 lab True | without time yes
+  tst48 MLO score 2.81 pair   alone 1.37 k=5 s=-1.5 r=2.8 | S>=ln7 3 paint 0 bodies 5 (4 distinct) | extent 4.2 rms 0.87 ratio 0.60 | strokes15 0 skin 15.7 target 72.2 lab True | without time yes
+  tst48 MLO score 1.73 single alone 1.73 k=10 s=-3.0 r=8.0 | S>=ln7 3 paint 0 bodies 10 (4 distinct) | extent 8.8 rms 2.08 ratio 0.62 | strokes15 0 skin 83.8 target 19.5 lab True | without time yes
+  tst48 MLO score 1.09 single alone 1.09 k=4 s=0.0 r=2.8 | S>=ln7 3 paint 4 bodies 4 (4 distinct) | extent 2.5 rms 0.71 ratio 0.75 | strokes15 3 skin 8.1 target 96.0 lab True | without time yes
+  tst50 CC score 0.82 pair   alone -0.16 k=7 s=-1.5 r=2.8 | S>=ln7 4 paint 1 bodies 7 (3 distinct) | extent 4.4 rms 0.84 ratio 0.62 | strokes15 5 skin 38.8 target 10.4 lab True | without time yes
+  tst53 MLO score 1.14 single alone 1.14 k=13 s=-3.0 r=8.0 | S>=ln7 1 paint 0 bodies 13 (2 distinct) | extent 13.7 rms 2.11 ratio 0.50 | strokes15 0 skin 10.6 target 143.7 lab True | without time yes
+  tst56 CC score 0.14 single alone 0.14 k=9 s=-3.0 r=8.0 | S>=ln7 1 paint 0 bodies 9 (2 distinct) | extent 14.3 rms 1.79 ratio 0.39 | strokes15 0 skin 11.6 target inf lab True | without time yes
+  tst57 CC score 9.73 pair   alone 5.36 k=20 s=-3.0 r=5.6 | S>=ln7 9 paint 13 bodies 20 (10 distinct) | extent 10.0 rms 1.10 ratio 0.35 | strokes15 9 skin 16.6 target 57.1 lab True | without time yes
+  tst57 CC score 2.82 single alone 2.82 k=7 s=-1.5 r=4.0 | S>=ln7 1 paint 5 bodies 7 (3 distinct) | extent 6.3 rms 0.23 ratio 0.11 | strokes15 8 skin 23.5 target 71.0 lab True | without time yes
+  tst57 CC score 1.92 single alone 1.92 k=7 s=-1.5 r=2.8 | S>=ln7 5 paint 0 bodies 7 (6 distinct) | extent 5.4 rms 0.20 ratio 0.11 | strokes15 0 skin 12.7 target 60.5 lab False | without time yes
+  tst57 CC score 0.66 single alone 0.66 k=4 s=-1.5 r=2.0 | S>=ln7 1 paint 1 bodies 4 (4 distinct) | extent 2.3 rms 0.10 ratio 0.12 | strokes15 3 skin 19.2 target 64.5 lab True | without time yes
+  tst57 MLO score 9.73 pair   alone 4.33 k=9 s=-1.5 r=4.0 | S>=ln7 2 paint 3 bodies 9 (5 distinct) | extent 7.3 rms 0.32 ratio 0.14 | strokes15 3 skin 23.5 target 40.3 lab True | without time yes
+  tst58 CC score 8.82 pair   alone 2.93 k=19 s=-3.0 r=8.0 | S>=ln7 2 paint 14 bodies 19 (1 distinct) | extent 14.9 rms 1.12 ratio 0.23 | strokes15 7 skin 8.1 target 35.4 lab True | without time yes
+  tst58 CC score 8.28 pair   alone 4.13 k=18 s=-3.0 r=4.0 | S>=ln7 2 paint 13 bodies 18 (1 distinct) | extent 7.9 rms 1.08 ratio 0.46 | strokes15 3 skin 12.8 target 20.9 lab True | without time yes
+  tst58 CC score 2.13 pair   alone -0.37 k=10 s=-3.0 r=5.6 | S>=ln7 1 paint 6 bodies 10 (1 distinct) | extent 9.4 rms 0.26 ratio 0.08 | strokes15 6 skin 9.4 target 54.0 lab True | without time yes
+  tst58 MLO score 8.28 pair   alone 4.50 k=18 s=-3.0 r=4.0 | S>=ln7 6 paint 14 bodies 18 (1 distinct) | extent 7.0 rms 1.67 ratio 0.81 | strokes15 8 skin 10.2 target 42.0 lab True | without time yes
+  tst58 MLO score 2.17 single alone 2.17 k=12 s=-3.0 r=2.8 | S>=ln7 1 paint 7 bodies 12 (1 distinct) | extent 4.8 rms 1.10 ratio 0.83 | strokes15 5 skin 41.2 target 27.3 lab True | without time yes
+  tst58 MLO score 2.10 single alone 2.10 k=7 s=-1.5 r=2.8 | S>=ln7 3 paint 7 bodies 7 (1 distinct) | extent 4.1 rms 0.30 ratio 0.23 | strokes15 4 skin 29.4 target 30.6 lab False | without time yes
+  tst58 MLO score 0.64 single alone 0.64 k=10 s=-3.0 r=4.0 | S>=ln7 1 paint 5 bodies 10 (1 distinct) | extent 5.4 rms 1.38 ratio 0.83 | strokes15 7 skin 35.6 target 13.7 lab True | without time yes
+  tst58 MLO score 0.28 single alone 0.28 k=4 s=-3.0 r=1.0 | S>=ln7 1 paint 3 bodies 4 (1 distinct) | extent 2.0 rms 0.35 ratio 0.46 | strokes15 3 skin 39.9 target 28.3 lab True | without time yes
+  tst59 CC score 0.34 NEW BODY at (2773,432); skin 67.4; target 128.3; lab True
+  tst59 CC score 0.34 NEW BODY at (1550,1016); skin 75.6; target 39.2; lab True
+  tst60 CC score 10.59 pair   alone 3.85 k=7 s=-1.5 r=2.8 | S>=ln7 5 paint 6 bodies 7 (5 distinct) | extent 3.4 rms 0.55 ratio 0.48 | strokes15 6 skin 47.5 target 12.4 lab True | without time yes
+  tst60 MLO score 3.42 pair   alone 2.63 k=4 s=1.5 r=1.0 | S>=ln7 4 paint 0 bodies 4 (4 distinct) | extent 1.2 rms 0.12 ratio 0.27 | strokes15 0 skin 25.9 target 4.8 lab True | without time yes
+    by rule: {'single': 27, 'pair': 18, 'new body': 2}; not answered by the lab's final operator: 3
+    inside a target or within 2 mm of it (a second region of a found target): 0; within 15 mm of a target: 6
+    members at the paint: all members 6, more than half 19, none 19 (of 45)
+    threshold of the group s = -3: 17; s >= 0: 9; k = 3: 5; k >= 6: 23
+    in women without targets: 14; in women with targets: 33
+
+(g) groups answered without the prior exam and absent from the scored answer (removed by a rule of time, or left without a partner by one): 5
+  tst04 MLO without time 14.32 (alone 9.38) k=9 s=-3.0 r=2.0; nearest target 42.6 mm; woman with targets True
+  tst06 CC without time 0.86 (alone -0.09) k=6 s=-3.0 r=4.0; nearest target 0.0 mm; woman with targets True
+  tst12 MLO without time 3.06 (alone 3.06) k=4 s=0.0 r=1.4; nearest target 18.5 mm; woman with targets True
+  tst20 MLO without time 7.26 (alone 2.70) k=4 s=1.5 r=2.0; nearest target inf mm; woman with targets False
+  tst33 CC without time 4.50 (alone 2.57) k=14 s=-1.5 r=8.0; nearest target 0.0 mm; woman with targets True
+    in a target (within 2 mm): 2; elsewhere: 3, of which in women without targets 1
+    regions of the scored answer with no group at their place (new bodies): among the false ones 2; among the regions that found a target: 0
+    regions of the scored answer on a target whose group is not answered without the prior exam: []
+
+(h) the recent images of the cases against the 76 recent training images (tables of work/runs/final)
+    n(-3.0) per image: training median 90 (quartiles 80, 105); test cases median 104 (80, 119); test cases without targets median 86
+    n(-1.5) per image: training median 23 (quartiles 20, 35); test cases median 33 (22, 46); test cases without targets median 22
+    n( 0.0) per image: training median 11 (quartiles 8, 15); test cases median 18 (9, 27); test cases without targets median 9
+    n( 1.5) per image: training median 6 (quartiles 3, 11); test cases median 10 (5, 17); test cases without targets median 5
+    pixel sizes of the test cases: [0.065238, 0.07]; of the training: [0.065238, 0.07]
+    objects with S >= ln 7 per image: training mean 7.3, median 6; test cases mean 13.2, median 10
+    all 120 recent test images (from the scored outputs; no zone): calcifications answered per image mean 11.8 (training 1306/152 = 8.6 over all images); objects with S >= -3 median 100; in the 60 images of women without targets: answered mean 7.7, objects median 92

@@ -1,0 +1,4 @@
+w03 CC_recent 22821 17162 5.9
+w03 MLO_recent 33287 25334 9.9
+w03 CC_prior 24939 19033 7.4
+w03 MLO_prior 31261 24208 9.3

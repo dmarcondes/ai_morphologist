@@ -1,0 +1,4 @@
+w32 CC_recent 16111 13192 7.5
+w32 MLO_recent 26309 19599 8.9
+w32 CC_prior 16826 14410 6.8
+w32 MLO_prior 26819 22501 9.2

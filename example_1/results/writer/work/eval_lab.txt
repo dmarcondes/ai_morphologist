@@ -1,0 +1,6 @@
+women with a suspicious region left undiagnosed: 0
+women without one diagnosed: 2
+target regions not found: 5
+answer regions that found none: 14
+target regions: 39
+women: 38

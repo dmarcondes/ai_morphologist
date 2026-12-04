@@ -1,0 +1,41 @@
+== 1. session curves (fitted knots, no black/white extension) mapped onto the reference (noon, full curve)
+  morning   identity: dist median 32.6 max 37.2 | affine a=[1.196 1.034 1.248] b=[-13.7   5.2 -22.2]: dist median 5.4 90% 7.8 max 20.0 ; t range 0.280..0.943
+  noon      identity: dist median 0.0 max 0.0 | affine a=[1. 1. 1.] b=[ 0.  0. -0.]: dist median 0.0 90% 0.0 max 0.0 ; t range 0.043..0.956
+  afternoon identity: dist median 21.2 max 42.9 | affine a=[1.169 1.056 1.182] b=[-24.3  17.5 -12.9]: dist median 4.0 90% 6.2 max 23.7 ; t range 0.332..0.914
+  lab scalar slope along the reference (per 0.05 of t, / mean): 1.05 0.35 0.37 0.47 0.65 0.55 0.84 0.66 0.58 0.50 0.64 0.98 1.16 1.03 1.10 1.45 1.93 2.33 1.50 1.84
+
+== 2. per-frame fits (every 1-th frame)
+  f0001 morning a=[0.918 1.07  1.234] b=[ 46.8   2.6 -20.7] res_pix 50/90/99 [ 5.2  8.4 12.9] corr(t, t_session) 0.9996 t range 0.398..0.941
+  f0021 morning a=[0.87  1.129 1.106] b=[50.3  2.4 -3.8] res_pix 50/90/99 [ 6.2 13.6 19.8] corr(t, t_session) 0.9969 t range 0.238..0.956
+  f0041 morning a=[0.862 1.136 1.05 ] b=[57.6  2.8 -0.5] res_pix 50/90/99 [ 6.8 14.8 29.6] corr(t, t_session) 0.9965 t range 0.127..0.956
+  f0061 morning a=[0.958 1.137 1.104] b=[34.6  1.1 -1.3] res_pix 50/90/99 [ 7.1 14.4 30.3] corr(t, t_session) 0.9973 t range 0.229..0.956
+  f0081 noon a=[1.084 1.015 0.866] b=[-15.7   6.   24.7] res_pix 50/90/99 [ 9.9 30.7 64.7] corr(t, t_session) 0.9937 t range 0.043..0.991
+  f0101 noon a=[1.049 1.077 0.796] b=[-4.4 -0.3 28.1] res_pix 50/90/99 [ 9.6 28.7 56.1] corr(t, t_session) 0.9926 t range 0.324..0.993
+  f0121 noon a=[0.939 1.004 0.76 ] b=[15.5 -1.5 25.3] res_pix 50/90/99 [20.7 50.9 82.7] corr(t, t_session) 0.9913 t range 0.042..1.000
+  f0141 noon a=[0.85  0.942 0.678] b=[34.7  2.1 40.2] res_pix 50/90/99 [26.7 62.  88.7] corr(t, t_session) 0.9756 t range 0.000..1.000
+  f0161 afternoon a=[0.938 1.043 1.054] b=[27.5 18.2 -6.7] res_pix 50/90/99 [ 5.3 11.4 31.4] corr(t, t_session) 0.9993 t range 0.205..0.941
+  f0181 afternoon a=[1.114 1.121 0.931] b=[-5.6 15.1 11. ] res_pix 50/90/99 [ 5.3 12.4 29.2] corr(t, t_session) 0.9936 t range 0.405..0.809
+  f0201 afternoon a=[1.017 1.104 0.933] b=[14.  16.9 12.1] res_pix 50/90/99 [ 6.2 16.3 34.5] corr(t, t_session) 0.9963 t range 0.089..0.911
+  morning   n=75  a median [0.944 1.14  1.085] (IQR R 0.882-1.019, G 1.132-1.155, B 1.056-1.130)  b median [38.4  1.7 -1.1]
+            residual of pixels to the fitted curve (display units) 50/90/99%: medians [ 6.  12.3 25.6], worst-frame 90% 19.5
+            same pixels to the SESSION curve of the harness (pooled fit on 30 frames) 50/90/99%: medians [ 4.  12.  31.6]
+            corr(t, session-curve t): median 0.9976 min 0.9929; t range median 0.250..0.956, median t 0.435
+            local slope dt/dt_session in 5 quantile bins: median [  nan  1.03  0.98  0.96  3.99 11.99 31.61], min [ nan 0.83 0.88 0.86 1.29 3.56 7.67], max [  nan  1.18  1.09  1.02  6.67 23.53 58.09]
+            |change of a| between consecutive sampled frames: median [0.09  0.014 0.028], 90% [0.243 0.047 0.074]
+  noon      n=83  a median [1.049 1.026 0.802] (IQR R 0.964-1.072, G 0.996-1.050, B 0.760-0.843)  b median [-6.   1.5 28.1]
+            residual of pixels to the fitted curve (display units) 50/90/99%: medians [13.1 35.5 68.1], worst-frame 90% 62.0
+            same pixels to the SESSION curve of the harness (pooled fit on 30 frames) 50/90/99%: medians [ 9.7 34.7 71.1]
+            corr(t, session-curve t): median 0.9917 min 0.9754; t range median 0.043..0.991, median t 0.446
+            local slope dt/dt_session in 5 quantile bins: median [ 1.1   1.21  1.18  0.98  9.68 34.69 71.05], min [ 0.49  0.89  0.9   0.72  4.09 18.01 48.58], max [ 1.45  1.67  1.56  1.14 31.81 69.45 94.21]
+            |change of a| between consecutive sampled frames: median [0.037 0.027 0.04 ], 90% [0.14  0.063 0.114]
+  afternoon n=59  a median [1.019 1.054 0.943] (IQR R 0.996-1.291, G 0.979-1.103, B 0.904-1.026)  b median [11.1 16.7 13.7]
+            residual of pixels to the fitted curve (display units) 50/90/99%: medians [ 6.1 15.7 36.6], worst-frame 90% 22.5
+            same pixels to the SESSION curve of the harness (pooled fit on 30 frames) 50/90/99%: medians [ 5.5 16.  38.8]
+            corr(t, session-curve t): median 0.9964 min 0.9902; t range median 0.339..0.872, median t 0.454
+            local slope dt/dt_session in 5 quantile bins: median [ 1.08  1.08  1.11  1.1   5.49 16.   38.8 ], min [0.97 0.97 0.91 0.9  2.33 4.13 7.07], max [ 1.21  1.24  1.23  1.19  7.69 23.18 49.02]
+            |change of a| between consecutive sampled frames: median [0.07  0.029 0.032], 90% [0.257 0.087 0.087]
+
+== 3. grey inputs
+  therm_arclen: is_grey True, t == grey/255: max |diff| 2.97e-08
+  therm_rank: is_grey True, t == grey/255: max |diff| 2.97e-08
+  therm_const: is_grey True, t == grey/255: max |diff| 2.97e-08

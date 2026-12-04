@@ -1,0 +1,183 @@
+--- lab_final/model.py
++++ now/model.py
+@@ -1,25 +1,29 @@
+-"""Mine detector for paired visible / thermal drone frames -- model and operator steps (round 3).
+-
+-Model (reports/FINAL_REPORT.md):
+-  * a mine is a compact man-made object bounded by a closed regular rim: in the visible image the rim is an edge or a
+-    thin line, strong for the frame, whose normal points along the radius [statistic V]; in the thermal image the mine
+-    differs from its surround in level (either sign) and shows a rim or crescent [statistic Th];
+-  * the two images are registered up to one offset vector per frame, which the frame itself gives;
+-  * the background is a texture whose statistics are estimated in every frame: each evidence is -ln(tail probability)
+-    under the law of the frame's own candidates;
+-  * the candidates of a frame are a mixture of background and mines (a mine shows in a sensor with probability q and
+-    then has exponential evidence of rate a < 1, or is silent there). A mine gives several candidates; the candidate
+-    mixture is weighed for that and supplies a score, the candidate's log-odds;
+-  * overlapping candidates are one object. The largest log-odds among the candidates of an object is the object's
+-    statistic; it is expressed under the law of the frame's background objects, and the objects are again a mixture
+-    of background and mines, whose unit is the mine. Its posterior is the probability of a mine;
+-  * mines were laid in a regular pattern, or they were not: the objects the sensors answer that hang together give
+-    the probability that they were (how regular their spacing is, against random points), and with that probability
+-    the distance of an object to the nearest of them, in units of their spacing, is one more evidence;
+-  * the answer is the set of objects whose posterior probability of being a mine is at least 1/2.
+-
+-Kinds of constants (the report tabulates them): G geometry or resolution; C convention; E estimated from the dev
+-frames as a parameter of the model (with one session left out in the report).
++"""Mine detector for paired visible / thermal drone frames: the lab's round-3 model and operator steps, as corrected
++by the writer (writer/REPORT.tex describes every step; writer/CHANGES.md lists the changes).
++
++Steps:
++  1. statistics: visible rim statistic V and thermal statistic Th (two-sided disc contrast + rim) at every pixel and
++     13 radii, each expressed as -ln(tail probability) under the law of its own field in the frame;
++  2. candidates: peaks of V and Th in four bands of radii; the thermal statistic is first shifted by one offset
++     vector estimated in the frame;
++  3. evidences: each reading as -ln(tail probability) under the law of the frame's own peaks (censored
++     power-exponential tail), then calibrated on the candidates of the band;
++  4. candidate mixture of background and mines (EM, priors estimated on the January frames): candidate log-odds;
++  5. objects: overlapping candidates are one object; its statistic (largest candidate log-odds) is expressed under
++     the law of the frame's objects and a second mixture gives the object's posterior, with the number of mines
++     integrated out;
++  6. spacing law: with the probability that the answered objects form a regular pattern, the distance to the
++     nearest of them, in units of their spacing, is one more evidence;
++  7. answer: every object, score = posterior log-odds, threshold 0.
++
++Writer's changes with respect to the lab's file (each has a switch in PARAMS that restores the lab's behaviour):
++  ring_border='arc'     rings cut by the frame (lab: 'reflect');
++  mu_integrated=True    object posterior with the number of mines integrated out (lab: False, plug-in at the mode);
++  unit_c=2.83           fixed point of its definition for this operator (lab: 3.48);
++  tail_shape['Th']      (1.11, 1.08, 1.02, 1.09), re-estimated on the delivered statistics (lab: 1.11, 1.07, 1.02, 1.08).
++
++Kinds of constants (the report tabulates them): G geometry or resolution; C convention; E estimated from the
++January frames as a parameter of the model.
+ """
+ import numpy as np
+ import scipy.fft as sfft
+@@ -38,14 +42,14 @@
+     register=dict(smax=10, min_answers=3),   # search range of the thermal offset (px); objects needed to estimate it
+     # ---- law of a list of values (C; shapes E)
+     tail_frac=0.30, tail_min=40, tail_keep=0.70,
+-    tail_shape=dict(V=(1.01, 1.03, 1.04, 1.10), Th=(1.11, 1.07, 1.02, 1.08)),   # per band: power of the excess that is exponential
++    tail_shape=dict(V=(1.01, 1.03, 1.04, 1.10), Th=(1.11, 1.08, 1.02, 1.09)),   # per band: power of the excess that is exponential
+     s_ref=2.0,
+     # ---- candidate mixture (E unless said)
+     sensors=(('V',), ('Th',)),
+     prior_a=((8.1777, 88.9865), (1.8438, 9.2413)),   # Gamma(shape, rate) of a across frames: visible, thermal
+     prior_q=((3.896, 1.3011), (2.7186, 2.3053)),   # Beta of q across frames
+     q_by_band=(False, True),                 # thermal q non-decreasing with the band; visible q common (C)
+-    unit_c=3.48,                             # candidates per mine: every prior weighs as c candidates
++    unit_c=2.83,                             # candidates per mine: every prior weighs as c candidates
+     mines=(1.0, 0.0867),                     # Gamma(shape, rate) of the expected number of mines in view: exponential, mean 11.5
+     band_smooth=0.25, max_iter=300, tol=1e-4,   # (C)
+     link=-2.0,                               # log-odds above which a concentric candidate extends an object (C)
+@@ -56,6 +60,8 @@
+                  pattern=dict(m=(-2.4629, -1.7067), s=(1.1638, 0.5992), split=6, prior=0.5, cap=400.0),   # ln cv on a pattern: fewer than 6 anchors / at least 6
+                  ans=dict(m=0.0075, s=0.0722, m2=-0.0128, s2=0.3327, w=(0.5195, 0.5326, 0.4434)),     # objects the sensors answer
+                  miss=dict(m=-0.1164, s=0.2769, m2=-1.5989, s2=0.2769, w=(0.0011, 0.0005, 0.0071))),  # objects they do not
++    ring_border='arc',          # rings cut by the frame: sum over the arc inside, normalised to the variance of a full ring (writer)
++    mu_integrated=True, mu_grid=400,   # object posterior with the number of mines integrated out (writer; quadrature points: C)
+     threshold=0.0,              # posterior log-odds 0: P(mine | evidence) >= 1/2
+ )
+ 
+@@ -70,8 +76,8 @@
+             yy, xx = np.meshgrid(np.fft.fftfreq(self.fs[0]) * self.fs[0], np.fft.fftfreq(self.fs[1]) * self.fs[1], indexing='ij')
+             _KC[self.fs] = dict(yy=yy.astype(np.float32), xx=xx.astype(np.float32), rr=np.hypot(yy, xx).astype(np.float32), k={})
+         c = _KC[self.fs]; self.yy = c['yy']; self.xx = c['xx']; self.rr = c['rr']; self.kc = c['k']
+-    def fft(self, im):
+-        return sfft.rfft2(np.pad(np.asarray(im, np.float32), self.pad, mode='reflect'), s=self.fs)
++    def fft(self, im, mode='reflect'):
++        return sfft.rfft2(np.pad(np.asarray(im, np.float32), self.pad, mode=mode), s=self.fs)
+     def corr(self, F, key, fn, normalise=False):
+         if key not in self.kc:
+             k = fn(self.yy, self.xx, self.rr).astype(np.float32)
+@@ -121,12 +127,19 @@
+     w = np.minimum(-np.log(1 - rank01(tr) + 1e-6), w_cap)
+     return ((Sxx - Syy) / nrm * w).astype(np.float32), (2 * Sxy / nrm * w).astype(np.float32)
+ 
+-def ring_alignment(cv, F1, F2, r, hw):
++def ring_alignment(cv, F1, F2, r, hw, arc=False):
+     """A(x,r) = mean over the ring | |y-x| - r | <= hw of  w(y) cos 2(theta(y) - phi),  phi = polar angle of y-x"""
+     def k1(y, x, rr): return np.where(np.abs(rr - r) <= hw, (x * x - y * y) / np.maximum(rr * rr, 1e-9), 0.0)
+     def k2(y, x, rr): return np.where(np.abs(rr - r) <= hw, (2 * x * y) / np.maximum(rr * rr, 1e-9), 0.0)
+     if ('n', r, hw) not in cv.kc: cv.kc[('n', r, hw)] = float((np.abs(cv.rr - r) <= hw).sum())
+-    return (cv.corr(F1, ('rc', r, hw), k1) + cv.corr(F2, ('rs', r, hw), k2)) / cv.kc[('n', r, hw)]
++    n = cv.kc[('n', r, hw)]; S = cv.corr(F1, ('rc', r, hw), k1) + cv.corr(F2, ('rs', r, hw), k2)
++    if not arc: return S / n                    # the lab's form: F1, F2 are transforms of the reflected components
++    # writer: F1, F2 are transforms of the field padded with zeros, so S is the sum over the part of the ring inside the
++    # frame; n_in(x) = number of ring pixels inside the frame. S / sqrt(n n_in) has the variance of a full ring under
++    # the background model at every x, and equals the lab's S / n wherever the ring is inside the frame.
++    if ('one',) not in cv.kc: cv.kc[('one',)] = cv.fft(np.ones((cv.H, cv.W), np.float32), 'constant')
++    n_in = np.maximum(cv.corr(cv.kc[('one',)], ('ri', r, hw), lambda y, x, rr: np.abs(rr - r) <= hw), 1.0)
++    return S / np.sqrt(n * n_in)
+ 
+ def tail_logp(z, q0, q1, nb=4096):
+     """-ln P(Z >= z) under the law of the field itself: empirical up to the quantile q0, exponential beyond with the
+@@ -143,14 +156,15 @@
+     radii = P['radii']; H, W = rgb.shape[:2]; cv = Conv((H, W), int(2.5 * radii.max()) + 4)
+     Y = whiten(rgb); ch = [Y[..., c] for c in range(3)]; T = thermal_scalar(lwir); q0, q1 = P['q_tail']
+     e1, e2 = orientation_field(ch, P['sigma_v'], P['w_cap']); l1, l2 = line_field(ch, P['sigma_v'], P['w_cap'])
+-    FV = (cv.fft(e1 + l1), cv.fft(e2 + l2))
+-    V = np.stack([tail_logp(ring_alignment(cv, FV[0], FV[1], r, P['ring_hw']), q0, q1) for r in radii])
++    arc = P.get('ring_border', 'arc') == 'arc'; pm = 'constant' if arc else 'reflect'
++    FV = (cv.fft(e1 + l1, pm), cv.fft(e2 + l2, pm))
++    V = np.stack([tail_logp(ring_alignment(cv, FV[0], FV[1], r, P['ring_hw'], arc), q0, q1) for r in radii])
+     FT = cv.fft(T); a0, a1 = P['annulus']
+     def contrast(r):
+         return np.abs(cv.corr(FT, ('d', r), lambda y, x, rr: rr <= r, True) - cv.corr(FT, ('a', r), lambda y, x, rr: (rr > a0 * r) & (rr <= a1 * r), True))
+     t1, t2 = orientation_field([T], P['sigma_t'], P['w_cap'])
+-    FA = (cv.fft(t1), cv.fft(t2)); hw0, hw1 = P['ring_hw_t']
+-    Th = np.stack([tail_logp(contrast(r), q0, q1) + tail_logp(ring_alignment(cv, FA[0], FA[1], r, max(hw0, hw1 * r)), q0, q1) for r in radii])
++    FA = (cv.fft(t1, pm), cv.fft(t2, pm)); hw0, hw1 = P['ring_hw_t']
++    Th = np.stack([tail_logp(contrast(r), q0, q1) + tail_logp(ring_alignment(cv, FA[0], FA[1], r, max(hw0, hw1 * r), arc), q0, q1) for r in radii])
+     return {'V': V, 'Th': Th}
+ 
+ # ---------------------------------------------------------------- step 2: candidates
+@@ -363,6 +377,19 @@
+         oy[m] = y; ox[m] = x; oR[m] = r; orf[m] = r; ol[m] = lo[i]; fo[m] = i; owner[i] = m; m += 1
+     return np.column_stack([oy[:m], ox[:m], ol[:m], oR[:m]]), fo[:m], owner
+ 
++def _integrate_mu(lnlr, m, ms, mr, K=400):
++    """Posterior log-odds of every object with the expected number of mines mu integrated out (a and q fixed).
++    Given mu the objects are independent, a mine with probability pi = mu/m; mu ~ Gamma(ms, mr) restricted to
++    pi <= 1/2. p(mu | z) is proportional to mu^(ms-1) exp(-mr mu) prod_j (1 - pi + pi LR_j), and
++    P(mine_j | z) = integral of pi LR_j / (1 - pi + pi LR_j) p(mu | z) dmu, by quadrature on K points equally spaced
++    in ln mu between 1e-3 and m/2."""
++    lm = np.linspace(np.log(1e-3), np.log(0.5 * m), int(K)); mu = np.exp(lm); pi = mu / m
++    A = np.logaddexp(np.log1p(-pi)[:, None], np.log(pi)[:, None] + lnlr[None, :])         # K x m: ln(1 - pi + pi LR_j)
++    lp = (ms - 1) * lm - mr * mu + A.sum(1) + lm                                          # + lm: d mu = mu d ln mu
++    w = np.exp(lp - lp.max()); w /= w.sum()
++    post = (w[:, None] * np.exp(np.log(pi)[:, None] + lnlr[None, :] - A)).sum(0)
++    post = np.clip(post, 1e-12, 1 - 1e-12); return np.log(post / (1 - post))
++
+ def object_posterior(M, P=PARAMS):
+     """M: the statistic of every object of the frame (the largest candidate log-odds among its members). It is
+     expressed under the law of the frame's objects, z = -ln P0(M >= m) (list law of step 3). The objects are a
+@@ -381,8 +408,10 @@
+             mu = max(new.sum() + ms - 1, 1e-3) / (1 + mr); pi = float(np.clip(mu / max(m, 1), 1e-6, 0.5))
+             d = np.abs(new - rho).max(); rho = new
+             if d < P['tol'] and it > 5: break
+-        shown = q * a * np.exp(np.clip((1 - a) * z, -60, 60))
+-        return np.log(shown + (1 - q)) + np.log(pi / (1 - pi)), dict(a=a, q=q, mu=float(mu), iters=it + 1)
++        shown = q * a * np.exp(np.clip((1 - a) * z, -60, 60)); lnlr = np.log(shown + (1 - q))
++        if not P.get('mu_integrated', True):               # the lab's form: the number of mines at its posterior mode
++            return lnlr + np.log(pi / (1 - pi)), dict(a=a, q=q, mu=float(mu), iters=it + 1)
++        return _integrate_mu(lnlr, m, ms, mr, P.get('mu_grid', 400)), dict(a=a, q=q, mu=float(mu), iters=it + 1)
+     if m < 5: return np.full(m, -20.0), {}
+     L, par = fit(apply_law(fit_law(M, P), M))
+     L, par = fit(apply_law(fit_law_w(M, 1 - 1 / (1 + np.exp(-np.clip(L, -50, 50))), P), M))
+--- lab_final/operator.py
++++ now/operator.py
+@@ -1,8 +1,9 @@
+-"""Final operator (round 3). run(unit) -> {'mines': (n, 3) rows [y, x, score], 'threshold': float}.
+-score = posterior log-odds that an object is a mine (the same scale on every frame); threshold 0 = probability 1/2.
+-All steps are in model.py (same directory), which depends only on numpy and scipy. unit['meta'] is not used.
+-If the model fails on a frame (it does not on any frame or degenerate input we tried: work/r3/final/op_check.py)
+-the answer is empty: no mine is claimed without evidence."""
++"""Final operator (the lab's round-3 operator as corrected by the writer; writer/CHANGES.md lists the four changes).
++run(unit) -> {'mines': (n, 3) rows [y, x, score], 'threshold': float}.
++score = posterior log-odds that an object is a mine, with the number of mines of the frame integrated out;
++threshold 0 = probability 1/2. All steps are in model.py (same directory), which depends only on numpy and scipy.
++unit['meta'] is not used. If the model raises on a frame the answer is empty: no mine is claimed without evidence
++(inputs tried: writer/scripts/s18_degenerate.py)."""
+ import os, sys, importlib.util
+ import numpy as np
+ 

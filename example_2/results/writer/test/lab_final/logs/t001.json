@@ -1,0 +1,10 @@
+{
+ "images": [
+  "lwir",
+  "rgb"
+ ],
+ "crash": null,
+ "time_s": 5.1,
+ "cpu_s": 5.2,
+ "peak_memory_mb": 362
+}

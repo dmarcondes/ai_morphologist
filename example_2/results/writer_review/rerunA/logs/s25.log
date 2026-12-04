@@ -1,0 +1,5 @@
+frames 217; largest difference of a candidate log-odds between the two starts: median 0.0024, max 0.025; frames above 0.05: 0
+iterations: max 66 (limit 300)
+a_V: 5% 0.069 median 0.088 95% 0.115; a_Th: 5% 0.094 median 0.149 95% 0.288; frames with a at its upper clip 1: 0
+q_V: 5% 0.906 median 0.949 95% 0.969; ln(1 - q_V) median -2.97; q_Th by band, median: 0.53 0.56 0.66 0.71; frames with a q at a clip: 0
+prior probability of a candidate: max over frames and bands 0.034 (clip 0.3); fitted number of mines lambda/c: 5% 1.9 median 12.4 95% 20.6, min 0.00

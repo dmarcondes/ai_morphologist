@@ -1,0 +1,64 @@
+registered pairs: answers with a body, place inside the other breast: 422. NEW = nothing at its place and no like body (factor 3) within 15 mm
+  area mm2 | NFA_reg | forward outside target regions: new/n | forward in target regions | reversed (gone/n)
+   0.0- 0.3 | (0, 0.01] |   4/ 37 |   8/ 27 |  14/ 50
+   0.0- 0.3 | (0.01, 1] |  12/ 40 |   7/ 27 |  25/ 57
+   0.3- 1.0 | (0, 0.01] |   2/  9 |   0/  1 |   2/ 12
+   0.3- 1.0 | (0.01, 1] |   7/ 18 |   2/  5 |   7/ 20
+   1.0- 3.0 | (0, 0.01] |   0/ 14 |   1/  2 |   1/ 15
+   1.0- 3.0 | (0.01, 1] |   6/ 16 |   4/  5 |   5/ 16
+   3.0-99.0 | (0, 0.01] |   0/ 18 |   1/  2 |   0/ 19
+   3.0-99.0 | (0.01, 1] |   2/  7 |   0/  0 |   0/  5
+NEW' (one body is not two):
+   0.0- 0.3 | (0, 0.01] |  10/ 37 |  12/ 27 |  18/ 50
+   0.0- 0.3 | (0.01, 1] |  13/ 40 |  11/ 27 |  28/ 57
+   0.3- 1.0 | (0, 0.01] |   2/  9 |   0/  1 |   2/ 12
+   0.3- 1.0 | (0.01, 1] |   7/ 18 |   2/  5 |   8/ 20
+   1.0- 3.0 | (0, 0.01] |   1/ 14 |   1/  2 |   1/ 15
+   1.0- 3.0 | (0.01, 1] |   6/ 16 |   4/  5 |   5/ 16
+   3.0-99.0 | (0, 0.01] |   1/ 18 |   2/  2 |   0/ 19
+   3.0-99.0 | (0.01, 1] |   2/  7 |   0/  0 |   0/  5
+NEW' or GONE' bodies of 0.3 mm2 or more (* = not NEW without the one-to-one clause):
+  w18 MLO recent (2005,2211) area  9.09 S  19.2 bodies 1 paint 1 in target region 1 NFA_reg 5.4e-08 nearest like 19.9 mm, free inf
+  w18 CC  recent (1432,2055) area  7.96 S   7.3 bodies 1 paint 1 in target region 1 NFA_reg 8.4e-04 nearest like 8.8 mm, free inf *
+  w35 MLO recent (3470,2971) area  3.57 S  25.0 bodies 1 paint 1 in target region 0 NFA_reg 8.3e-02 nearest like 116.2 mm, free 116.2
+  w08 CC  recent (3440,1332) area  3.23 S  25.8 bodies 1 paint 0 in target region 0 NFA_reg 6.0e-01 nearest like 41.1 mm, free 41.1
+  w18 MLO recent (2352,1946) area  3.16 S  23.9 bodies 4 paint 1 in target region 0 NFA_reg 5.4e-08 nearest like 14.2 mm, free inf *
+  w18 CC  recent (1974,1781) area  2.94 S  11.8 bodies 1 paint 1 in target region 0 NFA_reg 8.4e-04 nearest like 8.2 mm, free 17.9 *
+  w35 CC  recent (2760,2926) area  2.80 S  21.5 bodies 1 paint 1 in target region 0 NFA_reg 1.2e-01 nearest like 140.2 mm, free 140.2
+  w10 CC  prior  ( 751,2891) area  2.09 S  19.4 bodies 1 paint 1 in target region 0 NFA_reg 9.8e-05 nearest like 62.5 mm, free inf
+  w09 MLO recent (2032, 436) area  1.99 S  17.6 bodies 1 paint 1 in target region 1 NFA_reg 5.8e-01 nearest like 18.4 mm, free 18.4
+  w08 CC  prior  (1793,2100) area  1.83 S  11.4 bodies 1 paint 0 in target region 0 NFA_reg 6.0e-01 nearest like 68.1 mm, free 68.1
+  w08 CC  prior  ( 904, 309) area  1.76 S   8.6 bodies 1 paint 1 in target region 0 NFA_reg 6.0e-01 nearest like 72.3 mm, free 72.3
+  w09 MLO prior  (2026, 422) area  1.65 S   4.9 bodies 1 paint 1 in target region 0 NFA_reg 5.8e-01 nearest like 16.3 mm, free 16.3
+  w33 CC  recent (2512,2650) area  1.51 S  15.1 bodies 1 paint 1 in target region 0 NFA_reg 4.1e-01 nearest like 15.3 mm, free 15.3
+  w35 CC  recent (3392,2331) area  1.49 S   2.5 bodies 1 paint 0 in target region 0 NFA_reg 1.2e-01 nearest like 192.0 mm, free 192.0
+  w33 CC  prior  (2477,2607) area  1.38 S  16.9 bodies 1 paint 1 in target region 0 NFA_reg 4.1e-01 nearest like 15.3 mm, free 15.3
+  w35 CC  recent (2424,2898) area  1.22 S  13.8 bodies 1 paint 1 in target region 0 NFA_reg 1.2e-01 nearest like 19.9 mm, free 117.5
+  w25 MLO recent (2606, 988) area  1.19 S   4.4 bodies 1 paint 1 in target region 1 NFA_reg 7.7e-03 nearest like 23.2 mm, free 23.2
+  w01 CC  recent (2140,2963) area  1.18 S  11.5 bodies 1 paint 1 in target region 1 NFA_reg 2.5e-01 nearest like 52.5 mm, free 52.5
+  w35 MLO recent (3275,2906) area  1.16 S  14.7 bodies 1 paint 1 in target region 0 NFA_reg 8.3e-02 nearest like 20.2 mm, free 180.8
+  w25 CC  recent (2344,1133) area  1.11 S   6.3 bodies 1 paint 1 in target region 1 NFA_reg 2.3e-02 nearest like 35.9 mm, free 35.9
+  w09 MLO recent (1996, 419) area  1.07 S  23.2 bodies 1 paint 1 in target region 1 NFA_reg 5.8e-01 nearest like 16.3 mm, free 16.3
+  w15 MLO recent (2377,2247) area  1.07 S   2.3 bodies 1 paint 0 in target region 0 NFA_reg 4.6e-01 nearest like 15.7 mm, free 15.7
+  w08 CC  prior  (1291, 883) area  1.04 S  15.8 bodies 1 paint 1 in target region 0 NFA_reg 6.0e-01 nearest like 24.1 mm, free 24.1
+  w03 CC  prior  (2292,1103) area  0.93 S   2.7 bodies 1 paint -1 in target region 0 NFA_reg 2.8e-01 nearest like inf mm, free inf
+  w15 MLO prior  (2858,3154) area  0.92 S   2.0 bodies 1 paint 0 in target region 0 NFA_reg 4.6e-01 nearest like 69.6 mm, free 69.6
+  w08 CC  recent (2799,1214) area  0.92 S   2.5 bodies 1 paint 1 in target region 1 NFA_reg 6.0e-01 nearest like 62.9 mm, free 62.9
+  w35 MLO prior  ( 740,2427) area  0.81 S   5.7 bodies 1 paint 0 in target region 0 NFA_reg 8.3e-02 nearest like 180.0 mm, free 180.8
+  w08 CC  prior  (2438,1928) area  0.78 S   2.2 bodies 1 paint 0 in target region 0 NFA_reg 6.0e-01 nearest like 64.0 mm, free 64.0
+  w27 MLO prior  (1242,2246) area  0.68 S   9.0 bodies 1 paint 0 in target region 0 NFA_reg 6.3e-01 nearest like 65.3 mm, free 65.3
+  w08 CC  recent (4063,1009) area  0.61 S   6.6 bodies 1 paint 0 in target region 0 NFA_reg 6.0e-01 nearest like 60.8 mm, free 60.8
+  w01 CC  recent (2134,2972) area  0.55 S  16.9 bodies 1 paint 0 in target region 1 NFA_reg 2.5e-01 nearest like 53.3 mm, free 53.3
+  w10 CC  recent ( 957,2873) area  0.54 S  16.0 bodies 1 paint 1 in target region 0 NFA_reg 9.8e-05 nearest like 58.8 mm, free inf
+  w24 MLO recent (2695,1614) area  0.52 S  15.8 bodies 1 paint 0 in target region 0 NFA_reg 4.7e-01 nearest like 16.8 mm, free 16.8
+  w01 CC  recent (2441,2937) area  0.50 S   4.8 bodies 1 paint 0 in target region 0 NFA_reg 2.5e-01 nearest like 38.9 mm, free 38.9
+  w08 CC  recent (1042,1136) area  0.49 S  17.7 bodies 1 paint 1 in target region 0 NFA_reg 6.0e-01 nearest like 66.7 mm, free 66.7
+  w08 CC  prior  (1865,2211) area  0.48 S   3.4 bodies 1 paint 0 in target region 0 NFA_reg 6.0e-01 nearest like 76.9 mm, free 76.9
+  w01 CC  recent (2449,2937) area  0.45 S   7.7 bodies 1 paint 0 in target region 0 NFA_reg 2.5e-01 nearest like 38.9 mm, free 38.9
+  w09 MLO recent (2383, 820) area  0.40 S  15.3 bodies 1 paint 0 in target region 0 NFA_reg 5.8e-01 nearest like 17.4 mm, free 17.4
+  w09 MLO prior  (2673, 614) area  0.39 S  10.9 bodies 1 paint 1 in target region 0 NFA_reg 5.8e-01 nearest like 17.4 mm, free 17.4
+  w03 MLO prior  (2291, 932) area  0.34 S   2.7 bodies 1 paint 0 in target region 0 NFA_reg 4.6e-03 nearest like 22.0 mm, free 38.9
+  w35 CC  recent (1221,2548) area  0.34 S   5.7 bodies 1 paint 0 in target region 0 NFA_reg 1.2e-01 nearest like 20.2 mm, free 20.2
+  w12 CC  prior  (3017,3206) area  0.34 S   4.1 bodies 1 paint 0 in target region 0 NFA_reg 2.2e-04 nearest like 66.4 mm, free 66.4
+  w24 MLO prior  (2145,1916) area  0.34 S   9.7 bodies 1 paint 1 in target region 0 NFA_reg 4.7e-01 nearest like 8.7 mm, free 15.5 *
+  w17 CC  recent (1090,2400) area  0.33 S  12.7 bodies 1 paint 1 in target region 0 NFA_reg 5.8e-07 nearest like 15.7 mm, free 15.7

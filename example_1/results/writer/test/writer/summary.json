@@ -1,0 +1,16 @@
+{
+ "women": 60,
+ "women_with_suspicious_region": 30,
+ "target_regions": 64,
+ "errors (four kinds, never added together)": {
+  "target regions not found": 14,
+  "answer regions that found none": 47,
+  "women with a suspicious region left undiagnosed": 0,
+  "women without one diagnosed": 10
+ },
+ "crashes": [],
+ "over 30 min": [],
+ "over 4 GB": [],
+ "longest_s": 81.8,
+ "largest_memory_mb": 1247
+}

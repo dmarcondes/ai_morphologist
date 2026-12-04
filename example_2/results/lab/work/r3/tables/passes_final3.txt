@@ -1,0 +1,9 @@
+reliability of objects (mean posterior -> share on a mine; bins 0.2-0.4, 0.4-0.6, 0.6-0.8, 0.8-0.95) by the number of passes of the object law (final configuration, nothing re-estimated)
+no second pass (law of all objects)    objects, sensors   0.28->0.46 0.49->0.69 0.70->0.91 0.89->0.95
+no second pass (law of all objects)    objects, final     0.28->0.41 0.49->0.69 0.70->0.91 0.88->0.94   triple 110 / 80 / 95
+one pass (final)                       objects, sensors   0.28->0.31 0.49->0.57 0.70->0.70 0.89->0.94
+one pass (final)                       objects, final     0.28->0.30 0.50->0.50 0.70->0.73 0.88->0.94   triple 90 / 66 / 148
+two passes                             objects, sensors   0.28->0.28 0.48->0.53 0.70->0.70 0.89->0.89
+two passes                             objects, final     0.28->0.27 0.49->0.49 0.70->0.69 0.88->0.90   triple 94 / 63 / 166
+three passes                           objects, sensors   0.28->0.27 0.48->0.52 0.70->0.68 0.89->0.90
+three passes                           objects, final     0.28->0.26 0.49->0.49 0.70->0.69 0.88->0.90   triple 94 / 61 / 175

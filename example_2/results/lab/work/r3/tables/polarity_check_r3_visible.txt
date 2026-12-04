@@ -1,0 +1,1 @@
+polarity inversion of the grey thermal rendering, 25 frames (every ninth): largest difference of the thermal statistic 9.18e-02; frames with a different offset 0; frames whose candidate table differs by more than 1e-3: 25

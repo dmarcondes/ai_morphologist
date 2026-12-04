@@ -1,0 +1,412 @@
+m_field: operator /lab_writer/writer_review/rerun/op_H3, data /lab_writer/data, runs /lab_writer/writer/work/runs/final; 152 images
+constants: MARGIN_MM=2.0 W_SE=5 q=2**N_OCT=16 GRID=16 D_ZONE=6.0
+
+Check against the saved run (replicated off, q, d on the 16-px grid; octave-0 objects vs replicated d and bands)
+  w01 CC_recent: off mine (579, 1938) saved (579, 1938); q mine 1.1200 saved 1.1200; d grid shape mine (171, 86) saved (171, 86); max |d_mine - d_saved| = 0.00e+00 mm
+    octave-0 objects in saved o: 120; dskin = d_mine at (y,x) (|diff| < 1e-5) for 109; for the others (position moved to the body site) max over objects of min |dskin - d_mine| in a 7x7 window = 0.00e+00 mm; min dskin = 2.8140 mm (skin band limit 2.3500); (y,x) in my skin band: 0, in my border band: 0
+  w07 MLO_prior: off mine (12, 0) saved (12, 0); q mine 1.0438 saved 1.0438; d grid shape mine (232, 89) saved (232, 89); max |d_mine - d_saved| = 0.00e+00 mm
+    octave-0 objects in saved o: 140; dskin = d_mine at (y,x) (|diff| < 1e-5) for 119; for the others (position moved to the body site) max over objects of min |dskin - d_mine| in a 7x7 window = 0.00e+00 mm; min dskin = 2.7532 mm (skin band limit 2.3262); (y,x) in my skin band: 0, in my border band: 0
+
+(a) Field
+  dead top   : images with > 0 removed: 151; removed (when > 0) min/median/max = 6/12/847
+  dead bottom: images with > 0 removed: 146; removed (when > 0) min/median/max = 6/148/1052
+  dead left  : images with > 0 removed:  85; removed (when > 0) min/median/max = 6/1473/2566
+  dead right : images with > 0 removed:  64; removed (when > 0) min/median/max = 489/1608/2266
+  images with dead rows/cols removed on how many sides: {0: 0, 1: 1, 2: 8, 3: 143, 4: 0}
+  air value min/median/max over images: 0/0.0/54
+  M touches field border top   : 146 images
+  M touches field border bottom: 126 images
+  M touches field border left  : 143 images
+  M touches field border right : 149 images
+  images by number of touched sides: {0: 0, 1: 0, 2: 7, 3: 30, 4: 115}
+  chest side (left/right with more M on the border column): {'left': 64, 'right': 88}; chest side touched in 152 images
+  images by number of touched sides other than the chest side: {0: 0, 1: 7, 2: 30, 3: 115}
+    w01 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w01 MLO_recent chest right touched non-chest sides ['top', 'left']
+    w01 CC_prior   chest right touched non-chest sides ['top']
+    w01 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w02 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w02 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w02 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w02 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w03 CC_recent  chest left  touched non-chest sides ['top']
+    w03 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w03 CC_prior   chest left  touched non-chest sides ['top', 'right']
+    w03 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w04 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w04 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w04 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w04 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w05 CC_recent  chest left  touched non-chest sides ['top', 'bottom']
+    w05 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w05 CC_prior   chest left  touched non-chest sides ['top', 'bottom']
+    w05 MLO_prior  chest left  touched non-chest sides ['top', 'right']
+    w06 CC_recent  chest right touched non-chest sides ['top', 'left']
+    w06 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w06 CC_prior   chest right touched non-chest sides ['top', 'left']
+    w06 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w07 CC_recent  chest left  touched non-chest sides ['top', 'right']
+    w07 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w07 CC_prior   chest left  touched non-chest sides ['right']
+    w07 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w08 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w08 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w08 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w08 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w09 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w09 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w09 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w09 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w10 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w10 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w10 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w10 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w11 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w11 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w11 CC_prior   chest left  touched non-chest sides ['top', 'right']
+    w11 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w12 CC_recent  chest right touched non-chest sides ['top', 'left']
+    w12 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w12 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w12 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w13 CC_recent  chest left  touched non-chest sides ['top', 'right']
+    w13 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w13 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w13 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w14 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w14 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w14 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w14 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w15 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w15 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w15 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w15 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w16 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w16 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w16 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w16 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w17 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w17 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w17 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w17 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w18 CC_recent  chest right touched non-chest sides ['top']
+    w18 MLO_recent chest right touched non-chest sides ['top', 'bottom']
+    w18 CC_prior   chest right touched non-chest sides ['top', 'left']
+    w18 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w19 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w19 MLO_recent chest right touched non-chest sides ['top', 'bottom']
+    w19 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w19 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w20 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w20 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w20 CC_prior   chest right touched non-chest sides ['bottom', 'left']
+    w20 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w21 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w21 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w21 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w21 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w22 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w22 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w22 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w22 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w23 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w23 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w23 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w23 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w24 CC_recent  chest right touched non-chest sides ['top', 'bottom']
+    w24 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w24 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w24 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w25 CC_recent  chest left  touched non-chest sides ['top', 'right']
+    w25 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w25 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w25 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w26 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w26 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w26 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w26 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w27 CC_recent  chest right touched non-chest sides ['top']
+    w27 MLO_recent chest right touched non-chest sides ['top', 'bottom']
+    w27 CC_prior   chest right touched non-chest sides ['bottom', 'left']
+    w27 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w28 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w28 MLO_recent chest left  touched non-chest sides ['top', 'right']
+    w28 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w28 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w29 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w29 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w29 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w29 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w30 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w30 MLO_recent chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w30 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w30 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w31 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w31 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w31 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w31 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w32 CC_recent  chest right touched non-chest sides ['top', 'left']
+    w32 MLO_recent chest right touched non-chest sides ['top', 'left']
+    w32 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w32 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w33 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w33 MLO_recent chest right touched non-chest sides ['top', 'left']
+    w33 CC_prior   chest right touched non-chest sides ['bottom']
+    w33 MLO_prior  chest right touched non-chest sides ['top', 'bottom']
+    w34 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w34 MLO_recent chest right touched non-chest sides ['top', 'left']
+    w34 CC_prior   chest right touched non-chest sides ['top', 'left']
+    w34 MLO_prior  chest right touched non-chest sides ['top', 'left']
+    w35 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w35 MLO_recent chest right touched non-chest sides ['top', 'left']
+    w35 CC_prior   chest right touched non-chest sides ['bottom', 'left']
+    w35 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w36 CC_recent  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w36 MLO_recent chest left  touched non-chest sides ['top', 'right']
+    w36 CC_prior   chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w36 MLO_prior  chest left  touched non-chest sides ['top', 'bottom', 'right']
+    w37 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w37 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w37 CC_prior   chest right touched non-chest sides ['top', 'bottom', 'left']
+    w37 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w38 CC_recent  chest right touched non-chest sides ['top', 'bottom', 'left']
+    w38 MLO_recent chest right touched non-chest sides ['top', 'bottom', 'left']
+    w38 CC_prior   chest right touched non-chest sides ['left']
+    w38 MLO_prior  chest right touched non-chest sides ['top', 'bottom', 'left']
+
+(b) Trim by _fit (field rows/cols outside the working rectangle) on sides that M touches
+  (image, touched side) pairs: 564; with trim > 0: 263; trim values histogram: {0: 301, 1: 17, 2: 11, 3: 18, 4: 13, 5: 13, 6: 14, 7: 19, 8: 44, 9: 14, 10: 15, 11: 13, 12: 25, 13: 10, 14: 20, 15: 17}
+    top   : touched 146, trim > 0 in   0, max 0
+    bottom: touched 126, trim > 0 in 122, max 15
+    left  : touched 143, trim > 0 in   0, max 0
+    right : touched 149, trim > 0 in 141, max 15
+  images with trim > 0 on at least one touched side: 151 of 152; max trim on a touched side: 15
+  M pixels outside the working rectangle: images with > 0: 151; max 61818 px; total 2350881 px
+  per image: woman image trim(top,bottom,left,right) touched sides lostM_px
+    w01 CC_recent  (np.int64(0), 10, np.int64(0), 14) tblr 39294
+    w01 MLO_recent (np.int64(0), np.int64(568), np.int64(0), 14) tlr  48139
+    w01 CC_prior   (np.int64(0), np.int64(697), np.int64(16), 1) tr   2748
+    w01 MLO_prior  (np.int64(0), 8, np.int64(0), 1) tblr 4877
+    w02 CC_recent  (np.int64(0), np.int64(0), np.int64(0), 6) tblr 1309
+    w02 MLO_recent (np.int64(0), 15, np.int64(0), 6) tblr 1329
+    w02 CC_prior   (np.int64(0), np.int64(0), np.int64(0), 4) tblr 703
+    w02 MLO_prior  (np.int64(0), 4, np.int64(0), 11) tblr 2634
+    w03 CC_recent  (np.int64(0), np.int64(886), np.int64(0), np.int64(37)) tl   0
+    w03 MLO_recent (np.int64(0), 8, np.int64(0), 5) tblr 2431
+    w03 CC_prior   (np.int64(0), np.int64(788), np.int64(0), 5) tlr  240
+    w03 MLO_prior  (np.int64(0), 8, np.int64(0), 1) tblr 666
+    w04 CC_recent  (np.int64(0), 6, np.int64(0), 9) tblr 33426
+    w04 MLO_recent (np.int64(0), 8, np.int64(0), 4) tblr 17608
+    w04 CC_prior   (np.int64(0), 8, np.int64(0), 11) tblr 33172
+    w04 MLO_prior  (np.int64(0), 8, np.int64(0), 4) tblr 17137
+    w05 CC_recent  (np.int64(0), 15, np.int64(0), np.int64(100)) tbl  1442
+    w05 MLO_recent (np.int64(0), 8, np.int64(0), 10) tblr 1779
+    w05 CC_prior   (np.int64(0), 9, np.int64(0), np.int64(58)) tbl  238
+    w05 MLO_prior  (np.int64(0), np.int64(575), np.int64(0), 4) tlr  258
+    w06 CC_recent  (np.int64(0), np.int64(381), np.int64(0), 5) tlr  17250
+    w06 MLO_recent (np.int64(0), 10, np.int64(0), 7) tblr 27685
+    w06 CC_prior   (np.int64(0), np.int64(410), np.int64(0), 12) tlr  42630
+    w06 MLO_prior  (np.int64(0), 8, np.int64(0), 11) tblr 43199
+    w07 CC_recent  (np.int64(0), np.int64(847), np.int64(0), 3) tlr  376
+    w07 MLO_recent (np.int64(0), 8, np.int64(0), 5) tblr 734
+    w07 CC_prior   (np.int64(608), np.int64(696), np.int64(0), 5) lr   801
+    w07 MLO_prior  (np.int64(0), 7, np.int64(0), 5) tblr 652
+    w08 CC_recent  (np.int64(0), 8, np.int64(0), 12) tblr 8652
+    w08 MLO_recent (np.int64(0), 8, np.int64(0), 15) tblr 11881
+    w08 CC_prior   (np.int64(0), 13, np.int64(0), 9) tblr 6404
+    w08 MLO_prior  (np.int64(0), 8, np.int64(0), 7) tblr 7390
+    w09 CC_recent  (np.int64(0), 15, np.int64(0), np.int64(0)) tblr 1456
+    w09 MLO_recent (np.int64(0), 8, np.int64(0), 1) tblr 1413
+    w09 CC_prior   (np.int64(0), 14, np.int64(0), 14) tblr 3606
+    w09 MLO_prior  (np.int64(0), 15, np.int64(0), 8) tblr 9850
+    w10 CC_recent  (np.int64(0), 13, np.int64(0), 6) tblr 19467
+    w10 MLO_recent (np.int64(0), 1, np.int64(0), 8) tblr 23968
+    w10 CC_prior   (np.int64(0), 13, np.int64(0), 4) tblr 23443
+    w10 MLO_prior  (np.int64(0), 14, np.int64(0), 3) tblr 12308
+    w11 CC_recent  (np.int64(0), 15, np.int64(0), 7) tblr 1183
+    w11 MLO_recent (np.int64(0), 12, np.int64(0), 4) tblr 2907
+    w11 CC_prior   (np.int64(0), np.int64(565), np.int64(0), 7) tlr  268
+    w11 MLO_prior  (np.int64(0), 13, np.int64(0), 15) tblr 1699
+    w12 CC_recent  (np.int64(0), np.int64(240), np.int64(0), 7) tlr  23280
+    w12 MLO_recent (np.int64(0), 14, np.int64(0), 3) tblr 13446
+    w12 CC_prior   (np.int64(0), 7, np.int64(0), 4) tblr 14870
+    w12 MLO_prior  (np.int64(0), 8, np.int64(0), 12) tblr 45039
+    w13 CC_recent  (np.int64(0), np.int64(830), np.int64(0), 12) tlr  3337
+    w13 MLO_recent (np.int64(0), 10, np.int64(0), 9) tblr 3504
+    w13 CC_prior   (np.int64(0), 2, np.int64(0), 10) tblr 2294
+    w13 MLO_prior  (np.int64(0), 6, np.int64(0), 12) tblr 1011
+    w14 CC_recent  (np.int64(0), 9, np.int64(0), 12) tblr 609
+    w14 MLO_recent (np.int64(0), 8, np.int64(0), 11) tblr 2885
+    w14 CC_prior   (np.int64(0), 10, np.int64(0), 2) tblr 4136
+    w14 MLO_prior  (np.int64(0), 8, np.int64(0), 2) tblr 1238
+    w15 CC_recent  (np.int64(0), 10, np.int64(0), 2) tblr 6416
+    w15 MLO_recent (np.int64(0), 7, np.int64(0), 13) tblr 51925
+    w15 CC_prior   (np.int64(0), 12, np.int64(0), 6) tblr 20242
+    w15 MLO_prior  (np.int64(0), 10, np.int64(0), 15) tblr 54115
+    w16 CC_recent  (np.int64(0), 6, np.int64(0), 14) tblr 52868
+    w16 MLO_recent (np.int64(0), 8, np.int64(0), 11) tblr 45860
+    w16 CC_prior   (np.int64(0), 5, np.int64(0), 1) tblr 3339
+    w16 MLO_prior  (np.int64(0), 12, np.int64(0), np.int64(0)) tblr 2822
+    w17 CC_recent  (np.int64(0), 5, np.int64(0), 7) tblr 24522
+    w17 MLO_recent (np.int64(0), 8, np.int64(0), 3) tblr 12487
+    w17 CC_prior   (np.int64(0), 10, np.int64(0), 14) tblr 50572
+    w17 MLO_prior  (np.int64(0), 8, np.int64(0), 8) tblr 35232
+    w18 CC_recent  (np.int64(0), np.int64(272), np.int64(1104), 6) tr   16242
+    w18 MLO_recent (np.int64(0), 4, np.int64(1168), 1) tbr  3652
+    w18 CC_prior   (np.int64(0), np.int64(785), np.int64(0), 1) tlr  2659
+    w18 MLO_prior  (np.int64(0), 8, np.int64(0), 10) tblr 37656
+    w19 CC_recent  (np.int64(0), 7, np.int64(0), 7) tblr 18172
+    w19 MLO_recent (np.int64(0), 9, np.int64(2272), np.int64(0)) tbr  322
+    w19 CC_prior   (np.int64(0), 12, np.int64(0), 10) tblr 25103
+    w19 MLO_prior  (np.int64(0), 3, np.int64(0), 7) tblr 24769
+    w20 CC_recent  (np.int64(0), 8, np.int64(0), 4) tblr 15884
+    w20 MLO_recent (np.int64(0), 8, np.int64(0), 1) tblr 4713
+    w20 CC_prior   (np.int64(352), 4, np.int64(0), 9) blr  31043
+    w20 MLO_prior  (np.int64(0), 8, np.int64(0), 12) tblr 47418
+    w21 CC_recent  (np.int64(0), 12, np.int64(0), 14) tblr 2061
+    w21 MLO_recent (np.int64(0), 8, np.int64(0), 7) tblr 1073
+    w21 CC_prior   (np.int64(0), 14, np.int64(0), 3) tblr 2772
+    w21 MLO_prior  (np.int64(0), 8, np.int64(0), 8) tblr 1347
+    w22 CC_recent  (np.int64(0), 5, np.int64(0), 12) tblr 1945
+    w22 MLO_recent (np.int64(0), 14, np.int64(0), 10) tblr 3658
+    w22 CC_prior   (np.int64(0), 8, np.int64(0), 12) tblr 2443
+    w22 MLO_prior  (np.int64(0), 2, np.int64(0), 1) tblr 288
+    w23 CC_recent  (np.int64(0), 3, np.int64(0), 12) tblr 46560
+    w23 MLO_recent (np.int64(0), 8, np.int64(0), 3) tblr 15076
+    w23 CC_prior   (np.int64(0), 10, np.int64(0), 10) tblr 35359
+    w23 MLO_prior  (np.int64(0), 3, np.int64(0), 7) tblr 22763
+    w24 CC_recent  (np.int64(0), 11, np.int64(0), 6) tbr  19288
+    w24 MLO_recent (np.int64(0), 14, np.int64(0), 15) tblr 61818
+    w24 CC_prior   (np.int64(0), 15, np.int64(0), 3) tblr 9319
+    w24 MLO_prior  (np.int64(0), 5, np.int64(0), 14) tblr 43994
+    w25 CC_recent  (np.int64(0), np.int64(686), np.int64(0), 8) tlr  1579
+    w25 MLO_recent (np.int64(0), 8, np.int64(0), 2) tblr 1448
+    w25 CC_prior   (np.int64(0), 8, np.int64(0), 2) tblr 3719
+    w25 MLO_prior  (np.int64(0), 13, np.int64(0), np.int64(0)) tblr 3753
+    w26 CC_recent  (np.int64(0), np.int64(0), np.int64(0), 14) tblr 1168
+    w26 MLO_recent (np.int64(0), 8, np.int64(0), 14) tblr 4547
+    w26 CC_prior   (np.int64(0), 9, np.int64(0), 1) tblr 2845
+    w26 MLO_prior  (np.int64(0), 2, np.int64(0), 13) tblr 2907
+    w27 CC_recent  (np.int64(0), np.int64(311), np.int64(1344), 10) tr   26020
+    w27 MLO_recent (np.int64(0), 4, np.int64(1088), np.int64(0)) tbr  976
+    w27 CC_prior   (np.int64(736), 12, np.int64(0), 2) blr  5763
+    w27 MLO_prior  (np.int64(0), 8, np.int64(0), 11) tblr 45045
+    w28 CC_recent  (np.int64(0), 12, np.int64(0), 15) tblr 5664
+    w28 MLO_recent (np.int64(0), np.int64(223), np.int64(0), 12) tlr  3236
+    w28 CC_prior   (np.int64(0), 15, np.int64(0), 9) tblr 2497
+    w28 MLO_prior  (np.int64(0), 8, np.int64(0), 12) tblr 3089
+    w29 CC_recent  (np.int64(0), 3, np.int64(0), 12) tblr 39656
+    w29 MLO_recent (np.int64(0), 7, np.int64(0), 7) tblr 25967
+    w29 CC_prior   (np.int64(0), 2, np.int64(0), 14) tblr 44010
+    w29 MLO_prior  (np.int64(0), 8, np.int64(0), 6) tblr 23761
+    w30 CC_recent  (np.int64(0), 13, np.int64(0), 14) tblr 2745
+    w30 MLO_recent (np.int64(0), 12, np.int64(0), 14) tblr 6093
+    w30 CC_prior   (np.int64(0), 15, np.int64(0), 15) tblr 2243
+    w30 MLO_prior  (np.int64(0), 7, np.int64(0), 3) tblr 1885
+    w31 CC_recent  (np.int64(0), 5, np.int64(0), 9) tblr 25239
+    w31 MLO_recent (np.int64(0), 8, np.int64(0), 1) tblr 4269
+    w31 CC_prior   (np.int64(0), 6, np.int64(0), 3) tblr 8065
+    w31 MLO_prior  (np.int64(0), 9, np.int64(0), 12) tblr 37913
+    w32 CC_recent  (np.int64(0), np.int64(683), np.int64(0), 12) tlr  33402
+    w32 MLO_recent (np.int64(0), np.int64(153), np.int64(0), 14) tlr  43451
+    w32 CC_prior   (np.int64(0), 7, np.int64(0), 1) tblr 3862
+    w32 MLO_prior  (np.int64(0), 7, np.int64(0), 3) tblr 11669
+    w33 CC_recent  (np.int64(0), 15, np.int64(0), 12) tblr 40573
+    w33 MLO_recent (np.int64(0), np.int64(552), np.int64(0), 6) tlr  20111
+    w33 CC_prior   (np.int64(352), 11, np.int64(128), 3) br   9779
+    w33 MLO_prior  (np.int64(0), 8, np.int64(32), 9) tbr  36564
+    w34 CC_recent  (np.int64(0), 1, np.int64(0), 11) tblr 37070
+    w34 MLO_recent (np.int64(0), np.int64(312), np.int64(0), 6) tlr  19605
+    w34 CC_prior   (np.int64(0), np.int64(545), np.int64(0), 9) tlr  27744
+    w34 MLO_prior  (np.int64(0), np.int64(536), np.int64(0), 5) tlr  16322
+    w35 CC_recent  (np.int64(0), 11, np.int64(0), 14) tblr 48214
+    w35 MLO_recent (np.int64(0), np.int64(152), np.int64(0), 1) tlr  3846
+    w35 CC_prior   (np.int64(496), 15, np.int64(0), np.int64(0)) blr  1221
+    w35 MLO_prior  (np.int64(0), 6, np.int64(0), 13) tblr 51584
+    w36 CC_recent  (np.int64(0), 15, np.int64(0), 11) tblr 3050
+    w36 MLO_recent (np.int64(0), np.int64(640), np.int64(0), 11) tlr  1580
+    w36 CC_prior   (np.int64(0), 3, np.int64(0), 9) tblr 1594
+    w36 MLO_prior  (np.int64(0), 8, np.int64(0), 5) tblr 1501
+    w37 CC_recent  (np.int64(0), 1, np.int64(0), 2) tblr 6930
+    w37 MLO_recent (np.int64(0), 8, np.int64(0), np.int64(0)) tblr 752
+    w37 CC_prior   (np.int64(0), 3, np.int64(0), np.int64(0)) tblr 518
+    w37 MLO_prior  (np.int64(0), 8, np.int64(0), 13) tblr 41111
+    w38 CC_recent  (np.int64(0), 3, np.int64(0), 1) tblr 2723
+    w38 MLO_recent (np.int64(0), np.int64(0), np.int64(0), 12) tblr 41561
+    w38 CC_prior   (np.int64(656), np.int64(648), np.int64(0), 4) lr   10277
+    w38 MLO_prior  (np.int64(0), 8, np.int64(0), 11) tblr 46067
+
+(c) Paint (strokes = 8-connected components of mc_mask) against M and the bands
+  mc rows in targets: recent 589, prior 415
+  recent all strokes   : n =  807; (i) any px outside M 0; (ii) all px outside M 0; (iii) centroid in skin band 4; (iv) centroid in border band/outside rect 5; (v) centroid d < 6 mm 7; centroid outside the working rectangle 4 (counted in iii, iv, v); (iii) inside the rectangle 0; (v) inside the rectangle 3
+  recent diam >= 0.3 mm: n =  510; (i) any px outside M 0; (ii) all px outside M 0; (iii) centroid in skin band 1; (iv) centroid in border band/outside rect 2; (v) centroid d < 6 mm 4; centroid outside the working rectangle 1 (counted in iii, iv, v); (iii) inside the rectangle 0; (v) inside the rectangle 3
+  prior  all strokes   : n =  523; (i) any px outside M 0; (ii) all px outside M 0; (iii) centroid in skin band 1; (iv) centroid in border band/outside rect 2; (v) centroid d < 6 mm 5; centroid outside the working rectangle 1 (counted in iii, iv, v); (iii) inside the rectangle 0; (v) inside the rectangle 4
+  prior  diam >= 0.3 mm: n =  302; (i) any px outside M 0; (ii) all px outside M 0; (iii) centroid in skin band 1; (iv) centroid in border band/outside rect 1; (v) centroid d < 6 mm 4; centroid outside the working rectangle 1 (counted in iii, iv, v); (iii) inside the rectangle 0; (v) inside the rectangle 3
+  all    all strokes   : n = 1330; (i) any px outside M 0; (ii) all px outside M 0; (iii) centroid in skin band 5; (iv) centroid in border band/outside rect 7; (v) centroid d < 6 mm 12; centroid outside the working rectangle 5 (counted in iii, iv, v); (iii) inside the rectangle 0; (v) inside the rectangle 7
+  all    diam >= 0.3 mm: n =  812; (i) any px outside M 0; (ii) all px outside M 0; (iii) centroid in skin band 2; (iv) centroid in border band/outside rect 3; (v) centroid d < 6 mm 8; centroid outside the working rectangle 2 (counted in iii, iv, v); (iii) inside the rectangle 0; (v) inside the rectangle 6
+  images with most strokes in (iii) skin band (count, of which diam>=0.3, strokes in image): w15 MLO_recent 2 (1, 34), w19 CC_recent 2 (0, 20), w15 CC_prior 1 (1, 49)
+  images with most strokes in (iv) border band (count, of which diam>=0.3, strokes in image): w19 CC_recent 3 (1, 20), w15 CC_prior 2 (1, 49), w15 MLO_recent 2 (1, 34)
+  strokes in (iii), (iv) or (v): woman image cy cx diam_mm d_mm(0 = outside rect) skin border zone<6 outside_rect outM_any outM_all
+    w15 MLO_recent  2115  3322 0.980 0.00 1 1 1 1 0 0
+    w15 MLO_recent  2126  3325 0.137 0.00 1 1 1 1 0 0
+    w15 CC_prior    3138  3322 0.642 0.00 1 1 1 1 0 0
+    w15 CC_prior    3147  3321 0.177 28.71 0 1 0 0 0 0
+    w17 MLO_recent  2402  1220 1.379 2.35 0 0 1 0 0 0
+    w17 MLO_recent  2428  1227 1.015 2.75 0 0 1 0 0 0
+    w17 MLO_prior   2114  1122 0.776 4.76 0 0 1 0 0 0
+    w17 MLO_prior   2142  1100 1.329 3.20 0 0 1 0 0 0
+    w19 CC_recent    992  3320 0.741 20.69 0 1 0 0 0 0
+    w19 CC_recent    987  3322 0.079 0.00 1 1 1 1 0 0
+    w19 CC_recent   1005  3322 0.112 0.00 1 1 1 1 0 0
+    w20 CC_recent   2129  1278 2.730 2.82 0 0 1 0 0 0
+    w20 CC_prior    2030  1449 2.654 2.67 0 0 1 0 0 0
+    w20 MLO_prior   2827  1249 0.079 4.82 0 0 1 0 0 0
+
+(d) Target regions (8-connected components of region_mask, recent images)
+  woman image k area_mm2 share_outM px_outM share_d<6 dist_centroid_field_border_mm d_centroid_mm cy cx
+    w01 CC_recent  1   186.1 0.00000    0 0.000   26.0  65.21  2135.4  2955.5
+    w01 MLO_recent 1   228.0 0.00000    0 0.000   41.3  52.12  1446.8  2737.6
+    w02 CC_recent  1   144.8 0.00000    0 0.000   33.4  21.60  1548.9   583.3
+    w02 MLO_recent 1   165.9 0.00000    0 0.000   36.0  38.99  1952.7   514.4
+    w03 CC_recent  1   125.5 0.00000    0 0.000   20.7  47.98  1222.6   296.1
+    w03 MLO_recent 1   147.1 0.00000    0 0.000   47.4  37.55  1826.3  1086.3
+    w07 CC_recent  1   164.0 0.00000    0 0.000   17.1  53.85  1656.0   244.2
+    w07 MLO_recent 1   148.6 0.00000    0 0.000    7.5  64.71  2607.9   106.7
+    w08 CC_recent  1   242.4 0.00000    0 0.000   86.3  70.22  2801.2  1233.2
+    w08 MLO_recent 1   241.1 0.00000    0 0.000   93.7  81.32  2645.1  1338.7
+    w09 CC_recent  1   375.8 0.00000    0 0.000   16.3  22.33   887.7   233.0
+    w09 MLO_recent 1   295.0 0.00000    0 0.000   31.5  89.18  2046.1   450.4
+    w11 CC_recent  1   165.6 0.00000    0 0.000   43.5  35.95  2524.2   827.2
+    w11 MLO_recent 1   205.3 0.00000    0 0.000   37.0  35.57  2024.1   971.9
+    w14 CC_recent  1   220.0 0.00000    0 0.000   27.7  63.89  1961.5   424.3
+    w14 MLO_recent 1   212.7 0.00000    0 0.000   21.8  48.99  2674.2   333.5
+    w15 CC_recent  1   247.0 0.00000    0 0.000   61.1  33.39  1410.6  2453.7
+    w15 MLO_recent 1   445.4 0.00000    0 0.000   49.5  44.54  1748.4  2278.8
+    w17 CC_recent  1   368.0 0.00000    0 0.105   20.6  13.70  1650.7  1460.5
+    w17 MLO_recent 1   299.8 0.00003    2 0.223   11.8  11.04  2508.3  1362.3
+    w18 CC_recent  1   157.8 0.00000    0 0.000   37.0  39.72  1439.3  2030.7
+    w18 MLO_recent 1   111.6 0.00000    0 0.000   23.8  62.64  1982.6  2218.7
+    w19 CC_recent  1    50.2 0.00000    0 0.013    3.0  19.39   995.2  3284.7
+    w19 MLO_recent 1   436.6 0.00000    0 0.000   22.1  41.72  1284.8  3010.7
+    w21 CC_recent  1   182.2 0.00000    0 0.000   34.7  29.92  1266.6   495.4
+    w21 MLO_recent 1   201.9 0.00000    0 0.000   30.5  78.56  1945.8   436.2
+    w23 CC_recent  1   410.9 0.00000    0 0.000   60.5  78.35  1357.7  2463.0
+    w23 MLO_recent 1   365.6 0.00000    0 0.000   82.9  62.51  1804.6  2142.2
+    w25 CC_recent  1   301.4 0.00000    0 0.000   56.4  77.53  1928.4   805.8
+    w25 CC_recent  2   254.3 0.00000    0 0.000   61.2  46.06  2365.2  1100.5
+    w25 MLO_recent 1   187.8 0.00000    0 0.000   62.4  73.74  2257.2   891.3
+    w25 MLO_recent 2   313.3 0.00000    0 0.000   69.0  49.80  2586.0   985.7
+    w27 CC_recent  1   134.5 0.00000    0 0.000   53.2  24.29  1799.8  1799.2
+    w27 MLO_recent 1    91.0 0.00000    0 0.000   74.2  21.47  2176.1  1499.3
+    w28 CC_recent  1   246.1 0.00000    0 0.000   42.5  90.54  2140.9   606.7
+    w28 MLO_recent 1   369.8 0.00000    0 0.000   61.4  72.41  2230.0   876.8
+    w31 CC_recent  1   330.8 0.00000    0 0.000   45.9  47.45  1633.8  2671.7
+    w31 MLO_recent 1   265.9 0.00000    0 0.000   52.5  36.37  2651.6  2577.3
+    w34 MLO_recent 1   169.2 0.00000    0 0.000   26.5  21.25  2182.9  1477.0
+  regions: 39; centroid d < 6 mm: 0; > 10 % of area at d < 6 mm: 2; any area outside M: 1 (max share 0.00003, max 2 px); min centroid distance to field border 3.0 mm; min centroid d 11.04 mm
+
+(e) Share of the mask area (octave 0, inside the working rectangle)
+  skin band (iii)     : median 0.041, range 0.022 .. 0.075
+  skin or border band : median 0.045, range 0.026 .. 0.084
+  zone d >= 6 mm      : median 0.896, range 0.813 .. 0.942
+exit 0

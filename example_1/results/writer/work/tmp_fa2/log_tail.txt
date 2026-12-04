@@ -1,0 +1,106 @@
+[tail] operator /lab_writer/writer/operator  runs /lab_writer/writer/work/runs/final_mixed  data /lab_writer/data
+front end on 75 images ...
+  done w01 MLO_prior
+  done w01 CC_prior
+  done w02 CC_prior
+  done w02 MLO_prior
+  done w03 CC_prior
+  done w03 MLO_prior
+  done w04 CC_prior
+  done w05 CC_prior
+  done w04 MLO_prior
+  done w06 CC_prior
+  done w05 MLO_prior
+  done w07 CC_prior
+  done w06 MLO_prior
+  done w07 MLO_prior
+  done w08 CC_prior
+  done w08 MLO_prior
+  done w09 CC_prior
+  done w09 MLO_prior
+  done w10 CC_prior
+  done w10 MLO_prior
+  done w11 CC_prior
+  done w11 MLO_prior
+  done w12 CC_prior
+  done w13 CC_prior
+  done w12 MLO_prior
+  done w14 CC_prior
+  done w13 MLO_prior
+  done w15 CC_prior
+  done w14 MLO_prior
+  done w16 CC_prior
+  done w15 MLO_prior
+  done w16 MLO_prior
+  done w17 CC_prior
+  done w17 MLO_prior
+  done w18 CC_prior
+  done w19 CC_prior
+  done w18 MLO_prior
+  done w19 MLO_prior
+  done w20 CC_prior
+  done w21 CC_prior
+  done w20 MLO_prior
+  done w22 CC_prior
+  done w21 MLO_prior
+  done w22 MLO_prior
+  done w23 CC_prior
+  done w23 MLO_prior
+  done w24 CC_prior
+  done w24 MLO_prior
+  done w25 CC_prior
+  done w25 MLO_prior
+  done w26 CC_prior
+  done w27 CC_prior
+  done w26 MLO_prior
+  done w27 MLO_prior
+  done w28 CC_prior
+  done w29 CC_prior
+  done w28 MLO_prior
+  done w30 CC_prior
+  done w29 MLO_prior
+  done w30 MLO_prior
+  done w31 CC_prior
+  done w32 CC_prior
+  done w31 MLO_prior
+  done w32 MLO_prior
+  done w33 CC_prior
+  done w33 MLO_prior
+  done w34 CC_prior
+  done w35 CC_prior
+  done w34 MLO_prior
+  done w36 CC_prior
+  done w36 MLO_prior
+  done w37 CC_prior
+  done w38 CC_prior
+  done w37 MLO_prior
+  done w38 MLO_prior
+f_tail: 76 prior images; grains away from paint = > 6 px from mc_mask (distance transform at the rounded grain place)
+  objects of recomputed grains == runs table in 76 of 76 prior images
+  per cell: n grains (T_L >= T0, away); at the model tail levels q = 1/7, 1/50, 1/400: x_q (ln_tail(x_q) = ln q), empirical share >= x_q, ratio empirical/model, ratio empirical/exp(-x_q), n grains beyond
+  [first line: all grains away from paint; second line (nb): away and not held by a body, the set G_SHAPE was fitted on]
+  oct 0 L= 8 all n=102359  q=1/7: x= 1.87 emp=0.14394 emp/model= 1.01 emp/exp=  0.93 n=14734 | q=1/50: x= 3.69 emp=0.02141 emp/model= 1.07 emp/exp=  0.86 n= 2192 | q=1/400: x= 6.14 emp=0.00382 emp/model= 1.53 emp/exp=  1.78 n=  391
+  oct 0 L= 8 nb  n=102158  q=1/7: x= 1.87 emp=0.14249 emp/model= 1.00 emp/exp=  0.92 n=14556 | q=1/50: x= 3.69 emp=0.01987 emp/model= 0.99 emp/exp=  0.80 n= 2030 | q=1/400: x= 6.14 emp=0.00256 emp/model= 1.03 emp/exp=  1.19 n=  262
+  oct 0 L=15 all n=270578  q=1/7: x= 1.84 emp=0.14372 emp/model= 1.01 emp/exp=  0.90 n=38888 | q=1/50: x= 3.59 emp=0.02072 emp/model= 1.04 emp/exp=  0.75 n= 5607 | q=1/400: x= 5.75 emp=0.00308 emp/model= 1.23 emp/exp=  0.97 n=  834
+  oct 0 L=15 nb  n=270326  q=1/7: x= 1.84 emp=0.14301 emp/model= 1.00 emp/exp=  0.90 n=38658 | q=1/50: x= 3.59 emp=0.01998 emp/model= 1.00 emp/exp=  0.73 n= 5401 | q=1/400: x= 5.75 emp=0.00242 emp/model= 0.97 emp/exp=  0.76 n=  655
+  oct 0 L=30 all n=369325  q=1/7: x= 1.85 emp=0.14375 emp/model= 1.01 emp/exp=  0.91 n=53092 | q=1/50: x= 3.69 emp=0.02061 emp/model= 1.03 emp/exp=  0.82 n= 7611 | q=1/400: x= 5.95 emp=0.00307 emp/model= 1.23 emp/exp=  1.17 n= 1133
+  oct 0 L=30 nb  n=369032  q=1/7: x= 1.85 emp=0.14314 emp/model= 1.00 emp/exp=  0.91 n=52824 | q=1/50: x= 3.69 emp=0.01994 emp/model= 1.00 emp/exp=  0.80 n= 7359 | q=1/400: x= 5.95 emp=0.00250 emp/model= 1.00 emp/exp=  0.96 n=  921
+  oct 1 L= 8 all n= 16436  q=1/7: x= 1.86 emp=0.14937 emp/model= 1.05 emp/exp=  0.96 n= 2455 | q=1/50: x= 3.96 emp=0.02495 emp/model= 1.25 emp/exp=  1.31 n=  410 | q=1/400: x= 6.42 emp=0.00602 emp/model= 2.41 emp/exp=  3.71 n=   99
+  oct 1 L= 8 nb  n= 16277  q=1/7: x= 1.86 emp=0.14302 emp/model= 1.00 emp/exp=  0.92 n= 2328 | q=1/50: x= 3.96 emp=0.01978 emp/model= 0.99 emp/exp=  1.04 n=  322 | q=1/400: x= 6.42 emp=0.00252 emp/model= 1.01 emp/exp=  1.55 n=   41
+  oct 1 L=15 all n= 54683  q=1/7: x= 1.88 emp=0.14621 emp/model= 1.02 emp/exp=  0.96 n= 7995 | q=1/50: x= 3.94 emp=0.02194 emp/model= 1.10 emp/exp=  1.13 n= 1200 | q=1/400: x= 6.48 emp=0.00369 emp/model= 1.48 emp/exp=  2.41 n=  202
+  oct 1 L=15 nb  n= 54468  q=1/7: x= 1.88 emp=0.14370 emp/model= 1.01 emp/exp=  0.95 n= 7827 | q=1/50: x= 3.94 emp=0.01992 emp/model= 1.00 emp/exp=  1.02 n= 1085 | q=1/400: x= 6.48 emp=0.00250 emp/model= 1.00 emp/exp=  1.63 n=  136
+  oct 1 L=30 all n= 90850  q=1/7: x= 1.87 emp=0.14446 emp/model= 1.01 emp/exp=  0.93 n=13124 | q=1/50: x= 3.87 emp=0.02142 emp/model= 1.07 emp/exp=  1.03 n= 1946 | q=1/400: x= 6.20 emp=0.00347 emp/model= 1.39 emp/exp=  1.71 n=  315
+  oct 1 L=30 nb  n= 90595  q=1/7: x= 1.87 emp=0.14266 emp/model= 1.00 emp/exp=  0.92 n=12924 | q=1/50: x= 3.87 emp=0.01995 emp/model= 1.00 emp/exp=  0.96 n= 1807 | q=1/400: x= 6.20 emp=0.00251 emp/model= 1.00 emp/exp=  1.23 n=  227
+  last panel: 76 recent images; fine objects (ib<0) > 8 px from paint (m_tissue.py) and outside region_mask
+    s=-3.00: mean count per image  87.711 +- 1.699 (s.e.), bound 6exp(-s) = 120.513, ratio 0.728
+    s=-1.50: mean count per image  18.763 +- 0.876 (s.e.), bound 6exp(-s) =  26.890, ratio 0.698
+    s=-0.00: mean count per image   4.263 +- 0.313 (s.e.), bound 6exp(-s) =   6.000, ratio 0.711
+    s= 1.00: mean count per image   1.579 +- 0.215 (s.e.), bound 6exp(-s) =   2.207, ratio 0.715
+    s= 1.95: mean count per image   0.592 +- 0.119 (s.e.), bound 6exp(-s) =   0.854, ratio 0.694
+    s= 3.00: mean count per image   0.250 +- 0.084 (s.e.), bound 6exp(-s) =   0.299, ratio 0.837
+    s= 4.00: mean count per image   0.118 +- 0.037 (s.e.), bound 6exp(-s) =   0.110, ratio 1.078
+    s= 5.00: mean count per image   0.053 +- 0.026 (s.e.), bound 6exp(-s) =   0.040, ratio 1.302
+    s= 6.00: mean count per image   0.013 +- 0.013 (s.e.), bound 6exp(-s) =   0.015, ratio 0.885
+    s= 8.00: mean count per image   0.000 +- 0.000 (s.e.), bound 6exp(-s) =   0.002, ratio 0.000
+    s values on the grid (step 0.05) where the mean exceeds the bound: 3.95..7.40 (55 values)
+  wrote writer/figs/f_tail.png

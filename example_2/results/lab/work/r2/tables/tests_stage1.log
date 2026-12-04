@@ -1,0 +1,20 @@
+dev              frames 217  AP 91/399  AT 62/1364  FA 138  zero-answer frames 0  max 12.1s   [388 s elapsed]
+fewmine          frames 194  AP 28/93  AT 23/293  FA 102  zero-answer frames 9  max 12.8s   [824 s elapsed]
+minefree         frames 217  AP 0/0  AT 0/0  FA 149  zero-answer frames 138  max 12.1s   [1287 s elapsed]
+therm_arclen     frames 217  AP 98/399  AT 81/1364  FA 128  zero-answer frames 0  max 9.4s   [1732 s elapsed]
+therm_rank       frames 217  AP 102/399  AT 188/1364  FA 111  zero-answer frames 1  max 9.6s   [2152 s elapsed]
+therm_gauss      frames 217  AP 98/399  AT 117/1364  FA 117  zero-answer frames 0  max 6.3s   [2485 s elapsed]
+therm_arclen_inv frames 217  AP 98/399  AT 81/1364  FA 128  zero-answer frames 0  max 9.9s   [2896 s elapsed]
+therm_const      frames 217  AP 103/399  AT 226/1364  FA 97  zero-answer frames 1  max 5.7s   [3096 s elapsed]
+therm_sat30      frames 217  AP 105/399  AT 189/1364  FA 102  zero-answer frames 1  max 12.1s   [3465 s elapsed]
+therm_q16        frames 217  AP 91/399  AT 57/1364  FA 150  zero-answer frames 1  max 5.4s   [3753 s elapsed]
+vis_green        frames 217  AP 106/399  AT 71/1364  FA 192  zero-answer frames 0  max 4.4s   [3935 s elapsed]
+vis_lowc         frames 217  AP 104/399  AT 67/1364  FA 136  zero-answer frames 0  max 4.2s   [4092 s elapsed]
+vis_gamma        frames 217  AP 116/399  AT 67/1364  FA 127  zero-answer frames 2  max 4.3s   [4271 s elapsed]
+vis_blur         frames 217  AP 109/399  AT 66/1364  FA 139  zero-answer frames 1  max 4.3s   [4454 s elapsed]
+vis_jpeg         frames 217  AP 149/399  AT 117/1364  FA 128  zero-answer frames 1  max 4.3s   [4640 s elapsed]
+vis_log          frames 217  AP 131/399  AT 66/1364  FA 140  zero-answer frames 3  max 4.2s   [4829 s elapsed]
+stage1: 149 answers in 79 frames
+   morning   unboxed mine 33  covered box 1  no site 40  unregistered 5
+   noon      unboxed mine 9  covered box 1  no site 21  unregistered 2
+   afternoon unboxed mine 6  covered box 2  no site 23  unregistered 6

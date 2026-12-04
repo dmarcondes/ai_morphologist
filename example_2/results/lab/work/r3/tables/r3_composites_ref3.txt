@@ -1,0 +1,15 @@
+== composites without boxed mines (217 frames): answers per frame; then by session; frames above about 25 m (20) and below; and split by the repaired layout
+  prior as estimated (mean 11.5 mines)                    388 answers (1.79 per frame; frames with an answer 106) | morning 3.56 noon 0.66 afternoon 1.12 | above 25 m 0.80, below 1.89 | on a mine without box 88, on a covered box 8, on no mine 244, unregistered 48
+     (before the spacing law: 390 answers; law applied in 1 frames)
+  prior at half weight                                    312 answers (1.44 per frame; frames with an answer 78) | morning 3.13 noon 0.40 afternoon 0.75 | above 25 m 0.30, below 1.55 | on a mine without box 76, on a covered box 7, on no mine 192, unregistered 37
+  prior at double weight                                  462 answers (2.13 per frame; frames with an answer 126) | morning 3.92 noon 0.94 afternoon 1.53 | above 25 m 1.15, below 2.23 | on a mine without box 98, on a covered box 10, on no mine 295, unregistered 59
+  prior with its mode at zero mines (exponential, same mean) 153 answers (0.71 per frame; frames with an answer 31) | morning 1.73 noon 0.04 afternoon 0.34 | above 25 m 0.15, below 0.76 | on a mine without box 46, on a covered box 5, on no mine 88, unregistered 14
+== composites with 1-3 boxes kept (194 frames): missed AP / AT, answers on no box; recall by boxes kept
+  prior as estimated (mean 11.5 mines)                    26 / 20 / 168 | recall 1: 0.86, 2: 0.87, 3: 0.89 | frames without an answer 8
+  prior at half weight                                    28 / 23 / 154 | recall 1: 0.80, 2: 0.87, 3: 0.89 | frames without an answer 10
+  prior at double weight                                  25 / 20 / 187 | recall 1: 0.86, 2: 0.88, 3: 0.89 | frames without an answer 6
+  prior with its mode at zero mines (exponential, same mean) 32 / 30 / 99 | recall 1: 0.77, 2: 0.83, 3: 0.87 | frames without an answer 16
+== can the frame say it is empty? gain of the object mixture over "no mines" (nats), and the sum of the three largest object log-odds
+  gain                             dev frames: quantiles 1/5/25/50% [4.8, 10.9, 39.5, 67.9] | mine-free composites: 50/75/95/99% [-1.7, 0.7, 38.6, 89.2] | P(dev > mine-free) = 0.962
+  three largest log-odds           dev frames: quantiles 1/5/25/50% [4.2, 11.4, 31.4, 45.3] | mine-free composites: 50/75/95/99% [-3.5, 1.7, 30.1, 42.3] | P(dev > mine-free) = 0.969
+  fitted expected number of mines  dev frames: quantiles 1/5/25/50% [6.2, 6.9, 9.4, 11.6] | mine-free composites: 50/75/95/99% [5.9, 7.1, 13.7, 23.0] | P(dev > mine-free) = 0.905

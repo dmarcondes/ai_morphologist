@@ -1,0 +1,6 @@
+vis_green        frames 217  AP 100/399  AT 65/1364  FA 170  zero-answer frames 2  max 6.5s   [276 s elapsed]
+vis_lowc         frames 217  AP 82/399  AT 67/1364  FA 146  zero-answer frames 2  max 6.5s   [556 s elapsed]
+vis_gamma        frames 217  AP 90/399  AT 57/1364  FA 168  zero-answer frames 5  max 6.9s   [841 s elapsed]
+vis_blur         frames 217  AP 97/399  AT 79/1364  FA 159  zero-answer frames 3  max 6.5s   [1132 s elapsed]
+vis_jpeg         frames 217  AP 127/399  AT 125/1364  FA 136  zero-answer frames 5  max 9.6s   [1461 s elapsed]
+vis_log          frames 217  AP 118/399  AT 56/1364  FA 177  zero-answer frames 5  max 7.8s   [1743 s elapsed]

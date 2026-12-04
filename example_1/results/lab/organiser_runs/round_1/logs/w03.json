@@ -1,0 +1,40 @@
+{
+ "images": [
+  "CC_prior",
+  "CC_recent",
+  "MLO_prior",
+  "MLO_recent"
+ ],
+ "crash": null,
+ "time_s": 25.2,
+ "cpu_s": 25.4,
+ "peak_memory_mb": 805,
+ "per_image": {
+  "CC_recent": {
+   "answered": true,
+   "target_regions": 1,
+   "target_regions_found": 1,
+   "false_regions": 0,
+   "calcifications_answered": 12,
+   "regions_answered": 1
+  },
+  "MLO_recent": {
+   "answered": true,
+   "target_regions": 1,
+   "target_regions_found": 0,
+   "false_regions": 0,
+   "calcifications_answered": 9,
+   "regions_answered": 0
+  },
+  "CC_prior": {
+   "answered": true,
+   "calcifications_answered": 11,
+   "regions_answered": 0
+  },
+  "MLO_prior": {
+   "answered": true,
+   "calcifications_answered": 19,
+   "regions_answered": 1
+  }
+ }
+}

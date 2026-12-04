@@ -1,0 +1,17 @@
+{
+ "rule": "highest threshold missing no training woman with a lesion",
+ "threshold": 0.0223,
+ "training": {
+  "women_missed": 0,
+  "of_with": 19,
+  "women_false": 13,
+  "of_without": 19
+ },
+ "test": {
+  "women_missed": 1,
+  "of_with": 30,
+  "women_false": 16,
+  "of_without": 30
+ },
+ "training_auc": 0.8060941828254847
+}

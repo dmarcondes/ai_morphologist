@@ -1,0 +1,33 @@
+(a) operator misses: total {'AP': 149, 'AT': 128}; in registered frames (185) {'AP': 134, 'AT': 120}; of these assigned to a map site {'AP': 134, 'AT': 120} (by construction every box is a site; singletons included)
+    map sites projected inside registered frames but with no box: 842 (centre in frame), 815 (>=0.5 AT inside the border)
+(b) operator false answers: total 45; in registered frames 41; within 0.5 AT of a projected map site 23 (of which site unboxed in that frame: 22)
+
+(c) LOFO oracle (map from other frames, uses targets; per-frame alignment uses ONLY operator answer points). Errors over all 217 frames [AP missed, AT missed, false answers]; frames where alignment not accepted use the operator answer.
+| variant | AP missed | AT missed | false | frames aligned (M/N/A) | of which wrong vs truth (M/N/A) | aligned but truth unknown |
+|---|---|---|---|---|---|---|
+| operator (round_1) | 149 | 128 | 45 | 0/0/0 | 0/0/0 | 0 |
+| LOFO map, >=3 inliers, margin>=0 | 30 | 57 | 965 | 72/74/48 | 4/0/0 | 13 |
+| LOFO map, >=3 inliers, margin>=1 | 32 | 54 | 807 | 63/66/44 | 0/0/0 | 2 |
+| LOFO map, >=4 inliers, margin>=0 | 31 | 55 | 850 | 67/70/44 | 3/0/0 | 3 |
+| LOFO map, >=4 inliers, margin>=1 | 32 | 54 | 807 | 63/66/44 | 0/0/0 | 2 |
+| LOFO map >=4 inl, union with operator pts | 24 | 37 | 869 | 67/70/44 | 3/0/0 | 3 |
+| LOFO map >=4 inl, AT-class sites only + operator pts elsewhere | 147 | 40 | 381 | 67/70/44 | 3/0/0 | 3 |
+| LOFO map (sites seen in >=3 other frames), >=4 inl | 37 | 53 | 395 | 67/70/44 | 3/0/0 | 3 |
+| LOFO map (sites >=3 frames), >=4 inl, AT-class sites only + operator pts elsewhere | 147 | 39 | 113 | 67/70/44 | 3/0/0 | 3 |
+| TRUE transform (from boxes) + full map [not legitimate; ceiling] | 21 | 24 | 850 | 68/70/47 | 0/0/0 | 0 |
+
+Per-session [AP missed, AT missed, false]:
+| variant | morning | noon | afternoon |
+|---|---|---|---|
+| operator (round_1) | [23, 91, 24] | [82, 9, 7] | [44, 28, 14] |
+| LOFO map, >=3 inliers, margin>=0 | [8, 17, 622] | [6, 16, 199] | [16, 24, 144] |
+| LOFO map, >=3 inliers, margin>=1 | [7, 16, 511] | [9, 15, 164] | [16, 23, 132] |
+| LOFO map, >=4 inliers, margin>=0 | [8, 16, 540] | [7, 16, 178] | [16, 23, 132] |
+| LOFO map, >=4 inliers, margin>=1 | [7, 16, 511] | [9, 15, 164] | [16, 23, 132] |
+| LOFO map >=4 inl, union with operator pts | [6, 13, 545] | [6, 4, 183] | [12, 20, 141] |
+| LOFO map >=4 inl, AT-class sites only + operator pts elsewhere | [23, 13, 306] | [82, 4, 56] | [42, 23, 19] |
+| LOFO map (sites seen in >=3 other frames), >=4 inl | [11, 15, 263] | [10, 15, 49] | [16, 23, 83] |
+| LOFO map (sites >=3 frames), >=4 inl, AT-class sites only + operator pts elsewhere | [23, 12, 82] | [82, 4, 12] | [42, 23, 19] |
+| TRUE transform (from boxes) + full map [not legitimate; ceiling] | [3, 6, 531] | [6, 9, 163] | [12, 9, 156] |
+alignment >= 3 inliers: accepted 194 frames; with truth available 181; wrong 4; frames with <3 answer points: 22
+alignment >= 4 inliers: accepted 181 frames; with truth available 178; wrong 3; frames with <4 answer points: 32

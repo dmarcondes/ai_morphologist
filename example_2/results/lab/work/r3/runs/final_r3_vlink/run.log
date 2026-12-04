@@ -1,0 +1,5 @@
+2026-11-29T01:52:14 start final_r3_vlink sets=imp_th_at_+32 imp_th_at_+16 imp_th_at_-16 every=3 nproc=4 opdir=/lab/work/r3/final/op_vlink
+imp_th_at_+32          frames  73 skipped 0  median 5.4 s/frame  [130 s elapsed]
+imp_th_at_+16          frames  73 skipped 0  median 4.7 s/frame  [237 s elapsed]
+imp_th_at_-16          frames  73 skipped 0  median 4.6 s/frame  [338 s elapsed]
+2026-11-29T01:57:52 end, wall 338 s

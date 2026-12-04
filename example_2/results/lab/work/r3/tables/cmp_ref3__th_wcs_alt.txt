@@ -1,0 +1,4 @@
+ref3: 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54]
+th_wcs_alt: 94 / 77 / 156 (327) [morning 19/58/86  noon 54/3/25  afternoon 21/16/45]
+difference th_wcs_alt - ref3 at the threshold: sum +29 +- 16.2 ; AP +1 +- 4.6, AT +13 +- 5.6, no box +15 +- 16.9 ; by session +35 +- 14.0 / +1 +- 4.4 / -7 +- 6.8
+difference of misses at 138 answers on no box: +27.9 +- 13.0 (share of draws below 0: 0.02)

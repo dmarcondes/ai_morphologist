@@ -1,0 +1,99 @@
+mines_in_view.py (r3): number of layout sites in view per registered frame, r2 vs repaired layout; Gamma by moments.
+
+Layout: r3 repair (work/r3/layout/repair.py): removed morning:13, morning:14, morning:15, morning:17, morning:19, morning:20, morning:23, noon:19 (boxed < 5 frames and no final_r2 object L>-2.0 within 0.5 AT in any of the 10 largest views); their 11 boxes: 8 displaced copies re-assigned to the true site, 3 slips (box_sites -1, box_flag 'slip'); added probable never-boxed morning sites [190, 191] (kind 'pr ...
+
+====================================================================================================
+Sites in view per registered frame, centre anywhere in the frame (r2 definition)
+====================================================================================================
+
+[r2]
+  all        n 185  mean  13.49  sd  5.81 (ddof1  5.83)  min   4  q05   5.0  q25   9.0  med  12.0  q75  19.0  q95  24.0  max  24
+  morning    n  68  mean  16.57  sd  6.05 (ddof1  6.10)  min   5  q05   8.0  q25  11.0  med  16.5  q75  23.2  q95  24.0  max  24
+  noon       n  70  mean  11.83  sd  4.39 (ddof1  4.42)  min   4  q05   6.0  q25   9.0  med  11.0  q75  13.0  q95  21.0  max  21
+  afternoon  n  47  mean  11.51  sd  5.43 (ddof1  5.48)  min   4  q05   4.3  q25   6.5  med  11.0  q75  16.0  q95  21.0  max  21
+  Gamma by moments, all sessions: shape 5.390 rate 0.3995 (mean 13.49, sd 5.81)
+  LOSO, held out morning  : estimated on the other two sessions (n 117): shape 5.858 rate 0.5006 (mean 11.70, sd 4.83) | held-out session mean 16.57 sd 6.05
+  LOSO, held out noon     : estimated on the other two sessions (n 115): shape 5.272 rate 0.3635 (mean 14.50, sd 6.32) | held-out session mean 11.83 sd 4.39
+  LOSO, held out afternoon: estimated on the other two sessions (n 138): shape 5.998 rate 0.4234 (mean 14.17, sd 5.78) | held-out session mean 11.51 sd 5.43
+
+[boxed]
+  all        n 185  mean  11.54  sd  4.65 (ddof1  4.66)  min   4  q05   5.0  q25   8.0  med  11.0  q75  15.0  q95  20.0  max  21
+  morning    n  68  mean  11.81  sd  4.40 (ddof1  4.44)  min   4  q05   5.0  q25   7.8  med  12.5  q75  16.2  q95  17.0  max  17
+  noon       n  70  mean  11.29  sd  4.28 (ddof1  4.31)  min   4  q05   5.0  q25   9.0  med  11.0  q75  13.0  q95  20.0  max  20
+  afternoon  n  47  mean  11.51  sd  5.43 (ddof1  5.48)  min   4  q05   4.3  q25   6.5  med  11.0  q75  16.0  q95  21.0  max  21
+  Gamma by moments, all sessions: shape 6.160 rate 0.5340 (mean 11.54, sd 4.65)
+  LOSO, held out morning  : estimated on the other two sessions (n 117): shape 5.672 rate 0.4986 (mean 11.38, sd 4.78) | held-out session mean 11.81 sd 4.40
+  LOSO, held out noon     : estimated on the other two sessions (n 115): shape 5.807 rate 0.4969 (mean 11.69, sd 4.85) | held-out session mean 11.29 sd 4.28
+  LOSO, held out afternoon: estimated on the other two sessions (n 138): shape 7.039 rate 0.6098 (mean 11.54, sd 4.35) | held-out session mean 11.51 sd 5.43
+
+[boxed+probable]
+  all        n 185  mean  11.96  sd  4.93 (ddof1  4.95)  min   4  q05   5.0  q25   8.0  med  11.0  q75  17.0  q95  20.0  max  21
+  morning    n  68  mean  12.97  sd  5.04 (ddof1  5.08)  min   4  q05   5.3  q25   8.8  med  13.0  q75  18.2  q95  19.0  max  19
+  noon       n  70  mean  11.29  sd  4.28 (ddof1  4.31)  min   4  q05   5.0  q25   9.0  med  11.0  q75  13.0  q95  20.0  max  20
+  afternoon  n  47  mean  11.51  sd  5.43 (ddof1  5.48)  min   4  q05   4.3  q25   6.5  med  11.0  q75  16.0  q95  21.0  max  21
+  Gamma by moments, all sessions: shape 5.877 rate 0.4913 (mean 11.96, sd 4.93)
+  LOSO, held out morning  : estimated on the other two sessions (n 117): shape 5.672 rate 0.4986 (mean 11.38, sd 4.78) | held-out session mean 12.97 sd 5.04
+  LOSO, held out noon     : estimated on the other two sessions (n 115): shape 5.556 rate 0.4490 (mean 12.37, sd 5.25) | held-out session mean 11.29 sd 4.28
+  LOSO, held out afternoon: estimated on the other two sessions (n 138): shape 6.518 rate 0.5379 (mean 12.12, sd 4.75) | held-out session mean 11.51 sd 5.43
+
+[boxes]
+  all        n 185  mean   9.04  sd  3.17 (ddof1  3.18)  min   4  q05   4.0  q25   7.0  med   9.0  q75  11.0  q95  15.0  max  16
+  morning    n  68  mean   8.87  sd  2.92 (ddof1  2.94)  min   4  q05   4.0  q25   6.0  med   9.5  q75  11.2  q95  13.0  max  13
+  noon       n  70  mean   9.66  sd  2.91 (ddof1  2.93)  min   4  q05   5.0  q25   8.0  med   9.0  q75  11.0  q95  15.0  max  16
+  afternoon  n  47  mean   8.36  sd  3.68 (ddof1  3.71)  min   4  q05   4.0  q25   6.0  med   7.0  q75  11.5  q95  15.0  max  16
+  Gamma by moments, all sessions: shape 8.130 rate 0.8995 (mean 9.04, sd 3.17)
+  LOSO, held out morning  : estimated on the other two sessions (n 117): shape 7.656 rate 0.8379 (mean 9.14, sd 3.30) | held-out session mean 8.87 sd 2.92
+  LOSO, held out noon     : estimated on the other two sessions (n 115): shape 7.060 rate 0.8152 (mean 8.66, sd 3.26) | held-out session mean 9.66 sd 2.91
+  LOSO, held out afternoon: estimated on the other two sessions (n 138): shape 9.919 rate 1.0702 (mean 9.27, sd 2.94) | held-out session mean 8.36 sd 3.68
+
+[boxes_no_slip]
+  all        n 185  mean   9.02  sd  3.17 (ddof1  3.18)  min   4  q05   4.0  q25   7.0  med   9.0  q75  11.0  q95  15.0  max  16
+  morning    n  68  mean   8.82  sd  2.92 (ddof1  2.94)  min   4  q05   4.0  q25   6.0  med   9.5  q75  11.2  q95  12.6  max  13
+  noon       n  70  mean   9.66  sd  2.91 (ddof1  2.93)  min   4  q05   5.0  q25   8.0  med   9.0  q75  11.0  q95  15.0  max  16
+  afternoon  n  47  mean   8.36  sd  3.68 (ddof1  3.71)  min   4  q05   4.0  q25   6.0  med   7.0  q75  11.5  q95  15.0  max  16
+  Gamma by moments, all sessions: shape 8.104 rate 0.8983 (mean 9.02, sd 3.17)
+  LOSO, held out morning  : estimated on the other two sessions (n 117): shape 7.656 rate 0.8379 (mean 9.14, sd 3.30) | held-out session mean 8.82 sd 2.92
+  LOSO, held out noon     : estimated on the other two sessions (n 115): shape 7.036 rate 0.8148 (mean 8.63, sd 3.26) | held-out session mean 9.66 sd 2.91
+  LOSO, held out afternoon: estimated on the other two sessions (n 138): shape 9.868 rate 1.0672 (mean 9.25, sd 2.94) | held-out session mean 8.36 sd 3.68
+
+Check against referee S (REVIEW_S_2_reply1.md 2, S2r_checks.py item 1; centre anywhere, ddof=0):
+  with the eight sites (r2):   13.49 sd 5.81   referee 13.49 sd 5.81
+  without them (r3 boxed):     11.54 sd 4.65   referee 11.54 sd 4.65
+  by session (r3 boxed):       11.8 / 11.3 / 11.5   referee 11.8 / 11.3 / 11.5
+
+====================================================================================================
+Sites in view per registered frame, centre >= 0.5 frame AT size inside (referee S 3.2a margin)
+====================================================================================================
+
+[r2]
+  all        n 185  mean  12.90  sd  6.08 (ddof1  6.10)  min   2  q05   4.0  q25   8.0  med  11.0  q75  18.0  q95  24.0  max  24
+  morning    n  68  mean  15.91  sd  6.49 (ddof1  6.54)  min   4  q05   6.0  q25  10.0  med  16.0  q75  23.2  q95  24.0  max  24
+  noon       n  70  mean  11.34  sd  4.59 (ddof1  4.62)  min   2  q05   6.0  q25   8.0  med  10.5  q75  13.0  q95  21.0  max  21
+  afternoon  n  47  mean  10.87  sd  5.71 (ddof1  5.77)  min   2  q05   4.0  q25   5.5  med  10.0  q75  15.0  q95  21.0  max  21
+  Gamma by moments, all sessions: shape 4.497 rate 0.3486 (mean 12.90, sd 6.08)
+  LOSO, held out morning  : estimated on the other two sessions (n 117): shape 4.834 rate 0.4334 (mean 11.15, sd 5.07) | held-out session mean 15.91 sd 6.49
+  LOSO, held out noon     : estimated on the other two sessions (n 115): shape 4.326 rate 0.3123 (mean 13.85, sd 6.66) | held-out session mean 11.34 sd 4.59
+  LOSO, held out afternoon: estimated on the other two sessions (n 138): shape 5.043 rate 0.3710 (mean 13.59, sd 6.05) | held-out session mean 10.87 sd 5.71
+
+[boxed]
+  all        n 185  mean  11.01  sd  4.94 (ddof1  4.95)  min   2  q05   4.0  q25   7.0  med  11.0  q75  15.0  q95  20.0  max  21
+  morning    n  68  mean  11.29  sd  4.80 (ddof1  4.83)  min   3  q05   4.0  q25   6.0  med  12.5  q75  16.2  q95  17.0  max  17
+  noon       n  70  mean  10.81  sd  4.48 (ddof1  4.52)  min   2  q05   5.0  q25   8.0  med  10.0  q75  12.0  q95  20.0  max  20
+  afternoon  n  47  mean  10.87  sd  5.71 (ddof1  5.77)  min   2  q05   4.0  q25   5.5  med  10.0  q75  15.0  q95  21.0  max  21
+  Gamma by moments, all sessions: shape 4.965 rate 0.4511 (mean 11.01, sd 4.94)
+  LOSO, held out morning  : estimated on the other two sessions (n 117): shape 4.677 rate 0.4316 (mean 10.84, sd 5.01) | held-out session mean 11.29 sd 4.80
+  LOSO, held out noon     : estimated on the other two sessions (n 115): shape 4.585 rate 0.4123 (mean 11.12, sd 5.19) | held-out session mean 10.81 sd 4.48
+  LOSO, held out afternoon: estimated on the other two sessions (n 138): shape 5.654 rate 0.5116 (mean 11.05, sd 4.65) | held-out session mean 10.87 sd 5.71
+
+[boxed+probable]
+  all        n 185  mean  11.42  sd  5.22 (ddof1  5.24)  min   2  q05   4.0  q25   7.0  med  11.0  q75  16.0  q95  20.0  max  21
+  morning    n  68  mean  12.41  sd  5.43 (ddof1  5.47)  min   3  q05   4.3  q25   7.0  med  13.0  q75  18.2  q95  19.0  max  19
+  noon       n  70  mean  10.81  sd  4.48 (ddof1  4.52)  min   2  q05   5.0  q25   8.0  med  10.0  q75  12.0  q95  20.0  max  20
+  afternoon  n  47  mean  10.87  sd  5.71 (ddof1  5.77)  min   2  q05   4.0  q25   5.5  med  10.0  q75  15.0  q95  21.0  max  21
+  Gamma by moments, all sessions: shape 4.775 rate 0.4183 (mean 11.42, sd 5.22)
+  LOSO, held out morning  : estimated on the other two sessions (n 117): shape 4.677 rate 0.4316 (mean 10.84, sd 5.01) | held-out session mean 12.41 sd 5.43
+  LOSO, held out noon     : estimated on the other two sessions (n 115): shape 4.433 rate 0.3762 (mean 11.78, sd 5.60) | held-out session mean 10.81 sd 4.48
+  LOSO, held out afternoon: estimated on the other two sessions (n 138): shape 5.308 rate 0.4575 (mean 11.60, sd 5.04) | held-out session mean 10.87 sd 5.71
+
+Check against referee S (REVIEW_S_2.md 3.2a table, margin 0.5 AT): r2 12.90 (referee 12.9), r3 boxed 11.01 (referee 11.0); by session r3 boxed 11.3 / 10.8 / 10.9 (referee 11.3 / 10.8 / 10.9); r2 morning 15.9 (referee 15.9)
+

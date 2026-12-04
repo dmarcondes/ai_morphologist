@@ -1,0 +1,15 @@
+TRIPLE 134 / 118 / 91  (equal-cost 343)  morn 21/90/48 (159)  noon 79/4/13 (96)  afte 34/24/30 (88)
+answers on no box: {'dup_in_box': 1, 'unboxed_mine': 27, 'non_mine': 42, 'unregistered': 21}
+frames with no answer: 0 (); recall by boxes in frame: 1-3: 0.77; 4-5: 0.81; 6-8: 0.92; 9-99: 0.85
+at fixed answers on no box (AP/AT/no-box): 166/178/45  134/118/90  111/94/150
+reliability (registered frames) bin: n | posterior | target | unboxed mine | non-mine
+   [0.05,0.20):   839 | 0.09 | 0.10 | 0.07 | 0.83
+   [0.20,0.40):   169 | 0.28 | 0.31 | 0.17 | 0.53
+   [0.40,0.60):    69 | 0.49 | 0.57 | 0.13 | 0.30
+   [0.60,0.80):    77 | 0.71 | 0.73 | 0.08 | 0.19
+   [0.80,0.95):   115 | 0.89 | 0.83 | 0.07 | 0.10
+   [0.95,0.99):   149 | 0.98 | 0.96 | 0.01 | 0.03
+   [0.99,1.01):  1211 | 1.00 | 0.99 | 0.01 | 0.00
+   non-mine objects, stat 0: observed/nominal P(u>t): t=2: 1.48 (35316)  t=4: 1.41 (4547)  t=6: 1.25 (546)  t=8: 1.18 (70)  t=10: 0.87 (7)  t=12: 0.92 (1)  atom at 0: 0.48
+   non-mine objects, stat 1: observed/nominal P(u>t): t=2: 0.63 (15075)  t=4: 0.68 (2195)  t=6: 0.73 (321)  t=8: 1.27 (75)  t=10: 3.00 (24)  t=12: 11.99 (13)  atom at 0: 0.39
+   params: median a=[0.09, 0.15] IQR [0.08, 0.12]..[0.1, 0.19] ; median q=[1.0, 0.65] ; mode 2 in 60 frames

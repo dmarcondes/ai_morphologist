@@ -1,0 +1,2 @@
+Label disagreements (box label != site majority): 101 of 1672 boxes; by session {'morning': 15, 'noon': 31, 'afternoon': 55}
+Pairs (majority -> other label): at_metal->at_plastic: 38, at_plastic->ap_plastic: 14, ap_metal->ap_plastic: 13, ap_plastic->ap_metal: 9, ap_plastic->at_plastic: 9, ap_plastic->at_metal: 7, at_metal->ap_plastic: 4, ap_metal->at_metal: 2, at_metal->ap_metal: 2, at_plastic->ap_metal: 1, at_plastic->at_metal: 1, ap_metal->at_plastic: 1

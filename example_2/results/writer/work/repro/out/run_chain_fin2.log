@@ -1,0 +1,54 @@
+cache fin2, base flags {"place": "founder", "obj_group": "L", "obj_nlaw": null, "obj_deconv": 1, "tail_shape": {"V": [1.01, 1.03, 1.04, 1.1], "Th": [1.11, 1.07, 1.02, 1.08]}, "mines_prior": [1.0, 0.0867], "layout3": {"gate": "bayes", "foreign": 0.0}}
+A. priors of the candidate mixture (185 frames): state 0: a mean 0.092 sd 0.032 -> Gamma(8.18, 88.99), q mean 0.906 sd 0.143 -> Beta(3.90, 1.30); state 1: a mean 0.200 sd 0.147 -> Gamma(1.84, 9.24), q mean 0.568 sd 0.247 -> Beta(2.72, 2.31)
+B. candidates per mine: assumed 4.00 -> measured 3.48
+B. candidates per mine: assumed 3.48 -> measured 3.48
+C. priors of the object mixture (185 frames): a mean 0.073 sd 0.023 -> Gamma(10.32, 140.66); q mean 0.926 sd 0.134 -> Beta(3.62, 1.21)
+   candidates per object of a boxed mine, by band (classes 1, 2, 3, 4, 5-6, 7-9, 10+): 0.01 0.06 0.12 0.11 0.32 0.24 0.14 | 0.00 0.00 0.01 0.03 0.08 0.18 0.70 | 0.00 0.00 0.00 0.00 0.01 0.04 0.94 | 0.00 0.00 0.00 0.00 0.00 0.01 0.98
+D0. law of ln cv of the main group on the dev frames: fewer than 6 anchors (n=34): Normal(-2.46, 1.16); at least (n=155): Normal(-1.71, 0.60)
+D. spacing law, answered boxes (n=1504 in 189 frames; by border class [236, 227, 1041]; rho quantiles 5/25/50/75/95/max [0.65, 0.93, 1.0, 1.1, 1.46, 2.47]): core LN(0.008, 0.072), wide LN(-0.013, 0.333), weight of the wide part by border class [0.52, 0.533, 0.443]
+D. spacing law, missed boxes (n=188 in 189 frames; by border class [26, 21, 141]; rho quantiles 5/25/50/75/95/max [0.53, 0.75, 0.87, 1.13, 1.36, 1.66]): core LN(-0.116, 0.277), wide LN(-1.599, 0.277), weight of the wide part by border class [0.001, 0.0, 0.007]
+  layout3.ans.m          repro 0.007537032250158818 | cfg_final5 0.007537032250158818 | max|diff| 0
+  layout3.ans.m2         repro -0.012826980611018883 | cfg_final5 -0.012826980611018883 | max|diff| 0
+  layout3.ans.s          repro 0.07222375121429696 | cfg_final5 0.07222375121429696 | max|diff| 0
+  layout3.ans.s2         repro 0.33272894507487 | cfg_final5 0.33272894507487 | max|diff| 0
+  layout3.ans.w          repro [0.5195217992827414, 0.5326007818254749, 0.44335011325147294] | cfg_final5 [0.5195217992827414, 0.5326007818254749, 0.44335011325147294] | max|diff| 0
+  layout3.bin            repro 0.1 | cfg_final5 0.1 | max|diff| 0
+  layout3.cv_max         repro 0.5 | cfg_final5 0.5 | max|diff| 0
+  layout3.foreign        repro 0.0 | cfg_final5 0.0 | max|diff| 0
+  layout3.gate           repro bayes | cfg_final5 bayes | max|diff| 0
+  layout3.grid           repro 4 | cfg_final5 4 | max|diff| 0
+  layout3.level          repro 0.05 | cfg_final5 0.05 | max|diff| 0
+  layout3.link           repro 3.0 | cfg_final5 3.0 | max|diff| 0
+  layout3.max_iter       repro 6 | cfg_final5 6 | max|diff| 0
+  layout3.min_anchors    repro 4 | cfg_final5 4 | max|diff| 0
+  layout3.miss.m         repro -0.11643948432609533 | cfg_final5 -0.11643948432609533 | max|diff| 0
+  layout3.miss.m2        repro -1.5989383053715975 | cfg_final5 -1.5989383053715975 | max|diff| 0
+  layout3.miss.s         repro 0.27691974712852924 | cfg_final5 0.27691974712852924 | max|diff| 0
+  layout3.miss.s2        repro 0.27691974712852924 | cfg_final5 0.27691974712852924 | max|diff| 0
+  layout3.miss.w         repro [0.0011380016788667413, 0.0004856013998153205, 0.007080333731854784] | cfg_final5 [0.0011380016788667413, 0.0004856013998153205, 0.007080333731854784] | max|diff| 0
+  layout3.pat.cap        repro 400.0 | cfg_final5 400.0 | max|diff| 0
+  layout3.pat.m          repro (-2.4628719576049027, -1.706654170355221) | cfg_final5 (-2.4628719576049027, -1.706654170355221) | max|diff| 0
+  layout3.pat.prior      repro 0.5 | cfg_final5 0.5 | max|diff| 0
+  layout3.pat.s          repro (1.1638305251405952, 0.5991574060378388) | cfg_final5 (1.1638305251405952, 0.5991574060378388) | max|diff| 0
+  layout3.pat.split      repro 6 | cfg_final5 6 | max|diff| 0
+  mines_rate             repro 0.0867 | cfg_final5 0.0867 | max|diff| 0
+  mines_shape            repro 1.0 | cfg_final5 1.0 | max|diff| 0
+  obj_deconv             repro 1 | cfg_final5 1 | max|diff| 0
+  obj_group              repro L | cfg_final5 L | max|diff| 0
+  obj_mines              repro (1.0, 0.0867) | cfg_final5 (1.0, 0.0867) | max|diff| 0
+  obj_nlaw               repro None | cfg_final5 None | max|diff| nan
+  obj_prior_a            repro (np.float64(10.319866248597272), np.float64(140.66027917421175)) | cfg_final5 (np.float64(10.319866248597272), np.float64(140.66027917421175)) | max|diff| 0
+  obj_prior_q            repro (np.float64(3.6240785942655602), np.float64(1.2105273122383824)) | cfg_final5 (np.float64(3.6240785942655602), np.float64(1.2105273122383824)) | max|diff| 0
+  object_level           repro level3 | cfg_final5 level3 | max|diff| 0
+  place                  repro founder | cfg_final5 founder | max|diff| 0
+  prior_a                repro ((np.float64(8.177670308354095), np.float64(88.98648062840913)), (np.float64(1.8438192573774086), np.float64(9.241339330998631))) | cfg_final5 ((np.float64(8.177670308354095), np.float64(88.98648062840913)), (np.float64(1.8438192573774086), np.float64(9.241339330998631))) | max|diff| 0
+  prior_q                repro ((np.float64(3.8960368240139185), np.float64(1.301109926929514)), (np.float64(2.7186014301187713), np.float64(2.305335200939693))) | cfg_final5 ((np.float64(3.8960368240139185), np.float64(1.301109926929514)), (np.float64(2.7186014301187713), np.float64(2.305335200939693))) | max|diff| 0
+  spacing_mode           repro r3 | cfg_final5 r3 | max|diff| 0
+  tail_shape.Th          repro [1.11, 1.07, 1.02, 1.08] | cfg_final5 [1.11, 1.07, 1.02, 1.08] | max|diff| 0
+  tail_shape.V           repro [1.01, 1.03, 1.04, 1.1] | cfg_final5 [1.01, 1.03, 1.04, 1.1] | max|diff| 0
+  unit_c                 repro 3.48 | cfg_final5 3.48 | max|diff| 0
+max abs difference of numeric entries vs cfg_final5: 0
+final run with re-estimated cfg: 90 / 61 / 142 (lab: 90 / 61 / 142)
+delivered configuration (level-3 objects, spacing on): sum cand posteriors 7772.18 / sum object posteriors (L_sensor) 2624.26 = 2.9617
+fixed point on level-3 objects (spacing off; priors as delivered): assumed 3.48 -> measured 2.9617
+fixed point on level-3 objects (spacing off; priors as delivered): assumed 2.96 -> measured 2.9634

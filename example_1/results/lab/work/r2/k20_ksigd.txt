@@ -1,0 +1,2 @@
+cache from score 0 (as compared in round 1): regions of the run 89, of the cache 103; images with a different number 14; regions of the run without a cached group within 2 px 0; largest centroid difference 0.10 px; largest |cache score - log10 2 - run score| 0.301
+cache at score >= log10 2 (the threshold of the run): regions of the run 89, of the cache 89; images with a different number 0; regions of the run without a cached group within 2 px 0; largest centroid difference 0.10 px; largest |cache score - log10 2 - run score| 0.301

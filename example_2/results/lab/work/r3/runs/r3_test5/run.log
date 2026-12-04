@@ -1,0 +1,15 @@
+2026-11-28T23:00:31 start final_r3 sets=dev cover_25 cover_50 cover_75 cover_100 cam_20_0 cam_20_50 cam_40_0 cam_40_50 cam_0_100 every=1 nproc=3 opdir=/lab/operators/final
+dev                    frames 217 skipped 0  median 7.8 s/frame  [691 s elapsed]
+cover_25               frames 217 skipped 0  median 6.8 s/frame  [1206 s elapsed]
+cover_50               frames 217 skipped 0  median 9.6 s/frame  [1922 s elapsed]
+cover_75               frames 217 skipped 0  median 7.9 s/frame  [2504 s elapsed]
+cover_100              frames 217 skipped 0  median 6.2 s/frame  [2965 s elapsed]
+cam_20_0               frames 217 skipped 0  median 5.3 s/frame  [3474 s elapsed]
+cam_20_50              frames 217 skipped 0  median 5.4 s/frame  [3999 s elapsed]
+cam_40_0               frames 217 skipped 0  median 5.9 s/frame  [4536 s elapsed]
+cam_40_50              frames 217 skipped 0  median 4.4 s/frame  [4927 s elapsed]
+cam_0_100              frames 217 skipped 0  median 4.8 s/frame  [5350 s elapsed]
+2026-11-29T00:29:42 end, wall 5351 s
+2026-11-29T00:29:43 start final_r3 sets=dev imp_th_0 imp_th_at_+4 imp_th_at_+8 imp_th_at_+16 imp_th_at_+32 imp_th_at_-8 imp_th_at_-16 imp_vis_at_+4 imp_vis_at_+8 imp_vis_at_+16 imp_th_at_+4_slot imp_th_at_+8_slot imp_th_at_+16_slot imp_th_at_+32_slot imp_th_at_-8_slot imp_th_at_-16_slot imp_vis_at_+4_slot imp_vis_at_+8_slot imp_vis_at_+16_slot imp_th_ap_+4 imp_th_ap_+8 imp_th_ap_+16 imp_th_ap_+32 imp_th_ap_-8 imp_th_ap_-16 imp_vis_ap_+4 imp_vis_ap_+8 imp_vis_ap_+16 imp_th_ap_+4_slot imp_th_ap_+8_slot imp_th_ap_+16_slot imp_th_ap_+32_slot imp_th_ap_-8_slot imp_th_ap_-16_slot imp_vis_ap_+4_slot imp_vis_ap_+8_slot imp_vis_ap_+16_slot every=3 nproc=4 opdir=/lab/operators/final
+dev                    frames  73 skipped 0  median 4.8 s/frame  [86 s elapsed]
+imp_th_0               frames  73 skipped 0  median 4.5 s/frame  [186 s elapsed]

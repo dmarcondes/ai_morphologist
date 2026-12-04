@@ -1,0 +1,9 @@
+black            rows    0  answers   0  finite True  shape ok True
+white            rows  541  answers   0  finite True  shape ok True
+noise            rows  830  answers   0  finite True  shape ok True
+rgb_constant     rows  416  answers   0  finite True  shape ok True
+lwir_constant    rows  784  answers   9  finite True  shape ok True
+lwir_grey        rows  632  answers   9  finite True  shape ok True
+lwir_two_levels  rows  633  answers  10  finite True  shape ok True
+rgb_saturated    rows  590  answers   4  finite True  shape ok True
+real             rows  670  answers   9  finite True  shape ok True

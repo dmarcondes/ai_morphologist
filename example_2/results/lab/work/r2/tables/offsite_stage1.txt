@@ -1,0 +1,7 @@
+morning: one place answered in 5 frames (f0021 f0022 f0023 f0063 f0073), in view in 40 registered frames; 2.9 AT sizes from the nearest site (morning:1); scores 0.2 to 1.1
+morning: one place answered in 6 frames (f0026 f0027 f0028 f0029 f0030 f0058), in view in 39 registered frames; 3.6 AT sizes from the nearest site (morning:1); scores 0.3 to 3.8
+noon: one place answered in 2 frames (f0097 f0143), in view in 33 registered frames; 5.7 AT sizes from the nearest site (noon:0); scores 0.7 to 1.9
+noon: one place answered in 2 frames (f0107 f0146), in view in 25 registered frames; 7.8 AT sizes from the nearest site (noon:17); scores 0.3 to 2.7
+afternoon: one place answered in 2 frames (f0160 f0162), in view in 29 registered frames; 4.0 AT sizes from the nearest site (afternoon:17); scores 2.0 to 3.6
+afternoon: one place answered in 2 frames (f0202 f0210), in view in 27 registered frames; 2.8 AT sizes from the nearest site (afternoon:9); scores 0.5 to 0.7
+answers on no site: 65; in 6 repeated places: 19; single answers: 46

@@ -1,0 +1,91 @@
+--- /lab_writer/lab/work/scripts/objlib.py	2026-11-21 20:33:19.239545860 +1100
++++ objlib.py	2026-11-22 20:50:49.031647545 +1100
+@@ -8 +8 @@
+-sys.path.insert(0, 'operators/r2')
++sys.path.insert(0, '/lab_writer/lab/operators/r2')
+@@ -16 +16 @@
+-    G = pickle.load(open(f'work/r2/gr_{tag}/{w}.pkl', 'rb')); out = {}
++    G = pickle.load(open(f'/lab_writer/lab/work/r2/gr_{tag}/{w}.pkl', 'rb')); out = {}
+@@ -18 +18 @@
+-        gr, geo = G[im]; px = json.load(open(f'data/{w}/{im}.json'))['pixel_size_mm']
++        gr, geo = G[im]; px = json.load(open(f'/lab_writer/data/{w}/{im}.json'))['pixel_size_mm']
+@@ -30 +30 @@
+-            tg = np.load(f'data/{w}/{im}_target.npz'); mm = tg['mc_mask'] > 0
++            tg = np.load(f'/lab_writer/data/{w}/{im}_target.npz'); mm = tg['mc_mask'] > 0
+--- /lab_writer/lab/work/scripts/k21_front.py	2026-11-21 23:00:11.358437953 +1100
++++ k21_front.py	2026-11-22 20:50:49.019523525 +1100
+@@ -9 +9 @@
+-sys.path.insert(0, 'work/scripts')
++sys.path.insert(0, '/lab_writer/writer/work/lab_estimates/scripts')
+@@ -18 +18 @@
+-    G = pickle.load(open(f'work/r2/gr_{tag}/{w}.pkl', 'rb'))
++    G = pickle.load(open(f'/lab_writer/lab/work/r2/gr_{tag}/{w}.pkl', 'rb'))
+@@ -20 +20 @@
+-        gr, geo = G[im]; mm = np.load(f'data/{w}/{im}_target.npz')['mc_mask'] > 0; has = mm.any()
++        gr, geo = G[im]; mm = np.load(f'/lab_writer/data/{w}/{im}_target.npz')['mc_mask'] > 0; has = mm.any()
+@@ -63 +63 @@
+-json.dump(prior, open(f'work/r2/k6_prior_b_{tag}.json', 'w'))
++json.dump(prior, open(f'/lab_writer/writer/work/lab_estimates/k6_prior_b_{tag}.json', 'w'))
+--- /lab_writer/lab/work/scripts/k21_shape.py	2026-11-21 23:00:11.360771282 +1100
++++ k21_shape.py	2026-11-22 20:50:49.023006718 +1100
+@@ -7 +7 @@
+-sys.path.insert(0, 'work/scripts')
++sys.path.insert(0, '/lab_writer/writer/work/lab_estimates/scripts')
+@@ -12 +12 @@
+-    G = pickle.load(open(f'work/r2/gr_{tag}/{w}.pkl', 'rb'))
++    G = pickle.load(open(f'/lab_writer/lab/work/r2/gr_{tag}/{w}.pkl', 'rb'))
+@@ -14 +14 @@
+-        gr, geo = G[im]; mm = np.load(f'data/{w}/{im}_target.npz')['mc_mask'] > 0; nimg += 1
++        gr, geo = G[im]; mm = np.load(f'/lab_writer/data/{w}/{im}_target.npz')['mc_mask'] > 0; nimg += 1
+@@ -28 +28 @@
+-json.dump(out, open(f'work/r2/k21_G_{tag}.json', 'w'))
++json.dump(out, open(f'/lab_writer/writer/work/lab_estimates/k21_G_{tag}.json', 'w'))
+--- /lab_writer/lab/work/scripts/k10_new.py	2026-11-21 20:51:52.724680024 +1100
++++ k10_new.py	2026-11-22 20:50:49.015647738 +1100
+@@ -9 +9 @@
+-sys.path.insert(0, 'work/scripts')
++sys.path.insert(0, '/lab_writer/writer/work/lab_estimates/scripts')
+@@ -12 +12 @@
+-REG = pickle.load(open(f'work/r2/k10_reg_{tag}.pkl', 'rb')); rows = []
++REG = pickle.load(open(f'/lab_writer/lab/work/r2/k10_reg_{tag}.pkl', 'rb')); rows = []
+@@ -40 +40 @@
+-T = np.array(rows, float); np.save(f'work/r2/k10_new_{tag}.npy', T)
++T = np.array(rows, float); np.save(f'/lab_writer/writer/work/lab_estimates/k10_new_{tag}.npy', T)
+--- /lab_writer/lab/work/scripts/time14.py	2026-11-21 14:44:40.472357652 +1100
++++ time14.py	2026-11-22 20:50:49.038644408 +1100
+@@ -9 +9 @@
+-sys.path.insert(0, 'work/lab'); sys.path.insert(0, 'work/scripts'); sys.path.insert(0, 'operators/final')
++sys.path.insert(0, '/lab_writer/writer/work/lab_estimates/scripts'); sys.path.insert(0, '/lab_writer/writer/work/lab_estimates/scripts'); sys.path.insert(0, '/lab_writer/lab/operators/final')
+@@ -30 +30 @@
+-        tg = np.load(f'data/{w}/{v}_recent_target.npz')['region_mask'] > 0
++        tg = np.load(f'/lab_writer/data/{w}/{v}_recent_target.npz')['region_mask'] > 0
+--- /lab_writer/lab/work/scripts/time11.py	2026-11-21 14:36:38.598264631 +1100
++++ time11.py	2026-11-22 20:50:49.034644987 +1100
+@@ -15 +15 @@
+-sys.path.insert(0, 'work/lab'); sys.path.insert(0, 'work/scripts'); sys.path.insert(0, 'operators/final')
++sys.path.insert(0, '/lab_writer/writer/work/lab_estimates/scripts'); sys.path.insert(0, '/lab_writer/writer/work/lab_estimates/scripts'); sys.path.insert(0, '/lab_writer/lab/operators/final')
+@@ -21 +21 @@
+-W = tv8.W; R = tv8.R; SA = pickle.load(open('work/gr7_SA_KsigD.pkl', 'rb')); TOL = 15.0
++W = tv8.W; R = tv8.R; SA = pickle.load(open('/lab_writer/lab/work/gr7_SA_KsigD.pkl', 'rb')); TOL = 15.0
+@@ -25 +25 @@
+-        z = np.load(f'work/gr7/{w}_{im}.npz'); o = z['o']; S, al = SA[(w, im)]; nip, side, px, off, _ = tv8.F[(w, im)]
++        z = np.load(f'/lab_writer/lab/work/gr7/{w}_{im}.npz'); o = z['o']; S, al = SA[(w, im)]; nip, side, px, off, _ = tv8.F[(w, im)]
+--- /lab_writer/lab/work/scripts/tv8.py	2026-11-21 14:23:28.160987764 +1100
++++ tv8.py	2026-11-22 20:50:49.042643829 +1100
+@@ -10 +10 @@
+-sys.path.insert(0, 'work/lab')
++sys.path.insert(0, '/lab_writer/writer/work/lab_estimates/scripts')
+@@ -13 +13 @@
+-R = pickle.load(open(f'work/grp7_{tag}.pkl', 'rb')); W = [f'w{i:02d}' for i in range(1, 39)]
++R = pickle.load(open(f'/lab_writer/lab/work/grp7_{tag}.pkl', 'rb')); W = [f'w{i:02d}' for i in range(1, 39)]
+@@ -18 +18 @@
+-        z = np.load(f'work/gr7/{w}_{im}.npz'); q = float(z['q']); nip, side = nipple(z['d'] > 0, q)
++        z = np.load(f'/lab_writer/lab/work/gr7/{w}_{im}.npz'); q = float(z['q']); nip, side = nipple(z['d'] > 0, q)
+--- /lab_writer/lab/work/lab/evalreg.py	2026-11-21 21:52:51.192806819 +1100
++++ evalreg.py	2026-11-22 20:50:49.009805811 +1100
+@@ -4 +4 @@
+-_T = {}; _C = None; _CACHE = 'work/r2/targets_cache.pkl'
++_T = {}; _C = None; _CACHE = '/lab_writer/writer/work/lab_estimates/targets_cache.pkl'
+@@ -19 +19 @@
+-                        tg = np.load(f'data/w{i:02d}/{m}_target.npz'); px = json.load(open(f'data/w{i:02d}/{m}.json'))['pixel_size_mm']
++                        tg = np.load(f'/lab_writer/data/w{i:02d}/{m}_target.npz'); px = json.load(open(f'/lab_writer/data/w{i:02d}/{m}.json'))['pixel_size_mm']

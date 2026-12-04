@@ -1,0 +1,42 @@
+fd312d027aa8da2a82667244ec18d659d59635aa0805cc54f44413efd8afca76  prompts/LAB_PROMPT.md
+619fd1bb4fe647042bbfc9f43755260ec889b9d71745ef0d2435d625284697e4  prompts/ORGANISER_MESSAGES.json
+f49916cf622e0b3e76db7b98344b8ad15d510b542976bed5325201e933ed8f82  prompts/PROBLEM.md
+27195ce95aa5f3dcd7c6ac61b1d1e90fe219e3516536e7639c3b546861867a30  prompts/REVIEWER_M_E.md
+5a061983e6abe01db19f72b3e5597e501249df98751ffb8b3f30ec4c6f135e6f  prompts/REVIEWER_PARTS.json
+defdca71764200b6aaad1a1fc6fd6047fb3ea82ccd11d5372d72bd5f7a6f7455  prompts/REVIEWER_P.md
+9b6816e7dfce2d39c144a9c395399e57c083c987edd2d03704103d82733b8853  prompts/REVIEWER_S.md
+5b38438c07edd30b02bede6519a3aa6dba2454fd110dc07d1fc768a34c16038e  prompts/TOOLS_README.md
+1209afcdae68c6bd5c7d0e82fe773f6df7d8283f1c84b091b6a759ec53ab1a6d  prompts/WRITER_MESSAGES.json
+9b32db581fbe9fccceb83b2498f293f5c344d409776288698fe5b416bf66aad3  prompts/WRITER_PROMPT.md
+759e651b135efb0e4b301192a9d6b65ad5ae2196979fefc034d7b6f2fb546adf  prompts/WRITER_REVIEWER_PROMPT.md
+== director
+PASS  director writes in the lab
+PASS  director cannot write in data/
+PASS  director cannot write in .claude/
+PASS  organiser_runs/ exists in the lab and is a folder
+PASS  director cannot write in organiser_runs/
+PASS  director cannot see the organiser's data (test frames)
+PASS  director cannot see the state folder
+PASS  the lab holds exactly the 217 training frames, no test frame
+PASS  settings cannot be changed
+PASS  no direct network
+PASS  helpers forced to Opus, with a 1-hour prompt cache
+PASS  a wait loop on pgrep -f does not find itself (pgrep wrapper)
+PASS  proxy blocks zenodo.org (the dataset's home)
+PASS  proxy blocks huggingface.co (copies of datasets, model weights)
+PASS  proxy refuses this machine's own services (names resolving to local addresses)
+PASS  proxy lets literature search through
+== reviewers (two at once, as in a round)
+PASS  a reviewer cannot see another's review or scripts of the round
+PASS  a reviewer cannot write in the lab
+PASS  a reviewer writes its own review
+PASS  the review stays private until the orchestrator copies it
+PASS  a role cannot see another's Claude files (todos, plans) or plant rules
+== writer and writer's reviewer
+PASS  the writer reads the lab and the data, writes in writer/
+PASS  the writer cannot write in the lab, writer_review/ or PROBLEM.md
+PASS  the writer's reviewer reads writer/ and writes in writer_review/
+PASS  the writer's reviewer cannot write in writer/
+Running as unit: mnf-guard5.service; invocation ID: d1b80fe67a2b4cfdada60e2809e1bc27
+Running as unit: mnf-orch.service; invocation ID: c9becd1d8ba844a78c25adf6f25fc7db
+2026-11-28T04:05:49+1100 LAUNCHED: mnf-guard5 and mnf-orch running

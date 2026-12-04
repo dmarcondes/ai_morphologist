@@ -1,0 +1,5 @@
+cam_20_0               frames 217 skipped 0  median 5.3 s/frame  [362 s elapsed]
+cam_20_50              frames 217 skipped 0  median 5.9 s/frame  [777 s elapsed]
+cam_40_0               frames 217 skipped 0  median 5.6 s/frame  [1174 s elapsed]
+cam_40_50              frames 217 skipped 0  median 5.4 s/frame  [1538 s elapsed]
+cam_0_100              frames 217 skipped 0  median 5.5 s/frame  [1899 s elapsed]

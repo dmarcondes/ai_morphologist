@@ -1,0 +1,45 @@
+m_nopair: operator /lab_writer/writer_review/rerun/op_H1  runs /lab_writer/writer/work/runs/final  no pair -> /lab_writer/writer_review/rerun/H1/v_nopair
+--- run as delivered
+w01 targets 2 not found 1 false regions 0  
+w02 targets 2 not found 0 false regions 1  
+w03 targets 2 not found 1 false regions 0  
+w08 targets 2 not found 1 false regions 0  
+w09 targets 2 not found 1 false regions 1  
+w11 targets 2 not found 1 false regions 0  
+w12 targets 0 not found 0 false regions 3  WOMAN FALSE
+w13 targets 0 not found 0 false regions 1  WOMAN FALSE
+w14 targets 2 not found 0 false regions 1  
+w17 targets 2 not found 0 false regions 1  
+w23 targets 2 not found 0 false regions 3  
+w25 targets 4 not found 0 false regions 1  
+w28 targets 2 not found 0 false regions 1  
+w34 targets 1 not found 0 false regions 1  
+w38 targets 0 not found 0 false regions 2  WOMAN FALSE
+women with a suspicious region left undiagnosed: 0
+women without one diagnosed: 3
+target regions not found: 5
+answer regions that found none: 16
+target regions: 39
+women: 38
+--- no pair formed
+w01 targets 2 not found 1 false regions 0  
+w02 targets 2 not found 0 false regions 1  
+w03 targets 2 not found 1 false regions 0  
+w08 targets 2 not found 1 false regions 0  
+w09 targets 2 not found 1 false regions 1  
+w11 targets 2 not found 1 false regions 0  
+w12 targets 0 not found 0 false regions 2  WOMAN FALSE
+w13 targets 0 not found 0 false regions 1  WOMAN FALSE
+w14 targets 2 not found 0 false regions 1  
+w17 targets 2 not found 0 false regions 1  
+w23 targets 2 not found 0 false regions 1  
+w25 targets 4 not found 0 false regions 1  
+w28 targets 2 not found 0 false regions 1  
+w31 targets 2 not found 2 false regions 0 WOMAN MISSED 
+w38 targets 0 not found 0 false regions 1  WOMAN FALSE
+women with a suspicious region left undiagnosed: 1
+women without one diagnosed: 3
+target regions not found: 7
+answer regions that found none: 11
+target regions: 39
+women: 38

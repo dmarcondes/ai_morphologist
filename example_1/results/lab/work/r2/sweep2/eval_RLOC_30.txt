@@ -1,0 +1,69 @@
+4 missed / 21 false / 0 women missed [] / 4 false women ['w10', 'w12', 'w13', 'w32'] / 42 regions on priors
+  MISS  w01 MLO_recent: 1 of 1 targets
+  FALSE w02 CC_recent (2139,918) score 1.74
+  FALSE w02 MLO_recent (413,478) score 5.11
+  MISS  w03 MLO_recent: 1 of 1 targets
+  MISS  w09 CC_recent: 1 of 1 targets
+  FALSE w09 CC_recent (1813,1461) score 0.00
+  FALSE w10 MLO_recent (762,2473) score 1.99
+  MISS  w11 MLO_recent: 1 of 1 targets
+  FALSE w12 CC_recent (3320,2846) score 1.21
+  FALSE w12 CC_recent (1322,2587) score 0.68
+  FALSE w13 CC_recent (3086,74) score 0.45
+  FALSE w13 CC_recent (2212,992) score 0.21
+  FALSE w14 MLO_recent (2386,1298) score 0.39
+  FALSE w14 MLO_recent (3197,218) score 0.34
+  FALSE w14 MLO_recent (2759,1058) score 0.26
+  FALSE w17 MLO_recent (2996,1629) score 3.20
+  FALSE w23 CC_recent (2466,1166) score 2.30
+  FALSE w23 CC_recent (1994,1217) score 1.95
+  FALSE w23 MLO_recent (2616,951) score 1.95
+  FALSE w25 MLO_recent (2526,1156) score 1.49
+  FALSE w28 CC_recent (2185,119) score 2.56
+  FALSE w32 CC_recent (2299,2189) score 0.19
+  FALSE w34 CC_recent (2877,1635) score 6.77
+  FALSE w34 CC_recent (1767,1648) score 1.29
+  FALSE w34 CC_recent (2069,1566) score 0.03
+time per woman (s): median 3 max 5
+  + w01 MLO_prior (2427,2147) 0.00
+  + w02 CC_recent (1518,619) 3.07
+  - w02 CC_recent (1517,580) 1.95
+  + w04 MLO_prior (2884,1895) 0.45
+  + w09 CC_recent (1813,1461) 0.00
+  + w10 MLO_recent (762,2473) 1.99
+  - w10 MLO_recent (756,2483) 0.22
+  + w12 CC_prior (1157,2567) 2.30
+  + w12 CC_recent (1322,2587) 0.68
+  + w12 MLO_prior (1614,2601) 2.30
+  + w13 CC_prior (2993,155) 0.16
+  + w13 CC_recent (3086,74) 0.45
+  + w13 CC_recent (2212,992) 0.21
+  - w14 CC_prior (1348,699) 0.66
+  + w14 MLO_prior (2309,1334) 7.23
+  - w14 MLO_prior (2313,1339) 5.55
+  + w14 MLO_recent (3197,218) 0.34
+  + w17 CC_recent (1630,1441) 7.08
+  - w17 CC_recent (1703,1501) 5.77
+  + w17 MLO_recent (2996,1629) 3.20
+  - w17 MLO_recent (3034,1649) 1.40
+  + w19 MLO_recent (1353,2943) 4.37
+  - w19 MLO_recent (1357,2960) 3.08
+  + w20 CC_prior (2269,1584) 0.43
+  + w23 CC_prior (1455,2663) 0.41
+  + w23 CC_recent (1994,1217) 1.95
+  + w23 MLO_recent (2616,951) 1.95
+  + w25 CC_prior (2622,1210) 2.34
+  + w25 CC_prior (2443,1381) 3.50
+  - w25 CC_prior (2627,1238) 1.46
+  - w25 CC_prior (2411,1431) 3.59
+  + w25 CC_recent (2331,1090) 14.56
+  - w25 CC_recent (2322,1074) 7.11
+  + w25 MLO_prior (119,1086) 0.21
+  + w25 MLO_prior (2853,880) 2.65
+  + w25 MLO_recent (2526,1156) 1.49
+  - w25 MLO_recent (2534,1151) 0.80
+  + w28 CC_recent (2185,119) 2.56
+  - w28 CC_recent (2186,100) 0.39
+  - w32 MLO_prior (3114,2268) 0.00
+  + w37 CC_prior (2131,196) 1.12
+  + w37 MLO_prior (1974,351) 1.12

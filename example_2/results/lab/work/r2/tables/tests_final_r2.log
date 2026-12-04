@@ -1,0 +1,20 @@
+dev              frames 217  AP 91/399  AT 62/1364  FA 138  zero-answer frames 0  max 5.8s   [137 s elapsed]
+fewmine          frames 194  AP 28/93  AT 23/293  FA 102  zero-answer frames 9  max 5.0s   [284 s elapsed]
+minefree         frames 217  AP 0/0  AT 0/0  FA 149  zero-answer frames 138  max 5.4s   [447 s elapsed]
+therm_arclen     frames 217  AP 98/399  AT 81/1364  FA 128  zero-answer frames 0  max 5.6s   [613 s elapsed]
+therm_rank       frames 217  AP 102/399  AT 188/1364  FA 111  zero-answer frames 1  max 5.3s   [785 s elapsed]
+therm_gauss      frames 217  AP 98/399  AT 117/1364  FA 117  zero-answer frames 0  max 5.3s   [957 s elapsed]
+therm_arclen_inv frames 217  AP 98/399  AT 81/1364  FA 128  zero-answer frames 0  max 5.3s   [1122 s elapsed]
+therm_const      frames 217  AP 103/399  AT 226/1364  FA 97  zero-answer frames 1  max 4.5s   [1229 s elapsed]
+therm_sat30      frames 217  AP 105/399  AT 189/1364  FA 102  zero-answer frames 1  max 5.5s   [1404 s elapsed]
+therm_q16        frames 217  AP 91/399  AT 57/1364  FA 150  zero-answer frames 1  max 5.1s   [1572 s elapsed]
+vis_green        frames 217  AP 106/399  AT 71/1364  FA 192  zero-answer frames 0  max 4.9s   [1701 s elapsed]
+vis_lowc         frames 217  AP 104/399  AT 67/1364  FA 136  zero-answer frames 0  max 5.1s   [1829 s elapsed]
+vis_gamma        frames 217  AP 116/399  AT 67/1364  FA 127  zero-answer frames 2  max 5.0s   [1960 s elapsed]
+vis_blur         frames 217  AP 109/399  AT 66/1364  FA 139  zero-answer frames 1  max 4.9s   [2081 s elapsed]
+vis_jpeg         frames 217  AP 149/399  AT 117/1364  FA 128  zero-answer frames 1  max 4.9s   [2186 s elapsed]
+vis_log          frames 217  AP 131/399  AT 66/1364  FA 140  zero-answer frames 3  max 4.1s   [2282 s elapsed]
+final_r2 / fewmine: missed 28 of 93 AP, 23 of 293 AT; recall by boxes kept: 1: 0.78, 2: 0.87, 3: 0.89; 102 answers on no box in 65 frames: on a physical mine without box 45, on a covered box 0, on no site 52, unregistered 5
+     per session (unboxed mine / covered box / no site / unregistered): morning 33/0/21/2  noon 6/0/16/0  afternoon 6/0/15/3
+final_r2 / minefree: 149 answers on no box in 79 frames: on a physical mine without box 48, on a covered box 4, on no site 84, unregistered 13
+     per session (unboxed mine / covered box / no site / unregistered): morning 33/1/40/5  noon 9/1/21/2  afternoon 6/2/23/6

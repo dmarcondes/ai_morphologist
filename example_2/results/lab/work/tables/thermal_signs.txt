@@ -1,0 +1,14 @@
+z of thermal contrast at targets (disc-annulus, hottest decile, coldest decile), frame-normalised.
+session    class       n   | mean contrast: %warm(z>2) %cold(z<-2) %none | hot part z>3: %  | cold part z<-3: % | median z
+morning    at_plastic  433 |    96     0     4 |    95 |     0 |   8.8
+morning    at_metal     87 |    63     0    37 |    63 |     3 |   3.2
+morning    ap_plastic   24 |    21    29    50 |    21 |    58 |  -1.4
+morning    ap_metal     14 |    50     0    50 |    71 |    14 |   1.9
+noon       at_plastic  369 |    39    14    47 |    26 |     8 |   0.4
+noon       at_metal     46 |    17    48    35 |    22 |    48 |  -1.6
+noon       ap_plastic  161 |    40     7    53 |    55 |     6 |   0.9
+noon       ap_metal     52 |     4    15    81 |     6 |     6 |  -0.7
+afternoon  at_plastic  243 |    58     2    40 |    60 |     1 |   2.9
+afternoon  at_metal     24 |    58     0    42 |    50 |     0 |   2.4
+afternoon  ap_plastic   78 |    28     0    72 |    31 |     1 |   0.5
+afternoon  ap_metal     43 |    37     0    63 |    37 |     0 |   0.7

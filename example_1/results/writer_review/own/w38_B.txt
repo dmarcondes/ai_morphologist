@@ -1,0 +1,28 @@
+GROUP c=(-7.9,-59.3) r=1.40 s=1.50 k=3 nu=1 P_A=0.5002 P_B=0.00841 P_e=0.01682 n_old=3 n_new=0 P_c=1
+  area of prior breast 13298 mm2, local area 1254 mm2; prior traces 96, with a body (sigma>0) 7, of them within R_LOC 2
+  value P_B would take if B held: global 0.002542, local 0.00841, max 0.00841; sum of pi sigma^2 within R_LOC 10.55 mm2
+  member 0: radius rho=0.23 mm; nearest prior body (by distance - sigma): distance to its centre 0.54 mm, sigma=1.19 mm, excess -0.66 mm; in extent (B): True; within sigma+RES: True; matched (n_old): True
+  member 1: radius rho=0.68 mm; nearest prior body (by distance - sigma): distance to its centre 1.01 mm, sigma=1.19 mm, excess -0.18 mm; in extent (B): True; within sigma+RES: True; matched (n_old): True
+  member 2: radius rho=0.17 mm; nearest prior body (by distance - sigma): distance to its centre 0.66 mm, sigma=1.19 mm, excess -0.54 mm; in extent (B): True; within sigma+RES: True; matched (n_old): True
+GROUP c=(78.1,-70.2) r=6.09 s=-3.00 k=9 nu=1 P_A=1 P_B=1 P_e=1 n_old=1 n_new=8 P_c=0.0359
+  area of prior breast 13298 mm2, local area 1011 mm2; prior traces 96, with a body (sigma>0) 7, of them within R_LOC 0
+  value P_B would take if B held: global 0.002542, local 0, max 0.002542; sum of pi sigma^2 within R_LOC 0.00 mm2
+  member 0: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 79.08 mm, sigma=1.01 mm, excess +78.06 mm; in extent (B): False; within sigma+RES: False; matched (n_old): False
+  member 1: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 84.18 mm, sigma=1.01 mm, excess +83.17 mm; in extent (B): False; within sigma+RES: False; matched (n_old): False
+  member 2: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 78.56 mm, sigma=1.01 mm, excess +77.54 mm; in extent (B): False; within sigma+RES: False; matched (n_old): False
+  member 3: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 79.87 mm, sigma=1.01 mm, excess +78.86 mm; in extent (B): False; within sigma+RES: False; matched (n_old): True
+  member 4: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 78.78 mm, sigma=1.01 mm, excess +77.76 mm; in extent (B): False; within sigma+RES: False; matched (n_old): False
+  member 5: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 80.77 mm, sigma=1.01 mm, excess +79.76 mm; in extent (B): False; within sigma+RES: False; matched (n_old): True
+  member 6: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 82.56 mm, sigma=1.01 mm, excess +81.55 mm; in extent (B): False; within sigma+RES: False; matched (n_old): False
+  member 7: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 81.76 mm, sigma=1.01 mm, excess +80.74 mm; in extent (B): False; within sigma+RES: False; matched (n_old): True
+  member 8: radius rho=0.00 mm; nearest prior body (by distance - sigma): distance to its centre 86.02 mm, sigma=1.01 mm, excess +85.00 mm; in extent (B): False; within sigma+RES: False; matched (n_old): False
+GROUP c=(-2.0,-59.3) r=2.00 s=0.00 k=3 nu=1 P_A=0.3872 P_B=1 P_e=0.7745 n_old=3 n_new=0 P_c=1
+  area of prior breast 19466 mm2, local area 1252 mm2; prior traces 88, with a body (sigma>0) 9, of them within R_LOC 2
+  value P_B would take if B held: global 0.001996, local 0.007805, max 0.007805; sum of pi sigma^2 within R_LOC 9.77 mm2
+  member 0: radius rho=0.18 mm; nearest prior body (by distance - sigma): distance to its centre 0.47 mm, sigma=1.18 mm, excess -0.71 mm; in extent (B): True; within sigma+RES: True; matched (n_old): True
+  member 1: radius rho=0.46 mm; nearest prior body (by distance - sigma): distance to its centre 1.52 mm, sigma=1.18 mm, excess +0.33 mm; in extent (B): False; within sigma+RES: True; matched (n_old): True
+  member 2: radius rho=0.09 mm; nearest prior body (by distance - sigma): distance to its centre 0.92 mm, sigma=1.18 mm, excess -0.27 mm; in extent (B): True; within sigma+RES: True; matched (n_old): True
+CC_recent region scores [0.865]
+MLO_recent region scores [0.865]
+CC_prior region scores []
+MLO_prior region scores []

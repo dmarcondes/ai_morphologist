@@ -1,0 +1,33 @@
+6 missed / 14 false / 0 women missed [] / 4 false women ['w10', 'w12', 'w32', 'w38'] / 32 regions on priors
+  MISS  w01 MLO_recent: 1 of 1 targets
+  FALSE w02 CC_recent (2134,915) score 1.08
+  FALSE w02 MLO_recent (413,478) score 1.87
+  MISS  w03 MLO_recent: 1 of 1 targets
+  MISS  w08 CC_recent: 1 of 1 targets
+  MISS  w09 CC_recent: 1 of 1 targets
+  FALSE w10 MLO_recent (756,2483) score 0.22
+  MISS  w11 MLO_recent: 1 of 1 targets
+  FALSE w12 CC_recent (3320,2846) score 0.60
+  FALSE w14 MLO_recent (2759,1058) score 0.63
+  FALSE w14 MLO_recent (2386,1298) score 0.53
+  MISS  w15 MLO_recent: 1 of 1 targets
+  FALSE w23 CC_recent (2462,1164) score 0.61
+  FALSE w25 MLO_recent (2534,1151) score 0.80
+  FALSE w28 CC_recent (2186,100) score 0.38
+  FALSE w32 CC_recent (2299,2189) score 0.08
+  FALSE w34 CC_recent (2877,1635) score 3.82
+  FALSE w34 CC_recent (1767,1648) score 0.72
+  FALSE w34 CC_recent (2069,1566) score 0.18
+  FALSE w38 CC_recent (3070,3030) score 0.02
+strokes found by diameter (mm) <0.3: 16/518 | 0.3-1: 338/536 | 1-1.5: 91/118 | >=1.5: 148/158 | answers on paint 675, away 955
+time per woman (s): median 1 max 2
+  + w02 CC_recent (2134,915) 1.08
+  - w02 CC_recent (2139,918) 0.48
+  - w09 MLO_prior (2013,407) 1.80
+  - w15 MLO_recent (1767,2263) 7.61
+  + w17 CC_recent (1692,1508) 5.52
+  - w17 CC_recent (1703,1501) 5.77
+  - w17 MLO_recent (3034,1649) 1.40
+  + w23 MLO_prior (2184,1067) 0.96
+  - w32 MLO_prior (3114,2268) 0.00
+  + w38 CC_recent (3070,3030) 0.02

@@ -1,0 +1,87 @@
+# r2_rod: rod, tram-track and fine-linear measures per region (round 2)
+
+Scripts: `reviews/S_scripts/r2_rod_measure.py` (measurements, figures; `R2ROD_HH=strict` for the secondary run),
+`reviews/S_scripts/r2_rod_report.py` (this file). Data: `r2_rod.csv` (one row per region, primary),
+`r2_rod_objects.csv` (one row per object, primary), `r2_rod_strictHH.csv` / `r2_rod_objects_strictHH.csv` (secondary
+object rule, see deviation D2). Figures: `reviews/S_fig/r2/rod/r2_rod_<kind>_<woman>_<view>_<i>.png` (primary) and
+`r2_rod_strictHH_*.png` (secondary).
+
+## Sets
+
+The 53 recent cases of `reviews/S_fig/r2/cases/index.csv` (14 false answer regions, 5 missed targets, 34 found
+targets), joined to `reviews/S_results/r2_cases.json` for the organiser's answer region (found and false cases) or the
+target component (missed cases). In addition all 30 answer regions (score ≥ region_threshold) on the PRIOR images
+(kind `prior`). Total 83 regions.
+
+## Definitions used
+
+- **J**: the lab's noise-equalised image (`detect.anamorphosis`, octave 0), computed as in `detect.grains`: image field,
+  breast mask, grid-aligned box, J = Φ(G₁ * image), where Φ makes the level-conditional robust s.d. of the DoG(1,2) band
+  equal to 1. So J is in the lab's noise units. J is smoothed by a Gaussian of σ = 1 px. mm are converted with each
+  image's pixel size (0.07 or 0.065238 mm).
+- **T** = J − opening of J by a flat disc, computed in a window around each region (half-size = farthest seed point +
+  3 + 15 + 6 mm). The disc is `detect.disc(d)` with d the odd pixel count nearest 3.0 mm: 43 px (3.01 mm) at 0.07 mm,
+  45 px (2.94 mm) at 0.065238 mm. The opening is exact: chord decomposition, checked equal to scipy's grey_opening.
+  T is set to 0 outside the breast mask.
+- **Seeds**: the answered operator points (score ≥ mc_threshold) inside the answer region (missed target: inside the
+  target component), plus every answered point within 8 mm of the region's centroid. Centroids: the answer region for
+  false, found and prior cases, the target component for missed cases. For found cases the answer-region centroid
+  differs from the index.csv centre, which is the target centroid. Both are in the CSV (`cy,cx` vs `region_cy,region_cx`).
+- **Objects**: for each seed, m = the maximum of T within 0.3 mm; object = the 8-connected component of {T ≥ m/2}
+  containing that maximum, inside a 6 × 6 mm window centred on it. Components that share any pixel are merged into one
+  object (their union), with peak = the larger m. This covers points that fall in the same component, and also
+  overlapping sets. The primary run modifies this rule (D2).
+- Per object: area; L = maximum Feret diameter on the pixel corners; W = 2 × the maximum of the Euclidean distance
+  transform (EDT); W_med = 2 × the median EDT on the skeleton (skimage skeletonize); L/W; principal-axis angle (PCA of
+  the pixels; degrees counter-clockwise from the image +x axis on the displayed image); peak m; mean T. Beadedness =
+  regional maxima of T on the skeleton graph (8-adjacency) whose dynamic (prominence along the skeleton) is ≥ 0.25 m.
+  The highest maximum of each skeleton piece always counts.
+- **Group**: principal axis by PCA of the object centroids (equal weights). E1, E2 = ranges of the centroids along and
+  across that axis; linearity = E2/E1. n = 1 gives E1 = 0 and linearity undefined. n = 2 gives linearity 0.
+- **Rod**: W ≥ 0.5 mm, L/W ≥ 2, and object axis within 25° of the group axis. With n = 2 the group axis is the line
+  joining the centroids. With n = 1 there is no track: the rod test uses shape only, and `track_defined` = 0.
+  Fractions are shares of Σ(area × mean T): rod fraction (rods), coarse fraction (W ≥ 0.5 mm), fine fraction
+  (W < 0.35 mm). Satellites = fine objects whose centroid lies > 0.5 mm from the principal axis (undefined for n = 1).
+- **Tram pairs (i)**: pairs among objects with L/W ≥ 2.5 that are parallel within 20°, have a perpendicular offset
+  between centroids of 0.6–3 mm (measured on the normal of the mean direction), and overlap by at least half the
+  shorter one. Overlap uses the projections of their pixels on the mean direction.
+- **Line map (ii)**: R = max over 12 orientations (0, 15, …, 165°) of the opening of T by a line segment of length
+  1.5 mm (odd px count: 21 or 23). The map is R ≥ threshold (D1) inside the breast, 8-connected components, keeping those
+  with maximum Feret diameter L ≥ 1.5 mm. Components touching the 6 mm disc around the group centroid (the mean of the
+  object centroids) are clipped to the disc. Tram pairs (ii) = parallel pairs of the clipped pieces (same criteria as
+  (i), no L/W condition). Line length = skeleton length of the clipped pieces (4-links 1 px, diagonal links √2 px).
+- **Track continuation**: a straight line (the group's PCA line) through the object centroids, and a parabola
+  v = a + bu + cu² in the PCA frame if n ≥ 4. Each is extended 15 mm beyond both ends of the centroids' extent.
+  Counted: answered points that are not seeds of the group's objects, and separately line components (whole map, not
+  clipped), lying within 1 mm of the extended curve with their nearest curve parameter outside the group's extent.
+  Span = from the farthest such item on one side to the farthest on the other, walking outward from the group's extent
+  and stopping at the first gap > 8 mm. With no continuation, span = E1. For line components, the items are their
+  pixels near the curve. The table shows the straight-line results. Parabola results are in the CSV (`*_parab`).
+  With n = 1 the track is the object's own axis.
+
+## Deviations and problems (read before the numbers)
+
+- **D1. Line-map threshold.** "R ≥ 4 noise s.d." with the lab's noise unit (R ≥ 4 J units) saturates. It covers 49–73 %
+  of the breast pixels inside the 6 mm disc of every region (median 64 %; column `strict_frac6`). The robust s.d. of T
+  over breast pixels is 2.4–6.4 J units (median 4.0; column `sdT`), which comes from tissue texture, not from noise.
+  The strict map is one mesh, so pairs and lengths cannot be measured on it. Adopted instead: R ≥ 4 × sdT, with sdT =
+  1.4826 × MAD of T over the window's breast pixels (column `line_thr`, 9.5–25.8 J units). The "robust equivalent"
+  of the request is read as a robust s.d. of the image, texture included. With this threshold the line map keeps
+  mostly calcified structure. Non-calcified vessel and duct walls largely fall below it, so 5(ii) and the line-component
+  continuation measure calcified or very bright tracks only.
+- **D2. Half-height objects (primary = "own-peak" rule).** The rule as written breaks on weak seeds. A seed with a low
+  peak (m ≈ 15–25 J units, i.e. about 3–5 × sdT … m/2 ≈ 2 sdT) gets a half-height set that floods the tissue bed, and
+  the union then absorbs everything. On w15 MLO found, the 13 seeds became ONE object of 29.8 mm², L = 11.3 mm,
+  W = 2.21 mm (secondary figure `r2_rod_strictHH_found_w15_MLO_1.png`). On w23 CC false (2466,1165), 9 seeds became one
+  object of 15 mm², L = 11.7 mm, W = 1.58 mm. Primary rule: the set never contains a pixel brighter than its own peak.
+  (a) The seed's maximum is first climbed to its regional maximum. (b) If the m/2 component reaches a brighter pixel,
+  find the saddle level s. If m − s ≥ 0.25 m (a distinct maximum, the same 25 % used for beadedness), the object is the
+  component just above s. Otherwise the seed belongs to the brighter structure: restart from that structure's maximum.
+  Then merge by shared pixels as above. Both rules are run in full. Every count in the summary is given for both.
+- **D3. Width bias.** W = 2 × max EDT, as specified. The EDT is the distance from a pixel centre to the nearest
+  background pixel centre, so W exceeds the inscribed diameter by about 1 pixel (0.065–0.07 mm). A 1-px line gets
+  W = 0.14 mm. The corrected value W − px is given per object (`W_corr_mm`). The rod and coarse threshold W ≥ 0.5 mm
+  thus corresponds to a corrected width ≥ 0.43 mm. J is also smoothed (σ = 1 px) before T, which widens the
+  half-height sets slightly.
+- **D4.** Seed points whose 0.3 mm maximum has T ≤ 0 are dropped. The figures are centred on the region centroid used
+  for the measurements (answer region for found cases), not on the target centroid of index.csv.

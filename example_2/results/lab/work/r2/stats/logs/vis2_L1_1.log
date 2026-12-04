@@ -1,0 +1,14 @@
+== build L1_1 fields_L1_1 Sat Nov 28 02:16:16 PM AEDT 2026
+objects per frame: median 844
+build seconds 643
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:43.09
+	Maximum resident set size (kbytes): 111136
+TRIPLE 201 / 238 / 64  (equal-cost 503)  morn 24/107/26 (157)  noon 102/51/20 (173)  afte 75/80/18 (173)
+answers on no box: {'dup_in_box': 0, 'unboxed_mine': 17, 'non_mine': 40, 'unregistered': 7}
+frames with no answer: 5 (f0191 f0192 f0193 f0195 f0196); recall by boxes in frame: 1-3: 0.62; 4-5: 0.73; 6-8: 0.84; 9-99: 0.73
+at fixed answers on no box (AP/AT/no-box): 206/261/45  191/216/90  174/185/150
+TRIPLE 195 / 238 / 71  (equal-cost 504)  morn 23/108/26 (157)  noon 100/50/24 (174)  afte 72/80/21 (173)
+answers on no box: {'dup_in_box': 0, 'unboxed_mine': 18, 'non_mine': 44, 'unregistered': 9}
+frames with no answer: 3 (f0192 f0195 f0196); recall by boxes in frame: 1-3: 0.67; 4-5: 0.74; 6-8: 0.84; 9-99: 0.73
+at fixed answers on no box (AP/AT/no-box): 205/264/45  187/225/90  169/190/150
+== done L1_1 Sat Nov 28 02:29:15 PM AEDT 2026

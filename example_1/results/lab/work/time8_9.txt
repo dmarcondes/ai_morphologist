@@ -1,0 +1,13 @@
+strong recent particles (S >= 9.0): 216
+distance (mm)   true pairs   control   excess
+<=   1.0            2         0        2
+<=   2.0            8         0        8
+<=   3.0           20         0       20
+<=   4.0           30         0       30
+<=   5.0           41         3       38
+<=   7.5           60         6       54
+<=  10.0           69         8       61
+<=  15.0           86        11       75
+<=  20.0           98        22       76
+<=  30.0          124        32       92
+excess plateau 92 | fraction of the plateau reached by distance: 1:0.02 2:0.09 3:0.22 4:0.33 5:0.41 7.5:0.59 10:0.66 15:0.82 20:0.83 30:1.00

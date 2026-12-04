@@ -1,0 +1,12 @@
+# Error account vs session layouts: `work/r2/runs/ls_LS2_P/dev.npz`
+
+Threshold: 0.0. Evaluation: work/lib/evalmines.py count(). Layout: work/r2/layout/layouts.pkl (built from the boxes; analysis only). Tolerance for "on a site": 0.5 x frame AT size (layout-predicted).
+
+## 1. Error counts
+
+| | AP missed | AT missed | answers on no box | total |
+|---|---|---|---|---|
+| morning | 21 | 90 | 48 | 159 |
+| noon | 79 | 4 | 13 | 96 |
+| afternoon | 34 | 24 | 30 | 88 |
+| all | 134 | 118 | 91 | 343 |

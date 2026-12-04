@@ -1,0 +1,41 @@
+TARGETS: stage by class
+                            ap_metal    ap_plastic      at_metal    at_plastic     all
+absorbed                           2             1             0             1       4
+demoted                            4             1             1             0       6
+found_sensor                      75           203           136          1129    1543
+found_spacing                     10            21            16            22      69
+silent                            32            50            31            28     141
+TARGETS: stage by time of day
+                           afternoon       morning          noon     all
+absorbed                           2             0             2       4
+demoted                            1             1             4       6
+found_sensor                     379           526           638    1543
+found_spacing                     14            39            16      69
+silent                            35            60            46     141
+TARGETS: size class by stage
+                            absorbed       demoted  found_sensor found_spacing        silent     all
+ap 10-15                           0             1           104            15            30     150
+ap 15-22                           1             2            88             4            10     105
+ap 22-32                           0             0            30             0             1      31
+ap <10                             2             2            52            12            41     109
+ap >=32                            0             0             4             0             0       4
+at 10-15                           0             0           158            11            16     185
+at 15-22                           0             0           481            21            27     529
+at 22-32                           0             1           391             6             6     404
+at <10                             1             0            15             0             9      25
+at >=32                            0             0           220             0             1     221
+TARGETS touching the border (box within 2 px of the frame edge): stage
+                                  ap            at     all
+found_sensor                      12            71      83
+found_spacing                      0             1       1
+silent                             6            14      20
+POINTS: kind by time of day
+                           afternoon       morning          noon     all
+far                               48            64            29     141
+hit                              393           565           654    1612
+near                               1             0             0       1
+POINTS: kind by origin
+                              sensor       spacing     all
+far                               87            54     141
+hit                             1543            69    1612
+near                               1             0       1

@@ -1,0 +1,40 @@
+2026-11-29T02:01:51 start final_r3 sets=cam_20_0 cam_20_50 cam_40_0 cam_40_50 cam_0_100 every=1 nproc=4 opdir=/lab/operators/final
+cam_20_0               frames 217 skipped 0  median 5.3 s/frame  [358 s elapsed]
+cam_20_50              frames 217 skipped 0  median 5.4 s/frame  [727 s elapsed]
+2026-11-29T02:20:32 start final_r3 sets=imp_th_0 imp_th_at_+4 imp_th_at_+8 imp_th_at_+16 imp_th_at_+32 imp_th_at_-8 imp_th_at_-16 imp_vis_at_+4 imp_vis_at_+8 imp_vis_at_+16 every=3 nproc=4 opdir=/lab/operators/final
+imp_th_0               frames  73 skipped 0  median 6.2 s/frame  [152 s elapsed]
+imp_th_at_+4           frames  73 skipped 0  median 6.2 s/frame  [302 s elapsed]
+imp_th_at_+8           frames  73 skipped 0  median 6.3 s/frame  [450 s elapsed]
+imp_th_at_+16          frames  73 skipped 0  median 6.4 s/frame  [601 s elapsed]
+imp_th_at_+32          frames  73 skipped 0  median 6.5 s/frame  [753 s elapsed]
+imp_th_at_-8           frames  73 skipped 0  median 6.2 s/frame  [905 s elapsed]
+imp_th_at_-16          frames  73 skipped 0  median 6.4 s/frame  [1058 s elapsed]
+imp_vis_at_+4          frames  73 skipped 0  median 6.3 s/frame  [1210 s elapsed]
+imp_vis_at_+8          frames  73 skipped 0  median 6.3 s/frame  [1362 s elapsed]
+imp_vis_at_+16         frames  73 skipped 0  median 5.3 s/frame  [1488 s elapsed]
+2026-11-29T02:45:20 end, wall 1488 s
+2026-11-29T02:45:21 start final_r3 sets=dev cover_25 cover_50 cover_75 cover_100 every=3 nproc=4 opdir=/lab/operators/final
+dev                    frames  73 skipped 0  median 5.2 s/frame  [101 s elapsed]
+cover_25               frames  73 skipped 0  median 5.3 s/frame  [187 s elapsed]
+cover_50               frames  73 skipped 0  median 5.3 s/frame  [282 s elapsed]
+cover_75               frames  73 skipped 0  median 5.3 s/frame  [377 s elapsed]
+cover_100              frames  73 skipped 0  median 5.4 s/frame  [475 s elapsed]
+2026-11-29T02:53:16 end, wall 475 s
+2026-11-29T02:53:16 start final_r3 sets=cam_40_0 cam_40_50 cam_0_100 every=1 nproc=4 opdir=/lab/operators/final
+cam_40_0               frames 217 skipped 0  median 5.1 s/frame  [356 s elapsed]
+cam_40_50              frames 217 skipped 0  median 4.8 s/frame  [671 s elapsed]
+cam_0_100              frames 217 skipped 0  median 4.9 s/frame  [981 s elapsed]
+2026-11-29T03:09:37 end, wall 981 s
+2026-11-29T03:09:38 start final_r3 sets=imp_th_ap_+8 imp_th_ap_+16 imp_th_ap_+32 imp_th_ap_-16 imp_vis_ap_+8 imp_vis_ap_+16 imp_th_at_+8_slot imp_th_at_+16_slot imp_th_at_+32_slot imp_vis_at_+8_slot imp_vis_at_+16_slot every=3 nproc=4 opdir=/lab/operators/final
+imp_th_ap_+8           frames  73 skipped 0  median 2.2 s/frame  [75 s elapsed]
+imp_th_ap_+16          frames  73 skipped 0  median 2.3 s/frame  [141 s elapsed]
+imp_th_ap_+32          frames  73 skipped 0  median 2.3 s/frame  [209 s elapsed]
+imp_th_ap_-16          frames  73 skipped 0  median 2.3 s/frame  [275 s elapsed]
+imp_vis_ap_+8          frames  73 skipped 0  median 2.2 s/frame  [344 s elapsed]
+imp_vis_ap_+16         frames  73 skipped 0  median 2.2 s/frame  [409 s elapsed]
+imp_th_at_+8_slot      frames  70 skipped 3  median 2.6 s/frame  [470 s elapsed]
+imp_th_at_+16_slot     frames  70 skipped 3  median 2.4 s/frame  [538 s elapsed]
+imp_th_at_+32_slot     frames  70 skipped 3  median 2.3 s/frame  [606 s elapsed]
+imp_vis_at_+8_slot     frames  70 skipped 3  median 2.2 s/frame  [670 s elapsed]
+imp_vis_at_+16_slot    frames  70 skipped 3  median 2.2 s/frame  [725 s elapsed]
+2026-11-29T03:21:43 end, wall 725 s

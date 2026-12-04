@@ -1,0 +1,9 @@
+frames read 73 grey by the operator test 0 pixels 3417276 scalar range 0.0 765.0
+bins with data 149 of 154 | 90 pct colour spread around the bin median: median 55.8 max 77.1
+largest colour step between consecutive bins 23.5 at s = 100
+arc length total 832.0
+  s at arc fraction 0.1 73.0  (linear would be 76 )
+  s at arc fraction 0.25 129.0  (linear would be 191 )
+  s at arc fraction 0.5 269.0  (linear would be 382 )
+  s at arc fraction 0.75 455.0  (linear would be 574 )
+  s at arc fraction 0.9 654.0  (linear would be 688 )

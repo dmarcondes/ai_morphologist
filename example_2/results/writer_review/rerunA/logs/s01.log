@@ -1,0 +1,5 @@
+Counter({('noon', 0): 83, ('morning', 0): 75, ('afternoon', 0): 59})
+boxes 1763 ap 399 at 1364
+f0001 - f0075 ('morning', 0)
+f0076 - f0158 ('noon', 0)
+f0159 - f0217 ('afternoon', 0)

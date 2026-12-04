@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper."
+title: "The AI-Morphologist: record of the two lab runs of 'The Post-Learning Era Has Arrived'"
+type: dataset
+authors:
+  - family-names: Marcondes
+    given-names: Diego
+    affiliation: The Australian National University
+  - family-names: Braga-Neto
+    given-names: Ulisses
+    affiliation: Texas A&M University
+repository-code: "https://github.com/dmarcondes/ai_morphologist"
+url: "https://www.alphaxiv.org/abs/2612.post-learning-era"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "The Post-Learning Era Has Arrived: Design of Nonlinear Imaging Operators by Mathematical Reasoning at Scale"
+  authors:
+    - family-names: Marcondes
+      given-names: Diego
+      affiliation: The Australian National University
+    - family-names: Braga-Neto
+      given-names: Ulisses
+      affiliation: Texas A&M University
+  year: 2026
+  url: "https://www.alphaxiv.org/abs/2612.post-learning-era"

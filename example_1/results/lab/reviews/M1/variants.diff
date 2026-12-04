@@ -1,0 +1,43 @@
+# Reviewer M, round 1: the three variants of operators/final run by the reviewer (unified diffs against the delivered files)
+
+## ONE2ONE
+diff -ru -x __pycache__ /tmp/reviewM/op/views.py /tmp/reviewM/cfgM/ONE2ONE/views.py
+--- /tmp/reviewM/op/views.py	2026-11-21 15:29:30.543778383 +1100
++++ /tmp/reviewM/cfgM/ONE2ONE/views.py	2026-11-21 15:58:01.626361549 +1100
+@@ -44,4 +44,8 @@
+             f = max(band(gB, xa[i], tol), band(gA, xb[j], tol))
+             ab = max(a['score'], 0.0)+max(b['score'], 0.0)
+             out.append((i, j, ab-np.log10(f)-np.log10(1+ab*np.log(10))))
+-    return out
++    out.sort(key=lambda t: -t[2]); ui = set(); uj = set(); keep = []   # REVIEWER M: one-to-one (greedy by pair score)
++    for i, j, sc in out:
++        if i in ui or j in uj: continue
++        ui.add(i); uj.add(j); keep.append((i, j, sc))
++    return keep
+
+## NOPAIR_E1
+diff -ru -x __pycache__ /tmp/reviewM/op/operator.py /tmp/reviewM/cfgM/NOPAIR_E1/operator.py
+--- /tmp/reviewM/op/operator.py	2026-11-21 15:29:30.543608501 +1100
++++ /tmp/reviewM/cfgM/NOPAIR_E1/operator.py	2026-11-21 15:58:01.626621621 +1100
+@@ -21,8 +21,8 @@
+ 
+ N_CELLS = 12                          # octaves x lengths: families of grain tests per image
+ MC_THRESHOLD = math.log(N_CELLS)      # S >= ln 12: at most one false calcification expected per image under the null
+-E_SINGLE = 0.5                        # expected false groups per exam (two images) allowed to the single-view tests
+-E_PAIR = 0.5                          # ... and to the two-view pairs: one false group per woman under the nulls in all
++E_SINGLE = 1.0                        # expected false groups per exam (two images) allowed to the single-view tests
++E_PAIR = 1e-9                          # ... and to the two-view pairs: one false group per woman under the nulls in all
+ MU_MAX = 1.0                          # members of a significant group are calcifications down to the score at which the nulls expect one particle in its disc
+ INFO = {}                             # per image: the significant groups (before the stability rule) with k, mu, s, r: for the logs
+ REGION_THRESHOLD = 0.0                # final region score = -log10 of (expected number of false groups / its allowance)
+
+## DELTA_PIECE
+diff -ru -x __pycache__ /tmp/reviewM/op/particles.py /tmp/reviewM/cfgM/DELTA_PIECE/particles.py
+--- /tmp/reviewM/op/particles.py	2026-11-21 15:29:30.543675224 +1100
++++ /tmp/reviewM/cfgM/DELTA_PIECE/particles.py	2026-11-21 16:02:03.231870129 +1100
+@@ -79,4 +79,4 @@
+ 
+ def evidence(o, S, delta=DELTA_COARSE):
+     """score of the particle as a calcification: S for fine particles (octaves 0-1), S - delta for coarse ones."""
+-    return S-delta*(o[:, C['oct']] >= 2)
++    return S-delta*((o[:, C['oct']] >= 2) & (S < 6.0))   # REVIEWER M: shift only where the lab's table shows an odds ratio (S < 6)

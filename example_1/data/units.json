@@ -1,0 +1,502 @@
+{
+ "obs01": {
+  "group": "Suspicious_cases",
+  "patient": 20,
+  "split": "observation"
+ },
+ "obs02": {
+  "group": "Normal_cases",
+  "patient": 19,
+  "split": "observation"
+ },
+ "obs03": {
+  "group": "Suspicious_cases",
+  "patient": 25,
+  "split": "observation"
+ },
+ "obs04": {
+  "group": "Suspicious_cases",
+  "patient": 47,
+  "split": "observation"
+ },
+ "obs05": {
+  "group": "Normal_cases",
+  "patient": 35,
+  "split": "observation"
+ },
+ "obs06": {
+  "group": "Suspicious_cases",
+  "patient": 41,
+  "split": "observation"
+ },
+ "obs07": {
+  "group": "Normal_cases",
+  "patient": 40,
+  "split": "observation"
+ },
+ "obs08": {
+  "group": "Suspicious_cases",
+  "patient": 15,
+  "split": "observation"
+ },
+ "obs09": {
+  "group": "Suspicious_cases",
+  "patient": 36,
+  "split": "observation"
+ },
+ "obs10": {
+  "group": "Normal_cases",
+  "patient": 50,
+  "split": "observation"
+ },
+ "obs11": {
+  "group": "Normal_cases",
+  "patient": 23,
+  "split": "observation"
+ },
+ "obs12": {
+  "group": "Suspicious_cases",
+  "patient": 42,
+  "split": "observation"
+ },
+ "obs13": {
+  "group": "Normal_cases",
+  "patient": 43,
+  "split": "observation"
+ },
+ "obs14": {
+  "group": "Normal_cases",
+  "patient": 31,
+  "split": "observation"
+ },
+ "obs15": {
+  "group": "Suspicious_cases",
+  "patient": 37,
+  "split": "observation"
+ },
+ "obs16": {
+  "group": "Normal_cases",
+  "patient": 25,
+  "split": "observation"
+ },
+ "obs17": {
+  "group": "Normal_cases",
+  "patient": 28,
+  "split": "observation"
+ },
+ "obs18": {
+  "group": "Normal_cases",
+  "patient": 37,
+  "split": "observation"
+ },
+ "obs19": {
+  "group": "Suspicious_cases",
+  "patient": 49,
+  "split": "observation"
+ },
+ "obs20": {
+  "group": "Suspicious_cases",
+  "patient": 4,
+  "split": "observation"
+ },
+ "val01": {
+  "group": "Normal_cases",
+  "patient": 6,
+  "split": "validation"
+ },
+ "val02": {
+  "group": "Suspicious_cases",
+  "patient": 28,
+  "split": "validation"
+ },
+ "val03": {
+  "group": "Normal_cases",
+  "patient": 11,
+  "split": "validation"
+ },
+ "val04": {
+  "group": "Suspicious_cases",
+  "patient": 40,
+  "split": "validation"
+ },
+ "val05": {
+  "group": "Suspicious_cases",
+  "patient": 16,
+  "split": "validation"
+ },
+ "val06": {
+  "group": "Normal_cases",
+  "patient": 15,
+  "split": "validation"
+ },
+ "val07": {
+  "group": "Normal_cases",
+  "patient": 42,
+  "split": "validation"
+ },
+ "val08": {
+  "group": "Suspicious_cases",
+  "patient": 6,
+  "split": "validation"
+ },
+ "val09": {
+  "group": "Suspicious_cases",
+  "patient": 21,
+  "split": "validation"
+ },
+ "val10": {
+  "group": "Normal_cases",
+  "patient": 18,
+  "split": "validation"
+ },
+ "val11": {
+  "group": "Normal_cases",
+  "patient": 38,
+  "split": "validation"
+ },
+ "val12": {
+  "group": "Suspicious_cases",
+  "patient": 46,
+  "split": "validation"
+ },
+ "val13": {
+  "group": "Suspicious_cases",
+  "patient": 29,
+  "split": "validation"
+ },
+ "val14": {
+  "group": "Normal_cases",
+  "patient": 3,
+  "split": "validation"
+ },
+ "val15": {
+  "group": "Suspicious_cases",
+  "patient": 26,
+  "split": "validation"
+ },
+ "val16": {
+  "group": "Normal_cases",
+  "patient": 13,
+  "split": "validation"
+ },
+ "val17": {
+  "group": "Suspicious_cases",
+  "patient": 33,
+  "split": "validation"
+ },
+ "val18": {
+  "group": "Normal_cases",
+  "patient": 32,
+  "split": "validation"
+ },
+ "val19": {
+  "group": "Suspicious_cases",
+  "patient": 12,
+  "split": "validation"
+ },
+ "val20": {
+  "group": "Normal_cases",
+  "patient": 44,
+  "split": "validation"
+ },
+ "tst01": {
+  "group": "Normal_cases",
+  "patient": 9,
+  "split": "test"
+ },
+ "tst02": {
+  "group": "Normal_cases",
+  "patient": 39,
+  "split": "test"
+ },
+ "tst03": {
+  "group": "Normal_cases",
+  "patient": 2,
+  "split": "test"
+ },
+ "tst04": {
+  "group": "Suspicious_cases",
+  "patient": 3,
+  "split": "test"
+ },
+ "tst05": {
+  "group": "Normal_cases",
+  "patient": 1,
+  "split": "test"
+ },
+ "tst06": {
+  "group": "Suspicious_cases",
+  "patient": 32,
+  "split": "test"
+ },
+ "tst07": {
+  "group": "Normal_cases",
+  "patient": 20,
+  "split": "test"
+ },
+ "tst08": {
+  "group": "Normal_cases",
+  "patient": 48,
+  "split": "test"
+ },
+ "tst09": {
+  "group": "Normal_cases",
+  "patient": 8,
+  "split": "test"
+ },
+ "tst10": {
+  "group": "Suspicious_cases",
+  "patient": 19,
+  "split": "test"
+ },
+ "tst11": {
+  "group": "Normal_cases",
+  "patient": 4,
+  "split": "test"
+ },
+ "tst12": {
+  "group": "Suspicious_cases",
+  "patient": 11,
+  "split": "test"
+ },
+ "tst13": {
+  "group": "Normal_cases",
+  "patient": 34,
+  "split": "test"
+ },
+ "tst14": {
+  "group": "Normal_cases",
+  "patient": 12,
+  "split": "test"
+ },
+ "tst15": {
+  "group": "Normal_cases",
+  "patient": 24,
+  "split": "test"
+ },
+ "tst16": {
+  "group": "Suspicious_cases",
+  "patient": 43,
+  "split": "test"
+ },
+ "tst17": {
+  "group": "Suspicious_cases",
+  "patient": 39,
+  "split": "test"
+ },
+ "tst18": {
+  "group": "Normal_cases",
+  "patient": 26,
+  "split": "test"
+ },
+ "tst19": {
+  "group": "Normal_cases",
+  "patient": 5,
+  "split": "test"
+ },
+ "tst20": {
+  "group": "Normal_cases",
+  "patient": 36,
+  "split": "test"
+ },
+ "tst21": {
+  "group": "Normal_cases",
+  "patient": 7,
+  "split": "test"
+ },
+ "tst22": {
+  "group": "Suspicious_cases",
+  "patient": 14,
+  "split": "test"
+ },
+ "tst23": {
+  "group": "Normal_cases",
+  "patient": 17,
+  "split": "test"
+ },
+ "tst24": {
+  "group": "Normal_cases",
+  "patient": 21,
+  "split": "test"
+ },
+ "tst25": {
+  "group": "Normal_cases",
+  "patient": 46,
+  "split": "test"
+ },
+ "tst26": {
+  "group": "Normal_cases",
+  "patient": 47,
+  "split": "test"
+ },
+ "tst27": {
+  "group": "Normal_cases",
+  "patient": 27,
+  "split": "test"
+ },
+ "tst28": {
+  "group": "Suspicious_cases",
+  "patient": 45,
+  "split": "test"
+ },
+ "tst29": {
+  "group": "Suspicious_cases",
+  "patient": 30,
+  "split": "test"
+ },
+ "tst30": {
+  "group": "Normal_cases",
+  "patient": 30,
+  "split": "test"
+ },
+ "tst31": {
+  "group": "Normal_cases",
+  "patient": 14,
+  "split": "test"
+ },
+ "tst32": {
+  "group": "Normal_cases",
+  "patient": 33,
+  "split": "test"
+ },
+ "tst33": {
+  "group": "Suspicious_cases",
+  "patient": 1,
+  "split": "test"
+ },
+ "tst34": {
+  "group": "Suspicious_cases",
+  "patient": 5,
+  "split": "test"
+ },
+ "tst35": {
+  "group": "Normal_cases",
+  "patient": 29,
+  "split": "test"
+ },
+ "tst36": {
+  "group": "Suspicious_cases",
+  "patient": 35,
+  "split": "test"
+ },
+ "tst37": {
+  "group": "Suspicious_cases",
+  "patient": 48,
+  "split": "test"
+ },
+ "tst38": {
+  "group": "Normal_cases",
+  "patient": 16,
+  "split": "test"
+ },
+ "tst39": {
+  "group": "Normal_cases",
+  "patient": 10,
+  "split": "test"
+ },
+ "tst40": {
+  "group": "Normal_cases",
+  "patient": 45,
+  "split": "test"
+ },
+ "tst41": {
+  "group": "Normal_cases",
+  "patient": 22,
+  "split": "test"
+ },
+ "tst42": {
+  "group": "Suspicious_cases",
+  "patient": 17,
+  "split": "test"
+ },
+ "tst43": {
+  "group": "Suspicious_cases",
+  "patient": 24,
+  "split": "test"
+ },
+ "tst44": {
+  "group": "Suspicious_cases",
+  "patient": 10,
+  "split": "test"
+ },
+ "tst45": {
+  "group": "Suspicious_cases",
+  "patient": 18,
+  "split": "test"
+ },
+ "tst46": {
+  "group": "Suspicious_cases",
+  "patient": 34,
+  "split": "test"
+ },
+ "tst47": {
+  "group": "Suspicious_cases",
+  "patient": 8,
+  "split": "test"
+ },
+ "tst48": {
+  "group": "Suspicious_cases",
+  "patient": 38,
+  "split": "test"
+ },
+ "tst49": {
+  "group": "Suspicious_cases",
+  "patient": 9,
+  "split": "test"
+ },
+ "tst50": {
+  "group": "Suspicious_cases",
+  "patient": 13,
+  "split": "test"
+ },
+ "tst51": {
+  "group": "Suspicious_cases",
+  "patient": 50,
+  "split": "test"
+ },
+ "tst52": {
+  "group": "Normal_cases",
+  "patient": 41,
+  "split": "test"
+ },
+ "tst53": {
+  "group": "Suspicious_cases",
+  "patient": 44,
+  "split": "test"
+ },
+ "tst54": {
+  "group": "Suspicious_cases",
+  "patient": 7,
+  "split": "test"
+ },
+ "tst55": {
+  "group": "Suspicious_cases",
+  "patient": 27,
+  "split": "test"
+ },
+ "tst56": {
+  "group": "Normal_cases",
+  "patient": 49,
+  "split": "test"
+ },
+ "tst57": {
+  "group": "Suspicious_cases",
+  "patient": 22,
+  "split": "test"
+ },
+ "tst58": {
+  "group": "Suspicious_cases",
+  "patient": 31,
+  "split": "test"
+ },
+ "tst59": {
+  "group": "Suspicious_cases",
+  "patient": 2,
+  "split": "test"
+ },
+ "tst60": {
+  "group": "Suspicious_cases",
+  "patient": 23,
+  "split": "test"
+ }
+}

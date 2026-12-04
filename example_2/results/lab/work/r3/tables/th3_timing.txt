@@ -1,0 +1,14 @@
+one process, load average ['23.43', '22.45', '23.85']; first f0030 includes kernel caches
+statistics (delivered V, Th)                  f0030 4.61  f0030 2.65  f0120 3.61  f0200 2.98
+peak_table V, Th                              f0030 1.26  f0030 1.22  f0120 1.42  f0200 1.27
+(a) registration: pass 1 + shift search       f0030 0.68  f0030 0.59  f0120 0.84  f0200 0.93
+(a) translate                                 f0030 0.02  f0030 0.02  f0120 0.01  f0200 0.02
+(b) Tw, Tc fields (lab scalar)                f0030 4.47  f0030 3.15  f0120 4.11  f0200 3.66
+(b) peak_table V, Tw, Tc                      f0030 1.63  f0030 1.87  f0120 2.42  f0200 2.23
+(c) palette position                          f0030 0.48  f0030 0.58  f0120 1.52  f0200 0.82
+(c) Tw, Tc fields on t                        f0030 3.05  f0030 3.21  f0120 4.11  f0200 4.06
+(b') Tw_s, Tc_s fields, signed ring (diagnostic) f0030 4.14  f0030 3.84  f0120 5.84  f0200 4.96
+cand_reg total                                f0030 4.91  f0030 5.13  f0120 5.63  f0200 6.81
+cand_wc total                                 f0030 10.44  f0030 9.39  f0120 10.95  f0200 11.29
+cand_pal total                                f0030 10.95  f0030 11.75  f0120 13.37  f0200 12.15
+delivered candidates total                    f0030 4.42  f0030 5.01  f0120 5.43  f0200 4.97

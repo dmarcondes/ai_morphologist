@@ -1,0 +1,31 @@
+morning: accepted pairwise edges consistent with global map 1155, inconsistent 3: [('f0023', 'f0034', 5, 3, np.float64(12.12)), ('f0023', 'f0069', 5, 3, np.float64(12.13)), ('f0041', 'f0060', 6, 3, np.float64(0.37))]
+noon: accepted pairwise edges consistent with global map 1160, inconsistent 4: [('f0118', 'f0155', 8, 4, np.float64(0.36)), ('f0136', 'f0143', 7, 5, np.float64(0.55)), ('f0138', 'f0157', 7, 5, np.float64(0.36)), ('f0142', 'f0144', 7, 5, np.float64(0.45))]
+afternoon: accepted pairwise edges consistent with global map 350, inconsistent 0: []
+
+Session map registration (sites A -> sites B, scale 0.67..1.5, tol 0.35 AT):
+morning->noon: nA=24 nB=21 inliers=7 second_distinct=7 scale=0.912 rot=168.5 resid med=0.129 max=0.199 AT
+   matched sites with same majority class 4/7, same AP/AT 5/7
+   tol 0.7: inliers=10 second=10 scale=0.909
+   tol 1.0: inliers=12 second=12 scale=0.738
+morning->afternoon: nA=24 nB=21 inliers=6 second_distinct=6 scale=1.091 rot=5.5 resid med=0.113 max=0.239 AT
+   matched sites with same majority class 3/6, same AP/AT 4/6
+   tol 0.7: inliers=8 second=8 scale=1.159
+   tol 1.0: inliers=10 second=10 scale=0.883
+noon->afternoon: nA=21 nB=21 inliers=6 second_distinct=6 scale=1.000 rot=142.5 resid med=0.146 max=0.347 AT
+   matched sites with same majority class 2/6, same AP/AT 2/6
+   tol 0.7: inliers=9 second=8 scale=1.069
+   tol 1.0: inliers=10 second=9 scale=1.065
+
+Registered frames 185/217
+  morning: 68/75 registered; sites 24; sites seen in >=3 frames 18; singletons 5
+    not registered: f0003(fail_map n=4 second=4 nbox=4), f0004(fail_map n=3 second=3 nbox=3), f0005(fail_map n=4 second=4 nbox=5), f0009(fail_map n=4 second=4 nbox=5), f0010(fail_nboxes=1), f0012(fail_nboxes=2), f0075(fail_map n=3 second=3 nbox=3)
+  noon: 70/83 registered; sites 21; sites seen in >=3 frames 18; singletons 1
+    not registered: f0082(fail_nboxes=1), f0083(fail_nboxes=1), f0084(fail_nboxes=2), f0085(fail_nboxes=1), f0090(fail_nboxes=2), f0098(fail_nboxes=2), f0099(fail_nboxes=2), f0110(fail_map n=4 second=4 nbox=5), f0127(fail_map n=3 second=3 nbox=3), f0128(fail_nboxes=1), f0129(fail_map n=3 second=3 nbox=3), f0130(fail_map n=4 second=4 nbox=4), f0131(fail_map n=3 second=3 nbox=3)
+  afternoon: 47/59 registered; sites 21; sites seen in >=3 frames 19; singletons 2
+    not registered: f0164(fail_nboxes=2), f0166(fail_map n=3 second=3 nbox=3), f0167(fail_map n=4 second=3 nbox=5), f0168(fail_map n=3 second=3 nbox=3), f0170(fail_map n=3 second=3 nbox=4), f0178(fail_nboxes=2), f0181(fail_nboxes=2), f0191(fail_nboxes=2), f0192(fail_nboxes=1), f0195(fail_map n=3 second=3 nbox=3), f0216(fail_map n=4 second=4 nbox=6), f0217(fail_map n=4 second=4 nbox=5)
+Per-box residual of similarity fit (all matched boxes, n=1672): median 1.71 px, p95 6.28 px; median 0.083 AT, p95 0.219 AT
+Per-frame median residual: median over frames 1.74px (0.082 AT), worst frame 8.28px (0.222 AT)
+Per-frame p95 residual: median over frames 3.48px (0.150 AT), worst 13.61px (0.374 AT)
+Unmatched boxes in registered frames: 0 of 1672
+Perspective check (155 frames with >=6 matched): RMS resid (frame px) similarity 2.159, affine 1.859, homography 1.274 (medians over frames; dof 4/6/8)
+Class consistency (sites seen >=3 frames, n=55): fully consistent 0.55, median majority share 1.00

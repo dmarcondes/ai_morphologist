@@ -1,0 +1,4 @@
+r2:final_r2: 91 / 62 / 138 (291) [morning 21/44/67  noon 48/3/18  afternoon 22/15/53]
+g_two: 89 / 75 / 145 (309) [morning 13/46/66  noon 49/3/38  afternoon 27/26/41]
+difference g_two - r2:final_r2 at the threshold: sum +18 +- 15.0 ; AP -2 +- 8.6, AT +13 +- 9.2, no box +7 +- 10.1 ; by session -7 +- 10.5 / +21 +- 6.1 / +4 +- 9.2
+difference of misses at 138 answers on no box: +11.7 +- 15.1 (share of draws below 0: 0.24)

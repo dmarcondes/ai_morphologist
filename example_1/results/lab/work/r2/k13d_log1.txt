@@ -1,0 +1,10 @@
+w02 {'CC_recent': 178, 'MLO_recent': 240, 'CC_prior': 179, 'MLO_prior': 270}
+w06 {'CC_recent': 532, 'MLO_recent': 633, 'CC_prior': 506, 'MLO_prior': 624}
+w10 {'CC_recent': 406, 'MLO_recent': 420, 'CC_prior': 397, 'MLO_prior': 439}
+w14 {'CC_recent': 244, 'MLO_recent': 325, 'CC_prior': 239, 'MLO_prior': 328}
+w18 {'CC_recent': 192, 'MLO_recent': 253, 'CC_prior': 202, 'MLO_prior': 249}
+w22 {'CC_recent': 339, 'MLO_recent': 444, 'CC_prior': 310, 'MLO_prior': 420}
+w26 {'CC_recent': 438, 'MLO_recent': 572, 'CC_prior': 453, 'MLO_prior': 580}
+w30 {'CC_recent': 227, 'MLO_recent': 286, 'CC_prior': 214, 'MLO_prior': 276}
+w34 {'CC_recent': 488, 'MLO_recent': 587, 'CC_prior': 494, 'MLO_prior': 566}
+w38 {'CC_recent': 229, 'MLO_recent': 366, 'CC_prior': 247, 'MLO_prior': 358}

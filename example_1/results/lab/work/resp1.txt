@@ -1,0 +1,12 @@
+(a) nipple estimate (temporal.nipple): y, x in mm from the origin of the grid; image height, width in mm
+  w21 MLO_recent nipple y  178.9 x  125.2 | image  286.7 x  233.0 mm | y fraction 0.62 | side 1
+  w21 MLO_prior  nipple y    1.4 x  168.9 | image  285.9 x  233.0 mm | y fraction 0.00 | side 1
+  w19 MLO_recent nipple y    6.4 x  160.4 | image  286.7 x  233.0 mm | y fraction 0.02 | side -1
+  w19 MLO_prior  nipple y    6.0 x  153.1 | image  286.7 x  233.0 mm | y fraction 0.02 | side -1
+  w37 MLO_recent nipple y  154.5 x    1.2 | image  286.7 x  233.0 mm | y fraction 0.54 | side -1
+  w37 MLO_prior  nipple y  168.0 x    9.3 | image  286.7 x  233.0 mm | y fraction 0.59 | side -1
+(b) answers within 1 mm of the array border
+  answers 1522 | within 1 mm of the array border 31 in 23 images | scores min 2.6 median 9.7 max 26.3
+(c) regions on the prior images
+  women with a region on a prior image 17 | best prior score above 3: w15 10.9 w14 6.6 w35 5.3 w26 4.7 w25 4.0 w38 3.5 w36 3.5 w21 3.3 w17 3.2
+  w09: {'CC_recent': [(1807, 1469, 1.81)], 'MLO_recent': [(2018, 420, 0.08)], 'CC_prior': [(1087, 273, 0.71)], 'MLO_prior': [(2922, 1448, 1.69), (2012, 405, 0.71)]}

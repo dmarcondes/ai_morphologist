@@ -1,0 +1,37 @@
+tol None margin 0 eps 0.30: missed 4 false 22 women missed 0 [] false women 6 ['w10', 'w12', 'w30', 'w35', 'w36', 'w38']
+tol None margin 0 eps 1.00: missed 9 false 16 women missed 0 [] false women 4 ['w12', 'w30', 'w35', 'w38']
+tol None margin 0 eps 1.50: missed 11 false 8 women missed 1 ['w18'] false women 2 ['w30', 'w35']
+tol None margin 0 eps 2.00: missed 14 false 7 women missed 2 ['w03', 'w18'] false women 2 ['w30', 'w35']
+tol 10 margin 0 eps 0.30: missed 4 false 19 women missed 0 [] false women 5 ['w10', 'w12', 'w30', 'w36', 'w38']
+tol 10 margin 0 eps 1.00: missed 9 false 14 women missed 0 [] false women 3 ['w12', 'w30', 'w38']
+tol 10 margin 0 eps 1.50: missed 11 false 6 women missed 1 ['w18'] false women 1 ['w30']
+tol 10 margin 0 eps 2.00: missed 14 false 5 women missed 2 ['w03', 'w18'] false women 1 ['w30']
+tol 15 margin 0 eps 0.30: missed 4 false 18 women missed 0 [] false women 5 ['w10', 'w12', 'w30', 'w36', 'w38']
+tol 15 margin 0 eps 1.00: missed 9 false 13 women missed 0 [] false women 3 ['w12', 'w30', 'w38']
+tol 15 margin 0 eps 1.50: missed 11 false 6 women missed 1 ['w18'] false women 1 ['w30']
+tol 15 margin 0 eps 2.00: missed 14 false 5 women missed 2 ['w03', 'w18'] false women 1 ['w30']
+tol 20 margin 0 eps 0.30: missed 5 false 18 women missed 0 [] false women 5 ['w10', 'w12', 'w30', 'w36', 'w38']
+tol 20 margin 0 eps 1.00: missed 10 false 13 women missed 0 [] false women 3 ['w12', 'w30', 'w38']
+tol 20 margin 0 eps 1.50: missed 12 false 6 women missed 1 ['w18'] false women 1 ['w30']
+tol 20 margin 0 eps 2.00: missed 15 false 5 women missed 3 ['w03', 'w17', 'w18'] false women 1 ['w30']
+tol 30 margin 0 eps 0.30: missed 5 false 18 women missed 0 [] false women 5 ['w10', 'w12', 'w30', 'w36', 'w38']
+tol 30 margin 0 eps 1.00: missed 10 false 13 women missed 0 [] false women 3 ['w12', 'w30', 'w38']
+tol 30 margin 0 eps 1.50: missed 12 false 6 women missed 1 ['w18'] false women 1 ['w30']
+tol 30 margin 0 eps 2.00: missed 15 false 5 women missed 3 ['w03', 'w17', 'w18'] false women 1 ['w30']
+tol 15 margin 1 eps 0.30: missed 5 false 16 women missed 0 [] false women 4 ['w10', 'w12', 'w36', 'w38']
+tol 15 margin 1 eps 1.00: missed 9 false 12 women missed 0 [] false women 2 ['w12', 'w38']
+tol 15 margin 1 eps 1.50: missed 11 false 5 women missed 1 ['w18'] false women 0 []
+tol 15 margin 1 eps 2.00: missed 14 false 4 women missed 2 ['w03', 'w18'] false women 0 []
+tol 15 margin 2 eps 0.30: missed 6 false 16 women missed 0 [] false women 4 ['w10', 'w12', 'w36', 'w38']
+tol 15 margin 2 eps 1.00: missed 10 false 12 women missed 0 [] false women 2 ['w12', 'w38']
+tol 15 margin 2 eps 1.50: missed 12 false 5 women missed 1 ['w18'] false women 0 []
+tol 15 margin 2 eps 2.00: missed 14 false 4 women missed 2 ['w03', 'w18'] false women 0 []
+vetoed at tol 15, margin 0, eps log10(2):
+  w14 MLO false  recent 1.19 k 4 | prior 2.36 (k 5)
+  w17 MLO TARGET recent 0.45 k 4 | prior 2.46 (k 7)
+  w25 CC false  recent 3.71 k 5 | prior 3.73 (k 16)
+  w35 MLO false  recent 4.81 k 5 | prior 5.93 (k 5)
+D = recent - prior score, recent regions with a prior region within 15 mm:
+  target regions: [-2.02  0.52  1.04  2.56  3.17  4.06  4.48  6.89 12.62]
+  false regions : [-1.16 -1.11 -0.01  0.12  0.14]
+  negative side: n 4, root mean square 1.29

@@ -1,0 +1,23 @@
+objects with a body >= 0.5 mm2: 325 (recent 180, prior 145); several bodies: 13; shells (rho <= 0.5, phi >= 0.36): 0
+rho quantiles 10/25/50/75/90: 0.42 0.83 1.00 1.00 1.00 | phi: 0.00 0.00 0.00 0.01 0.03
+table rho x phi (counts):
+            phi<0.1  0.1-0.2  0.2-0.36  0.36-0.6  >=0.6
+  rho  0.00- 0.25      15       2       0       0       0
+  rho  0.25- 0.50      20       1       0       0       0
+  rho  0.50- 0.75      29       2       0       0       0
+  rho  0.75- 1.00      78       1       0       0       0
+  rho  1.00- 1.00     175       0       0       0       0
+objects of several bodies or with phi >= 0.2:
+  w10 MLO_recent (2275,2114) A 1.74 mm2 bodies 2 rho 0.52 phi 0.08 S 19.0 paint 1 inreg 0 
+  w18 MLO_recent (2352,1946) A 3.16 mm2 bodies 4 rho 0.14 phi 0.13 S 29.6 paint 1 inreg 0 
+  w18 MLO_prior  (2336,2910) A 3.45 mm2 bodies 5 rho 0.00 phi 0.06 S 13.0 paint 1 inreg 0 
+  w19 MLO_recent (1351,2914) A 0.56 mm2 bodies 2 rho 1.00 phi 0.00 S 20.8 paint 1 inreg 1 
+  w23 MLO_recent (1839,2092) A 4.27 mm2 bodies 3 rho 0.90 phi 0.00 S 23.2 paint 1 inreg 1 
+  w23 MLO_recent (1780,2121) A 0.65 mm2 bodies 2 rho 1.00 phi 0.00 S 15.4 paint 1 inreg 1 
+  w23 MLO_recent (1834,2116) A 3.84 mm2 bodies 2 rho 0.88 phi 0.00 S 9.4 paint 1 inreg 1 
+  w27 CC_recent  (1881,2074) A 4.40 mm2 bodies 3 rho -0.56 phi 0.06 S 11.2 paint 1 inreg 0 
+  w35 MLO_recent (1782,2814) A 3.90 mm2 bodies 3 rho 0.47 phi 0.03 S 14.8 paint 1 inreg 0 
+  w35 MLO_prior  (1804,3074) A 3.85 mm2 bodies 3 rho 0.59 phi 0.02 S 12.7 paint 1 inreg 0 
+  w38 MLO_recent (2736,2288) A 5.78 mm2 bodies 2 rho 0.52 phi 0.06 S 22.6 paint 1 inreg 0 
+  w38 MLO_prior  (2782,2252) A 5.20 mm2 bodies 2 rho 0.55 phi 0.01 S 21.3 paint 1 inreg 0 
+  w38 MLO_prior  (2401,2661) A 4.41 mm2 bodies 5 rho 0.41 phi 0.03 S 19.1 paint 1 inreg 0 

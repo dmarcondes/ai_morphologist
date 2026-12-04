@@ -1,0 +1,217 @@
+f0001 morn n= 5 colordiff=255 ATsz= 43.4 APsz= 18.9 {'at_plastic': 2, 'at_metal': 1, 'ap_metal': 2}
+f0002 morn n= 5 colordiff=255 ATsz= 39.5 APsz= 13.4 {'at_plastic': 4, 'ap_metal': 1}
+f0003 morn n= 4 colordiff=255 ATsz= 40.2 APsz=  0.0 {'at_plastic': 3, 'at_metal': 1}
+f0004 morn n= 3 colordiff=255 ATsz= 47.0 APsz=  0.0 {'at_plastic': 2, 'at_metal': 1}
+f0005 morn n= 5 colordiff=255 ATsz= 46.0 APsz= 17.0 {'at_plastic': 2, 'at_metal': 1, 'ap_metal': 2}
+f0006 morn n= 7 colordiff=255 ATsz= 43.2 APsz= 18.0 {'at_plastic': 3, 'at_metal': 1, 'ap_plastic': 2, 'ap_metal': 1}
+f0007 morn n= 6 colordiff=254 ATsz= 47.0 APsz= 17.5 {'at_plastic': 4, 'ap_metal': 2}
+f0008 morn n= 4 colordiff=251 ATsz= 44.5 APsz= 18.0 {'at_plastic': 3, 'ap_metal': 1}
+f0009 morn n= 5 colordiff=254 ATsz= 50.0 APsz= 15.7 {'at_plastic': 3, 'ap_metal': 2}
+f0010 morn n= 1 colordiff=254 ATsz= 57.0 APsz=  0.0 {'at_plastic': 1}
+f0011 morn n= 4 colordiff=255 ATsz= 25.7 APsz=  0.0 {'at_plastic': 3, 'at_metal': 1}
+f0012 morn n= 2 colordiff=255 ATsz= 21.0 APsz=  0.0 {'at_plastic': 2}
+f0013 morn n= 5 colordiff=255 ATsz= 25.5 APsz=  0.0 {'at_plastic': 4, 'at_metal': 1}
+f0014 morn n= 7 colordiff=255 ATsz= 25.5 APsz=  0.0 {'at_plastic': 5, 'at_metal': 2}
+f0015 morn n= 6 colordiff=255 ATsz= 27.5 APsz=  0.0 {'at_plastic': 5, 'at_metal': 1}
+f0016 morn n=10 colordiff=254 ATsz= 24.7 APsz= 13.7 {'ap_plastic': 1, 'at_plastic': 6, 'ap_metal': 1, 'at_metal': 2}
+f0017 morn n= 9 colordiff=254 ATsz= 24.7 APsz= 13.4 {'ap_plastic': 1, 'at_plastic': 6, 'at_metal': 2}
+f0018 morn n=10 colordiff=253 ATsz= 27.0 APsz= 15.7 {'at_plastic': 7, 'at_metal': 2, 'ap_plastic': 1}
+f0019 morn n=10 colordiff=253 ATsz= 23.5 APsz= 14.7 {'ap_plastic': 1, 'at_plastic': 7, 'at_metal': 2}
+f0020 morn n=12 colordiff=254 ATsz= 25.5 APsz= 16.0 {'at_plastic': 9, 'ap_plastic': 1, 'at_metal': 2}
+f0021 morn n=12 colordiff=254 ATsz= 27.2 APsz= 18.9 {'at_plastic': 8, 'ap_plastic': 2, 'at_metal': 2}
+f0022 morn n= 6 colordiff=252 ATsz= 25.5 APsz= 16.0 {'at_plastic': 5, 'ap_metal': 1}
+f0023 morn n= 9 colordiff=251 ATsz= 25.0 APsz= 16.0 {'ap_plastic': 1, 'at_plastic': 6, 'at_metal': 1, 'ap_metal': 1}
+f0024 morn n= 5 colordiff=253 ATsz= 28.7 APsz= 14.5 {'at_plastic': 4, 'ap_metal': 1}
+f0025 morn n= 5 colordiff=251 ATsz= 28.0 APsz= 13.4 {'at_plastic': 4, 'ap_metal': 1}
+f0026 morn n= 8 colordiff=254 ATsz= 22.5 APsz=  0.0 {'at_plastic': 7, 'at_metal': 1}
+f0027 morn n= 4 colordiff=255 ATsz= 27.6 APsz=  0.0 {'at_plastic': 4}
+f0028 morn n= 4 colordiff=255 ATsz= 27.0 APsz=  0.0 {'at_plastic': 4}
+f0029 morn n= 4 colordiff=251 ATsz= 30.5 APsz= 21.5 {'at_plastic': 3, 'ap_plastic': 1}
+f0030 morn n=13 colordiff=255 ATsz= 27.0 APsz= 16.4 {'at_plastic': 10, 'ap_plastic': 1, 'at_metal': 2}
+f0031 morn n=10 colordiff=251 ATsz= 26.5 APsz= 15.9 {'at_metal': 2, 'at_plastic': 7, 'ap_plastic': 1}
+f0032 morn n= 7 colordiff=253 ATsz= 27.0 APsz=  0.0 {'at_metal': 2, 'at_plastic': 5}
+f0033 morn n= 6 colordiff=255 ATsz= 20.5 APsz=  0.0 {'at_plastic': 5, 'at_metal': 1}
+f0034 morn n= 9 colordiff=255 ATsz= 18.5 APsz=  0.0 {'at_plastic': 7, 'at_metal': 2}
+f0035 morn n=11 colordiff=253 ATsz= 20.0 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0036 morn n=11 colordiff=255 ATsz= 21.4 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0037 morn n=12 colordiff=254 ATsz= 21.7 APsz=  0.0 {'at_plastic': 10, 'at_metal': 2}
+f0038 morn n=13 colordiff=253 ATsz= 18.7 APsz= 11.0 {'at_plastic': 10, 'at_metal': 2, 'ap_plastic': 1}
+f0039 morn n= 7 colordiff=255 ATsz= 22.0 APsz=  0.0 {'at_plastic': 6, 'at_metal': 1}
+f0040 morn n=10 colordiff=255 ATsz= 20.7 APsz=  0.0 {'at_metal': 2, 'at_plastic': 8}
+f0041 morn n=12 colordiff=255 ATsz= 22.0 APsz= 17.0 {'at_metal': 2, 'at_plastic': 9, 'ap_plastic': 1}
+f0042 morn n=10 colordiff=255 ATsz= 23.0 APsz= 17.0 {'at_metal': 3, 'at_plastic': 6, 'ap_plastic': 1}
+f0043 morn n= 5 colordiff=255 ATsz= 18.9 APsz=  0.0 {'at_metal': 1, 'at_plastic': 4}
+f0044 morn n= 9 colordiff=255 ATsz= 17.0 APsz= 18.0 {'at_plastic': 6, 'at_metal': 2, 'ap_plastic': 1}
+f0045 morn n=12 colordiff=255 ATsz= 19.2 APsz=  0.0 {'at_plastic': 10, 'at_metal': 2}
+f0046 morn n=12 colordiff=255 ATsz= 19.0 APsz=  0.0 {'at_plastic': 10, 'at_metal': 2}
+f0047 morn n=12 colordiff=255 ATsz= 18.0 APsz=  0.0 {'at_plastic': 10, 'at_metal': 2}
+f0048 morn n=13 colordiff=255 ATsz= 16.5 APsz=  0.0 {'at_plastic': 11, 'at_metal': 2}
+f0049 morn n=13 colordiff=255 ATsz= 17.5 APsz=  8.5 {'at_plastic': 10, 'at_metal': 2, 'ap_plastic': 1}
+f0050 morn n=12 colordiff=255 ATsz= 13.9 APsz=  0.0 {'at_plastic': 10, 'at_metal': 2}
+f0051 morn n=12 colordiff=255 ATsz= 15.2 APsz=  0.0 {'at_plastic': 10, 'at_metal': 2}
+f0052 morn n=11 colordiff=255 ATsz= 13.4 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0053 morn n=12 colordiff=255 ATsz= 13.9 APsz=  0.0 {'at_plastic': 10, 'at_metal': 2}
+f0054 morn n=11 colordiff=255 ATsz= 14.0 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0055 morn n=11 colordiff=255 ATsz= 13.5 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0056 morn n=13 colordiff=254 ATsz= 24.2 APsz= 13.3 {'at_plastic': 10, 'ap_plastic': 1, 'at_metal': 2}
+f0057 morn n=12 colordiff=251 ATsz= 26.5 APsz= 14.1 {'at_metal': 2, 'ap_plastic': 1, 'at_plastic': 9}
+f0058 morn n= 8 colordiff=251 ATsz= 27.0 APsz= 15.7 {'at_plastic': 6, 'at_metal': 1, 'ap_plastic': 1}
+f0059 morn n=11 colordiff=253 ATsz= 27.8 APsz= 13.4 {'at_plastic': 9, 'ap_plastic': 1, 'at_metal': 1}
+f0060 morn n= 6 colordiff=255 ATsz= 28.7 APsz=  0.0 {'at_plastic': 6}
+f0061 morn n=11 colordiff=255 ATsz= 18.4 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0062 morn n=12 colordiff=255 ATsz= 19.2 APsz=  0.0 {'at_metal': 2, 'at_plastic': 10}
+f0063 morn n= 7 colordiff=255 ATsz= 17.5 APsz=  0.0 {'at_plastic': 6, 'at_metal': 1}
+f0064 morn n= 5 colordiff=255 ATsz= 22.4 APsz=  0.0 {'at_metal': 1, 'at_plastic': 4}
+f0065 morn n= 9 colordiff=255 ATsz= 21.4 APsz=  0.0 {'at_plastic': 8, 'at_metal': 1}
+f0066 morn n=10 colordiff=255 ATsz= 16.0 APsz=  0.0 {'at_metal': 2, 'at_plastic': 8}
+f0067 morn n=11 colordiff=255 ATsz= 17.0 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0068 morn n=11 colordiff=255 ATsz= 16.4 APsz=  0.0 {'at_metal': 2, 'at_plastic': 9}
+f0069 morn n= 9 colordiff=255 ATsz= 15.5 APsz=  0.0 {'at_metal': 2, 'at_plastic': 7}
+f0070 morn n=11 colordiff=255 ATsz= 17.0 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0071 morn n= 5 colordiff=255 ATsz= 47.0 APsz= 21.0 {'at_plastic': 2, 'ap_metal': 1, 'at_metal': 1, 'ap_plastic': 1}
+f0072 morn n= 6 colordiff=251 ATsz= 42.9 APsz= 20.0 {'ap_plastic': 1, 'at_plastic': 3, 'at_metal': 1, 'ap_metal': 1}
+f0073 morn n= 8 colordiff=255 ATsz= 43.8 APsz= 19.6 {'ap_metal': 3, 'at_plastic': 4, 'ap_plastic': 1}
+f0074 morn n= 5 colordiff=250 ATsz= 47.0 APsz= 17.7 {'at_plastic': 4, 'ap_metal': 1}
+f0075 morn n= 3 colordiff=249 ATsz= 50.5 APsz=  0.0 {'at_plastic': 3}
+f0076 noon n= 8 colordiff=226 ATsz= 36.7 APsz=  0.0 {'at_plastic': 7, 'at_metal': 1}
+f0077 noon n= 9 colordiff=229 ATsz= 38.7 APsz= 17.9 {'at_plastic': 7, 'at_metal': 1, 'ap_metal': 1}
+f0078 noon n= 8 colordiff=227 ATsz= 42.0 APsz= 14.9 {'at_plastic': 5, 'ap_plastic': 3}
+f0079 noon n= 7 colordiff=237 ATsz= 43.0 APsz= 30.2 {'at_plastic': 5, 'ap_plastic': 2}
+f0080 noon n= 9 colordiff=226 ATsz= 39.7 APsz= 19.5 {'at_metal': 1, 'at_plastic': 3, 'ap_plastic': 4, 'ap_metal': 1}
+f0081 noon n= 8 colordiff=231 ATsz= 42.5 APsz= 17.5 {'at_metal': 1, 'at_plastic': 2, 'ap_plastic': 4, 'ap_metal': 1}
+f0082 noon n= 1 colordiff=230 ATsz= 45.0 APsz=  0.0 {'at_plastic': 1}
+f0083 noon n= 1 colordiff=222 ATsz= 50.0 APsz=  0.0 {'at_plastic': 1}
+f0084 noon n= 2 colordiff=224 ATsz= 39.7 APsz= 22.0 {'at_plastic': 1, 'ap_plastic': 1}
+f0085 noon n= 1 colordiff=223 ATsz= 39.0 APsz=  0.0 {'at_plastic': 1}
+f0086 noon n= 9 colordiff=233 ATsz= 39.2 APsz= 15.5 {'at_plastic': 3, 'ap_plastic': 4, 'at_metal': 1, 'ap_metal': 1}
+f0087 noon n= 8 colordiff=225 ATsz= 43.5 APsz= 16.5 {'at_plastic': 2, 'at_metal': 1, 'ap_plastic': 4, 'ap_metal': 1}
+f0088 noon n= 8 colordiff=222 ATsz= 41.4 APsz= 16.5 {'at_plastic': 6, 'ap_plastic': 2}
+f0089 noon n= 5 colordiff=231 ATsz= 42.2 APsz= 22.4 {'at_metal': 1, 'at_plastic': 3, 'ap_metal': 1}
+f0090 noon n= 2 colordiff=231 ATsz= 43.5 APsz=  0.0 {'at_metal': 1, 'at_plastic': 1}
+f0091 noon n= 4 colordiff=232 ATsz= 45.0 APsz= 18.8 {'at_plastic': 3, 'ap_metal': 1}
+f0092 noon n= 7 colordiff=231 ATsz= 49.0 APsz= 21.0 {'at_plastic': 6, 'ap_metal': 1}
+f0093 noon n= 6 colordiff=234 ATsz= 41.2 APsz=  0.0 {'at_plastic': 6}
+f0094 noon n= 9 colordiff=220 ATsz= 37.2 APsz= 16.0 {'at_plastic': 6, 'ap_plastic': 3}
+f0095 noon n= 7 colordiff=228 ATsz= 39.2 APsz= 16.4 {'ap_plastic': 4, 'ap_metal': 1, 'at_plastic': 2}
+f0096 noon n= 4 colordiff=218 ATsz= 45.4 APsz= 19.9 {'at_plastic': 1, 'ap_plastic': 2, 'ap_metal': 1}
+f0097 noon n= 4 colordiff=231 ATsz= 49.0 APsz= 22.0 {'ap_metal': 1, 'ap_plastic': 2, 'at_plastic': 1}
+f0098 noon n= 2 colordiff=215 ATsz= 54.0 APsz= 11.2 {'at_plastic': 1, 'ap_plastic': 1}
+f0099 noon n= 2 colordiff=228 ATsz= 50.9 APsz= 25.0 {'ap_plastic': 1, 'at_plastic': 1}
+f0100 noon n= 9 colordiff=229 ATsz= 31.4 APsz= 12.5 {'at_plastic': 3, 'at_metal': 1, 'ap_plastic': 4, 'ap_metal': 1}
+f0101 noon n= 9 colordiff=222 ATsz= 27.7 APsz= 10.5 {'ap_metal': 1, 'ap_plastic': 4, 'at_plastic': 3, 'at_metal': 1}
+f0102 noon n= 9 colordiff=227 ATsz= 25.9 APsz= 14.0 {'ap_plastic': 7, 'ap_metal': 1, 'at_metal': 1}
+f0103 noon n= 9 colordiff=226 ATsz= 23.7 APsz= 10.5 {'at_metal': 1, 'ap_plastic': 4, 'ap_metal': 1, 'at_plastic': 3}
+f0104 noon n= 9 colordiff=227 ATsz= 26.4 APsz= 11.0 {'at_plastic': 3, 'at_metal': 1, 'ap_plastic': 4, 'ap_metal': 1}
+f0105 noon n=12 colordiff=231 ATsz= 26.5 APsz= 10.4 {'ap_metal': 1, 'ap_plastic': 4, 'at_plastic': 7}
+f0106 noon n=11 colordiff=232 ATsz= 26.7 APsz= 11.5 {'at_plastic': 9, 'at_metal': 1, 'ap_metal': 1}
+f0107 noon n= 9 colordiff=236 ATsz= 25.2 APsz= 11.5 {'at_plastic': 7, 'at_metal': 1, 'ap_metal': 1}
+f0108 noon n= 5 colordiff=227 ATsz= 27.7 APsz= 12.0 {'ap_metal': 1, 'at_plastic': 3, 'at_metal': 1}
+f0109 noon n= 7 colordiff=230 ATsz= 25.5 APsz= 13.5 {'at_metal': 1, 'ap_metal': 1, 'at_plastic': 5}
+f0110 noon n= 5 colordiff=230 ATsz= 21.0 APsz= 12.0 {'at_plastic': 3, 'at_metal': 1, 'ap_metal': 1}
+f0111 noon n= 7 colordiff=229 ATsz= 23.7 APsz= 11.5 {'ap_metal': 1, 'at_metal': 1, 'at_plastic': 5}
+f0112 noon n= 7 colordiff=232 ATsz= 25.5 APsz= 12.5 {'at_plastic': 5, 'at_metal': 1, 'ap_metal': 1}
+f0113 noon n=11 colordiff=228 ATsz= 26.5 APsz= 13.2 {'ap_plastic': 5, 'ap_metal': 1, 'at_plastic': 5}
+f0114 noon n= 9 colordiff=223 ATsz= 30.5 APsz=  9.9 {'ap_plastic': 4, 'ap_metal': 1, 'at_plastic': 4}
+f0115 noon n= 9 colordiff=234 ATsz= 29.7 APsz= 12.0 {'at_plastic': 4, 'ap_metal': 1, 'ap_plastic': 4}
+f0116 noon n= 9 colordiff=228 ATsz= 30.7 APsz= 10.5 {'ap_plastic': 4, 'ap_metal': 1, 'at_plastic': 4}
+f0117 noon n=11 colordiff=220 ATsz= 20.7 APsz=  9.0 {'at_plastic': 6, 'ap_plastic': 4, 'ap_metal': 1}
+f0118 noon n=16 colordiff=235 ATsz= 19.7 APsz=  7.2 {'ap_metal': 2, 'ap_plastic': 4, 'at_plastic': 10}
+f0119 noon n=11 colordiff=225 ATsz= 19.7 APsz=  7.5 {'ap_metal': 1, 'at_plastic': 10}
+f0120 noon n= 7 colordiff=231 ATsz= 19.9 APsz=  8.5 {'at_plastic': 6, 'ap_metal': 1}
+f0121 noon n= 8 colordiff=225 ATsz= 19.5 APsz=  9.0 {'ap_metal': 1, 'at_plastic': 7}
+f0122 noon n= 9 colordiff=244 ATsz= 17.5 APsz= 10.0 {'at_plastic': 7, 'at_metal': 1, 'ap_metal': 1}
+f0123 noon n= 9 colordiff=225 ATsz= 19.7 APsz= 10.5 {'ap_metal': 1, 'at_metal': 1, 'at_plastic': 7}
+f0124 noon n= 7 colordiff=227 ATsz= 20.9 APsz=  9.5 {'at_plastic': 5, 'at_metal': 1, 'ap_metal': 1}
+f0125 noon n=10 colordiff=228 ATsz= 19.4 APsz=  6.2 {'ap_metal': 2, 'ap_plastic': 4, 'at_plastic': 4}
+f0126 noon n=11 colordiff=225 ATsz= 19.5 APsz=  6.5 {'at_plastic': 5, 'ap_plastic': 5, 'ap_metal': 1}
+f0127 noon n= 3 colordiff=227 ATsz= 21.5 APsz=  7.7 {'ap_metal': 1, 'ap_plastic': 1, 'at_plastic': 1}
+f0128 noon n= 1 colordiff=232 ATsz= 20.0 APsz=  0.0 {'at_plastic': 1}
+f0129 noon n= 3 colordiff=225 ATsz= 17.4 APsz=  8.5 {'at_plastic': 1, 'ap_plastic': 2}
+f0130 noon n= 4 colordiff=232 ATsz= 15.7 APsz=  7.7 {'at_plastic': 2, 'ap_plastic': 2}
+f0131 noon n= 3 colordiff=229 ATsz= 16.4 APsz=  9.7 {'at_plastic': 1, 'ap_plastic': 2}
+f0132 noon n= 9 colordiff=227 ATsz= 16.0 APsz=  9.0 {'ap_plastic': 3, 'at_plastic': 6}
+f0133 noon n= 7 colordiff=224 ATsz= 17.2 APsz=  8.5 {'at_plastic': 4, 'ap_plastic': 3}
+f0134 noon n= 9 colordiff=233 ATsz= 17.2 APsz=  7.5 {'ap_plastic': 1, 'at_plastic': 7, 'at_metal': 1}
+f0135 noon n= 9 colordiff=221 ATsz= 15.3 APsz=  7.0 {'at_plastic': 6, 'ap_plastic': 3}
+f0136 noon n=15 colordiff=216 ATsz= 16.0 APsz=  7.5 {'ap_plastic': 3, 'at_plastic': 11, 'at_metal': 1}
+f0137 noon n=11 colordiff=228 ATsz= 16.0 APsz=  0.0 {'at_metal': 1, 'at_plastic': 10}
+f0138 noon n=15 colordiff=226 ATsz= 15.3 APsz=  7.5 {'at_plastic': 11, 'at_metal': 1, 'ap_plastic': 3}
+f0139 noon n=12 colordiff=220 ATsz= 27.0 APsz= 11.5 {'at_plastic': 6, 'ap_plastic': 4, 'at_metal': 1, 'ap_metal': 1}
+f0140 noon n=12 colordiff=228 ATsz= 26.9 APsz= 11.2 {'at_metal': 2, 'ap_metal': 1, 'at_plastic': 8, 'ap_plastic': 1}
+f0141 noon n=11 colordiff=223 ATsz= 28.0 APsz= 15.0 {'at_plastic': 8, 'at_metal': 2, 'ap_metal': 1}
+f0142 noon n=13 colordiff=231 ATsz= 29.2 APsz= 11.4 {'ap_metal': 1, 'at_metal': 2, 'at_plastic': 8, 'ap_plastic': 2}
+f0143 noon n=10 colordiff=220 ATsz= 27.7 APsz= 12.7 {'ap_plastic': 4, 'at_plastic': 4, 'at_metal': 2}
+f0144 noon n=13 colordiff=226 ATsz= 18.5 APsz=  9.0 {'at_metal': 1, 'ap_metal': 1, 'at_plastic': 8, 'ap_plastic': 3}
+f0145 noon n=16 colordiff=243 ATsz= 18.7 APsz=  8.9 {'ap_plastic': 3, 'at_plastic': 10, 'at_metal': 2, 'ap_metal': 1}
+f0146 noon n=15 colordiff=230 ATsz= 20.0 APsz=  9.2 {'ap_metal': 1, 'at_metal': 2, 'at_plastic': 9, 'ap_plastic': 3}
+f0147 noon n=11 colordiff=229 ATsz= 19.4 APsz=  0.0 {'at_plastic': 9, 'at_metal': 2}
+f0148 noon n=11 colordiff=233 ATsz= 19.7 APsz= 10.4 {'at_metal': 2, 'ap_metal': 1, 'at_plastic': 8}
+f0149 noon n=15 colordiff=225 ATsz= 16.0 APsz=  8.0 {'at_plastic': 10, 'ap_plastic': 3, 'at_metal': 2}
+f0150 noon n=14 colordiff=231 ATsz= 16.0 APsz=  6.9 {'at_metal': 2, 'at_plastic': 9, 'ap_plastic': 3}
+f0151 noon n=16 colordiff=228 ATsz= 16.2 APsz= 10.6 {'ap_plastic': 3, 'at_plastic': 10, 'at_metal': 2, 'ap_metal': 1}
+f0152 noon n=13 colordiff=223 ATsz= 17.0 APsz= 10.5 {'at_metal': 1, 'at_plastic': 9, 'ap_plastic': 3}
+f0153 noon n=15 colordiff=222 ATsz= 16.7 APsz=  9.0 {'ap_plastic': 3, 'at_plastic': 10, 'at_metal': 2}
+f0154 noon n= 9 colordiff=227 ATsz= 35.3 APsz= 17.0 {'at_plastic': 7, 'at_metal': 1, 'ap_metal': 1}
+f0155 noon n= 9 colordiff=227 ATsz= 39.7 APsz= 15.4 {'ap_metal': 1, 'at_metal': 1, 'at_plastic': 7}
+f0156 noon n= 9 colordiff=221 ATsz= 42.5 APsz= 16.5 {'at_plastic': 3, 'ap_plastic': 4, 'ap_metal': 1, 'at_metal': 1}
+f0157 noon n= 9 colordiff=224 ATsz= 45.3 APsz= 18.5 {'ap_metal': 1, 'ap_plastic': 4, 'at_plastic': 3, 'at_metal': 1}
+f0158 noon n= 8 colordiff=230 ATsz= 38.5 APsz= 17.4 {'ap_metal': 1, 'at_plastic': 3, 'ap_plastic': 4}
+f0159 afte n= 6 colordiff=241 ATsz= 39.7 APsz= 22.7 {'at_plastic': 4, 'ap_plastic': 2}
+f0160 afte n= 6 colordiff=241 ATsz= 45.4 APsz= 19.5 {'at_plastic': 3, 'ap_metal': 2, 'ap_plastic': 1}
+f0161 afte n= 6 colordiff=238 ATsz= 43.0 APsz= 20.0 {'at_plastic': 3, 'ap_plastic': 1, 'ap_metal': 2}
+f0162 afte n= 6 colordiff=237 ATsz= 43.5 APsz= 18.7 {'at_plastic': 3, 'ap_plastic': 1, 'ap_metal': 2}
+f0163 afte n= 6 colordiff=243 ATsz= 43.5 APsz= 19.2 {'at_plastic': 3, 'ap_plastic': 1, 'ap_metal': 2}
+f0164 afte n= 2 colordiff=254 ATsz=  0.0 APsz=  7.2 {'ap_metal': 2}
+f0165 afte n= 7 colordiff=244 ATsz= 39.4 APsz= 13.5 {'at_plastic': 3, 'ap_metal': 2, 'at_metal': 1, 'ap_plastic': 1}
+f0166 afte n= 3 colordiff=237 ATsz= 49.5 APsz= 11.8 {'at_plastic': 1, 'ap_metal': 1, 'at_metal': 1}
+f0167 afte n= 5 colordiff=242 ATsz= 43.5 APsz= 11.0 {'at_plastic': 2, 'ap_metal': 2, 'ap_plastic': 1}
+f0168 afte n= 3 colordiff=242 ATsz= 59.2 APsz=  9.0 {'at_plastic': 2, 'ap_metal': 1}
+f0169 afte n= 5 colordiff=237 ATsz= 47.7 APsz= 23.0 {'at_plastic': 4, 'ap_plastic': 1}
+f0170 afte n= 4 colordiff=244 ATsz=  0.0 APsz= 18.7 {'ap_plastic': 3, 'ap_metal': 1}
+f0171 afte n= 6 colordiff=242 ATsz= 29.5 APsz= 13.7 {'at_plastic': 3, 'ap_metal': 1, 'ap_plastic': 2}
+f0172 afte n= 6 colordiff=241 ATsz= 29.9 APsz= 13.3 {'at_plastic': 3, 'ap_plastic': 2, 'ap_metal': 1}
+f0173 afte n= 7 colordiff=243 ATsz= 27.2 APsz= 13.9 {'at_plastic': 3, 'at_metal': 1, 'ap_metal': 1, 'ap_plastic': 2}
+f0174 afte n= 7 colordiff=241 ATsz= 28.2 APsz= 12.0 {'at_plastic': 3, 'at_metal': 1, 'ap_plastic': 2, 'ap_metal': 1}
+f0175 afte n= 6 colordiff=241 ATsz= 29.0 APsz=  9.5 {'at_plastic': 3, 'ap_metal': 3}
+f0176 afte n= 7 colordiff=248 ATsz= 22.5 APsz=  9.5 {'at_plastic': 4, 'ap_metal': 3}
+f0177 afte n= 5 colordiff=247 ATsz= 25.0 APsz= 14.0 {'at_plastic': 4, 'ap_metal': 1}
+f0178 afte n= 2 colordiff=243 ATsz= 30.4 APsz=  0.0 {'at_plastic': 2}
+f0179 afte n= 8 colordiff=238 ATsz= 27.5 APsz= 15.5 {'at_plastic': 4, 'at_metal': 1, 'ap_metal': 1, 'ap_plastic': 2}
+f0180 afte n= 4 colordiff=239 ATsz= 28.0 APsz= 11.6 {'at_plastic': 1, 'ap_plastic': 1, 'ap_metal': 2}
+f0181 afte n= 2 colordiff=239 ATsz= 21.5 APsz=  9.8 {'at_plastic': 1, 'ap_plastic': 1}
+f0182 afte n= 4 colordiff=238 ATsz= 18.0 APsz=  0.0 {'at_plastic': 4}
+f0183 afte n= 7 colordiff=235 ATsz= 14.5 APsz=  0.0 {'at_plastic': 7}
+f0184 afte n= 8 colordiff=236 ATsz= 11.7 APsz=  9.0 {'at_plastic': 6, 'ap_plastic': 2}
+f0185 afte n= 9 colordiff=237 ATsz= 12.0 APsz=  9.0 {'at_plastic': 7, 'ap_plastic': 2}
+f0186 afte n= 7 colordiff=238 ATsz= 12.7 APsz= 12.0 {'at_plastic': 6, 'ap_plastic': 1}
+f0187 afte n=10 colordiff=235 ATsz= 12.0 APsz=  6.0 {'at_plastic': 9, 'ap_plastic': 1}
+f0188 afte n=12 colordiff=240 ATsz= 12.0 APsz= 13.5 {'ap_plastic': 2, 'ap_metal': 1, 'at_plastic': 9}
+f0189 afte n=11 colordiff=238 ATsz= 12.2 APsz= 12.4 {'ap_plastic': 2, 'at_plastic': 8, 'ap_metal': 1}
+f0190 afte n=12 colordiff=238 ATsz= 11.0 APsz= 11.5 {'ap_plastic': 2, 'at_plastic': 9, 'ap_metal': 1}
+f0191 afte n= 2 colordiff=231 ATsz= 10.2 APsz=  0.0 {'at_plastic': 2}
+f0192 afte n= 1 colordiff=231 ATsz= 10.0 APsz=  0.0 {'at_plastic': 1}
+f0193 afte n= 4 colordiff=229 ATsz=  9.2 APsz=  0.0 {'at_plastic': 4}
+f0194 afte n= 5 colordiff=225 ATsz=  9.9 APsz=  0.0 {'at_plastic': 5}
+f0195 afte n= 3 colordiff=234 ATsz=  7.7 APsz=  0.0 {'at_plastic': 3}
+f0196 afte n= 4 colordiff=231 ATsz=  6.9 APsz=  0.0 {'at_plastic': 4}
+f0197 afte n= 4 colordiff=230 ATsz=  8.8 APsz=  0.0 {'at_plastic': 4}
+f0198 afte n= 8 colordiff=236 ATsz= 30.0 APsz= 16.4 {'ap_metal': 2, 'at_metal': 1, 'at_plastic': 3, 'ap_plastic': 2}
+f0199 afte n=13 colordiff=240 ATsz= 23.5 APsz= 11.9 {'ap_metal': 1, 'at_metal': 1, 'at_plastic': 8, 'ap_plastic': 3}
+f0200 afte n=11 colordiff=240 ATsz= 25.5 APsz= 11.0 {'ap_plastic': 3, 'at_plastic': 7, 'ap_metal': 1}
+f0201 afte n=14 colordiff=243 ATsz= 24.2 APsz= 12.5 {'ap_metal': 1, 'at_metal': 2, 'at_plastic': 8, 'ap_plastic': 3}
+f0202 afte n=14 colordiff=243 ATsz= 25.9 APsz= 13.0 {'ap_plastic': 3, 'at_plastic': 8, 'at_metal': 3}
+f0203 afte n= 7 colordiff=246 ATsz= 20.2 APsz=  9.8 {'at_metal': 1, 'at_plastic': 5, 'ap_plastic': 1}
+f0204 afte n=15 colordiff=237 ATsz= 19.5 APsz= 11.5 {'ap_plastic': 4, 'at_plastic': 9, 'at_metal': 2}
+f0205 afte n=15 colordiff=235 ATsz= 18.5 APsz= 11.2 {'at_metal': 2, 'ap_metal': 1, 'at_plastic': 9, 'ap_plastic': 3}
+f0206 afte n=16 colordiff=241 ATsz= 17.5 APsz= 12.4 {'ap_plastic': 3, 'at_plastic': 11, 'ap_metal': 2}
+f0207 afte n= 5 colordiff=240 ATsz= 20.7 APsz= 18.0 {'ap_metal': 1, 'at_plastic': 4}
+f0208 afte n=14 colordiff=244 ATsz= 15.5 APsz= 10.7 {'at_plastic': 8, 'ap_plastic': 4, 'at_metal': 2}
+f0209 afte n=15 colordiff=242 ATsz= 15.5 APsz= 10.5 {'at_metal': 2, 'at_plastic': 9, 'ap_plastic': 4}
+f0210 afte n=14 colordiff=240 ATsz= 16.0 APsz=  9.5 {'ap_plastic': 5, 'at_plastic': 8, 'at_metal': 1}
+f0211 afte n=13 colordiff=239 ATsz= 15.9 APsz= 11.0 {'at_metal': 2, 'at_plastic': 10, 'ap_plastic': 1}
+f0212 afte n= 7 colordiff=238 ATsz= 15.4 APsz= 14.0 {'ap_plastic': 1, 'at_plastic': 5, 'at_metal': 1}
+f0213 afte n= 8 colordiff=240 ATsz= 36.5 APsz= 13.3 {'at_metal': 1, 'at_plastic': 4, 'ap_plastic': 3}
+f0214 afte n= 4 colordiff=248 ATsz= 47.2 APsz=  0.0 {'at_plastic': 4}
+f0215 afte n= 5 colordiff=244 ATsz= 55.0 APsz= 17.5 {'at_plastic': 2, 'ap_plastic': 2, 'ap_metal': 1}
+f0216 afte n= 6 colordiff=244 ATsz= 37.0 APsz= 18.4 {'ap_metal': 1, 'ap_plastic': 2, 'at_plastic': 3}
+f0217 afte n= 5 colordiff=242 ATsz= 50.4 APsz= 12.5 {'at_plastic': 3, 'at_metal': 1, 'ap_metal': 1}

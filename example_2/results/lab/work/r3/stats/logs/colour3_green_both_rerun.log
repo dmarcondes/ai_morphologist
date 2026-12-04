@@ -1,0 +1,9 @@
+green_both: built in 987 s
+green_both	D	73	39	24	56	45	36	45	8/17/26	19/2/10	12/5/20	4.5	restricted to FIDS[::3] for comparison
+green_both	A1	73	39	24	51	45	35	43	8/17/22	19/2/9	12/5/20	4.5	restricted to FIDS[::3] for comparison
+green_both	A2	73	41	50	48	46	58	34	9/40/16	18/4/12	14/6/20	4.5	every third frame (FIDS[::3])
+green_both	B1	73	38	24	54	45	36	43	8/17/26	19/2/8	11/5/20	4.5	restricted to FIDS[::3] for comparison
+green_both	B2	73	36	26	49	44	34	41	8/20/26	17/2/6	11/4/17	4.5	restricted to FIDS[::3] for comparison
+green_both	B3	73	38	24	56	45	32	48	9/17/26	18/2/11	11/5/19	4.5	every third frame (FIDS[::3])
+green_both: mean share of pixels with a channel at 0/255 0.0092, outside [0,255] 0.0000
+green_both wall 1089.43 s

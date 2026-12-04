@@ -1,0 +1,4 @@
+TOTAL err=322  ap_miss=149/399 at_miss=128/1364 fa=45  max_time=5.4s
+  morning   err=138 ap_miss=23/47 at_miss=91/579 fa=24
+  noon      err=98 ap_miss=82/223 at_miss=9/483 fa=7
+  afternoon err=86 ap_miss=44/129 at_miss=28/302 fa=14

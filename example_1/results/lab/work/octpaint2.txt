@@ -1,0 +1,5 @@
+all women: OR 6.52 slope 0.543 delta 3.45
+odd women (w01, w03, ...): OR 7.70 slope 0.536 delta 3.81
+even women: OR 4.76 slope 0.562 delta 2.77
+leaving one woman out: delta min 3.00 median 3.46 max 3.72
+coarse particles in paint with S < 6 (the numerator of the odds of the coarse class): 40

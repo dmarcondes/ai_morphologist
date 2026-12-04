@@ -1,0 +1,4 @@
+w02 CC_recent 10470 10177 4.4
+w02 MLO_recent 14893 14350 3.4
+w02 CC_prior 10595 10857 2.7
+w02 MLO_prior 16864 15411 4.7

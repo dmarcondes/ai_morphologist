@@ -1,0 +1,48 @@
+fig_back2.py: operator work/tmp_fb2/op, runs work/runs/final, data ../data, figures work/tmp_fb2/figs
+== f_views.png: the two-view pairing (run work/runs/final); TOL_V = 20 mm, E_PAIR = 0.5, E_SINGLE = 0.5
+pair w02 CC_recent#0 - MLO_recent#0: single finals 0.56 / 5.31, pair final 5.87, pair makes it pass: [False, False], targets found: [1, 1]
+pair w12 CC_recent#0 - MLO_recent#0: single finals 0.19 / -0.33, pair final 0.63, pair makes it pass: [False, True], targets found: [0, 0]
+pair w14 CC_recent#0 - MLO_recent#0: single finals 10.67 / 7.46, pair final 17.72, pair makes it pass: [False, False], targets found: [1, 1]
+pair w17 CC_recent#0 - MLO_recent#0: single finals 2.33 / 2.88, pair final 5.96, pair makes it pass: [False, False], targets found: [1, 1]
+pair w21 CC_recent#0 - MLO_recent#0: single finals 2.53 / 5.58, pair final 8.03, pair makes it pass: [False, False], targets found: [1, 1]
+pair w23 CC_recent#0 - MLO_recent#0: single finals 6.58 / 8.73, pair final 15.17, pair makes it pass: [False, False], targets found: [1, 1]
+pair w23 CC_recent#2 - MLO_recent#1: single finals -0.32 / -0.09, pair final 1.35, pair makes it pass: [True, True], targets found: [0, 0]
+pair w25 CC_recent#0 - MLO_recent#0: single finals 12.61 / 6.85, pair final 19.19, pair makes it pass: [False, False], targets found: [1, 1]
+pair w25 CC_recent#1 - MLO_recent#1: single finals 3.70 / 1.40, pair final 5.32, pair makes it pass: [False, False], targets found: [2, 2]
+pair w27 CC_recent#0 - MLO_recent#0: single finals 1.91 / 0.87, pair final 3.37, pair makes it pass: [False, False], targets found: [1, 1]
+pair w28 CC_recent#0 - MLO_recent#0: single finals 4.29 / 0.99, pair final 5.48, pair makes it pass: [False, False], targets found: [1, 1]
+pair w31 CC_recent#0 - MLO_recent#0: single finals -0.17 / -0.29, pair final 0.42, pair makes it pass: [True, True], targets found: [1, 1]
+pair w34 CC_recent#1 - MLO_recent#0: single finals -0.01 / 2.43, pair final 3.09, pair makes it pass: [True, False], targets found: [0, 1]
+pair w38 CC_recent#0 - MLO_recent#0: single finals 0.36 / -0.08, pair final 0.86, pair makes it pass: [False, True], targets found: [0, 0]
+figure case: w31: CC_recent group 0 and MLO_recent group 0 (criterion: the pair score makes both regions pass and both found a target: True)
+nipple distances: CC_recent 59.67 mm, MLO_recent 59.70 mm, |difference| = 0.02 mm (TOL_V = 20)
+band fractions: of the zone of MLO_recent within TOL_V of 59.7 mm: 0.2736; of the zone of CC_recent within TOL_V of 59.7 mm: 0.3875; f = 0.3875
+single-image scores (-log10 NFA): a = 0.432 (k 3), b = 0.307 (k 3); single finals a - log10 4 = -0.170, -0.295
+pair score a + b - log10 f - log10(1 + (a+b) ln 10) = 0.719; minus log10(1/E_PAIR) = 0.418
+final scores of the answer regions of w31 CC_recent: [np.float64(0.418)]
+final scores of the answer regions of w31 MLO_recent: [np.float64(0.418)]
+groups alive at the two-view stage, CC_recent: #0 (y, x) = (1646, 2659) score 0.43 k 3 single final -0.17
+groups alive at the two-view stage, MLO_recent: #0 (y, x) = (2655, 2565) score 0.31 k 3 single final -0.29; #1 (y, x) = (672, 2494) score 0.08 k 4 single final -0.52
+  pair tested: CC_recent#0 - MLO_recent#0 score 0.719
+wrote work/tmp_fb2/figs/f_views.png
+== f_false.png: answer regions that found no target (run work/runs/final); tile 15 mm about the centroid of the drawn region
+colours: cyan + = members of the answered group (new body: its place), magenta = paint, green = target region
+answer regions that found no target: 16
+false w02 MLO_recent region 2: centroid (225, 481) px, final 0.659, score 1.261, rule single, k 7, members drawn 7, paint components in the tile 0, target pixels in the tile 0, distance to the nearest target 114.2 mm
+false w09 CC_recent region 1: centroid (1812, 1464) px, final 0.899, score 1.501, rule single, k 6, members drawn 6, paint components in the tile 0, target pixels in the tile 0, distance to the nearest target 97.7 mm
+false w12 CC_recent region 1: centroid (1332, 2607) px, final 0.629, score 0.795, rule pair, k 5, members drawn 5, paint components in the tile 8, target pixels in the tile 0, no target in the image
+false w12 CC_recent region 2: centroid (3320, 2846) px, final 0.132, score 0.734, rule single, k 3, members drawn 3, paint components in the tile 0, target pixels in the tile 0, no target in the image
+false w12 MLO_recent region 1: centroid (2566, 2646) px, final 0.629, score 0.273, rule pair, k 3, members drawn 3, paint components in the tile 0, target pixels in the tile 0, no target in the image
+false w13 CC_recent region 1: centroid (3089, 56) px, final 2.050, score 2.652, rule single, k 9, members drawn 9, paint components in the tile 0, target pixels in the tile 0, no target in the image
+false w14 MLO_recent region 2: centroid (2759, 1058) px, final 0.626, score 1.228, rule single, k 4, members drawn 4, paint components in the tile 4, target pixels in the tile 0, distance to the nearest target 39.3 mm
+false w17 MLO_recent region 2: centroid (1501, 1854) px, final 0.178, score 0.780, rule single, k 7, members drawn 7, paint components in the tile 1, target pixels in the tile 0, distance to the nearest target 66.2 mm
+wrote work/tmp_fb2/figs/f_false_1.png
+false w23 CC_recent region 2: centroid (2466, 1165) px, final 0.885, score 1.487, rule single, k 11, members drawn 11, paint components in the tile 3, target pixels in the tile 0, distance to the nearest target 107.7 mm
+false w23 CC_recent region 3: centroid (1987, 1229) px, final 1.350, score 0.282, rule pair, k 10, members drawn 10, paint components in the tile 0, target pixels in the tile 0, distance to the nearest target 84.9 mm
+false w23 MLO_recent region 2: centroid (2616, 951) px, final 1.350, score 0.517, rule pair, k 6, members drawn 6, paint components in the tile 5, target pixels in the tile 0, distance to the nearest target 88.2 mm
+false w25 MLO_recent region 3: centroid (2599, 1100) px, final 1.250, score 1.852, rule single, k 13, members drawn 13, paint components in the tile 15, target pixels in the tile 27854, distance to the nearest target 0.0 mm
+false w28 CC_recent region 2: centroid (2184, 128) px, final 0.652, score 1.254, rule single, k 12, members drawn 12, paint components in the tile 0, target pixels in the tile 0, distance to the nearest target 24.7 mm
+false w34 CC_recent region 1: centroid (2069, 1566) px, final 3.090, score 0.591, rule pair, k 4, members drawn 4, paint components in the tile 0, target pixels in the tile 0, no target in the image
+false w38 CC_recent region 1: centroid (1855, 2886) px, final 0.865, score 0.958, rule pair, k 3, members drawn 3, paint components in the tile 1, target pixels in the tile 0, no target in the image
+false w38 MLO_recent region 1: centroid (2303, 2667) px, final 0.865, score 0.525, rule pair, k 3, members drawn 3, paint components in the tile 1, target pixels in the tile 0, no target in the image
+wrote work/tmp_fb2/figs/f_false_2.png

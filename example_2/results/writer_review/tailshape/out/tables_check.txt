@@ -1,0 +1,4 @@
+f0001 candidates() rows 3081 stored rows 3081 equal up to row order: True ['V', 'Th']
+f0002 candidates() rows 3083 stored rows 3083 equal up to row order: True ['V', 'Th']
+f0003 candidates() rows 3081 stored rows 3081 equal up to row order: True ['V', 'Th']
+fin2 vs run_lab_final: frames differing 0 of 217 max abs diff 0.0

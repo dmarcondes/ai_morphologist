@@ -1,0 +1,15 @@
+strokes under 0.2 mm: 469; isolated (no other paint within 6 px): 195; of the isolated: in a target region 39, on recent images 108, single pixel 83
+isolated: n 195, controls 384
+   an object (any score) at the stroke: 0.031 | at the control 0.000
+   AUC of the best object score, stroke against control: 0.515 (90 % 0.505 - 0.526); share above the control 95th percentile (-9.00): 0.031
+   answers (S >= ln 7): 2 of 195 strokes (0.010) | 0 of 384 controls (0.000)
+   S >= 0: 0.010 | 0.000;  S >= 4: 0.000 | 0.000
+not isolated (other paint within 6 px): n 274, controls 524
+   an object (any score) at the stroke: 0.004 | at the control 0.006
+   AUC of the best object score, stroke against control: 0.499 (90 % 0.495 - 0.503); share above the control 95th percentile (-9.00): 0.004
+   answers (S >= ln 7): 0 of 274 strokes (0.000) | 0 of 524 controls (0.000)
+   S >= 0: 0.004 | 0.000;  S >= 4: 0.000 | 0.000
+isolated tiny strokes answered (S >= ln 7): woman image (y, x) diameter mm, pixels, S, in target region
+   w21 CC_recent (1615,909) 0.19 mm 6 px S 2.2 -
+   w21 MLO_recent (689,686) 0.11 mm 2 px S 3.9 -
+isolated tiny strokes per image kind: recent with target region 39, recent without 69, prior 87

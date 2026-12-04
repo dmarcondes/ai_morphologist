@@ -1,0 +1,81 @@
+== 1. result at the model threshold (log-odds 0)
+sensors only (before the spacing law): 117 AP / 98 AT missed, 114 answers on no box [on a physical mine without a box 52, beside a boxed mine outside its box 0, on no mine 58, frame not registered 4, second answer in a box 0]
+   morning 22/77/56  noon 62/2/29  afternoon 33/19/29
+final: 90 AP / 66 AT missed, 148 answers on no box [on a physical mine without a box 76, beside a boxed mine outside its box 0, on no mine 68, frame not registered 4, second answer in a box 0]
+   morning 20/46/69  noon 49/2/30  afternoon 21/18/49
+== 2. the triple along the threshold (final score)
+threshold (log-odds) | posterior | AP missed | AT missed | answers on no box | of which: unboxed physical mine / beside a boxed mine / no mine / unregistered / second in box | sum
+  +4.0 | 0.98 | 194 | 188 | 16 | 12 / 0 / 2 / 2 / 0 | 398
+  +3.0 | 0.95 | 166 | 141 | 21 | 14 / 0 / 4 / 3 / 0 | 328
+  +2.0 | 0.88 | 138 | 124 | 31 | 21 / 0 / 7 / 3 / 0 | 293
+  +1.5 | 0.82 | 132 | 106 | 51 | 38 / 0 / 10 / 3 / 0 | 289
+  +1.0 | 0.73 | 123 | 92 | 65 | 43 / 0 / 19 / 3 / 0 | 280
+  +0.5 | 0.62 | 108 | 76 | 98 | 59 / 0 / 36 / 3 / 0 | 282
+  +0.0 | 0.50 | 90 | 66 | 148 | 76 / 0 / 68 / 4 / 0 | 304
+  -0.5 | 0.38 | 75 | 57 | 221 | 93 / 0 / 123 / 5 / 0 | 353
+  -1.0 | 0.27 | 58 | 48 | 358 | 124 / 2 / 224 / 8 / 0 | 464
+  -1.5 | 0.18 | 47 | 39 | 608 | 168 / 3 / 428 / 9 / 0 | 694
+  -2.0 | 0.12 | 34 | 29 | 996 | 193 / 6 / 777 / 20 / 0 | 1059
+  -3.0 | 0.05 | 18 | 25 | 3091 | 266 / 10 / 2729 / 86 / 0 | 3134
+at 138 answers on no box (threshold 0.13): 95 / 68 / 138, misses 163 ; round 2 at its threshold: 91 / 62 / 138
+== 3. recall by class and session, and by box half-size (final, threshold 0); round 2 in brackets
+  ap_metal   morning 14/22 (0.64)  noon 35/55 (0.64)  afternoon 36/46 (0.78)   all 0.69 [0.67]
+  ap_plastic morning 13/25 (0.52)  noon 139/168 (0.83)  afternoon 72/83 (0.87)   all 0.81 [0.82]
+  at_metal   morning 64/99 (0.65)  noon 58/58 (1.00)  afternoon 27/27 (1.00)   all 0.81 [0.83]
+  at_plastic morning 469/480 (0.98)  noon 423/425 (1.00)  afternoon 257/275 (0.93)   all 0.97 [0.97]
+  half-size [0, 4) px: 85 boxes, recall 0.47 [0.51]
+  half-size [4, 6) px: 239 boxes, recall 0.83 [0.85]
+  half-size [6, 8) px: 354 boxes, recall 0.91 [0.89]
+  half-size [8, 11) px: 516 boxes, recall 0.94 [0.94]
+  half-size [11, 14) px: 246 boxes, recall 0.97 [0.98]
+  half-size [14, 20) px: 197 boxes, recall 0.99 [1.00]
+  half-size [20, 99) px: 126 boxes, recall 1.00 [0.99]
+  boxes touching the frame border: 93, recall 0.80 [0.78]; others: recall 0.92 [0.92]
+  boxes found now and not in round 2: 28 ; found in round 2 and not now: 31
+== 4. answers (final log-odds >= 0) by the sensor that made them, per session: boxed target / unboxed physical mine / no mine / beside or unknown
+  visible alone (v_V >= 6, v_Th < 2)                      morning     33 /  12 /   4 /   1
+  visible alone (v_V >= 6, v_Th < 2)                      noon       316 /   7 /   5 /   0
+  visible alone (v_V >= 6, v_Th < 2)                      afternoon  129 /   9 /   7 /   0
+  thermal alone (v_V < 2, v_Th >= 6)                      morning     17 /  12 /   0 /   0
+  thermal alone (v_V < 2, v_Th >= 6)                      noon         0 /   0 /   2 /   0
+  thermal alone (v_V < 2, v_Th >= 6)                      afternoon    0 /   0 /   8 /   0
+  both (>= 4 each)                                        morning    415 /   8 /   6 /   1
+  both (>= 4 each)                                        noon       224 /   0 /   3 /   0
+  both (>= 4 each)                                        afternoon  200 /   7 /   4 /   1
+  neither above 4 (admitted by the pattern or weak pair)  morning      0 /   0 /   2 /   0
+  neither above 4 (admitted by the pattern or weak pair)  noon         2 /   0 /   0 /   0
+  neither above 4 (admitted by the pattern or weak pair)  afternoon    1 /   1 /   1 /   0
+== 5. fitted parameters per session (median, quartiles)
+  morning   candidates: a_V 0.102 (0.096-0.109)  a_Th 0.130 (0.118-0.138)  q_V 0.95  q_Th by band [0.54, 0.68, 0.74, 0.74]  lambda/c 11.2 | objects: a 0.076 (0.071-0.080)  q 0.94  mu 12.3 (7.6-15.1); boxes per frame 8.3; answers per frame: sensors 7.8, final 8.4; spacing law applied in 54 of 75 frames
+  noon      candidates: a_V 0.079 (0.073-0.084)  a_Th 0.184 (0.150-0.239)  q_V 0.95  q_Th by band [0.52, 0.53, 0.56, 0.59]  lambda/c 10.5 | objects: a 0.068 (0.063-0.072)  q 0.94  mu 12.5 (8.4-15.0); boxes per frame 8.5; answers per frame: sensors 8.1, final 8.3; spacing law applied in 36 of 83 frames
+  afternoon candidates: a_V 0.086 (0.080-0.093)  a_Th 0.162 (0.126-0.196)  q_V 0.94  q_Th by band [0.54, 0.56, 0.65, 0.67]  lambda/c 8.1 | objects: a 0.072 (0.067-0.078)  q 0.94  mu 9.9 (6.5-12.7); boxes per frame 7.3; answers per frame: sensors 6.9, final 7.5; spacing law applied in 27 of 59 frames
+  iterations of the kept candidate fit: median 15, max 34; frames with no answer: 3
+== 6. named frames: boxes / answered targets / other answers  [round 2]
+  f0043: 5 / 5 / 1  [5 / 2 / 3]
+  f0164: 2 / 0 / 0  [2 / 1 / 0]
+  f0191: 2 / 0 / 0  [2 / 1 / 0]
+  f0192: 1 / 1 / 0  [1 / 1 / 1]
+  f0193: 4 / 4 / 1  [4 / 4 / 2]
+  f0194: 5 / 1 / 0  [5 / 2 / 0]
+  f0195: 3 / 0 / 0  [3 / 1 / 1]
+  f0196: 4 / 4 / 2  [4 / 4 / 3]
+  f0197: 4 / 0 / 2  [4 / 0 / 2]
+   the person of f0043 (referee E: F008): object at (30, 482): sensor log-odds 12.82, final -17.18, v_V 18.2, v_Th 8.0; spacing law applied in the frame: True
+== 7. named views (referees E and M): best object of the box (+-2 px): v_V, v_Th, sensor log-odds, final log-odds, found?  [round 2: sensor, final]
+  M117                       f0160 box 4 (ap_metal, half-size 6.5, spacing law applied True): v_V 8.9 v_Th 0.0 sensors -1.25 final -4.33, MISSED  [-2.02, -4.62]
+  M120                       f0166 box 1 (ap_metal, half-size 5.9, spacing law applied False): v_V 10.9 v_Th 0.0 sensors -0.11 final -0.11, MISSED  [-0.02, -0.02]
+  M121                       f0167 box 2 (ap_metal, half-size 5.2, spacing law applied False): v_V 10.5 v_Th 0.0 sensors -0.30 final -0.30, MISSED  [-0.43, -0.43]
+  M122                       f0167 box 3 (ap_metal, half-size 5.5, spacing law applied False): v_V 5.9 v_Th 0.0 sensors -3.87 final -3.87, MISSED  [-4.30, -4.30]
+  M125                       f0179 box 4 (ap_metal, half-size 7.2, spacing law applied True): v_V 8.7 v_Th 6.5 sensors +3.95 final +2.16, found  [+1.38, -0.77]
+  M126                       f0180 box 3 (ap_metal, half-size 4.0, spacing law applied False): v_V 7.7 v_Th 0.0 sensors -3.34 final -3.34, MISSED  [-3.62, -3.62]
+  M137                       f0195 box 2 (at_plastic, half-size 3.9, spacing law applied False): v_V 5.1 v_Th 0.0 sensors -12.71 final -12.71, MISSED  [-2.78, -2.78]
+  M152                       f0215 box 1 (at_plastic, half-size 29.0, spacing law applied False): v_V 6.7 v_Th 5.2 sensors +0.30 final +0.30, found  [-0.04, -3.35]
+  M030 (F032)                f0041 box 4 (at_plastic, half-size 11.0, spacing law applied True): v_V 1.1 v_Th 8.8 sensors +0.57 final +3.49, found  [-4.05, -6.64]
+  M129 (F099)                f0187 box 5 (ap_plastic, half-size 3.0, spacing law applied True): v_V 6.7 v_Th 0.0 sensors -1.84 final -4.64, MISSED  [-2.48, -5.83]
+  M148 (F128; target slip)   f0210 box 0 (ap_plastic, half-size 4.8, spacing law applied True): v_V 7.3 v_Th 4.9 sensors +3.25 final +5.83, found  [no object]
+== 8. boxed mines the sensors answer and the spacing law removes (sensor log-odds >= 0, final < 0, box then missed), and the reverse
+  round 3: removed 8: f0016:0(ap) f0020:8(at) f0057:0(at) f0077:8(ap) f0106:10(ap) f0142:11(ap) f0154:8(ap) f0155:0(ap) ; admitted (missed by the sensors, found after the law) 67
+  round 2: removed 14: f0023:7(ap) f0057:0(at) f0059:10(at) f0073:0(ap) f0077:8(ap) f0106:10(ap) f0113:9(at) f0117:9(ap) f0163:1(at) f0179:4(ap) f0198:0(ap) f0205:2(ap) f0208:10(ap) f0213:6(ap) ; admitted (missed by the sensors, found after the law) 86
+== 9. answers on no box within 12 px of the frame border (seam answers), by label: unboxed physical mine / beside a boxed mine / no mine / unregistered
+  round 3: 12 of 148 answers on no box: 5 / 0 / 5 / 2  (the 12-px border strip is 8.3% of the frame)
+  round 2: 12 of 138 answers on no box: 3 / 0 / 7 / 2  (the 12-px border strip is 8.3% of the frame)

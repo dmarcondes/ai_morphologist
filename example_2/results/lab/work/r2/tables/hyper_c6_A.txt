@@ -1,0 +1,9 @@
+frames used: 193
+a_0: mean 0.083 sd 0.028 quartiles [0.06, 0.077, 0.101] -> Gamma(shape 8.73, rate 105.58)
+q_0: mean 0.997 sd 0.018 quartiles [0.999, 0.999, 0.999] -> shrink to 0.997, weight 8.0
+a_1: mean 0.234 sd 0.208 quartiles [0.115, 0.159, 0.25] -> Gamma(shape 1.27, rate 5.42)
+q_1: mean 0.627 sd 0.308 quartiles [0.431, 0.728, 0.897] -> shrink to 0.627, weight 1.5
+  pooled targets band 0 (n=88): stat 0 a 0.122 q 1.00  stat 1 a 0.655 q 0.02
+  pooled targets band 1 (n=559): stat 0 a 0.079 q 1.00  stat 1 a 0.186 q 0.26
+  pooled targets band 2 (n=882): stat 0 a 0.067 q 1.00  stat 1 a 0.132 q 0.82
+  pooled targets band 3 (n=226): stat 0 a 0.069 q 1.00  stat 1 a 0.116 q 1.00

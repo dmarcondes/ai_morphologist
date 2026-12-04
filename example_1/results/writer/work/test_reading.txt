@@ -1,0 +1,32 @@
+reading of the 47 answer regions of the test that found no target (mine, not a radiologist's)
+  vascular  12   women without targets  0   women with targets 12   training 2
+  coarse     7   women without targets  2   women with targets  5   training 2
+  calcium   13   women without targets  5   women with targets  8   training 2
+  body       2   women without targets  0   women with targets  2   training 0
+  line       6   women without targets  4   women with targets  2   training 6
+  tissue     4   women without targets  3   women with targets  1   training 3
+  ?          3   women without targets  0   women with targets  3   training 1
+  calcium (all four classes): test 34 on 120 recent images = 0.283 per image (women without targets 7 on 60 = 0.117; with targets 27 on 60 = 0.450); training 6 on 76 = 0.079 per image
+  tissue (both classes): test 10 on 120 recent images = 0.083 per image (women without targets 7 on 60 = 0.117; with targets 3 on 60 = 0.050); training 9 on 76 = 0.118 per image
+  cannot tell: test 3 on 120 recent images = 0.025 per image (women without targets 0 on 60 = 0.000; with targets 3 on 60 = 0.050); training 1 on 76 = 0.013 per image
+  by failure named (a region can carry two): F11 7, F12 27, F13 6, F14 3; none named 6
+  pair-rule regions whose group is not answered alone (final score alone < 0): b4 tst37 CC (-0.13), b15 tst50 CC (-0.16), b24 tst58 CC (-0.37)
+women without targets who are diagnosed: classes of their regions, highest final score
+  tst02: a1 calcium 3.11   -> calcium
+  tst07: a2 line 0.49   -> tissue only
+  tst18: a3 calcium 8.31, a4 calcium 8.31, a5 tissue 1.02   -> calcium
+  tst19: a6 calcium 0.03, a7 calcium 0.34   -> calcium
+  tst20: a8 coarse 6.08, a9 line 6.08   -> calcium
+  tst24: a10 tissue 0.12   -> tissue only
+  tst26: a11 line 1.26   -> tissue only
+  tst39: a12 line 0.02   -> tissue only
+  tst41: a13 coarse 0.59   -> calcium
+  tst56: a14 tissue 0.14   -> tissue only
+  diagnosed with a region of calcium: 5 of 10; by tissue regions only: 5
+women with most false regions: [('tst58', 8), ('tst48', 5), ('tst57', 5)]; together 18 of 47; false regions in 22 women
+constellation of the group in the prior answer (test_prior_answer.py: m reached by at most 5 % of the other women), by class
+  calcium: 19 of 32
+  tissue: 3 of 10
+  ?: 1 of 3
+  tags with the constellation in the prior answer: a1 b1 b2 b3 a3 a4 a5 a7 a8 a11 b16 b17 b21 b22 b23 b24 b25 b26 b27 b28 b29 b32 b33
+  regions answered by the writer's operator only: a5 tissue m 5 of 6, in the prior answer True, nearest prior region after the shift 0.5 mm (score 2.38); b19 vascular m 3 of 7, in the prior answer False, nearest prior region after the shift 5.2 mm (score 0.60); b27 vascular m 5 of 7, in the prior answer True, nearest prior region after the shift 0.5 mm (score 7.20)

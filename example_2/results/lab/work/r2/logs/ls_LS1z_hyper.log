@@ -1,0 +1,13 @@
+/lab/work/r2/pipe/hyper3.py:9: RuntimeWarning: overflow encountered in exp
+  sh=np.where(u>0,q*a*np.exp((1-a)*e+um),0.0); tau=sh/(sh+1-q)
+/lab/work/r2/pipe/hyper3.py:9: RuntimeWarning: invalid value encountered in divide
+  sh=np.where(u>0,q*a*np.exp((1-a)*e+um),0.0); tau=sh/(sh+1-q)
+frames used: 192
+a_0: mean 0.080 sd 0.026 quartiles [0.06, 0.077, 0.097] -> Gamma(shape 9.41, rate 116.87)
+q_0: mean 0.983 sd 0.063 quartiles [0.999, 0.999, 0.999] -> shrink to 0.983, weight 3.1
+a_1: mean nan sd nan quartiles [nan, nan, nan] -> Gamma(shape nan, rate nan)
+q_1: mean nan sd nan quartiles [nan, nan, nan] -> shrink to nan, weight nan
+  pooled targets band 0 (n=75): stat 0 a 0.115 q 0.99  stat 1 a 0.651 q 0.02
+  pooled targets band 1 (n=642): stat 0 a 0.083 q 0.96  stat 1 a 0.169 q 0.27
+  pooled targets band 2 (n=801): stat 0 a 0.065 q 0.99  stat 1 a nan q nan
+  pooled targets band 3 (n=231): stat 0 a 0.072 q 1.00  stat 1 a nan q nan

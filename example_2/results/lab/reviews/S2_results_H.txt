@@ -1,0 +1,139 @@
+cases 2387 unboxed 816 | at ghost sites: cases 351 unboxed 345
+without ghosts: cases 2036 boxed 1565 unboxed 471
+  sites in view (>=0.5 AT inside) per registered frame, all sites, morning: mean 15.9 sd 6.5 n 68
+  sites in view (>=0.5 AT inside) per registered frame, all sites, noon: mean 11.3 sd 4.6 n 70
+  sites in view (>=0.5 AT inside) per registered frame, all sites, afternoon: mean 10.9 sd 5.7 n 47
+  all sites: all sessions mean 12.9 sd 6.1
+  sites in view (>=0.5 AT inside) per registered frame, no ghosts, morning: mean 11.3 sd 4.8 n 68
+  sites in view (>=0.5 AT inside) per registered frame, no ghosts, noon: mean 10.8 sd 4.5 n 70
+  sites in view (>=0.5 AT inside) per registered frame, no ghosts, afternoon: mean 10.9 sd 5.7 n 47
+  no ghosts: all sessions mean 11.0 sd 4.9
+
+P(box | real site in view) by session, AP/AT, expected box size (px)
+  morning   AT  0-6: -  6-9: -  9-12: 36/36  12-16: 131/138  16-999: 367/371
+  morning   AP  0-6: 0/62  6-9: 1/89  9-12: 4/37  12-16: 13/18  16-999: 11/17
+  noon      AT  0-6: -  6-9: -  9-12: 24/24  12-16: 115/115  16-999: 303/303
+  noon      AP  0-6: 17/73  6-9: 73/102  9-12: 33/50  12-16: 39/50  16-999: 32/40
+  afternoon AT  0-6: 7/11  6-9: 18/21  9-12: 49/50  12-16: 56/58  16-999: 129/129
+  afternoon AP  0-6: 7/118  6-9: 24/46  9-12: 31/32  12-16: 18/19  16-999: 27/27
+
+ all sites (as the lab)
+  size     held-out log-lik per case | morning: model -0.978 const -0.831 own -0.692 | noon: model -0.503 const -0.603 own -0.499 | afternoon: model -0.421 const -0.609 own -0.596
+  size+AP  held-out log-lik per case | morning: model -0.988 const -0.831 own -0.692 | noon: model -0.549 const -0.603 own -0.499 | afternoon: model -0.415 const -0.609 own -0.596
+  size*AP  held-out log-lik per case | morning: model -1.012 const -0.831 own -0.692 | noon: model -0.553 const -0.603 own -0.499 | afternoon: model -0.445 const -0.609 own -0.596
+
+ ghost sites removed
+  size     held-out log-lik per case | morning: model -0.357 const -0.589 own -0.580 | noon: model -0.337 const -0.476 own -0.439 | afternoon: model -0.250 const -0.610 own -0.596
+  size+AP  held-out log-lik per case | morning: model -0.301 const -0.589 own -0.580 | noon: model -0.344 const -0.476 own -0.439 | afternoon: model -0.244 const -0.610 own -0.596
+  size*AP  held-out log-lik per case | morning: model -0.307 const -0.589 own -0.580 | noon: model -0.363 const -0.476 own -0.439 | afternoon: model -0.253 const -0.610 own -0.596
+AT real sites morning: boxed 534/545
+AT real sites noon: boxed 442/442
+AT real sites afternoon: boxed 259/269
+re-count from full.pkl (AP missed, AT missed, no box): [91, 62, 138]
+
+answers by radius of the answered object: on box | on unboxed real mine | elsewhere(none+ghost+dup) | unregistered | share on box
+  r  0.0- 2.6 px:   31 |  11 |  15 |  0 | 0.54
+  r  2.6- 3.2 px:   23 |   4 |   8 |  1 | 0.64
+  r  3.2- 4.5 px:  158 |  17 |  10 |  2 | 0.84
+  r  4.5- 6.5 px:  331 |  15 |   4 |  0 | 0.95
+  r  6.5-10.0 px:  680 |  14 |  23 |  5 | 0.94
+  r 10.0-16.0 px:  242 |   1 |   6 |  0 | 0.97
+  r 16.0-40.0 px:  145 |   0 |   1 |  1 | 0.99
+ghost-site answers: 0
+morning law fitted on the other two: P(box|mine,r) at r=2,3,4,6,10: 0.43 0.75 0.89 0.97 1.00 | n 1179 | delivered (np.int64(21), np.int64(44), np.int64(67)) sum 132 | with the law (np.int64(21), np.int64(50), np.int64(55)) sum 126
+noon law fitted on the other two: P(box|mine,r) at r=2,3,4,6,10: 0.43 0.67 0.81 0.92 0.98 | n 1118 | delivered (np.int64(48), np.int64(3), np.int64(18)) sum 69 | with the law (np.int64(66), np.int64(3), np.int64(11)) sum 80
+afternoon law fitted on the other two: P(box|mine,r) at r=2,3,4,6,10: 0.49 0.73 0.85 0.94 0.98 | n 1365 | delivered (np.int64(22), np.int64(15), np.int64(53)) sum 90 | with the law (np.int64(33), np.int64(20), np.int64(33)) sum 86
+all: delivered (np.int64(91), np.int64(62), np.int64(138)) 291 | with the law (held-out) (np.int64(120), np.int64(73), np.int64(99)) 292
+answers 1748 in a box 1610
+surround 1.3r-2.2r : answers in a box: median 1.60, 95% 2.51, 99% 3.32, max 6.95 | not in a box: median 1.61, 95% 2.52, max 4.87
+outer surround 2.2r-3.5r : answers in a box: median 1.51, 95% 2.05, 99% 2.36, max 3.24 | not in a box: median 1.58, 95% 2.22, max 2.85
+largest surround distances: frame y x score r inbox d_surround d_outer
+  f0170 122 524 12.25 3.9 1 6.95 3.15
+  f0215 304 441 16.22 3.9 1 5.64 2.53
+  f0043 5 436 0.18 14.9 0 4.87 2.77
+  f0087 465 505 5.84 3.9 1 4.33 2.14
+  f0009 94 5 4.52 3.1 0 4.10 2.38
+  f0094 442 396 4.15 2.0 1 4.03 3.07
+  f0102 444 485 1.54 2.5 1 3.92 2.30
+  f0086 442 514 4.80 3.9 1 3.87 2.15
+  f0095 35 348 8.79 3.9 1 3.85 1.61
+  f0175 82 122 4.38 2.5 1 3.67 3.24
+  f0115 295 228 7.27 3.9 1 3.59 2.53
+  f0176 189 81 1.37 3.1 1 3.58 2.81
+  f0158 6 391 3.90 3.9 1 3.57 1.58
+  f0076 474 460 23.08 7.6 1 3.52 1.66
+  f0113 313 265 4.58 3.9 1 3.48 1.71
+f0043: 30 482 score 11.06 r 11.9 inbox 0 d_surround 2.79 d_outer 2.09
+f0043: 417 305 score 9.64 r 3.9 inbox 1 d_surround 1.81 d_outer 1.72
+f0043: 473 380 score 3.49 r 7.6 inbox 1 d_surround 1.99 d_outer 1.69
+f0043: 510 268 score 3.37 r 7.6 inbox 0 d_surround 2.49 d_outer 1.80
+f0043: 5 436 score 0.18 r 14.9 inbox 0 d_surround 4.87 d_outer 2.77
+warm-object radius / answer radius, percentiles 50 90 95 99 max
+ answers in a box  (n=1610): 0.74 1.53 3.72 7.61 12.33
+ answers on no box (n=138): 0.89 5.03 8.52 10.85 12.83
+  morning in a box: 0.65 0.98 1.22 7.72 12.33 | share > 3: 0.023 | no box share > 3: 0.119 (n 67)
+  noon in a box: 0.75 2.23 4.91 7.37 8.85 | share > 3: 0.081 | no box share > 3: 0.222 (n 18)
+  afternoon in a box: 0.85 1.95 5.02 8.00 10.87 | share > 3: 0.071 | no box share > 3: 0.245 (n 53)
+f0043 30 482 score 11.06 r 11.9 inbox 0 ratio 1.10 touch 0
+f0043 417 305 score 9.64 r 3.9 inbox 1 ratio 1.56 touch 0
+f0043 473 380 score 3.49 r 7.6 inbox 1 ratio 0.84 touch 0
+f0043 510 268 score 3.37 r 7.6 inbox 0 ratio 0.86 touch 0
+f0043 5 436 score 0.18 r 14.9 inbox 0 ratio 1.80 touch 1
+largest ratios:
+   f0065 239 198 score 0.37 r 2.0 inbox 0 ratio 12.83 touch 1
+   f0051 197 414 score 0.27 r 2.5 inbox 1 ratio 12.33 touch 1
+   f0053 177 370 score 0.21 r 2.5 inbox 1 ratio 11.93 touch 1
+   f0050 209 369 score 0.56 r 2.5 inbox 1 ratio 11.36 touch 1
+   f0063 241 147 score 0.10 r 2.0 inbox 0 ratio 11.36 touch 1
+   f0204 344 177 score 2.76 r 2.5 inbox 1 ratio 10.87 touch 1
+   f0054 175 459 score 0.34 r 2.5 inbox 1 ratio 10.68 touch 1
+   f0052 195 374 score 0.97 r 2.5 inbox 1 ratio 10.63 touch 1
+   f0196 354 501 score 1.74 r 2.0 inbox 0 ratio 9.97 touch 1
+   f0162 74 514 score 0.55 r 2.0 inbox 0 ratio 9.74 touch 1
+   f0062 149 258 score 0.29 r 2.0 inbox 0 ratio 9.52 touch 1
+   f0202 309 470 score 0.29 r 3.1 inbox 0 ratio 9.44 touch 1
+miss_ap 91
+  morning 21 pale (dL>=5): 8 | pale and local extreme: 1 | dark (dL<=-5): 11
+  noon 48 pale (dL>=5): 33 | pale and local extreme: 26 | dark (dL<=-5): 0
+  afternoon 22 pale (dL>=5): 11 | pale and local extreme: 11 | dark (dL<=-5): 2
+miss_at 62
+  morning 44 pale (dL>=5): 2 | pale and local extreme: 2 | dark (dL<=-5): 14
+  noon 3 pale (dL>=5): 0 | pale and local extreme: 0 | dark (dL<=-5): 2
+  afternoon 15 pale (dL>=5): 11 | pale and local extreme: 10 | dark (dL<=-5): 0
+views 545 spearman(shadow share, zth) = -0.43 p = 1.2e-25
+  morning:0 shadow share 0.42  zth 16.3
+  morning:1 shadow share 0.18  zth 14.3
+  morning:2 shadow share 0.33  zth 6.9
+  morning:3 shadow share 0.09  zth 8.3
+  morning:4 shadow share 0.22  zth 5.3
+  morning:5 shadow share 0.16  zth 13.2
+  morning:6 shadow share 0.24  zth 8.3
+  morning:7 shadow share 0.53  zth 2.2
+  morning:8 shadow share 0.29  zth 9.2
+  morning:9 shadow share 0.46  zth 8.1
+  morning:10 shadow share 0.47  zth 0.9
+  morning:11 shadow share 0.23  zth 9.2
+across the 12 mines: spearman = -0.51 p = 0.09
+boxes 1647 rho percentiles 50 95 99 99.9 max: [1.   1.35 1.75 2.31 2.4 ] share >2: 0.0018  >3: 0.0000
+205 shifted n 35 median z1 -1.2 showing 4 warm among showing 0.25 body L 84
+205 unshifted n 35 median z1 -1.5 showing 4 warm among showing 0.25 body L 84
+206 shifted n 40 median z1 -3.0 showing 26 warm among showing 0.00 body L 87
+206 unshifted n 40 median z1 -2.0 showing 20 warm among showing 0.05 body L 87
+207 shifted n 18 median z1 1.6 showing 6 warm among showing 1.00 body L 65
+207 unshifted n 18 median z1 1.9 showing 7 warm among showing 1.00 body L 65
+208 shifted n 46 median z1 -1.8 showing 13 warm among showing 0.00 body L 76
+208 unshifted n 46 median z1 -1.4 showing 8 warm among showing 0.00 body L 76
+209 shifted n 42 median z1 0.7 showing 3 warm among showing 1.00 body L 66
+209 unshifted n 42 median z1 0.6 showing 2 warm among showing 1.00 body L 66
+210 shifted n 41 median z1 8.8 showing 41 warm among showing 1.00 body L 66
+210 unshifted n 41 median z1 6.6 showing 38 warm among showing 0.97 body L 66
+211 shifted n 39 median z1 -0.4 showing 1 warm among showing 0.00 body L 85
+211 unshifted n 39 median z1 -0.2 showing 0 warm among showing - body L 85
+212 shifted n 37 median z1 6.8 showing 37 warm among showing 1.00 body L 64
+212 unshifted n 37 median z1 5.7 showing 36 warm among showing 1.00 body L 64
+213 shifted n 41 median z1 8.0 showing 41 warm among showing 1.00 body L 66
+213 unshifted n 41 median z1 7.7 showing 39 warm among showing 1.00 body L 66
+214 shifted n 36 median z1 5.3 showing 35 warm among showing 1.00 body L 76
+214 unshifted n 36 median z1 5.3 showing 34 warm among showing 1.00 body L 76
+216 shifted n 30 median z1 -2.7 showing 17 warm among showing 0.00 body L 84
+216 unshifted n 30 median z1 -1.8 showing 13 warm among showing 0.00 body L 84

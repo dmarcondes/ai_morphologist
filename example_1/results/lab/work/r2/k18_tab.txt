@@ -1,0 +1,68 @@
+A. reading by stratum: tiles read C (calcium-like) / U (unclear) / T (tissue), stratum size
+  no paint in image  | S [ln 7, 4) | fine | C 0 U 0 T 4 of 4 | answers in stratum 37
+  no paint in image  | S [ln 7, 4) | body | C 2 U 0 T 2 of 4 | answers in stratum 22
+  no paint in image  | S [4, 8)   | fine | C 1 U 1 T 2 of 4 | answers in stratum 6
+  no paint in image  | S [4, 8)   | body | C 3 U 1 T 0 of 4 | answers in stratum 16
+  no paint in image  | S >= 8     | fine | C 0 U 1 T 0 of 1 | answers in stratum 1
+  no paint in image  | S >= 8     | body | C 4 U 0 T 0 of 4 | answers in stratum 17
+  image with paint   | S [ln 7, 4) | fine | C 0 U 1 T 3 of 4 | answers in stratum 171
+  image with paint   | S [ln 7, 4) | body | C 2 U 1 T 1 of 4 | answers in stratum 115
+  image with paint   | S [4, 8)   | fine | C 1 U 0 T 3 of 4 | answers in stratum 79
+  image with paint   | S [4, 8)   | body | C 3 U 1 T 0 of 4 | answers in stratum 140
+  image with paint   | S >= 8     | fine | C 1 U 0 T 3 of 4 | answers in stratum 5
+  image with paint   | S >= 8     | body | C 3 U 1 T 0 of 4 | answers in stratum 139
+B. share of calcium among the answers away from paint, strata weighted by their sizes: unclear counted as tissue / as half / as calcium
+  fine objects           (299 answers): 0.08 / 0.15 / 0.23
+  objects with a body    (449 answers): 0.68 / 0.80 / 0.91
+  all                    (748 answers): 0.44 / 0.54 / 0.64
+  fine, S >= 4           ( 91 answers): 0.25 / 0.26 / 0.27
+  images without paint   ( 99 answers): 0.42 / 0.45 / 0.48
+C. tiles read as tissue, by kind: body fibre segment: 5 6 29; fine fibre crossing: 2 3 23 33 39 40 41; fine fibre segment: 4 12 24 25 31 32; fine soft blob: 1 10
+D. the score of the 45 tiles under the pooled tail shape with shrunk b (K21; estimated after the reading). Answer: S >= ln 7 = 1.95
+   1 | w04 CC_prior   | fine | read T (soft blob) | S   2.2 ->   0.6 | no longer an answer
+   2 | w06 MLO_recent | fine | read T (fibre crossing) | S   2.1 ->   0.8 | no longer an answer
+   3 | w13 CC_recent  | fine | read T (fibre crossing) | S   2.3 ->   0.6 | no longer an answer
+   4 | w06 CC_prior   | fine | read T (fibre segment) | S   2.1 ->   0.9 | no longer an answer
+   5 | w01 MLO_prior  | body | read T (fibre segment) | S   3.2 ->   3.2 
+   6 | w29 MLO_prior  | body | read T (fibre segment) | S   2.1 ->   1.2 | no longer an answer
+   7 | w03 CC_prior   | body | read C (dot) | S   2.6 ->   2.6 
+   8 | w29 CC_recent  | body | read C (dot) | S   2.4 ->   2.4 
+   9 | w06 CC_recent  | fine | read C (dot) | S   4.9 ->   1.2 | no longer an answer
+  10 | w04 CC_prior   | fine | read T (soft blob) | S   4.1 ->   1.6 | no longer an answer
+  11 | w31 CC_prior   | fine | read U (-) | S   4.1 ->   1.2 | no longer an answer
+  12 | w06 CC_prior   | fine | read T (fibre segment) | S   4.9 ->   3.4 
+  13 | w01 CC_prior   | body | read C (body) | S   5.3 ->   5.3 
+  14 | w06 CC_prior   | body | read C (body) | S   5.2 ->   4.4 
+  15 | w06 CC_recent  | body | read U (-) | S   4.2 ->   1.8 | no longer an answer
+  16 | w05 MLO_recent | body | read C (body) | S   6.0 ->   3.4 
+  17 | w05 MLO_recent | fine | read U (-) | S   8.2 ->   3.8 
+  18 | w31 MLO_prior  | body | read C (body) | S   8.4 ->   5.7 
+  19 | w05 MLO_recent | body | read C (body) | S   8.7 ->   8.7 
+  20 | w31 MLO_prior  | body | read C (body) | S  12.4 ->  12.4 
+  21 | w06 MLO_prior  | body | read C (body) | S  11.1 ->   4.3 
+  22 | w14 MLO_recent | fine | read U (-) | S   3.4 ->   1.5 | no longer an answer
+  23 | w18 CC_recent  | fine | read T (fibre crossing) | S   2.1 ->   1.0 | no longer an answer
+  24 | w17 MLO_prior  | fine | read T (fibre segment) | S   2.2 ->   0.7 | no longer an answer
+  25 | w07 MLO_recent | fine | read T (fibre segment) | S   2.6 ->   1.7 | no longer an answer
+  26 | w25 CC_recent  | body | read C (dot) | S   3.3 ->   1.0 | no longer an answer
+  27 | w03 MLO_recent | body | read C (dot) | S   3.9 ->   3.9 
+  28 | w08 CC_prior   | body | read U (-) | S   3.0 ->   2.1 
+  29 | w38 CC_recent  | body | read T (fibre segment) | S   2.2 ->   1.1 | no longer an answer
+  30 | w21 MLO_prior  | fine | read C (dot) | S   5.3 ->   2.1 
+  31 | w26 CC_recent  | fine | read T (fibre segment) | S   6.8 ->   4.1 
+  32 | w16 MLO_prior  | fine | read T (fibre segment) | S   4.1 ->   2.4 
+  33 | w17 MLO_prior  | fine | read T (fibre crossing) | S   6.0 ->   4.1 
+  34 | w17 MLO_recent | body | read U (-) | S   4.0 ->   2.2 
+  35 | w28 CC_recent  | body | read C (dot) | S   4.4 ->   4.4 
+  36 | w36 CC_prior   | body | read C (vascular track (w36 CC prior)) | S   4.8 ->   4.8 
+  37 | w27 CC_recent  | body | read C (dot) | S   5.1 ->   3.0 
+  38 | w17 MLO_prior  | fine | read C (dot) | S   9.1 ->   3.2 
+  39 | w19 CC_recent  | fine | read T (fibre crossing) | S   8.8 ->   6.4 
+  40 | w38 MLO_recent | fine | read T (fibre crossing) | S   8.3 ->   5.5 
+  41 | w20 CC_prior   | fine | read T (fibre crossing) | S   8.1 ->   4.8 
+  42 | w12 MLO_prior  | body | read U (-) | S   8.4 ->   3.0 
+  43 | w14 MLO_prior  | body | read C (dot) | S   8.1 ->   4.8 
+  44 | w17 CC_prior   | body | read C (body) | S   9.0 ->   3.6 
+  45 | w17 CC_recent  | body | read C (body) | S  16.0 ->   7.6 
+  fine tiles still answers: read C 2 of 3 | read U 1 of 3 | read T 7 of 15
+  body tiles still answers: read C 16 of 17 | read U 3 of 4 | read T 1 of 3

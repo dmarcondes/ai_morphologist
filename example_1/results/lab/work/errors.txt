@@ -1,0 +1,57 @@
+FALSE regions: 15
+  w34 CC  final  4.18 | single  1.95 k 16 s -3.0 r 8.0 | no prior group
+  w34 CC  final  3.62 | single  1.33 k  3 s  3.0 r 2.0 | no prior group
+  w02 MLO final  3.12 | single  3.72 k 16 s -3.0 r 5.6 | no prior group
+  w31 MLO final  3.00 | single  3.61 k  4 s -1.5 r 1.4 | no prior group
+  w34 CC  final  2.80 | single  0.41 k  4 s -3.0 r 2.0 | no prior group | answer by its pair
+  w09 CC  final  1.81 | single  2.41 k  7 s -3.0 r 4.0 | nearest prior group 104.5 mm, score  1.03
+  w23 MLO final  1.62 | single  2.23 k  8 s  3.0 r 8.0 | nearest prior group 160.8 mm, score  0.25
+  w21 MLO final  0.83 | single  1.43 k  3 s  1.5 r 1.0 | nearest prior group 140.3 mm, score  3.89
+  w12 CC  final  0.74 | single  1.34 k  3 s  0.0 r 1.0 | nearest prior group 133.1 mm, score  0.45
+  w38 CC  final  0.66 | single  1.26 k  3 s  3.0 r 1.4 | nearest prior group  37.2 mm, score  0.52
+  w14 MLO final  0.50 | single  1.10 k  6 s -1.5 r 5.6 | nearest prior group  33.6 mm, score  2.36
+  w18 MLO final  0.48 | single  1.08 k  3 s  4.5 r 1.4 | nearest prior group  39.6 mm, score  0.88
+  w28 CC  final  0.44 | single  1.04 k  9 s -3.0 r 5.6 | no prior group
+  w17 MLO final  0.15 | single  0.76 k 13 s -1.5 r 8.0 | nearest prior group  46.8 mm, score  2.46
+  w10 MLO final  0.08 | single  0.68 k 11 s -3.0 r 8.0 | nearest prior group  91.8 mm, score  1.21
+MISSED targets: 4
+  w03 MLO cached groups within 2 mm (score, k, nearest prior (mm, score)): none
+  w09 CC  cached groups within 2 mm (score, k, nearest prior (mm, score)): none
+  w11 MLO cached groups within 2 mm (score, k, nearest prior (mm, score)): none
+  w18 CC  cached groups within 2 mm (score, k, nearest prior (mm, score)): none
+FOUND targets: 35
+  w01 CC  final  4.14 | single  2.74 k  4 s  3.0 r 2.0 | no prior group
+  w01 MLO final  4.14 | single  2.47 k  3 s  0.0 r 1.0 | no prior group
+  w02 CC  final  3.11 | single  0.39 k  5 s  0.0 r 8.0 | no prior group | answer by its pair
+  w02 MLO final  3.11 | single  3.69 k  6 s -1.5 r 4.0 | no prior group
+  w03 CC  final  0.99 | single  1.59 k  6 s -3.0 r 2.8 | no prior group
+  w07 CC  final  5.96 | single  6.56 k  6 s -1.5 r 1.4 | no prior group
+  w07 MLO final 11.63 | single 12.23 k 11 s -1.5 r 2.8 | no prior group
+  w08 CC  final  2.97 | single  2.59 k  4 s -3.0 r 1.4 | no prior group
+  w08 MLO final  2.97 | single  1.03 k  3 s -3.0 r 1.0 | no prior group
+  w09 MLO final  0.08 | single  0.68 k  3 s  1.5 r 2.8 | nearest prior group   3.5 mm, score  0.17
+  w11 CC  final  2.87 | single  3.47 k  5 s -3.0 r 1.4 | nearest prior group   7.0 mm, score  0.30
+  w14 CC  final 13.44 | single 12.33 k 15 s -3.0 r 4.0 | nearest prior group  26.4 mm, score  0.19
+  w14 MLO final 13.44 | single  2.62 k  7 s -1.5 r 4.0 | nearest prior group  60.7 mm, score  2.36
+  w15 CC  final 11.12 | single 11.72 k 15 s -3.0 r 4.0 | nearest prior group  14.9 mm, score  7.25
+  w15 MLO final  6.86 | single  7.46 k 12 s -3.0 r 4.0 | nearest prior group  11.2 mm, score  4.90
+  w17 CC  final  3.63 | single  1.77 k  9 s -3.0 r 2.8 | nearest prior group   7.1 mm, score  0.73
+  w17 MLO final  3.63 | single  2.12 k  6 s -3.0 r 1.4 | nearest prior group  16.7 mm, score  2.46
+  w18 MLO final  0.53 | single  1.14 k  4 s -1.5 r 2.8 | nearest prior group  23.7 mm, score  0.84
+  w19 CC  final  8.92 | single  2.39 k  5 s  4.5 r 4.0 | no prior group
+  w19 MLO final  8.92 | single  7.65 k 11 s -1.5 r 4.0 | nearest prior group   8.4 mm, score  0.76
+  w21 CC  final  8.37 | single  1.93 k 11 s -3.0 r 8.0 | nearest prior group 113.1 mm, score  0.15
+  w21 MLO final  8.37 | single  7.74 k 14 s -3.0 r 4.0 | nearest prior group 180.5 mm, score  3.89
+  w23 CC  final 15.55 | single  5.39 k  9 s -1.5 r 5.6 | no prior group
+  w23 MLO final 15.55 | single 11.51 k 16 s -3.0 r 5.6 | nearest prior group  80.0 mm, score  0.25
+  w25 CC  final 18.78 | single 13.36 k 17 s -1.5 r 4.0 | nearest prior group   7.1 mm, score  0.74
+  w25 CC  final 10.13 | single  4.46 k 14 s -1.5 r 5.6 | nearest prior group   5.8 mm, score  0.40
+  w25 MLO final 18.78 | single  6.89 k 10 s -1.5 r 2.8 | nearest prior group  26.4 mm, score  0.99
+  w25 MLO final 15.37 | single  3.39 k 19 s -3.0 r 8.0 | nearest prior group  18.0 mm, score  0.99
+  w27 CC  final  2.85 | single  2.51 k  6 s -1.5 r 2.8 | no prior group
+  w27 MLO final  2.85 | single  0.87 k  3 s  4.5 r 1.4 | no prior group
+  w28 CC  final  6.59 | single  4.42 k  8 s -3.0 r 4.0 | no prior group
+  w28 MLO final  6.59 | single  3.24 k  7 s -3.0 r 4.0 | no prior group
+  w31 CC  final  0.47 | single  0.43 k  3 s  3.0 r 4.0 | nearest prior group 108.1 mm, score  1.07 | answer by its pair
+  w31 MLO final  0.47 | single  0.43 k  3 s  6.0 r 4.0 | no prior group | answer by its pair
+  w34 MLO final  4.18 | single  2.85 k  4 s  1.5 r 2.0 | no prior group

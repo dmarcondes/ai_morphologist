@@ -1,0 +1,4 @@
+cam_20_0               frames 217 skipped 0  median 5.3 s/frame  [358 s elapsed]
+cam_20_50              frames 217 skipped 0  median 5.4 s/frame  [727 s elapsed]
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-u2yov2sp', '/mp-2_cee1j8', '/mp-3vcswb68', '/mp-6um8l6ob', '/mp-wq143hli', '/mp-ofnp1jby'}
+  warnings.warn(

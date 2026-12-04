@@ -1,0 +1,67 @@
+minimal_group: runs = writer/work/runs/final; images 152
+zone area |Z| (mm2), quantiles 0 5 25 50 75 95 100 %: [ 5385  9430 14956 18772 24076 36752 48742]
+number n(s) of objects with S >= s in the zone, per image: quantiles 5 25 50 75 95 %
+  s =  -3.0:  [ 70.6  80.   91.  103.  125. ]
+  s =  -1.5:  [14.6 20.  23.  32.2 47.9]
+  s =   0.0:  [ 3.   7.  10.  14.  27.4]
+  s =   1.5:  [ 1.  3.  5.  9. 17.]
+  s =   3.0:  [ 0.   2.   4.   7.  12.9]
+  s =   4.5:  [ 0.  1.  3.  5. 10.]
+  s =   6.0:  [0.  0.8 2.  4.  9. ]
+  s =   7.5:  [0. 0. 2. 4. 8.]
+  s =   9.0:  [0. 0. 1. 3. 7.]
+  s =  10.5:  [0. 0. 1. 3. 6.]
+  s =  12.0:  [0. 0. 1. 3. 5.]
+zone used: writer/work/runs/final/w09/internals.pkl CC_prior: |Z| = 18793 mm2, grid pitch 1.120 mm; centre at 58.2 mm from the border of Z
+
+smallest k, isolated cluster (no other object within 30 mm), NFA < 1 (the group exists); rows n, columns rho (mm) = radius of the circle holding the cluster
+     n |   0.5   0.9   1.9   3.9   7.9
+     3 |     3     3     3     3     -
+     4 |     3     3     3     3     -
+     5 |     3     3     3     3     5
+     7 |     3     3     3     3     5
+    10 |     3     3     3     4     5
+    20 |     3     3     3     4     6
+    50 |     3     3     4     5     6
+   100 |     4     4     4     6     8
+   200 |     4     4     5     7    12
+   400 |     5     5     6     9    17
+
+smallest k, isolated cluster (no other object within 30 mm), NFA <= 1/4 (answered alone); rows n, columns rho (mm) = radius of the circle holding the cluster
+     n |   0.5   0.9   1.9   3.9   7.9
+     3 |     3     3     3     -     -
+     4 |     3     3     3     4     -
+     5 |     3     3     3     4     -
+     7 |     3     3     3     4     6
+    10 |     3     3     3     4     6
+    20 |     3     3     3     4     6
+    50 |     3     3     4     5     7
+   100 |     4     4     5     6     9
+   200 |     4     4     5     8    12
+   400 |     5     5     7    10    18
+
+smallest k, uniform background (median of 20 draws), NFA < 1 (the group exists); rows n, columns rho (mm) = radius of the circle holding the cluster
+     n |   0.5   0.9   1.9   3.9   7.9
+     3 |     3     3     3     3     -
+     4 |     3     3     3     3     -
+     5 |     3     3     3     3     5
+     7 |     3     3     3     3     5
+    10 |     3     3     3     4     5
+    20 |     3     3     3     4     6
+    50 |     3     3     4     5     7
+   100 |     4     4     4     6     9
+   200 |     4     4     5     7    11
+   400 |     5     5     6     8    14
+
+smallest k, uniform background (median of 20 draws), NFA <= 1/4 (answered alone); rows n, columns rho (mm) = radius of the circle holding the cluster
+     n |   0.5   0.9   1.9   3.9   7.9
+     3 |     3     3     3     -     -
+     4 |     3     3     3     4     -
+     5 |     3     3     3     4     -
+     7 |     3     3     3     4     6
+    10 |     3     3     3     4     6
+    20 |     3     3     4     5     7
+    50 |     4     3     4     6     8
+   100 |     4     4     5     7    11
+   200 |     4     4     5     8    12
+   400 |     5     5     7     9    15

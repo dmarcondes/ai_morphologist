@@ -1,0 +1,38 @@
+view tol None e1 1.0 e2 0.0 | time tol None: missed 5 false 23 women missed 0 [] false women 7 ['w05', 'w10', 'w12', 'w26', 'w30', 'w35', 'w38']
+view tol None e1 1.0 e2 0.0 | time tol 15: missed 6 false 20 women missed 0 [] false women 6 ['w05', 'w10', 'w12', 'w26', 'w30', 'w38']
+view tol None e1 0.5 e2 0.5 | time tol None: missed 8 false 20 women missed 0 [] false women 6 ['w05', 'w10', 'w12', 'w30', 'w35', 'w38']
+view tol None e1 0.5 e2 0.5 | time tol 15: missed 9 false 17 women missed 1 ['w09'] false women 5 ['w05', 'w10', 'w12', 'w30', 'w38']
+view tol 10 e1 0.5 e2 0.5 | time tol None: missed 4 false 20 women missed 0 [] false women 6 ['w05', 'w10', 'w12', 'w30', 'w35', 'w38']
+view tol 10 e1 0.5 e2 0.5 | time tol 15: missed 5 false 17 women missed 1 ['w09'] false women 5 ['w05', 'w10', 'w12', 'w30', 'w38']
+view tol 15 e1 0.5 e2 0.5 | time tol None: missed 4 false 20 women missed 0 [] false women 6 ['w05', 'w10', 'w12', 'w30', 'w35', 'w38']
+view tol 15 e1 0.5 e2 0.5 | time tol 15: missed 5 false 17 women missed 1 ['w09'] false women 5 ['w05', 'w10', 'w12', 'w30', 'w38']
+view tol 20 e1 0.5 e2 0.5 | time tol None: missed 3 false 20 women missed 0 [] false women 6 ['w05', 'w10', 'w12', 'w30', 'w35', 'w38']
+view tol 20 e1 0.5 e2 0.5 | time tol 15: missed 5 false 17 women missed 1 ['w09'] false women 5 ['w05', 'w10', 'w12', 'w30', 'w38']
+view tol 30 e1 0.5 e2 0.5 | time tol None: missed 3 false 20 women missed 0 [] false women 6 ['w05', 'w10', 'w12', 'w30', 'w35', 'w38']
+view tol 30 e1 0.5 e2 0.5 | time tol 15: missed 5 false 17 women missed 1 ['w09'] false women 5 ['w05', 'w10', 'w12', 'w30', 'w38']
+view tol 20 e1 0.25 e2 0.75 | time tol None: missed 4 false 16 women missed 0 [] false women 4 ['w12', 'w30', 'w35', 'w38']
+view tol 20 e1 0.25 e2 0.75 | time tol 15: missed 6 false 13 women missed 1 ['w09'] false women 3 ['w12', 'w30', 'w38']
+view tol 20 e1 0.1 e2 0.9 | time tol None: missed 5 false 12 women missed 2 ['w03', 'w18'] false women 2 ['w30', 'w35']
+view tol 20 e1 0.1 e2 0.9 | time tol 15: missed 7 false 10 women missed 3 ['w03', 'w09', 'w18'] false women 1 ['w30']
+view tol 20 e1 0.01 e2 0.99 | time tol None: missed 6 false 7 women missed 3 ['w03', 'w11', 'w18'] false women 1 ['w35']
+view tol 20 e1 0.01 e2 0.99 | time tol 15: missed 8 false 5 women missed 4 ['w03', 'w09', 'w11', 'w18'] false women 0 []
+pairs at tol 20 (recent exams):
+  w01 CC  2.74 T @  73.4 mm | MLO  2.36 T @  57.1 mm | f 0.45 | pair score  4.35
+  w02 CC  0.09 T @  48.9 mm | MLO  3.61 T @  40.9 mm | f 0.45 | pair score  3.07
+  w08 CC  1.97 T @ 100.0 mm | MLO  0.30 T @ 103.7 mm | f 0.24 | pair score  2.10
+  w09 CC  0.78 T @ 127.0 mm | MLO  0.57 T @ 110.7 mm | f 0.40 | pair score  1.14
+  w14 CC 10.65 T @  86.8 mm | MLO  2.52 T @  82.0 mm | f 0.45 | pair score 12.02
+  w17 CC  1.20 T @  23.3 mm | MLO  1.47 T @  22.3 mm | f 0.09 | pair score  2.84
+  w17 CC  1.20 T @  23.3 mm | MLO  0.89 T @   9.0 mm | f 0.09 | pair score  2.35
+  w19 CC  2.39 T @  86.6 mm | MLO  7.24 T @  99.3 mm | f 0.27 | pair score  8.83
+  w21 CC  1.25 T @ 115.2 mm | MLO  6.80 T @ 102.9 mm | f 0.43 | pair score  7.13
+  w23 CC  5.20 T @ 112.9 mm | MLO 11.41 T @ 111.4 mm | f 0.28 | pair score 15.57
+  w25 CC 13.33 T @  76.7 mm | MLO  6.83 T @  78.4 mm | f 0.30 | pair score 19.00
+  w25 CC 13.33 T @  76.7 mm | MLO  2.93 T @  78.0 mm | f 0.30 | pair score 15.19
+  w25 CC  4.42 T @  74.9 mm | MLO  6.83 T @  78.4 mm | f 0.30 | pair score 10.34
+  w25 CC  4.42 T @  74.9 mm | MLO  2.93 T @  78.0 mm | f 0.30 | pair score  6.61
+  w27 CC  1.90 T @  30.5 mm | MLO  0.61 T @  24.3 mm | f 0.20 | pair score  2.38
+  w28 CC  2.97 T @  98.0 mm | MLO  2.93 T @  83.8 mm | f 0.31 | pair score  5.24
+  w31 CC  0.43 T @  61.1 mm | MLO  0.43 T @  63.9 mm | f 0.41 | pair score  0.78
+  w34 CC  1.26 f @  44.4 mm | MLO  2.82 T @  44.0 mm | f 0.17 | pair score  3.83
+  w34 CC  0.74 f @  52.9 mm | MLO  2.82 T @  44.0 mm | f 0.17 | pair score  3.36

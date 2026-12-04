@@ -1,0 +1,10 @@
+strokes: 1330 | women without paint: ['w04', 'w06', 'w13', 'w29']
+threshold  2.48: strokes found 466 (0.350) | by diameter (mm) [0,0.2): 3/469 [0.2,0.3): 5/49 [0.3,0.5): 74/192 [0.5,1.0): 181/344 [1.0,99): 203/276
+    answers on images with paint: in paint 531, outside 610 | per image: median 6 mean 8.1 | women without paint: mean 2.0 median 1 max 9 per image
+    recent images: strokes inside target regions found 119/387 | outside 178/420 | prior images 169/523
+threshold  0.00: strokes found 559 (0.420) | by diameter (mm) [0,0.2): 4/469 [0.2,0.3): 8/49 [0.3,0.5): 99/192 [0.5,1.0): 223/344 [1.0,99): 225/276
+    answers on images with paint: in paint 661, outside 1499 | per image: median 15 mean 16.2 | women without paint: mean 8.2 median 8 max 20 per image
+    recent images: strokes inside target regions found 156/387 | outside 194/420 | prior images 209/523
+threshold -3.00: strokes found 693 (0.521) | by diameter (mm) [0,0.2): 8/469 [0.2,0.3): 14/49 [0.3,0.5): 140/192 [0.5,1.0): 285/344 [1.0,99): 246/276
+    answers on images with paint: in paint 853, outside 9774 | per image: median 83 mean 85.4 | women without paint: mean 77.8 median 77 max 100 per image
+    recent images: strokes inside target regions found 209/387 | outside 222/420 | prior images 262/523

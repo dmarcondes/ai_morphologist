@@ -1,0 +1,4 @@
+bootstrap sd of the evidence u of a fixed value, over 584 lists (every third frame, 40 resamples each); cache o3
+law                      u=3: median  q90 |  u=5: median  q90 |  u=8: median  q90 | u=12: median  q90
+round 2 (top 30%, censored)        0.22  0.28 |       0.46  0.54 |       0.73  0.96 |       1.14  1.48
+round 1 (25 largest)              0.23  0.27 |       0.62  1.10 |       1.40  2.71 |       2.48  4.70

@@ -1,0 +1,16 @@
+held out, final configuration: 98 / 73 / 156 (327) [morning 20/52/72  noon 55/2/36  afternoon 23/19/48]
+held out: all, tail shape 1 (no shape estimated): 100 / 82 / 131 (313) [morning 20/58/53  noon 58/2/37  afternoon 22/22/41]
+difference held out: all, tail shape 1 (no shape estimated) - held out, final configuration at the threshold: sum -14 +- 9.7 ; AP +2 +- 1.7, AT +9 +- 5.4, no box -25 +- 7.5 ; by session -13 +- 7.0 / +4 +- 5.2 / -5 +- 4.5
+difference of misses at 138 answers on no box: -2.3 +- 7.6 (share of draws below 0: 0.54)
+held out, final configuration: 98 / 73 / 156 (327) [morning 20/52/72  noon 55/2/36  afternoon 23/19/48]
+held out: all, priors of both mixtures at half weight: 96 / 73 / 156 (325) [morning 20/51/75  noon 55/2/34  afternoon 21/20/47]
+difference held out: all, priors of both mixtures at half weight - held out, final configuration at the threshold: sum -2 +- 5.2 ; AP -2 +- 2.7, AT +0 +- 3.0, no box +0 +- 5.5 ; by session +2 +- 3.1 / -2 +- 1.9 / -2 +- 3.7
+difference of misses at 138 answers on no box: -7.0 +- 3.6 (share of draws below 0: 0.95)
+held out, final configuration: 98 / 73 / 156 (327) [morning 20/52/72  noon 55/2/36  afternoon 23/19/48]
+held out: all, priors at a quarter: 92 / 68 / 167 (327) [morning 19/46/84  noon 52/2/31  afternoon 21/20/52]
+difference held out: all, priors at a quarter - held out, final configuration at the threshold: sum +0 +- 8.8 ; AP -6 +- 3.2, AT -5 +- 6.3, no box +11 +- 7.9 ; by session +5 +- 6.7 / -8 +- 3.0 / +3 +- 4.9
+difference of misses at 138 answers on no box: -13.9 +- 7.4 (share of draws below 0: 0.95)
+round 2 held out (re-run): 108 / 76 / 116 (300) [morning 21/56/55  noon 61/3/13  afternoon 26/17/48]
+round 3 held out with tail shape 1: 100 / 82 / 131 (313) [morning 20/58/53  noon 58/2/37  afternoon 22/22/41]
+difference round 3 held out with tail shape 1 - round 2 held out (re-run) at the threshold: sum +13 +- 14.0 ; AP -8 +- 6.7, AT +6 +- 8.3, no box +15 +- 12.0 ; by session -1 +- 11.7 / +20 +- 5.8 / -6 +- 5.3
+difference of misses at 138 answers on no box: +8.2 +- 11.3 (share of draws below 0: 0.17)

@@ -1,0 +1,35 @@
+# s30 checks on the repaired layout (lab/work/r3/layout/layouts.pkl)
+registered frames: 185 of 217; by session 68 / 70 / 47
+boxes: 1763; unassigned: 94 (3 slip, 91 in unregistered frames, 0 other)
+sites in view per registered frame [kind 'boxed', centre in frame]: mean 11.535 sd 4.648 (ddof1 4.660) min 4 median 11 max 21; by session 11.81 / 11.29 / 11.51
+sites in view per registered frame [boxed + probable, centre in frame]: mean 11.962 sd 4.935 (ddof1 4.948) min 4 median 11 max 21; by session 12.97 / 11.29 / 11.51
+sites in view per registered frame [kind 'boxed', centre >= 0.5 AT inside]: mean 11.005 sd 4.939 (ddof1 4.952) min 2 median 11 max 21; by session 11.29 / 10.81 / 10.87
+views of boxed sites, centre in frame: 2134, without a box 488
+views of boxed sites, centre >= 0.5 frame AT size inside (lab visibility.py definition): 2036, without a box 470
+probable sites 190/191 views (centre in frame): 79, (>= 0.5 AT inside) 76; removed-site projections exported (not counted): 362
+boxed views whose box class group differs from the site majority group: 39
+P(box | site in view) [boxed sites; >=0.5 AT inside | centre in frame]:
+  AT morning  : 535/545 = 0.982 | 555/568 = 0.977
+  AT noon     : 442/442 = 1.000 | 461/461 = 1.000
+  AT afternoon: 259/269 = 0.963 | 270/280 = 0.964
+  AT all      : 1236/1256 = 0.984 | 1286/1309 = 0.982
+  AP morning  : 29/223 = 0.130 | 37/235 = 0.157
+  AP noon     : 194/315 = 0.616 | 204/329 = 0.620
+  AP afternoon: 107/242 = 0.442 | 119/261 = 0.456
+  AP all      : 330/780 = 0.423 | 360/825 = 0.436
+
+Distance projected site -> centre of its box, boxed views (px; and in frame AT sizes):
+  in-sample  morning   px: n  592 median  1.57 p90  4.12 max  16.36 | AT: n  592 median  0.08 p90  0.15 max   0.85
+  in-sample  noon      px: n  665 median  1.89 p90  4.41 max  12.26 | AT: n  665 median  0.08 p90  0.17 max   0.52
+  in-sample  afternoon px: n  389 median  1.63 p90  5.14 max  14.19 | AT: n  389 median  0.09 p90  0.19 max   0.42
+  in-sample  all       px: n 1646 median  1.70 p90  4.56 max  16.36 | AT: n 1646 median  0.08 p90  0.17 max   0.85
+  leave-1-out morning   px: n  592 median  2.02 p90  6.00 max  27.32 | AT: n  592 median  0.10 p90  0.22 max   0.81
+  leave-1-out noon      px: n  665 median  2.27 p90  5.38 max  21.12 | AT: n  665 median  0.09 p90  0.21 max   0.71
+  leave-1-out afternoon px: n  389 median  2.08 p90  7.50 max  31.12 | AT: n  389 median  0.12 p90  0.24 max   0.59
+  leave-1-out all       px: n 1646 median  2.12 p90  6.12 max  31.12 | AT: n 1646 median  0.10 p90  0.22 max   0.81
+  displaced boxes (border-cut copies re-assigned by the repair), in-sample px: f0040 b9 16.4, f0041 b8 12.7
+  largest in-sample distances: f0040 morning:2 b9 16.4px (0.85 AT, displaced); f0041 morning:2 b8 12.7px (0.70 AT, displaced); f0138 noon:5 b0 7.2px (0.52 AT); f0145 noon:17 b14 8.9px (0.50 AT); f0205 afternoon:12 b4 7.4px (0.42 AT); f0143 noon:9 b5 12.3px (0.41 AT); f0147 noon:13 b2 6.9px (0.40 AT); f0147 noon:6 b8 6.9px (0.40 AT)
+
+unboxed views (>=0.5 AT inside) with centre >= 20 px from the border: 454 (AT 19, AP 435)
+sheet A: 24 views, AT 10, AP 14; by session 10 / 5 / 9
+sheet B: 24 views, AT 9, AP 15; by session 10 / 5 / 9

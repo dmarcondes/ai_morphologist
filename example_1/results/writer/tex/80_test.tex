@@ -1,0 +1,207 @@
+\section{The sealed test}\label{sec:test}
+
+This section was written after every other section was fixed. The organiser ran three operators once on $60$ women whom neither the lab nor I had seen: the lab's operator at the end of its first round, the lab's final operator, and the operator delivered with this report. Thirty of the women have a suspicious region, and their recent images hold $64$ target regions. The organiser counted the errors as the problem card prescribes (\code{test/README.md}, \code{test/*/summary.json}). Table~\ref{tab:test} gives the four kinds of error beside the counts on the training data. No operator raised an error or exceeded a limit. Mine took a median of $38$ seconds per woman and at most $82$, with a peak memory of at most $1.2$ gigabytes \src{scripts/test\_errors.py}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccc@{\quad}ccc}
+\toprule
+ & \multicolumn{3}{c}{Training ($38$ women)} & \multicolumn{3}{c}{Test ($60$ women)}\\
+ & round 1 & lab & writer & round 1 & lab & writer\\
+\midrule
+Women with a suspicious region left undiagnosed & 0 & 0 & 0 & 2 & 0 & 0\\
+Women without one diagnosed & 3 & 2 & 3 & 7 & 10 & 10\\
+Target regions not found & 4 & 5 & 5 & 21 & 14 & 14\\
+Answer regions that found none & 15 & 14 & 16 & 54 & 44 & 47\\
+\bottomrule
+\end{tabular}
+\caption{Errors of the lab's operator at the end of its first round, of the lab's final operator and of the delivered operator, each kind on its own. Training: $19$ women with a suspicious region, $19$ without, $39$ target regions. Test: $30$, $30$ and $64$. All counts are the organiser's (\code{lab/organiser\_runs}, \code{organiser\_run}, \code{test}) \src{scripts/test\_errors.py}.}\label{tab:test}
+\end{table}
+
+What I could examine is less than what was counted. I was given the answers of each operator on the $240$ images. I was given the recent images and the targets of the $27$ women on whom my operator made an error, and no image of the other $33$. I was given no prior image of any woman. The counts below therefore cover the $60$ women, and the causes cover the $27$. To see what the operator holds at each error I ran it on the two recent images of each of these women, without the prior exam, and saved its tables \src{scripts/test\_recent.py}. The same run on six training women reproduces, on all twelve images, the replay of the training tables without the prior exam. A group that this run answers and that the scored answer lacks was removed by a rule of time, or lost its partner to one. Which rule removed it cannot be established without the prior images. My recount of the $27$ women from the scored answers agrees with the organiser's on every image \src{scripts/test\_errors.py}.
+
+\subsection{Women with a suspicious region left undiagnosed}
+
+There is none among the $30$, for my operator and for the lab's final one; the lab's first-round operator leaves two. The exact $95\,\%$ interval for none in $30$ reaches $0.12$. Section~\ref{sec:failures} said: ``I expect undiagnosed women in the test, and I expect them among the women whose lesion has few calcifications.'' The count does not bear this out.
+
+The count hides one woman. Both targets of tst44 are lost. The only region answered on her recent images is a group of four objects on the edge of a curved band of tissue, at $66.7\mm$ from the target of that view, with a final score of $0.01$ (tile b6 of Figure~\ref{fig:testfalseb}). The card counts her as diagnosed. The operator did not find her lesion, and it answered her by a margin of $0.01$ on an error of the fourth kind. Her lesion is not one of few calcifications. The radiologists painted five strokes in one view and nine in the other, eleven of them between $0.7$ and $1.4\mm$ across. At the two targets the operator holds three objects with a non-negative score and twelve fainter ones, and no group (failures~\ref{F:soft} and~\ref{F:sparse}; tiles m5 and m6 of Figure~\ref{fig:testmissed}). The second half of the sentence quoted above therefore fails on the one woman who tests it.
+
+For the other $29$ women the highest final score of a region on a target is $0.47$ (tst06), $0.53$ (tst55), $0.82$ (tst50), $1.00$ (tst17), and above $1.4$ for $25$. Nine of the $30$ women are found in one view only.
+
+\subsection{Women without a suspicious region who are diagnosed}
+
+There are ten among $30$, with an exact $95\,\%$ interval from $0.17$ to $0.53$. The lab's final operator diagnoses the same ten, and its first-round operator seven. Section~\ref{sec:failures} said: ``I expect about one woman without a target in six to be diagnosed in the test, from this rate alone.'' That is five women of $30$. At a rate of one in six, ten or more of $30$ has a probability of $0.02$, and one in six lies below the interval. The prediction is wrong.
+
+It was also stated badly. The training rate of three in $19$ has an interval from $0.03$ to $0.40$, which holds the test rate, and the two samples do not differ by Fisher's exact test ($p=0.21$). I gave the centre of that interval as an expectation and left out its width.
+
+The ten women divide evenly by what diagnoses them, in my reading of the images (Figure~\ref{fig:testfalsea}, Table~\ref{tab:testfalse}) \src{scripts/test\_reading.py}. Five are diagnosed by calcifications that the radiologists did not circle: tst02, tst18, tst19, tst20 and tst41, with highest final scores of $3.11$, $8.31$, $0.34$, $6.08$ and $0.59$. Five are diagnosed by tissue objects only: tst07, tst24, tst26, tst39 and tst56, each by one region, with final scores of $0.49$, $0.12$, $1.26$, $0.02$ and $0.14$.
+
+\subsection{Target regions not found}
+
+Fourteen of the $64$ target regions are not found, a share of $0.22$ with an exact $95\,\%$ interval from $0.13$ to $0.34$; on the training data it was five of $39$ (Fisher's exact test, $p=0.30$). The lab's final operator misses the same fourteen, and its first-round operator $21$. The fourteen lie in ten women. Eight of them lose one target of two. The woman tst44 loses both. The woman tst53 has six targets, three in each view, and loses four.
+
+For each of the fourteen I repeated the operator's group test on the objects of the target, with the operator's own functions, and followed its selection of groups step by step \src{scripts/test\_missed\_groups.py}. For each of the fourteen the selection I follow returns the groups the operator saved. Table~\ref{tab:testmissed} gives what the operator holds at each target, and Figure~\ref{fig:testmissed} shows them.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_test_missed}
+\caption{The fourteen target regions of the test that are not found. Each tile holds the region (green) with a margin of $2.5\mm$ and is at least $18\mm$ wide. Magenta: paint. Circles: objects with $S\ge-3$ (red: $S\ge\ln7$; yellow: $0\le S<\ln7$; cyan: below $0$). White dashed: answer regions of the scored output. Under each tile: woman, view, painted strokes that meet the region, objects of the target \src{scripts/fig\_test.py}.}\label{fig:testmissed}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllp{8.6cm}l}
+\toprule
+Tile & Region & Strokes & What the operator has there & Failure\\
+\midrule
+m1 & tst06 CC & 6 & six objects, all with $S<0$; a group with $\NFA=0.31$, answered through the pair without the prior exam ($0.86$); absent from the scored answer & \ref{F:present} or \ref{F:unreg}\\
+m2 & tst12 CC & 3 & two objects, with scores $20.0$ and $10.3$; no group and no new body & \ref{F:few}\\
+m3 & tst17 CC & 3 & strokes of $0.8$ to $1.3\mm$ on a dense mass; one object, with score $-2.2$ & \ref{F:few}, \ref{F:soft}\\
+m4 & tst33 CC & 14 & $19$ objects; a group of $14$ with $\NFA=6.7\times10^{-4}$, answered without the prior exam ($4.50$); absent from the scored answer & \ref{F:present} or \ref{F:unreg}\\
+m5 & tst44 CC & 5 & eight objects, two with $S\ge0$; smallest $\NFA$ $128$; quantity of failure~\ref{F:sparse}: $7.9$ & \ref{F:sparse}, \ref{F:soft}\\
+m6 & tst44 MLO & 9 & seven objects, one with $S\ge0$; smallest $\NFA$ $3.5$; quantity $1.5$ & \ref{F:sparse}, \ref{F:soft}\\
+m7 & tst49 MLO & 3 & three objects, with scores $11.8$, $7.4$ and $-2.5$, that need a disc of $6.9\mm$; quantity $479$ & \ref{F:sparse}\\
+m8 & tst50 CC & 3 & eight objects, two with $S\ge0$; smallest $\NFA$ $728$; quantity $25.6$ & \ref{F:sparse}\\
+m9 & tst51 MLO & 13 & eleven objects, one with $S\ge0$, in a region of $385\mmq$; $\NFA=33.9$ with the two nulls and $0.81$ with the global null alone & none\\
+m10 & tst53 CC, second & 7 & five objects; a group with $\NFA=0.18$, not kept: its centroid is within $15\mm$ of the group that finds the first target & none\\
+m11 & tst53 CC, third & 6 & three objects; $\NFA=1.41$ with the two nulls and $0.14$ with the global null alone; two of the three are then cleared by the group of m10 & none\\
+m12 & tst53 MLO, second & 6 & five objects, all with $S<0$; a group with $\NFA=0.31$, not kept, as in m10 & none\\
+m13 & tst53 MLO, third & 4 & four objects, all with $S<0$; smallest $\NFA$ $1110$; quantity $186$ & \ref{F:sparse}\\
+m14 & tst58 CC & 1 & one stroke of $1.2\mm$; five objects, the highest score $0.0$; quantity $86$ & \ref{F:sparse}\\
+\bottomrule
+\end{tabular}
+\caption{The fourteen target regions not found. Strokes: painted components that meet the region. Objects: those with $S\ge-3$ in the zone within $2\mm$ of the region. Smallest $\NFA$: over the discs centred on an object of the target, with the two nulls as in the operator. Quantity: the left side of the inequality of failure~\ref{F:sparse}, minimised over thresholds and radii. Failure: the predicted failure that announces the loss, or none.}\label{tab:testmissed}
+\end{table}
+
+Ten of the fourteen meet a condition stated in Section~\ref{sec:failures}.
+
+Two are removed by a rule of time, in tst06 CC and tst33 CC. In each the operator without the prior exam holds a group in the target and answers it through the pair, and the scored answer lacks it. For tst33 the answer of my operator to the prior exam holds a region with a score of $6.46$ in each view, and the measure described in the next subsection places that region at $1.2\mm$ from the group: calcium stood at the place of the lesion at the prior exam and was answered there. This is failure~\ref{F:present} or~\ref{F:unreg}. For tst06 the same measure finds nothing beyond chance, and the prior answer of the view holds one region, with a score of $0.63$. A prior group near the recent one with a score at least as high is the condition of failure~\ref{F:unreg}; I cannot verify that it is met.
+
+Two hold fewer than three objects (failure~\ref{F:few}). In tst12 CC two of three calcifications are objects, with high scores, and the third stroke is $0.16\mm$ across. In tst17 CC three calcifications on a dense mass give one faint object. Neither is answered as a new body. Section~\ref{sec:failures} put the chance of a new body at about one view in seven; I cannot test that figure, because the organiser's cases hold only the women with an error, and a target found by a new body in another woman would not appear. Among the $25$ targets found in the cases, none is found by a new body.
+
+Six hold three objects or more and satisfy the inequality of failure~\ref{F:sparse} at every threshold and radius. Three of them are in substance lesions of few calcifications: three strokes in tst49 MLO and in tst50 CC, and one stroke in tst58 CC, each with at most two objects of non-negative score among faint ones. The two targets of tst44 are of the other kind described above, and the third target of the MLO view of tst53 holds four faint objects.
+
+Four were not announced. All four are lost in the selection of groups, by two rules that Section~\ref{sec:groups} states and for which Section~\ref{sec:failures} derives no failure.
+
+The first rule is the local null. The target of tst51 MLO has $\NFA=0.81$ under the global null alone, so by the inequality of failure~\ref{F:sparse} it would be a group, not answered alone but open to the pair; the CC view of the same lesion is found with a score of $5.92$. With the local null it has $\NFA=33.9$ and is no group. The lesion covers $385\mmq$, and of the $18$ objects within $20\mm$ that set the local density, ten are its own. The third target of tst53 CC is lost the same way, at $1.41$ against $0.14$. Failure~\ref{F:sparse} states the global null only. It gives a sufficient condition for a loss, and I presented it as the condition.
+
+The second rule is the distance of $15\mm$ between groups. In each view of tst53 the second target holds a group, with $\NFA$ of $0.18$ and $0.31$. The selection does not keep it, because its centroid lies within $15\mm$ of the group that finds the first target; the two targets are $10.5$ and $8.4\mm$ from the answered region. The unkept group then clears the objects within $10\mm$ of it, which takes two of the three objects of the third target in the CC view. Failure~\ref{F:double} is the mirror case, of two groups farther apart than $15\mm$ in one target. I did not state that two targets closer than $15\mm$ get one region.
+
+\subsection{Answer regions that found no target}
+
+There are $47$, in $22$ women: $0.39$ per recent image, against $0.21$ on the training data. Fourteen are in women without targets ($0.23$ per image, against $0.16$) and $33$ in women with targets ($0.55$, against $0.26$). The lab's final operator answers $44$ of them and its first-round operator answered $54$ such regions. Eighteen of the $47$ are in three women: eight in tst58, five in tst48 and five in tst57. Twenty-seven are single groups, $18$ are answered with a pair score and two are new bodies. None lies within $2\mm$ of a target, so failure~\ref{F:double} does not occur; six lie within $15\mm$ of one \src{scripts/test\_errors.py}.
+
+Figures~\ref{fig:testfalsea} and~\ref{fig:testfalseb} show the $47$ regions and Table~\ref{tab:testfalse} lists them. The description of each is my reading of the image and of the paint, not a radiologist's, and the counts that follow are counts of that reading \src{scripts/test\_reading.py}.
+
+Thirty-four regions are calcium. Twelve of these lie along calcified vessels, in tst57 and tst58. Seven are one coarse, rim-like or lucent-centred calcification counted as three objects or more (failure~\ref{F:rim}). Two are single large calcifications answered as new bodies, both in tst59 CC, which is the second sentence of failure~\ref{F:benign}. Thirteen are other groups of calcifications that the radiologists did not circle. Ten regions are tissue with no calcium that I can see: six along one fibre, vessel wall, fold or edge (failure~\ref{F:linear}) and four that follow no line. For three I cannot tell calcium from tissue. Three regions have a group that is not answered alone and owe to the pair only (failure~\ref{F:pair}): b4, b15 and b24.
+
+The two classes behave differently between training and test. Tissue regions are $10$ on $120$ recent images, $0.08$ per image; on the training data they were $9$ on $76$, $0.12$ per image. Calcium regions are $34$ on $120$, $0.28$ per image, against $6$ on $76$, $0.08$ per image. The rise of the fourth kind is a rise of calcium that the radiologists did not circle. It is largest in the women with targets, who hold $27$ of the $34$ calcium regions and three of the ten tissue regions.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_test_false_a}
+\caption{The $14$ answer regions in the women of the test without a target. Tiles of $15\mm$ about the centroid of the region. Cyan crosses: members of the group; magenta: paint; white dashed: answer regions. Under each tile: woman, view, final score, rule and number of members \src{scripts/fig\_test.py}.}\label{fig:testfalsea}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_test_false_b}
+\caption{The $33$ answer regions that found no target in the women of the test with targets. Layout as in Figure~\ref{fig:testfalsea}; green: target \src{scripts/fig\_test.py}.}\label{fig:testfalseb}
+\end{figure}
+
+{\small\setlength{\tabcolsep}{4pt}\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{lllrrlp{6.1cm}l}
+\caption{The $47$ answer regions of the test that found no target. Score: final score. $k$: members of the group. At paint: members within $6\px$ of the paint. ``Alone'': the final score of the group without the pair. ``Writer only'': not answered by the lab's final operator. The description of each region is my reading of the image and of the paint, not a radiologist's.}\label{tab:testfalse}\\
+\toprule
+Tile & Region & Rule & Score & $k$ & At paint & What is there & Failure\\
+\midrule
+\endfirsthead
+\toprule
+Tile & Region & Rule & Score & $k$ & At paint & What is there & Failure\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{8}{l}{\emph{Women without targets}}\\
+a1 & tst02 MLO & single & $3.11$ & 4 & 0 & four bright calcifications within $1.4\mm$, not painted & \ref{F:benign}\\
+a2 & tst07 CC & single & $0.49$ & 3 & 0 & three objects on one short bright segment where fibres cross & \ref{F:linear}\\
+a3 & tst18 CC & pair & $8.31$ & 19 & 10 & scattered round calcifications and a coarse branching one; alone $1.94$ & \ref{F:benign}\\
+a4 & tst18 MLO & pair & $8.31$ & 11 & 3 & the same calcifications; alone $6.10$ & \ref{F:benign}\\
+a5 & tst18 MLO & single & $1.02$ & 6 & 0 & faint objects on the edge of a dense band; writer only & \\
+a6 & tst19 CC & single & $0.03$ & 4 & 2 & calcifications in a line, one of them large & \ref{F:benign}\\
+a7 & tst19 MLO & single & $0.34$ & 4 & 0 & calcifications in a line, one of them large & \ref{F:benign}\\
+a8 & tst20 CC & pair & $6.08$ & 5 & 0 & one coarse lobulated calcification with fragments; alone $4.56$ & \ref{F:rim}\\
+a9 & tst20 MLO & pair & $6.08$ & 4 & 0 & objects along a bright linear structure; alone $1.42$ & \ref{F:linear}\\
+a10 & tst24 CC & single & $0.12$ & 6 & 0 & faint objects where fibres cross & \\
+a11 & tst26 MLO & single & $1.26$ & 5 & 0 & five objects along a thin line, $6.3\mm$ from the skin & \ref{F:linear}\\
+a12 & tst39 CC & single & $0.02$ & 6 & 0 & objects on thin branching vessels & \ref{F:linear}\\
+a13 & tst41 CC & single & $0.59$ & 4 & 4 & coarse calcifications of $3$ to $4\mm$ with lucent centres & \ref{F:rim}\\
+a14 & tst56 CC & single & $0.14$ & 9 & 0 & nine faint objects scattered in a disc of $8\mm$ & \\
+\midrule
+\multicolumn{8}{l}{\emph{Women with targets}}\\
+b1 & tst04 CC & single & $1.93$ & 6 & 6 & coarse painted calcifications, $60\mm$ from the target & \ref{F:benign}\\
+b2 & tst04 MLO & single & $2.15$ & 4 & 4 & coarse painted calcifications, $33\mm$ from the target & \ref{F:benign}\\
+b3 & tst12 CC & single & $0.89$ & 3 & 0 & three bright dots, not painted; calcium or tissue, I cannot tell & \\
+b4 & tst37 CC & pair & $2.03$ & 3 & 0 & three collinear objects on a short bright rod; I cannot tell; alone $-0.13$ & \ref{F:pair}\\
+b5 & tst37 MLO & pair & $2.03$ & 3 & 2 & small painted calcifications, $11\mm$ outside the target; alone $1.81$ & \ref{F:benign}\\
+b6 & tst44 MLO & single & $0.01$ & 4 & 0 & objects on the edge of a curved bright band; the only region of this woman & \ref{F:linear}\\
+b7 & tst47 CC & single & $0.57$ & 7 & 0 & faint objects on tissue, no line & \\
+b8 & tst47 CC & single & $0.26$ & 3 & 1 & small calcifications away from the target & \ref{F:benign}\\
+b9 & tst47 CC & single & $0.10$ & 5 & 3 & small painted calcifications away from the target & \ref{F:benign}\\
+b10 & tst48 CC & pair & $3.40$ & 5 & 4 & one coarse calcification of $3.5\mm$; alone $1.24$ & \ref{F:rim}\\
+b11 & tst48 CC & pair & $2.81$ & 4 & 4 & one rim calcification of $4.5\mm$; alone $0.63$ & \ref{F:rim}\\
+b12 & tst48 MLO & pair & $2.81$ & 5 & 0 & the same calcification; alone $1.37$ & \ref{F:rim}\\
+b13 & tst48 MLO & single & $1.73$ & 10 & 0 & small bright dots over $9\mm$, not painted; I cannot tell & \\
+b14 & tst48 MLO & single & $1.09$ & 4 & 4 & one rim calcification of $3\mm$ & \ref{F:rim}\\
+b15 & tst50 CC & pair & $0.82$ & 7 & 1 & small scattered dots on dense tissue, one at the paint; calcium, with doubt; $10.4\mm$ from the target that is not found; alone $-0.16$ & \ref{F:benign}, \ref{F:pair}\\
+b16 & tst53 MLO & single & $1.14$ & 13 & 0 & objects along vertical lines at the top border of the image & \ref{F:linear}\\
+b17 & tst57 CC & pair & $9.73$ & 20 & 13 & calcified vessel; alone $5.36$ & \ref{F:benign}\\
+b18 & tst57 CC & single & $2.82$ & 7 & 5 & calcified vessel & \ref{F:benign}\\
+b19 & tst57 CC & single & $1.92$ & 7 & 0 & calcified vessel; writer only & \ref{F:benign}\\
+b20 & tst57 CC & single & $0.66$ & 4 & 1 & calcified vessel & \ref{F:benign}\\
+b21 & tst57 MLO & pair & $9.73$ & 9 & 3 & calcified vessel; alone $4.33$ & \ref{F:benign}\\
+b22 & tst58 CC & pair & $8.82$ & 19 & 14 & calcified vessel; alone $2.93$ & \ref{F:benign}\\
+b23 & tst58 CC & pair & $8.28$ & 18 & 13 & calcified vessel; alone $4.13$ & \ref{F:benign}\\
+b24 & tst58 CC & pair & $2.13$ & 10 & 6 & calcified vessel; alone $-0.37$ & \ref{F:benign}, \ref{F:pair}\\
+b25 & tst58 MLO & pair & $8.28$ & 18 & 14 & calcified vessel; alone $4.50$ & \ref{F:benign}\\
+b26 & tst58 MLO & single & $2.17$ & 12 & 7 & calcified vessel & \ref{F:benign}\\
+b27 & tst58 MLO & single & $2.10$ & 7 & 7 & calcified vessel; writer only & \ref{F:benign}\\
+b28 & tst58 MLO & single & $0.64$ & 10 & 5 & calcified vessel, $13.7\mm$ from the target & \ref{F:benign}\\
+b29 & tst58 MLO & single & $0.28$ & 4 & 3 & one coarse calcification & \ref{F:rim}\\
+b30 & tst59 CC & new body & $0.34$ & 1 & -- & one coarse painted calcification of $2$ to $3\mm$ & \ref{F:benign}\\
+b31 & tst59 CC & new body & $0.34$ & 1 & -- & one coarse painted calcification of $2$ to $3\mm$ & \ref{F:benign}\\
+b32 & tst60 CC & pair & $10.59$ & 7 & 6 & seven coarse painted calcifications, $12.4\mm$ from the target; alone $3.85$ & \ref{F:benign}\\
+b33 & tst60 MLO & pair & $3.42$ & 4 & 0 & four bright calcifications within $1\mm$, $4.8\mm$ outside the target, not painted; alone $2.63$ & \ref{F:benign}\\
+\end{longtable}
+}
+
+Failure~\ref{F:benign} says that calcium which is not suspicious is answered ``unless it is removed by a rule of time''. The test shows how seldom it is removed. In the $54$ recent images of the cases, the run without the prior exam answers five groups that the scored answer lacks: the two in targets named above, and three elsewhere, in tst04 MLO, tst12 MLO and tst20 MLO \src{scripts/test\_errors.py}.
+
+Whether the calcium of the false regions was there at the prior exam I can only gauge, because the prior images were not given. The organiser's files hold the answer of my operator to each prior image: every object with its place and score, and the regions answered. For a group of $k$ members I take the one shift, of at most $30\mm$, that puts the largest number $m$ of members within $1\mm$ of distinct prior objects with $S\ge-3$. I compare $m$ with the same number against the prior image of the same view of each of the other $59$ women, and I say that the constellation is in the prior answer when at most $5\,\%$ of the other women reach $m$ \src{scripts/test\_prior\_answer.py}. This is not the operator's rule of time. It has no frame of the nipple and no probability, and it takes the pixel size of the prior image, which I do not have, to be that of the recent one.
+
+By this measure the constellation is in the prior answer for $23$ of the $45$ false groups: $19$ of the $32$ that I read as calcium, three of the ten that I read as tissue and one of the three others. For $21$ of the $45$ a region answered on the prior image lies within $15\mm$ of the shifted group. The prior answer of tst58 holds six regions in the CC view and four in the MLO view, with scores up to $14.58$. About half of the false groups therefore stood in a like constellation at the prior exam, where the operator answered many of them, and the rules of time kept them. I cannot say which condition of which rule failed for each. The same measure finds the constellation in the prior answer for seven of the $25$ groups that find a target in the cases.
+
+\subsection{The lab's operators and the one change}
+
+From its first round to its final operator the lab improved three kinds on the test and worsened one: undiagnosed women went from two to none, targets not found from $21$ to $14$, answer regions without a target from $54$ to $44$, and women without a target who are diagnosed from seven to ten (Table~\ref{tab:test}).
+
+My operator differs from the lab's final one on three of the $120$ recent images, and on each by one more answer region: a5 in tst18 MLO, b19 in tst57 CC and b27 in tst58 MLO \src{scripts/test\_errors.py}. No score differs elsewhere, no woman changes side and no target is gained or lost. Of my changes, the corrected test ``it was there'' is the only one that altered an answer on the training data, where it kept two groups that the lab's rule removed (Section~\ref{sec:changes}). I take the three regions to be the same effect; without the prior images I cannot prove it. By the measure above, a5 and b27 have five of six and five of seven members at prior objects, with a region of the prior answer at $0.5\mm$ from the shifted group; b19 has three of seven \src{scripts/test\_reading.py}. By this measure two of the three were there at the prior exam, which is what a group removed by the lab's rule and kept by mine must be. On the test as on the training data the correction costs answer regions without a target, three of $47$ here and two of $16$ there, and gains nothing that is counted. The reason for it is one of proof, given in Section~\ref{sec:changes}; the test adds no support to it.
+
+\subsection{What the test says about the model}
+
+The conditions of Section~\ref{sec:failures} held as conditions and were incomplete as a list. Ten of the fourteen lost targets meet a stated condition, and every false region but six carries a named failure. The four targets that were not announced are lost by the local null and by the distance of $15\mm$ between groups. Both rules treat a second cluster near a first one as background or as the same group. Assumption~\ref{A:group} places one cluster in a disc of at most $8\mm$ among tissue objects that fall uniformly within $20\mm$. A lesion of three foci within $20\mm$, as in tst53, or one spread over $385\mmq$, as in tst51 MLO, contradicts it. No target of the training data was lost in this way.
+
+The largest error of the test has no counterpart in the model. The model says what a calcification looks like, what a cluster is against tissue, and what is new. It does not say what makes calcium suspicious. Thirty-four of the $47$ false regions and five of the ten diagnosed women without a target come from calcium that the radiologists passed over. Failure~\ref{F:benign} announced the kind and gave no size. The training data could not give one, with six such regions of $16$, two of them on a vessel. Two shapes account for $19$ of the $34$: calcium along the two walls of a vessel, and one large calcification with a rim or a coarse texture. Both have a shape that can be described, and the model describes neither.
+
+The rules of time do not fill that place. The second sentence of Assumption~\ref{A:time}, that a suspicious group was not there or has gained objects, is the only statement of the model that separates suspicious calcium from the rest. In the cases the rules remove five groups, two of them in targets; on the training data they removed five of $63$, two of them in targets. By the measure of the previous subsection half of the false groups were in the prior answer and were kept, and so were seven of the $25$ groups on targets. On this evidence the rules remove little of the old calcium, and more than a quarter of the groups on targets are in part old.
+
+The false nulls for tissue cost on the test what they cost on the training data. The rate of tissue regions is $0.08$ per image against $0.12$. They diagnose five women without a target, four of them by a single region with a final score under one half.
+
+The count of the first kind is zero by a margin that the model did not produce. One woman is diagnosed by a tissue group far from her lesion with a score of $0.01$, and her lesion is lost by the failure of large soft calcifications, which I had not ranked among the likely causes of an undiagnosed woman.
+
+Neither of my two numerical expectations held, and both were stated without their uncertainty. Thirty-eight women do not fix a rate. The rates of the second and third kind are higher on the test than on the training data, $0.33$ against $0.16$ and $0.22$ against $0.13$, and neither difference is significant at these sample sizes. The sentence of Section~\ref{sec:task} stands: the training counts are not an estimate of the errors on other women.
+
+Four limits bear on this section. The causes are known for the $27$ women with an error and not for the other $33$. The prior images were not given, so no statement here about a rule of time rests on the rule itself. The classes of the false regions are my reading. And this is one test of $60$ women, on which each rate carries the interval given with it.

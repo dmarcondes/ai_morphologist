@@ -1,0 +1,4 @@
+ref3: 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54]
+c3q_D: 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54]
+difference c3q_D - ref3 at the threshold: sum +0 +- 0.0 ; AP +0 +- 0.0, AT +0 +- 0.0, no box +0 +- 0.0 ; by session +0 +- 0.0 / +0 +- 0.0 / +0 +- 0.0
+difference of misses at 138 answers on no box: +0.0 +- 0.0 (share of draws below 0: 0.00)

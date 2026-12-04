@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,enumitem,microtype,titlesec,caption}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Th}{\mathit{Th}}
+\newcommand{\cv}{\mathit{cv}}
+\newcommand{\fr}{full report}
+% A proposition with the number it has in the full report, and the section where it is stated and proved there
+\newenvironment{prop}[2]{\par\vspace{2pt}\noindent\textbf{Proposition #1} (#2)\textbf{.}\ \itshape}{\par\vspace{2pt}}
+\newcommand{\idea}{\emph{Idea of the proof.}\ }
+\newcommand{\reading}{\emph{Reading.}\ }
+\newcommand{\step}[2]{\paragraph{Step #1. #2}}
+\newcommand{\verdict}[1]{\emph{[#1]}}
+\setlength{\parskip}{1.5pt plus 1pt}
+\setlist{nosep,leftmargin=2.3em}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{4pt plus 1pt}{0.6em}
+\captionsetup{font=small,skip=4pt}
+\setlength{\textfloatsep}{8pt plus 2pt}
+\setlength{\floatsep}{8pt plus 2pt}
+\AtBeginDocument{\abovedisplayskip=4pt plus 2pt \belowdisplayskip=4pt plus 2pt
+  \abovedisplayshortskip=2pt plus 1pt \belowdisplayshortskip=3pt plus 1pt}
+\emergencystretch=1em
+\title{\vspace{-1.4cm}\Large An operator for surface-laid mines in paired visible and thermal drone frames\\[3pt]
+\large Condensed version of the writer's report of Example 2}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.0cm}
+
+\noindent\emph{Note.} This is a condensed version of the writer's report of Example~2 (27 pages), written by an AI
+agent (Claude) from the full report after the run. The full report is the reference: each assumption, proposition,
+failure and prediction below carries the number it has there, where it is stated and proved. The paper: D.~Marcondes and U.~Braga-Neto, \emph{The Post-Learning Era Has Arrived: Design of Nonlinear Imaging Operators by Mathematical Reasoning at Scale}, \url{https://www.alphaxiv.org/abs/2612.post-learning-era}.
+
+\section{The problem and the data}\label{sec:problem}
+
+The operator receives one frame of a drone flight over a field, a visible image and a thermal image of
+$512\times640$ pixels, and returns points with scores; the points with a score of at least $0$ are its answer. It was
+designed by a lab of AI agents, with no trained model: each step is derived from a model of the images. The operator
+described here is the lab's final one with three corrections by the writer of the \fr\ (Section~\ref{sec:constants}).
+
+The mines lie on the surface and are anti-personnel (AP, small) or anti-tank (AT, large). A \emph{target} is a box
+drawn by an annotator around a mine; a point finds a box if it lies inside it or within 2 pixels of it. Three errors
+are counted and never added: \emph{AP not found} and \emph{AT not found} (boxes that no answer point found) and
+\emph{false points} (answer points that found no box). A triple $a\,|\,b\,|\,c$ lists them in this order.
+
+The lab was given 217 frames of January (75 morning, 83 noon, 59 afternoon) with 399 AP and 1,364 AT boxes. The test
+is 880 frames of the same field in May (235, 354, 291) with 2,241 AP and 6,474 AT boxes. It was sealed:
+Sections~\ref{sec:model} to~\ref{sec:failures} were written before it, and the writer then received the error counts
+and the answers frame by frame, not the images or the boxes. A \emph{site} is a mine of the layout
+that the lab obtained by registering the frames of each session (185 of the 217), whether it has a box or not.
+
+\section{The model of the images}\label{sec:model}
+
+\paragraph{Notation.} $\Omega$ is the grid of pixels and $x=(x_1,x_2)$ a pixel, $x_1$ the row. The visible image is
+$I:\Omega\to\R^3$ and the thermal image, a display in colours, is $D:\Omega\to\R^3$. For a displacement $d\neq0$,
+$\varphi(d)$ is its polar angle. The radii are $r_i=2\cdot1.25^{\,i}$, $i=0,\dots,12$, from $2$ to $29.1$ pixels, in
+four \emph{bands} of indices $\{0,1,2\}$, $\{3,4,5\}$, $\{6,7,8\}$, $\{9,\dots,12\}$. Evidences and log-odds are
+in nats, $\Exp(a)$ is the exponential law of rate $a$, and a \emph{sensor} $g$ is the visible or the thermal image.
+
+The operator is the right procedure for images that satisfy twelve assumptions (\fr, Section~2; A1 to A12 here), each
+followed, in brackets, by what the training frames say of it (\fr, Table~2).
+
+\begin{description}[leftmargin=1.5em,itemsep=1pt,parsep=0pt,topsep=2pt]
+\item[A1 (thermal display).] $D=P\circ\nu$, where $\nu:\Omega\to[0,1]$ is an increasing function of the radiance,
+chosen by the camera for each frame, and $P$ is a palette, grey or running from black through purple, red and yellow
+to white. \verdict{Holds: all 217 displays use the colour palette; the grey case is untested.}
+\item[A2 (offset).] There is one vector $t\in\mathbb Z^2$ per frame, $|t|\le10$, such that the thermal image at $x+t$
+shows the point of the ground that the visible image shows at $x$. \verdict{Approximate: the boxes give a shift of
+median length 4.1 pixels, and one vector leaves a median of 3.7 pixels per box.}
+\item[A3 (background).] Away from the mines, the orientation $\theta(y)$ of the local structure of each image is
+uniform on $[0,\pi)$ and independent of its strength and of the position $y$. The mines cover a negligible part of the
+frame, so the distribution of a local quantity over the frame is its distribution on the background.
+\verdict{Holds; the boxes cover $1.4\,\%$ of the pixels.}
+\item[A4 (rim).] A mine is a compact body whose outline is close to a circle of radius $\rho\in[2,29]$ pixels. Across
+the outline the visible image changes, as an edge or as a thin line, along the radius: on the ring of radius $\rho$
+about the centre the local orientation is radial on a share $\varepsilon>0$ of the pixels, and these are among the
+stronger structures of the frame. \verdict{Holds for discs; $\varepsilon$ is smaller for square plates and mines with
+wings.}
+\item[A5 (thermal body).] The mean of $\nu$ over the disc of a mine differs from its mean over the annulus between
+$1.3\rho$ and $2\rho$ by an amount of either sign, which can be nil, and the thermal gradient on the outline is radial.
+A mine can thus be \emph{silent} in the thermal image, and also in the visible one. \verdict{The thermal evidence is
+zero for $76\,\%$ of the boxes of half-size below 4 pixels: the fusion of the sensors concerns the large mines.}
+\item[A6 (lists).] In one frame, the values of one statistic at its background peaks of one band are independent
+draws from one law. Above its upper $30\,\%$ point the excess $e$ is such that $e^{k}$ is exponential, for a shape $k$
+close to $1$ that depends on the statistic and the band and not on the frame. Mines are among the largest $30\,\%$ of
+the tail values. \verdict{Conservative: the fitted tail is heavier than that of the background.}
+\item[A7 (evidences of a candidate).] For a background candidate the evidence $v_g$ of sensor $g$ (step~9) is $0$
+with probability $p_0$ and otherwise $v_g-u_{\min}\sim\Exp(1)$, $u_{\min}=-\ln(1-p_0)$. For a mine, sensor $g$
+\emph{shows} with probability $q_g$, and then $v_g-u_{\min}\sim\Exp(a_g)$, $a_g<1$; otherwise $v_g$ has the background
+law. The two sensors are independent in both cases, and a mine gives $c$ candidates on average. \verdict{Fails in
+three parts: the candidate log-odds is not a calibrated probability, and the operator relies on A8 and A9 instead.}
+\item[A8 (objects).] Two mines do not overlap: the distance between their centres is at least the sum of their radii.
+The candidates that a mine gives overlap its disc. \verdict{Holds for every pair of boxes.}
+\item[A9 (law of the objects).] In one frame the statistic of the background objects (the largest candidate log-odds
+of the object) has one law, with an exponential upper tail. As $z=-\ln\PP_0(\text{statistic}\ge\text{observed})$ it is
+$\Exp(1)$ for a background object; a mine shows with probability $q$, and then $z\sim\Exp(a)$, $a<1$, or is silent,
+with the background law. \verdict{Holds pooled only: at a stated probability of $0.49$ the share of objects on a box
+or a site is $0.49$, but $0.62$, $0.69$, $0.26$, $0.08$ by band; small objects are under-rated, large ones
+over-rated.}
+\item[A10 (number of mines).] The expected number $\mu$ of mines in view has the exponential prior law of mean
+$11.5$. Given $\mu$, each of the $m$ objects of the frame is a mine with probability $\mu/m$, independently.
+\verdict{The mean is estimated on the sites in view; the exponential shape is a convention that their counts reject.}
+\item[A11 (pattern).] With a probability $P_1$ that the frame determines, its mines were laid at a regular spacing
+$d_0$. Then the distance from a mine to the nearest other mine found, divided by $d_0$, has a law concentrated near
+$1$, which depends on whether the sensors answer the mine and on its distance to the border. Background objects, and
+mines when there is no pattern, fall uniformly in the frame. \verdict{Holds in January: the nearest-neighbour
+distances between boxes have a median coefficient of variation of $0.15$, against $0.50$ for uniform points.}
+\item[A12 (targets).] The targets are the mines. \verdict{False: a box is a mine that an annotator saw. An AT mine in
+view has a box in $98\,\%$ of its views, an AP mine in $13\,\%$ (morning), $62\,\%$ (noon) and $44\,\%$ (afternoon).}
+\end{description}
+
+\section{The operator, step by step}\label{sec:operator}
+
+Step $k$ is Section~3.$k$ of the \fr; each proposition names the section where it is proved, and is followed by the
+idea of its proof and a reading in plain words.
+
+\subsection{The geometric part: from the two images to two statistics (steps 1 to 5)}
+
+\step{1}{Colour coordinates.} Let $\bar I$ and $C$ be the mean and the covariance matrix of the colours $I(x)$ of the
+frame, $C=U\Lambda U^{\top}$ and $W=U\Lambda^{-1/2}$. The \emph{whitened image} is $Y=(I-\bar I)W$ (colours are row
+vectors).
+\begin{prop}{1}{invariance to affine changes of colour; \S3.1}
+Let $I'=IM+b$ with $M$ an invertible $3\times3$ matrix and $b\in\R^3$. Then the whitened images satisfy $Y'=YQ$ for
+an orthogonal $Q$. Consequently, for gradients $g_c$ and Hessians $H_c$ obtained from each channel $c$ by the same
+linear filters, $\sum_c g_c g_c^{\top}$ and $\sum_c H_c^2$ are the same for $Y'$ and for $Y$.
+\end{prop}
+\idea $Q=W^{-1}MW'$ is orthogonal because $WW^{\top}=C^{-1}$; a linear filter commutes with the mixing of channels.
+\reading Contrast is measured in units of the frame's own colour variation: the tensors of step~3 do not depend on
+white balance, exposure or any invertible mixing of the channels. This holds for real-valued images; on 8-bit images
+rounding and clipping break it, and a tone curve is outside the proposition (failure F13).
+
+\step{2}{Thermal scalar.} With $D=(R,G,B)$, $s=R+G+B\cdot\min(1,\max(0,(G-160)/60))$, which does not decrease along
+the palette from black to white. If the means over the frame of $|R-B|$ and $|R-G|$ are both below 4, the display is
+taken as grey and $s=(R+G+B)/3$.
+\begin{prop}{2}{what a change of scalar preserves; \S3.2}
+Let $s'=g(s)$. (i) If $g$ is affine with non-zero slope, of either sign, the thermal statistic $\Th$ of step~5 is
+unchanged. (ii) If $g$ is differentiable and increasing, the direction of the gradient is unchanged, but its magnitude
+and the difference of two local means of $s'$ are not functions of those of $s$.
+\end{prop}
+\idea Every later quantity depends on the gradient energy and on differences of local means through ranks within the
+frame, or through the transform $\ell_r$ of step~5, which is invariant to a positive factor.
+\reading The thermal statistic is invariant to the gain, the offset and the polarity of the scalar and to nothing
+else: it is defined by the display and not by the scene (failure F3).
+
+\step{3}{Orientation and line fields.} For channels $f_c$ (the three whitened colours at scale $\sigma_v=1$ pixel, or
+the scalar $s$ at $\sigma_t=2$) let $\nabla f_c$ and $H_c$ be the gradient and the Hessian after Gaussian smoothing at
+that scale, $J=\sum_c\nabla f_c\nabla f_c^{\top}$ (edges) and $S=\sum_c H_c^2$ (thin lines). For $T\in\{J,S\}$,
+\[
+(c_T,s_T)=\frac{(T_{11}-T_{22},\,2T_{12})}{\sqrt{(T_{11}-T_{22})^2+4T_{12}^2}},\qquad
+w_T=\min\!\big(-\ln(1-F_T(\operatorname{tr}T)),\,5\big),
+\]
+with $F_T$ the empirical distribution function of $\operatorname{tr}T$ over the frame. By Lemma~1 (\S3.3),
+$(c_T,s_T)=(\cos2\theta,\sin2\theta)$ for $\theta$ the angle of the principal axis of $T$, an orientation modulo
+$\pi$. The visible field is $w_J(c_J,s_J)+w_S(c_S,s_S)$; the thermal field uses $J$ only.
+\begin{prop}{3}{axes on edges, lines and discs; \S3.3}
+(i) If every channel is $f_c(x)=g_c(n\cdot x)$ for one unit vector $n$, then $J$ and $S$ have principal axis $n$.
+(ii) If every channel is radial, $f_c(x)=g_c(|x|)$, then at $|x|=\rho$ the principal axis of $J$ is radial wherever
+some $g_c'(\rho)\neq0$, and that of $S$ is radial if and only if $\sum_c g_c''(\rho)^2>\sum_c(g_c'(\rho)/\rho)^2$.
+\end{prop}
+\begin{prop}{4}{weights; \S3.3}
+If $e$ has a continuous distribution function $F$, then $-\ln(1-F(e))\sim\Exp(1)$. Hence, for $w=\min(-\ln(1-F(e)),5)$:
+$\PP(w\ge u)=e^{-u}$ for $u\le5$, $\E w=1-e^{-5}$ and $\E w^2=2-12e^{-5}=1.919$.
+\end{prop}
+\idea The Hessian of a radial function has the radial and tangential directions as eigenvectors, with eigenvalues
+$g''$ and $g'/\rho$; and $F(e)$ is uniform on $[0,1]$.
+\reading The edge field is radial on the outline of a disc, the line field only if the outline is a thin line. For
+a blob $g(\rho)=\exp(-\rho^2/2a^2)$ the condition of (ii) is $\rho>\sqrt2\,a$: at the small radii the line field is
+radial around any compact dot, so in the two smallest bands the visible statistic tests a compact strong dot and not a
+circle. The weight of a pixel is the surprise of its contrast under the frame's own law, capped at 5 nats by
+convention.
+
+\step{4}{Ring alignment.} Let $\mathcal R_r=\{d:\ |\,|d|-r\,|\le h\}$ be the ring of radius $r$ ($h=0.75$ for the
+visible image, $h=\max(1,0.15\,r)$ for the thermal one), with $N_r$ pixels. For a field of weight $w$ and orientation
+$\theta$,
+\[
+A(x,r)=\frac1{N_r}\sum_{d\in\mathcal R_r}w(x+d)\,\cos\!\big(2\theta(x+d)-2\varphi(d)\big),
+\]
+summed over the edge and the line field for the visible image; beyond the frame the components of the field are
+reflected.
+\begin{prop}{5}{ring alignment under the model; \S3.4}
+For a ring inside the frame: (i) $|A(x,r)|\le\bar w$, the mean of $w$ on the ring, with $A=\bar w$ if and only if
+$\theta\equiv\varphi\pmod\pi$ at every ring pixel with $w>0$. (ii) If at each ring pixel $\theta$ is uniform on
+$[0,\pi)$ and independent of $w$ (A3), then $\E A=0$; if moreover the terms of different pixels are uncorrelated,
+$\Var A=\E[w^2]/(2N_r)$. (iii) If the orientation is radial on a share $\varepsilon$ of the ring pixels, of mean
+weight $\bar w_{\rm rim}$, and the others satisfy (ii), then $\E A=\varepsilon\,\bar w_{\rm rim}$.
+\end{prop}
+\begin{prop}{6}{rings cut by the frame, part (i); \S3.4}
+For $x$ on a straight border, half of the ring being inside, and uncorrelated background pixels as in
+Proposition~5(ii), the step has mean $0$ and variance $\E[w^2]/(2N_r)$ on the background, and equals $\bar w/2$ on a
+rim that is radial on the half ring inside, of mean weight $\bar w$.
+\end{prop}
+\idea For $\theta$ uniform the cosine of the double angle has mean $0$ and mean square $\frac12$; at the border a
+reflected pixel adds $w\cos(2\theta'+2\varphi')$ to $w\cos(2\theta'-2\varphi')$, angles being measured from the
+border.
+\reading $A$ is largest on closed circular rims and falls in proportion to the part of the rim that is covered, broken
+or not circular. The variance of (ii) is not used, the measured one being $2.7$ to $5.7$ times larger (neighbouring
+pixels of a texture are not independent): the law of $A$ is read in the frame at step~5. A mine cut in half by the
+frame gets half of the statistic of a whole mine (failure F5); part (ii) treats an alternative, built and not kept.
+
+\step{5}{Thermal contrast and a common scale for the radii.} The contrast of a disc against its surround is
+$K(x,r)=|\,\text{mean of }s\text{ on }\{|d|\le r\}-\text{mean of }s\text{ on }\{1.3r<|d|\le2r\}\,|$. For a field
+$Z(\cdot,r)$, let $z_0$ and $z_1$ be its $0.90$ and $0.99$ quantiles over the frame, $\beta=(z_1-z_0)/\ln10$ and
+$\hat F$ its empirical distribution function, and
+\[
+\ell_r(z)=-\ln\max(1-\hat F(z),\,0.1)\ \ (z\le z_0),\qquad \ell_r(z)=\ln10+(z-z_0)/\beta\ \ (z>z_0).
+\]
+The two statistics are $V(x,r)=\ell_r(A_{\rm vis})$ and $\Th(x,r)=\ell_r(K)+\ell_r(A_{\rm th})$.
+\begin{prop}{7}{the transform; \S3.5}
+(i) $\ell_r$ is non-decreasing and is unchanged when the field and its argument are multiplied by $\alpha>0$.
+(ii) If the distribution of $Z(\cdot,r)$ over the frame is continuous with an exponential tail above $z_0$, then
+$\ell_r(Z)=-\ln\PP(Z'\ge Z)$ for $Z'$ drawn from that distribution, and $\ell_r(Z(x,r))$ has the same law, $\Exp(1)$
+above $\ln10$, at every radius.
+\end{prop}
+\idea Quantiles are equivariant; below $z_0$ this is Proposition~4, and above it an exponential tail through the two
+quantiles is $0.1\,e^{-(z-z_0)/\beta}$.
+\reading Each value becomes minus the logarithm of its tail probability in its own frame, so the maximum over radii
+compares like with like. The absolute value in $K$ makes warm and cold bodies two cases of one statistic. The sum in
+$\Th$ is not such a logarithm; its law is read again at step~8, so only its order matters.
+
+\subsection{The statistical part: from the peaks to the answer (steps 6 to 14)}
+
+\step{6}{Peaks and candidates.} For $Z\in\{V,\Th\}$ and a band $b$, let $Z_b(x)=\max_{i\in b}Z(x,r_i)$, attained at
+the radius $r(x)$. The \emph{peaks} are the pixels where $Z_b$ equals its maximum over the $5\times5$ window, taken in
+decreasing order and kept unless within $\max(r,r')$ of a kept peak of radius $r'$; at most 400 are kept. A
+\emph{candidate} is a peak, with its position, radius, statistic and band, and two \emph{readings}: its own statistic
+at the peak, and the maximum of the other statistic, in the same band, over a square window of half-width $1$, $2$,
+$3$, $8$ pixels for the four bands. A frame has 3,076 candidates on average (\S3.6).
+
+\step{7}{Offset of the thermal image.} This geometric correction needs the next steps: steps 8 to 11 are first run on
+the visible statistic alone, and the objects with candidate log-odds at least $0$ form the set $O_V$, each with its
+position $o$ and band $b(o)$. Then
+\[
+\hat t=\arg\max_{t\in\mathbb Z^2,\ |t|\le10}\ \sum_{o\in O_V}\Th_{b(o)}(o+t),
+\]
+with $\hat t=0$ if $O_V$ has fewer than three objects, and $\Th(x,r)$ is replaced by $\Th(x+\hat t,r)$. The \fr\
+states no proposition and claims no optimality (\S3.7): $\hat t$ is right when most of the objects that the visible
+image answers are mines that the thermal image shows. On the training frames it lies at a median of 1.4 pixels from
+the shift given by the boxes, against 4.1 with no correction.
+
+\step{8}{What a list of peaks certifies.} A peak value means nothing by itself: a frame of rough grass has higher
+peaks everywhere. Let $x_{(1)}\ge\dots\ge x_{(n)}$ be the peak values of one statistic and band,
+$n_\tau=\lceil\max(40,0.3n)\rceil-1$, $\tau=x_{(n_\tau+1)}$ the tail level, $e_{(1)}\le\dots\le e_{(n_\tau)}$ the
+excesses over $\tau$, $n_c=\lceil0.7\,n_\tau\rceil$ and $k$ the shape of the list (Table~\ref{tab:constants}). With
+$\hat u(x)=-\ln(\#\{j:x_{(j)}\ge x\}/n)$ and $S=\sum_{i\le n_c}e_{(i)}^{k}+(n_\tau-n_c)\,e_{(n_c)}^{k}$,
+\[
+u(x)=\hat u(x)\ \ (x\le\tau),\qquad
+u(x)=\max\!\big(\hat u(x),\ \ln\tfrac n{n_\tau}+n_c\ln(1+(x-\tau)^k/S)\big)\ \ (x>\tau).
+\]
+\begin{prop}{8}{censored tail; \S3.8}
+Assume that the excesses $e_i$ of the background peaks over $\tau$ are such that the $y_i=e_i^k$ are independent
+exponential variables of mean $\vartheta$, and that only the $n_c$ smallest are trusted (the others may be mines).
+(i) The likelihood of $\vartheta$ is proportional to $\vartheta^{-n_c}e^{-S/\vartheta}$, maximal at $S/n_c$.
+(ii) Under the prior density $1/\vartheta$, a new background excess exceeds $e$ with probability $(1+e^k/S)^{-n_c}$.
+\end{prop}
+\idea (i) is the life test censored at a fixed number of failures; in (ii) the posterior of $1/\vartheta$ is a Gamma
+law, whose predictive tail is the stated power.
+\reading Each reading becomes $u$, minus the logarithm of its tail probability among the background peaks of its own
+list; above $\tau$ it is the more surprising of an empirical and a predictive estimate. The largest $30\,\%$ of the
+tail values do not enter $S$: up to that many mines per list (11 to 35) leave the background law untouched, and more
+inflate $S$ and lower the evidence of every mine.
+
+\step{9}{The evidence of a candidate.} The second reading of a candidate is not a draw from the peaks of the other
+statistic, so both readings are recalibrated on the $N$ candidates of the band. With $\sigma_i$ the value of $u$ of
+candidate $i$ for a sensor and $s_{\rm ref}=2$: $v_i=0$ if $\sigma_i=0$; $v_i=-\ln(\operatorname{rank}(\sigma_i)/N)$
+if $0<\sigma_i<s_{\rm ref}$; $v_i=\sigma_i-s_{\rm ref}-\ln(\#\{\sigma\ge s_{\rm ref}\}/N)$ otherwise. By construction
+(\S3.9) the share of the band's candidates with $v\ge t$ is $e^{-t}$ from $u_{\min}$ up to the value of $v$ at
+$s_{\rm ref}$: the background law of A7, exact on all candidates of the band and approximate on the background ones.
+
+\step{10}{Mixture of background and mines on the candidates.} What an evidence is worth depends on the frame.
+Candidate $i$ of band $b$ is a mine with probability $\pi_b$, and with $e_{ig}=\max(v_{ig}-u_{\min},0)$ its likelihood
+ratio and its log-odds are
+\begin{equation}\label{eq:lr}
+\Lambda_i=\prod_{g}\Big[(1-q_{gb})+q_{gb}\,a_g\,e^{(1-a_g)e_{ig}+u_{\min}}\,\mathbf 1\{v_{ig}>0\}\Big],
+\qquad L_i=\ln\Lambda_i+\ln\frac{\pi_b}{1-\pi_b}.
+\end{equation}
+The number of mines of the frame is Poisson of mean $\mu$ and each gives $c$ candidates, a share $s_b$ of them among
+the $N_b$ candidates of band $b$: $\pi_b=c\mu s_b/N_b$. The priors are a Gamma law for each $a_g$, a Beta law for each $q_{gb}$,
+$\mu\sim\Exp(1/11.5)$ and a Dirichlet law for $(s_b)$. The parameters (how many mines the frame holds, how strongly they show in each sensor) are fitted in each frame by
+an EM iteration for the posterior mode, every candidate counting as $1/c$ of an observation.
+\begin{prop}{9}{likelihood ratio; \S3.10}
+Under A7, $\Lambda_i$ of~\eqref{eq:lr} is the ratio of the density of the evidences $(v_{ig})_g$ for a mine to their
+density for the background.
+\end{prop}
+\begin{prop}{10}{the updates; \S3.10}
+Each update of the iteration maximises, in its parameter and under the constraints, the conditional expectation of the
+log posterior: the log priors plus the log-likelihood of the complete data (the label of each candidate and, for the
+mines, whether each sensor shows) divided by $c$.
+\end{prop}
+\idea The background has an atom $p_0$ at $0$ and the density $e^{-v}$ above $u_{\min}$, a mine that shows the density
+$a\,e^{-a(v-u_{\min})}$; the expected log posterior separates into concave functions of one parameter each.
+\reading A silent sensor multiplies the odds by $1-q$: on the training frames visible silence costs $3.0$ nats and
+thermal silence $0.8$ to $1.2$. Dividing by $c$ is the rescaling of a composite likelihood, the candidates of one mine
+not being independent observations. The \fr\ does not prove that the iteration increases its objective; on the 217
+frames its two starts end at the same point.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.8\textwidth,trim=0 0 0 163pt,clip]{../results/writer/figs/pipe_f0020_inference.pdf}
+\caption{Steps 12 to 14 on training frame f0020 (lower half of Figure~4 of the \fr). (d) objects with their sensor
+posterior $p_j$; (e) spacing law: anchors (dots), objects admitted (triangles) and removed (crosses); (f) the answer:
+boxes found (white) and missed (red), points that found a box (green) and that did not (yellow).}\label{fig:inf}
+\end{figure}
+
+\step{11}{Objects.} The candidates are taken in decreasing order of $L_i$. A candidate whose disc meets the extent of
+an existing object, $|x_i-o_j|<\rho_j+r_i$, joins the nearest such object; otherwise it founds an object at $o=x_i$
+with extent $\rho=r_i$, which grows to $\max(\rho,\delta+r_i)$ when a member with $L_i\ge-2$ lies inside the founder's
+disc at distance $\delta$. The object is reported at its founder, with the statistic $M_j=\max_{i\in j}L_i$.
+\begin{prop}{11}{grouping; \S3.11}
+(i) The discs of the founders are pairwise disjoint. (ii) If the discs of two candidates $i$ and $i'$ do not meet and
+$i$ founds an object whose extent has not grown, then $i'$ does not join it.
+\end{prop}
+\idea An extent never falls below the radius of its founder, and the test for joining is the test of overlap.
+\reading With A8, two mines stay two objects as long as no extent grows; an extent that grows can absorb a
+neighbouring mine, which loses 4 of the 142 boxes missed on the training frames.
+
+\step{12}{The posterior of an object.} The statistic of an object is a maximum of log-odds that are not calibrated
+(A7), so it is given its own background law, read among the $m$ objects of the frame. (1)~$z_j=u(M_j)$, with $u$ the
+law of step~8 fitted with $k=1$ to $M_1,\dots,M_m$. (2)~Under A9 the likelihood ratio of object $j$ is
+$\Lambda_j=(1-q)+q\,a\,e^{(1-a)z_j}$; $a$, $q$ and $\mu$ are fitted by EM with priors (Table~\ref{tab:constants}).
+(3)~The probability $p_j$ that object $j$ is a mine is that of Proposition~13. (4)~The law of (1) is fitted again with
+every object weighted by $1-p_j$, without censoring, and (1) to (3) are repeated once. The \emph{sensor log-odds} is
+$L_j=\ln(p_j/(1-p_j))$ (Figure~\ref{fig:inf}).
+\begin{prop}{12}{invariance to the calibration of the candidates; \S3.12}
+Let $\tau_w$ be the tail level of the weighted fit of (4), which is at most that of (1), and let $h$ be increasing on
+$\R$ and affine on $[\tau_w,\infty)$. Replacing every $M_j$ by $h(M_j)$ changes no $z_j$ and hence no $L_j$.
+\end{prop}
+\begin{prop}{13}{posterior with the number of mines integrated out; \S3.12}
+Let $a$ and $q$ be fixed. Suppose that, given $\mu$, the $m$ objects are independent and each is a mine with
+probability $\pi=\mu/m$, and that $\mu$ has the prior density $f_\mu$ on $(0,m/2]$. Then
+\[
+p(\mu\mid z)\ \propto\ f_\mu(\mu)\prod_{j=1}^m\big(1-\pi+\pi\Lambda_j\big),\qquad
+p_j=\int\frac{\pi\Lambda_j}{1-\pi+\pi\Lambda_j}\,p(\mu\mid z)\,d\mu
+\ \ge\ \frac{\E[\mu\mid z]}{m}\cdot\frac{2\Lambda_j}{2+\Lambda_j}>0 .
+\]
+\end{prop}
+\idea Ranks are preserved by $h$, and with $k=1$ the excesses and $S$ are multiplied by one slope. Proposition~13 is
+Bayes' rule given $\mu$, averaged over the posterior of $\mu$; the bound uses $\pi\le\frac12$.
+\reading The candidate mixture enters the answer through the order of the objects of a frame and the shape of their
+statistics over an upper part of the list, not through its absolute level; it also sets the order between objects of
+different sizes, the source of the dependence on size of A9. The unknown number of mines is averaged over, not fixed
+at its most probable value as in the lab's operator: there, in a frame without a strong object, that value fell to
+its floor and the score of every object with it, while $p_j$ is bounded below by a multiple of $\E[\mu\mid z]>0$. The
+evidence for this change is thin (three training frames), and the prior under the integral has a shape set by
+convention (A10).
+
+\step{13}{The spacing law.} The \emph{anchors} are the objects with $L_j\ge0$, and the \emph{main group} is their
+largest group linked at three times the median distance from an anchor to the nearest other (at least four members,
+and no other group as large). Let $d_0$ and $\cv$ be the median and the coefficient of variation of the
+nearest-neighbour distances inside the main group. The probability of a pattern is
+\[
+P_1=\frac{\Lambda_{\rm p}}{1+\Lambda_{\rm p}},\qquad
+\Lambda_{\rm p}=\min\!\Big(400,\max\!\Big(\tfrac1{400},\ \frac{\phi(\ln\cv;m_1,s_1)}{\phi(\ln\cv;m_0,s_0)}\Big)\Big),
+\]
+with $\phi(\cdot;m,s)$ the normal density, $(m_1,s_1)$ the January values and $(m_0,s_0)$ the mean and standard
+deviation of $\ln\cv$ over 400 simulated sets of as many uniform points with a minimal distance. For an object at
+distance $\delta$ from the nearest anchor other than itself, $\varrho=\delta/d_0$ and
+\[
+\zeta_j=\ln\frac{f_{\rm mine}(\varrho\mid\text{border class, status})}{f_{\rm bg}(\varrho\mid\text{border class})},\qquad
+L_j^{\rm final}=L_j+\ln\!\big(P_1e^{\zeta_j}+1-P_1\big).
+\]
+The border class is the distance of the object to the border of the frame in units of $d_0$ ($<\frac12$, $<1$,
+$\ge1$), the status is whether $L_j\ge0$, $f_{\rm mine}$ is a mixture of two log-normal densities with January
+constants, and $f_{\rm bg}$ is the histogram of $\varrho$ over a grid of the frame in the same class. The
+objects with $L^{\rm final}\ge0$ that hang with the group become anchors, and $\zeta$ is recomputed until the anchors
+are stable or six passes are made; $d_0$ and $P_1$ are computed once.
+\begin{prop}{14}{spacing evidence; \S3.13}
+Suppose that with probability $P_1$ there is a pattern, and that then, given its border class and status,
+$\varrho(X)$ has density $f_{\rm mine}$ for the position $X$ of a mine and, given $\varrho(X)$, $X$ is distributed as a
+uniform point of the class with that value of $\varrho$; that otherwise the position of a mine is uniform in the
+class; and that so is the position of a background object. Then the logarithm of the ratio of the densities of $X$ for
+a mine and for a background object is $\ln(P_1e^{\zeta}+1-P_1)\ge\ln(1-P_1)$.
+\end{prop}
+\idea The uniform density is the density of $\varrho$ times a conditional density given $\varrho$, which cancels in
+the ratio; the two hypotheses are then mixed.
+\reading The distance to the nearest answered object is one more evidence, used as far as the answers of the frame
+look like a regular pattern; it can take at most $-\ln(1-P_1)$ nats from an object, and at most $6.0$ by the cap. The
+proposition takes the anchors as given; in the code they are the operator's own answers and change during the
+iteration, so the result is not the posterior of a point-process model, and in 7 training frames the six passes end
+before the anchors are stable (in six of them the iteration cycles with period two). On the training frames the law admits 134 objects that the sensors do not answer (73 on a box) and
+removes 33 that they answer (5 on a box).
+
+\step{14}{The answer.} Every object is returned at its founder with the score $L_j^{\rm final}$; the threshold is $0$.
+\begin{prop}{15}{threshold; \S3.14}
+If $p_j$ is the probability that object $j$ is a mine, the set $\{j:p_j\ge\frac12\}$ minimises, among all sets of
+objects, the expected number of objects wrongly decided,
+$\sum_{j\ \rm answered}(1-p_j)+\sum_{j\ \rm not\ answered}p_j$.
+\end{prop}
+\idea Each object contributes $\min(p_j,1-p_j)$ under this rule and at least that under any other.
+\reading A mine not answered and a false answer weigh the same, a convention of the operator. The proposition is about
+mines and the errors are counted on boxes (A12); the threshold was not moved to lower the count.
+
+\section{The constants}\label{sec:constants}
+
+The \fr\ gives every constant one of four kinds (its Section~4 and Table~4): G, fixed by the geometry of the images;
+C, a convention; E, estimated on the January frames; S, reached by the lab on counts, that is, kept or chosen after
+comparing error counts, or counts of answers, of variants on the training frames. Two entries of
+Table~\ref{tab:constants} have no kind: a proposition gives them. The forty numbers of kind E were reproduced by
+re-running the lab's estimation scripts, none of which reads an error count; twenty-one of them use the lab's layout
+to decide which candidates are mines. Choices of structure were also
+adopted by the lab on counts, among them the sum of the edge and line fields and the spacing law.
+
+Three entries are the writer's corrections to the lab's operator (\fr, Section~7): the thermal shapes $1.08$ and
+$1.09$ (lab: $1.07$ and $1.08$), $c=2.83$ (lab: $3.48$) and the integration over $\mu$ of Proposition~13. None was
+chosen by its error count.
+
+\begin{table}[t]\centering\footnotesize
+\caption{The main constants of the operator and the kind that the \fr\ gives them (its Table~4). $LN(m,s)$: log-normal
+law, $m$ and $s$ the mean and the standard deviation of the logarithm.}\label{tab:constants}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}p{8.9cm}p{1.6cm}@{}}\toprule
+Constant & Value & Kind\\\midrule
+radii; bands & $2\cdot1.25^{\,i}$, $i\le12$; four groups & G, C\\
+derivative scales $\sigma_v$, $\sigma_t$ & 1 pixel, 2 pixels & G, C\\
+conventions of steps 3 to 13 & weight cap 5 nats; half-width $h$; quantiles $0.90$, $0.99$; $5\times5$ maxima, 400 peaks per
+list; $|t|\le10$; reflected border; $s_{\rm ref}=2$; link level $-2$; main group; prior of a pattern $\frac12$, cap 400 & C\\
+thermal scalar $s$; annulus of $K$ & the form of step~2; $1.3r$ to $2r$ & S\\
+window of the second reading & a third of the middle radius of the band ($1$, $2$, $3$, $8$ pixels) & S\\
+tail of a list; censored share & top $30\,\%$, at least 40 values; largest $30\,\%$ of the tail & S\\
+tail shapes $k$, by band & $V$: $1.01$, $1.03$, $1.04$, $1.10$;\ \ $\Th$: $1.11$, $1.08$, $1.02$, $1.09$ & E\\
+priors of $a_g$ (visible, thermal) & Gamma$(8.18,88.99)$, Gamma$(1.84,9.24)$ & E\\
+priors of $q_g$ (visible, thermal) & Beta$(3.90,1.30)$, Beta$(2.72,2.31)$ & E\\
+candidates per mine $c$ & $2.83$: sum of the candidate posteriors over sum of the object posteriors, training frames & E\\
+number of mines: mean; prior law & $11.5$ (sites in view per registered frame); exponential & E; S\\
+object priors of $a$, $q$ & Gamma$(10.32,140.7)$; Beta$(3.62,1.21)$ & E\\
+step 12: number of mines; passes & integrated, 400 quadrature points; (4) is done once & Prop.~13; S\\
+law of $\ln\cv$ on a pattern & $N(-2.46,1.16)$ below 6 anchors; $N(-1.71,0.60)$ from 6 & E\\
+spacing laws $f_{\rm mine}$ & answered: $LN(0.008,0.072)$, $LN(-0.013,0.333)$; not answered: $LN(-0.116,0.277)$ and
+a second component of weight at most $0.007$ & E\\
+threshold & $0$ & Prop.~15\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Where the operator is expected to fail}\label{sec:failures}
+
+On the 217 training frames the errors are $84\,|\,58\,|\,151$ (the lab's operator: $90\,|\,61\,|\,142$), and
+$88\,|\,63\,|\,165$ with each session held out in turn from the estimation of the constants: $22\,\%$ of the AP boxes
+and $4.6\,\%$ of the AT boxes not found, $0.76$ false points per frame. Before the test, the \fr\ derived fifteen failures, each from an assumption or a proposition (its
+Section~6), and measured them where it could.
+
+\begin{description}[leftmargin=1.5em,itemsep=0.5pt,parsep=0pt,topsep=2pt]
+\item[F1, mines smaller than the rings.] At the smallest radii the statistic answers to any compact dot
+(Proposition~3) and the thermal reading is usually nil (A5). The operator finds 66 of 109 AP boxes smaller than 10
+pixels, against 1,121 of 1,154 AT boxes larger than 15.
+\item[F2, a sensor that is silent.] There is no reserve: with the thermal display constant the operator misses 211 of
+the 579 AT boxes of the morning instead of 39; with the visible image constant, 360 of the 483 of noon instead of 2.
+\item[F3, another thermal rendering] (Proposition~2). The grey branch has run on no real frame.
+\item[F4, an offset that is not one short vector] (A2). A further 12 pixels cost 11 AT boxes.
+\item[F5, mines cut by the frame] (Proposition~6). Boxes not found: border $18\,\%$, elsewhere $7.4\,\%$.
+\item[F6, bodies that are not discs, or covered, or with no shadow.] The ring alignment scales with $\varepsilon$
+(Proposition~5(iii)); January's low sun gives small mines a shadow. Not measured.
+\item[F7, compact bodies that are not mines.] The model has two classes: a hole or a stone with a strong closed
+rim is a mine. If numerous, such bodies enter the background law (Proposition~8) and every mine loses evidence.
+\item[F8, frames with few, weak or no mines] (Proposition~13). A body alone needs more evidence: the 23 frames
+with at most three boxes lose $15\,\%$ of their AT boxes ($4.3\,\%$ overall).
+\item[F9, a score that depends on size] (A9): large patches over-rated, small mines under-rated.
+\item[F10, the spacing law off the January pattern] (Proposition~14). Training errors without it:
+$115\,|\,95\,|\,118$. An object about one spacing from an anchor gains evidence, mine or not.
+\item[F11, mines without a box] (A12): 71 of the 151 training false points lie on a site with no box.
+\item[F12, a frame that is not one texture] (A3, A6), and \textbf{F14, a thermal signature wider than the visible
+body}, which a candidate reads in its own band of radii only. Not measured.
+\item[F13, another white balance, exposure or tone] (Proposition~1). Gains of $1.08$, $1.02$, $0.84$
+on the channels cost 17 AT boxes; gains of $1.16$, $1.00$, $0.92$ cost 33, and 71 more false points.
+\item[F15, constants of one field in one month.] Estimates and choices on counts are January's.
+\end{description}
+
+\paragraph{Predictions for the test} (\fr, Section~6.1). \textbf{P1}: more than $22\,\%$ of the AP boxes and more than
+$4.6\,\%$ of the AT boxes are not found. \textbf{P2}: in every session the share of AP boxes not found is at least twice that
+of the AT boxes. \textbf{P3}: the largest share of AT boxes not found is in the morning, and it is above that of January
+($6.7\,\%$). \textbf{P4}: at least $0.76$ false points per frame, unless the annotators of May boxed a larger share of the
+mines. \textbf{P5}: at least $1\,\%$ of the frames get no answer. \textbf{P6}: the frames with the smallest AT boxes, taken from the
+greatest height, have the highest share of AT boxes not found. \textbf{P7}: if the mines of May do not form the regular pattern
+of January, both kinds of miss rise, towards about $1.4$ times (AP) and $1.6$ times (AT), and the false points fall by
+a fifth. \textbf{P8}: boxes that touch the border are not found about twice as often as the others. \textbf{P9}: if the visible images
+of May differ in white balance or are brighter, the AT boxes not found and the false points rise. \textbf{P10}: for a thermal
+display in grey, no direction is predicted. The model cannot announce the size of each effect in May.
+
+\section{The sealed test}\label{sec:test}
+
+\begin{table}[b]\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Errors on the 880 test frames of May (\fr, Table~8): counts of the lab's final operator (lab) and of the
+operator of this document (this), rate of the latter (share of the boxes not found; false points per frame) and its
+rate on the January training frames (Jan.).}\label{tab:test}
+\begin{tabular}{@{}lr@{\hspace{10pt}}rrrrr@{\hspace{10pt}}rrrrr@{\hspace{10pt}}rrrr@{}}\toprule
+ & & \multicolumn{5}{c}{AP not found} & \multicolumn{5}{c}{AT not found} & \multicolumn{4}{c}{false points}\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}\cmidrule(l){13-16}
+session & frames & boxes & lab & this & rate & Jan. & boxes & lab & this & rate & Jan. & lab & this & rate & Jan.\\\midrule
+morning & 235 & 479 & 344 & 337 & 0.70 & 0.38 & 1,902 & 160 & 155 & 0.081 & 0.067 & 240 & 250 & 1.06 & 0.92\\
+noon & 354 & 983 & 575 & 572 & 0.58 & 0.22 & 2,102 & 182 & 177 & 0.084 & 0.004 & 161 & 182 & 0.51 & 0.35\\
+afternoon & 291 & 779 & 503 & 503 & 0.65 & 0.13 & 2,470 & 138 & 138 & 0.056 & 0.056 & 281 & 297 & 1.02 & 0.90\\
+all & 880 & 2,241 & 1,422 & 1,412 & 0.63 & 0.21 & 6,474 & 480 & 470 & 0.073 & 0.043 & 682 & 729 & 0.83 & 0.70\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The errors} (Table~\ref{tab:test}). The operator does not find 1,412 of the 2,241 AP boxes ($63\,\%$) and
+470 of the 6,474 AT boxes ($7.3\,\%$), and makes 729 false points, $0.83$ per frame; the lab's final operator has
+1,422 ($63\,\%$), 480 ($7.4\,\%$) and 682 ($0.78$ per frame). The three corrections thus find 10 more AP boxes
+($\pm5.9$) and 10 more AT boxes ($\pm5.4$) for 47 more false points ($\pm9.8$): they did not lower the errors of the
+test, and cost more false points than the training frames showed. The errors are not those of January enlarged: the
+AT boxes are found nearly as in January in the morning and in the afternoon, but at noon the share not found goes
+from $0.4\,\%$ to $8.4\,\%$, and the AP boxes are lost in every session.
+
+\paragraph{Predictions confirmed.} P1 ($63\,\%$ and $7.3\,\%$), P2 (ratios of $8.6$, $6.9$ and $11.6$), P4 ($0.83$)
+and the mechanism of P5: the 8 frames with no answer hold 23 AP and 12 AT boxes, none found.
+
+\paragraph{Predictions contradicted.} P3: the morning share is above January's ($8.1\,\%$), but the largest share is
+at noon ($8.4\,\%$). P5: $0.9\,\%$ of the frames get no answer (8 of 880), not $1\,\%$. P6, judged by the number of AT boxes of the frame, a substitute for the size of the boxes, which is not given: the
+share of AT boxes not found is highest in the frames with at most three AT boxes ($9.9\,\%$), which in January are the
+lowest flights. For the AP boxes the direction of F1 holds.
+
+\paragraph{Not checked, and not predicted.} P7: judged from the answers, the mines of May appear to be laid as
+regularly as those of January, so its condition did not arise. P8 needs the boxes, and P9 and P10 the images. Nothing
+announced the size of the loss of AP mines, that noon would be the worst session (it holds 7 of the 8 frames without
+an answer), or the false points of the 104 frames with at most three boxes ($1.17$ per frame).
+
+\paragraph{The mines that are missed.} For the AP boxes the threshold is not the cause. Ranking the answers by score over the
+whole test, the operator finds $28\,\%$ of the AP boxes at $0.5$ false points per
+frame, $39\,\%$ at one and $56\,\%$ at four; for the AT boxes these shares are $90\,\%$, $93\,\%$ and $97\,\%$. The
+score does not rank the small mines of May above the background. The targets changed in the morning: the test has
+$2.0$ AP boxes per morning frame where January has $0.6$, so if the field holds the same mines the annotators of May
+boxed several times more of them, presumably the least conspicuous. This does not explain noon, where the AP boxes
+per frame are the same in the two months and the share not found goes from $22\,\%$ to $58\,\%$: there the images
+themselves show the small mines less to the two statistics.
+
+The writer's conclusion (\fr, Section~8.4): for the AT mines the model holds in May about as in January, except at
+noon, which shows what A5 and F2 state: two sensors that replace one another by session, and no reserve when the one
+that carried a session weakens. For the AP mines the model does not describe the May images. A4 asks for a rim among
+the stronger structures of the frame, and in May most small mines are not among the strong structures of their frame
+in either image, so no threshold recovers them: the statistic that the model lacks is one for a small body that does
+not stand out by its rim. The operator answers about as many objects per frame as in January ($8.6$ against $8.2$),
+while the boxes per frame rose from $8.1$ to $9.9$.
+
+\section{Reading guide}\label{sec:guide}
+
+The notation is that of the \fr, except for $\bar I$, $\nu$, $n_\tau$, $n_c$, $f_\mu$ and $\zeta$, renamed here
+because their letters had two meanings there.
+
+\begin{table}[h]\centering\footnotesize
+\caption{This document, the full report and the code (\texttt{model.py}; entry point \texttt{run} in
+\texttt{operator.py}).}\label{tab:guide}
+\begin{tabular}{@{}p{2.3cm}p{4.6cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}\toprule
+This document & Full report & Functions of the code\\\midrule
+\S\ref{sec:problem} problem & \S1; \S8, first paragraph & \texttt{run}\\
+\S\ref{sec:model} model & \S2, Assumptions 1--12 & --\\
+steps 1--3 & \S3.1--3.3, Propositions 1--4 & \texttt{whiten}, \texttt{thermal\_scalar}, \texttt{orientation\_field}, \texttt{line\_field}\\
+steps 4--5 & \S3.4--3.5, Propositions 5--7 & \texttt{ring\_alignment}, \texttt{tail\_logp}, \texttt{statistics}\\
+steps 6--7 & \S3.6--3.7 & \texttt{peaks}, \texttt{peak\_table}, \texttt{registration}\\
+steps 8--10 & \S3.8--3.10, Propositions 8--10 & \texttt{fit\_law}, \texttt{apply\_law}, \texttt{evidences}, \texttt{em}, \texttt{mixture}\\
+steps 11--12 & \S3.11--3.12, Propositions 11--13 & \texttt{objects}, \texttt{object\_posterior}, \texttt{\_integrate\_mu}\\
+steps 13--14 & \S3.13--3.14, Propositions 14--15 & \texttt{spacing}, \texttt{infer}, \texttt{detect}\\
+\S\ref{sec:constants} constants & \S4, Table 4; \S7, Table 7 & \texttt{PARAMS}\\
+\S\ref{sec:failures} failures & \S5; \S6; \S6.1 & --\\
+\S\ref{sec:test} test & \S8, Table 8 & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

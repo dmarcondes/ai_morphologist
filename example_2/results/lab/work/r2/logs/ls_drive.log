@@ -1,0 +1,21 @@
++ cd /lab
++ run ls_LS1 fields_ls '[["V"],["Lh","Lc"]]'
++ /usr/bin/time -v python3 work/r2/pipe/run3.py build ls_LS1 3 'stats="work/r2/stats/thermal_ls.py:fields_ls"' 'groups=[["V"],["Lh","Lc"]]'
++ python3 work/r2/pipe/run3.py fit ls_LS1 ls_LS1_0 _stages=1 _level2=true
++ python3 work/r2/pipe/hyper3.py ls_LS1_0
++ python3 work/r2/pipe/run3.py fit ls_LS1 ls_LS1_P --prior work/r2/cache/prior_ls_LS1_0.pkl _stages=1 _level2=true
++ python3 work/r2/layout/account.py work/r2/runs/ls_LS1_P/dev.npz 0 work/r2/tables/account_ls_LS1_P
++ run ls_LS2 fields_ls_th '[["V"],["Th","Lh","Lc"]]'
++ /usr/bin/time -v python3 work/r2/pipe/run3.py build ls_LS2 3 'stats="work/r2/stats/thermal_ls.py:fields_ls_th"' 'groups=[["V"],["Th","Lh","Lc"]]'
++ python3 work/r2/pipe/run3.py fit ls_LS2 ls_LS2_0 _stages=1 _level2=true
++ python3 work/r2/pipe/hyper3.py ls_LS2_0
++ python3 work/r2/pipe/run3.py fit ls_LS2 ls_LS2_P --prior work/r2/cache/prior_ls_LS2_0.pkl _stages=1 _level2=true
++ python3 work/r2/layout/account.py work/r2/runs/ls_LS2_P/dev.npz 0 work/r2/tables/account_ls_LS2_P
++ run ls_LS3 fields_ls_hot '[["V"],["Lh"]]'
++ /usr/bin/time -v python3 work/r2/pipe/run3.py build ls_LS3 3 'stats="work/r2/stats/thermal_ls.py:fields_ls_hot"' 'groups=[["V"],["Lh"]]'
++ python3 work/r2/pipe/run3.py fit ls_LS3 ls_LS3_0 _stages=1 _level2=true
++ python3 work/r2/pipe/hyper3.py ls_LS3_0
++ python3 work/r2/pipe/run3.py fit ls_LS3 ls_LS3_P --prior work/r2/cache/prior_ls_LS3_0.pkl _stages=1 _level2=true
++ python3 work/r2/layout/account.py work/r2/runs/ls_LS3_P/dev.npz 0 work/r2/tables/account_ls_LS3_P
++ echo DONE
+DONE

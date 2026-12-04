@@ -1,0 +1,5 @@
+operator source: writer/operator/particles.py | B_PRIOR cells 12 | G_SHAPE cells 6 lengths {(0, 0): 23, (0, 1): 23, (0, 2): 22, (1, 0): 15, (1, 1): 19, (1, 2): 18}
+B_PRIOR vs writer_review/rerun/H6/run/logs/k21_front_x1.txt: max |diff| 0.000000; entries differing at 3 decimals: 0; extra cells in other: []
+G_SHAPE vs writer_review/rerun/H6/run/logs/k21_shape_x1.txt: compared entries 120; max |diff| 0.000000; entries differing at 3 decimals (or length): 0
+B_PRIOR vs writer_review/rerun/H6/run/work/r2/k6_prior_b_x1.json (json, full precision): max |diff| 0.000447; entries differing at 3 decimals: 0; extra cells in other: []
+G_SHAPE vs writer_review/rerun/H6/run/work/r2/k21_G_x1.json (json, 4 decimals): compared entries 120; max |diff| 0.000500; entries differing at 3 decimals (or length): 0

@@ -1,0 +1,8 @@
+operator/body.py: OK
+operator/detect.py: OK
+operator/groups.py: OK
+operator/morpho.py: OK
+operator/operator.py: OK
+operator/particles.py: OK
+operator/temporal.py: OK
+operator/views.py: OK

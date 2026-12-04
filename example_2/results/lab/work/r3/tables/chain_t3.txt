@@ -1,0 +1,9 @@
+A. priors of the candidate mixture (185 frames): state 0: a mean 0.100 sd 0.032 -> Gamma(9.60, 96.45), q mean 0.902 sd 0.143 -> Beta(4.01, 1.33); state 1: a mean 0.232 sd 0.189 -> Gamma(1.51, 6.50), q mean 0.508 sd 0.285 -> Beta(2.05, 2.02)
+B. candidates per mine: assumed 4.00 -> measured 3.20
+B. candidates per mine: assumed 3.20 -> measured 3.19
+C. priors of the object mixture (185 frames): a mean 0.084 sd 0.023 -> Gamma(13.33, 159.15); q mean 0.910 sd 0.140 -> Beta(3.87, 1.28)
+   candidates per object of a boxed mine, by band (classes 1, 2, 3, 4, 5-6, 7-9, 10+): 0.00 0.00 0.01 0.02 0.05 0.09 0.83 | 0.14 0.14 0.14 0.14 0.14 0.14 0.14 | 0.14 0.14 0.14 0.14 0.14 0.14 0.14 | 0.14 0.14 0.14 0.14 0.14 0.14 0.14
+D. spacing law, answered boxes (n=887 in 109 frames; by border class [126, 116, 645]; rho quantiles 5/25/50/75/95/max [0.8, 0.94, 1.0, 1.07, 1.28, 2.01]): core LN(0.002, 0.072), wide LN(0.012, 0.220), weight of the wide part by border class [0.432, 0.411, 0.336]
+D. spacing law, missed boxes (n=166 in 109 frames; by border class [19, 18, 129]; rho quantiles 5/25/50/75/95/max [0.57, 0.76, 0.86, 1.13, 1.31, 1.38]): core LN(-0.108, 0.250), wide LN(-2.181, 0.250), weight of the wide part by border class [0.001, 0.001, 0.008]
+E. result: sensors only 126 / 123 / 85 (334) [morning 23/96/27  noon 73/7/25  afternoon 30/20/33]; final 108 / 87 / 107 (302) [morning 21/64/47  noon 60/4/25  afternoon 27/19/35]
+   spacing law applied in 109 of 217 frames

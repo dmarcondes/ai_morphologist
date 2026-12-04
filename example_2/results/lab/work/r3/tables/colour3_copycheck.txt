@@ -1,0 +1,4 @@
+f0001: max |V_copy - V_delivered| = 0 ; identical arrays: True ; candidate tables identical: True
+f0050: max |V_copy - V_delivered| = 0 ; identical arrays: True ; candidate tables identical: True
+f0100: max |V_copy - V_delivered| = 0 ; identical arrays: True ; candidate tables identical: True
+f0200: max |V_copy - V_delivered| = 0 ; identical arrays: True ; candidate tables identical: True

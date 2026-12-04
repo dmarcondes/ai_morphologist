@@ -1,0 +1,31 @@
+matched body pairs: 70 in 17 image pairs
+  filled area of the main body   prior extent 0-99 mm2: n  70 median +0.003 spread 0.595 |ln| q50 0.40 q75 0.94 q90 1.61
+  filled area of the main body   prior extent 0-1 mm2: n  37 median +0.000 spread 0.787 |ln| q50 0.53 q75 0.96 q90 1.63
+  filled area of the main body   prior extent 1-99 mm2: n  33 median +0.037 spread 0.191 |ln| q50 0.17 q75 0.91 q90 1.38
+  filled extent                  prior extent 0-99 mm2: n  70 median -0.053 spread 0.397 |ln| q50 0.30 q75 0.67 q90 1.53
+  filled extent                  prior extent 0-1 mm2: n  37 median -0.033 spread 0.507 |ln| q50 0.37 q75 0.78 q90 1.21
+  filled extent                  prior extent 1-99 mm2: n  33 median -0.077 spread 0.221 |ln| q50 0.15 q75 0.67 q90 1.51
+  mass                           prior extent 0-99 mm2: n  70 median +0.133 spread 0.521 |ln| q50 0.39 q75 1.03 q90 1.79
+  mass                           prior extent 0-1 mm2: n  37 median +0.123 spread 0.724 |ln| q50 0.54 q75 1.11 q90 2.01
+  mass                           prior extent 1-99 mm2: n  33 median +0.157 spread 0.282 |ln| q50 0.22 q75 0.99 q90 1.50
+  edge height h                  prior extent 0-99 mm2: n  70 median -0.000 spread 0.346 |ln| q50 0.23 q75 0.54 q90 0.89
+  edge height h                  prior extent 0-1 mm2: n  37 median -0.060 spread 0.402 |ln| q50 0.33 q75 0.57 q90 0.98
+  edge height h                  prior extent 1-99 mm2: n  33 median +0.050 spread 0.262 |ln| q50 0.17 q75 0.43 q90 0.74
+pairs with |ln ratio of extent| > 0.7:
+  w03 CC recent (1467, 864) body 0.05 extent 0.10 nb 1 | prior (1402, 930) body 0.02 extent 0.23 nb 1
+  w12 CC recent (1341,2618) body 0.02 extent 0.07 nb 1 | prior (1160,2505) body 0.37 extent 0.80 nb 1
+  w14 CC recent (2243,1189) body 0.11 extent 0.19 nb 1 | prior (1800,1358) body 0.07 extent 0.07 nb 1
+  w15 CC recent (1439,2493) body 0.05 extent 0.88 nb 1 | prior (1479,2312) body 0.08 extent 0.16 nb 1
+  w15 CC recent (1434,2379) body 0.08 extent 0.47 nb 1 | prior (1475,2191) body 0.08 extent 0.22 nb 1
+  w17 CC recent (1614,1359) body 0.07 extent 3.48 nb 1 | prior (1799,1323) body 0.02 extent 0.12 nb 1
+  w17 CC recent (1673,1370) body 0.11 extent 0.26 nb 1 | prior (1861,1328) body 0.04 extent 1.67 nb 1
+  w17 CC recent (1878,1729) body 11.78 extent 13.50 nb 1 | prior (2041,1723) body 2.02 extent 3.11 nb 1
+  w17 CC recent (1440,1620) body 0.02 extent 0.10 nb 1 | prior (1632,1576) body 0.02 extent 0.02 nb 1
+  w25 CC recent (2126,1246) body 0.08 extent 0.08 nb 1 | prior (2463,1389) body 0.05 extent 0.22 nb 1
+  w28 CC recent (2606,1244) body 0.79 extent 1.80 nb 1 | prior (2495,1231) body 0.80 extent 5.20 nb 1
+  w28 CC recent (2148, 596) body 0.63 extent 1.00 nb 1 | prior (2064, 548) body 0.14 extent 0.43 nb 1
+  w38 CC recent (2142,2356) body 3.24 extent 4.41 nb 1 | prior (2332,2256) body 3.22 extent 18.03 nb 1
+  w03 MLO recent (2271, 788) body 0.08 extent 0.14 nb 1 | prior (2165, 673) body 0.13 extent 0.30 nb 1
+  w17 MLO recent (2451,1573) body 10.61 extent 11.72 nb 1 | prior (2119,1428) body 1.63 extent 2.55 nb 1
+  w34 MLO recent (2908,1600) body 0.11 extent 0.40 nb 1 | prior (2600,1494) body 0.28 extent 2.00 nb 1
+  w35 MLO recent ( 552,2255) body 0.18 extent 0.38 nb 1 | prior ( 490,2504) body 0.19 extent 4.06 nb 1

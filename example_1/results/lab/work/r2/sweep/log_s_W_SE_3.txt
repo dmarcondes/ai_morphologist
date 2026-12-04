@@ -1,0 +1,80 @@
+s_W_SE_3 w02 grains {'CC_recent': 299, 'MLO_recent': 663, 'CC_prior': 353, 'MLO_prior': 411} 14 s
+s_W_SE_3 w01 grains {'CC_recent': 383, 'MLO_recent': 441, 'CC_prior': 229, 'MLO_prior': 392} 17 s
+s_W_SE_3 w03 grains {'CC_recent': 698, 'MLO_recent': 925, 'CC_prior': 835, 'MLO_prior': 1034} 23 s
+s_W_SE_3 w04 grains {'CC_recent': 590, 'MLO_recent': 840, 'CC_prior': 669, 'MLO_prior': 1019} 28 s
+s_W_SE_3 w05 grains {'CC_recent': 603, 'MLO_recent': 1044, 'CC_prior': 872, 'MLO_prior': 986} 24 s
+s_W_SE_3 w07 grains {'CC_recent': 309, 'MLO_recent': 762, 'CC_prior': 443, 'MLO_prior': 609} 16 s
+s_W_SE_3 w06 grains {'CC_recent': 1499, 'MLO_recent': 1815, 'CC_prior': 1350, 'MLO_prior': 1475} 31 s
+s_W_SE_3 w09 grains {'CC_recent': 529, 'MLO_recent': 972, 'CC_prior': 540, 'MLO_prior': 823} 26 s
+s_W_SE_3 w11 grains {'CC_recent': 317, 'MLO_recent': 532, 'CC_prior': 468, 'MLO_prior': 533} 17 s
+s_W_SE_3 w10 grains {'CC_recent': 965, 'MLO_recent': 745, 'CC_prior': 925, 'MLO_prior': 880} 34 s
+s_W_SE_3 w08 grains {'CC_recent': 1199, 'MLO_recent': 1680, 'CC_prior': 2011, 'MLO_prior': 2062} 47 s
+s_W_SE_3 w13 grains {'CC_recent': 401, 'MLO_recent': 774, 'CC_prior': 372, 'MLO_prior': 707} 14 s
+s_W_SE_3 w12 grains {'CC_recent': 846, 'MLO_recent': 1211, 'CC_prior': 781, 'MLO_prior': 1190} 24 s
+s_W_SE_3 w14 grains {'CC_recent': 671, 'MLO_recent': 768, 'CC_prior': 738, 'MLO_prior': 810} 18 s
+s_W_SE_3 w15 grains {'CC_recent': 1262, 'MLO_recent': 1311, 'CC_prior': 1132, 'MLO_prior': 1429} 24 s
+s_W_SE_3 w16 grains {'CC_recent': 635, 'MLO_recent': 928, 'CC_prior': 548, 'MLO_prior': 1087} 21 s
+s_W_SE_3 w18 grains {'CC_recent': 444, 'MLO_recent': 602, 'CC_prior': 436, 'MLO_prior': 705} 14 s
+s_W_SE_3 w19 grains {'CC_recent': 276, 'MLO_recent': 508, 'CC_prior': 226, 'MLO_prior': 471} 10 s
+s_W_SE_3 w17 grains {'CC_recent': 1600, 'MLO_recent': 1890, 'CC_prior': 1823, 'MLO_prior': 2007} 27 s
+s_W_SE_3 w20 grains {'CC_recent': 1195, 'MLO_recent': 1538, 'CC_prior': 966, 'MLO_prior': 1304} 27 s
+s_W_SE_3 w22 grains {'CC_recent': 788, 'MLO_recent': 996, 'CC_prior': 655, 'MLO_prior': 936} 21 s
+s_W_SE_3 w21 grains {'CC_recent': 419, 'MLO_recent': 626, 'CC_prior': 532, 'MLO_prior': 760} 25 s
+s_W_SE_3 w23 grains {'CC_recent': 1392, 'MLO_recent': 1848, 'CC_prior': 1645, 'MLO_prior': 1497} 31 s
+s_W_SE_3 w24 grains {'CC_recent': 711, 'MLO_recent': 1018, 'CC_prior': 872, 'MLO_prior': 1133} 23 s
+s_W_SE_3 w25 grains {'CC_recent': 1374, 'MLO_recent': 1001, 'CC_prior': 1358, 'MLO_prior': 1077} 24 s
+s_W_SE_3 w26 grains {'CC_recent': 657, 'MLO_recent': 929, 'CC_prior': 638, 'MLO_prior': 858} 23 s
+s_W_SE_3 w27 grains {'CC_recent': 419, 'MLO_recent': 772, 'CC_prior': 314, 'MLO_prior': 762} 13 s
+s_W_SE_3 w30 grains {'CC_recent': 523, 'MLO_recent': 786, 'CC_prior': 436, 'MLO_prior': 652} 15 s
+s_W_SE_3 w31 grains {'CC_recent': 548, 'MLO_recent': 823, 'CC_prior': 518, 'MLO_prior': 744} 14 s
+s_W_SE_3 w28 grains {'CC_recent': 1032, 'MLO_recent': 949, 'CC_prior': 824, 'MLO_prior': 1067} 24 s
+s_W_SE_3 w29 grains {'CC_recent': 1051, 'MLO_recent': 1252, 'CC_prior': 1257, 'MLO_prior': 1259} 25 s
+s_W_SE_3 w32 grains {'CC_recent': 348, 'MLO_recent': 552, 'CC_prior': 322, 'MLO_prior': 983} 15 s
+s_W_SE_3 w33 grains {'CC_recent': 374, 'MLO_recent': 759, 'CC_prior': 390, 'MLO_prior': 778} 22 s
+s_W_SE_3 w35 grains {'CC_recent': 858, 'MLO_recent': 1035, 'CC_prior': 856, 'MLO_prior': 1087} 19 s
+s_W_SE_3 w36 grains {'CC_recent': 191, 'MLO_recent': 582, 'CC_prior': 341, 'MLO_prior': 791} 13 s
+s_W_SE_3 w34 grains {'CC_recent': 774, 'MLO_recent': 1069, 'CC_prior': 860, 'MLO_prior': 996} 26 s
+s_W_SE_3 w38 grains {'CC_recent': 649, 'MLO_recent': 977, 'CC_prior': 549, 'MLO_prior': 955} 13 s
+s_W_SE_3 w37 grains {'CC_recent': 2170, 'MLO_recent': 2171, 'CC_prior': 2167, 'MLO_prior': 1889} 24 s
+grains s_W_SE_3: 230 s wall
+s_W_SE_3 w03 time 1 s regions {'CC_recent': 2, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_W_SE_3 w02 time 1 s regions {'CC_recent': 2, 'MLO_recent': 2, 'CC_prior': 2, 'MLO_prior': 1}
+s_W_SE_3 w01 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 1, 'MLO_prior': 0}
+s_W_SE_3 w04 time 3 s regions {'CC_recent': 1, 'MLO_recent': 3, 'CC_prior': 0, 'MLO_prior': 1}
+s_W_SE_3 w05 time 2 s regions {'CC_recent': 2, 'MLO_recent': 0, 'CC_prior': 1, 'MLO_prior': 1}
+s_W_SE_3 w06 time 1 s regions {'CC_recent': 1, 'MLO_recent': 0, 'CC_prior': 1, 'MLO_prior': 3}
+s_W_SE_3 w08 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 1}
+s_W_SE_3 w07 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 3, 'MLO_prior': 1}
+s_W_SE_3 w09 time 1 s regions {'CC_recent': 0, 'MLO_recent': 2, 'CC_prior': 2, 'MLO_prior': 1}
+s_W_SE_3 w10 time 1 s regions {'CC_recent': 0, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 1}
+s_W_SE_3 w11 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 0, 'MLO_prior': 0}
+s_W_SE_3 w14 time 0 s regions {'CC_recent': 1, 'MLO_recent': 3, 'CC_prior': 1, 'MLO_prior': 0}
+s_W_SE_3 w15 time 0 s regions {'CC_recent': 1, 'MLO_recent': 0, 'CC_prior': 1, 'MLO_prior': 1}
+s_W_SE_3 w12 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 2, 'MLO_prior': 2}
+s_W_SE_3 w16 time 0 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 1, 'MLO_prior': 1}
+s_W_SE_3 w17 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 3}
+s_W_SE_3 w18 time 0 s regions {'CC_recent': 4, 'MLO_recent': 2, 'CC_prior': 3, 'MLO_prior': 3}
+s_W_SE_3 w13 time 3 s regions {'CC_recent': 2, 'MLO_recent': 3, 'CC_prior': 2, 'MLO_prior': 3}
+s_W_SE_3 w19 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 0, 'MLO_prior': 0}
+s_W_SE_3 w22 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 2, 'MLO_prior': 0}
+s_W_SE_3 w20 time 1 s regions {'CC_recent': 3, 'MLO_recent': 3, 'CC_prior': 0, 'MLO_prior': 0}
+s_W_SE_3 w21 time 1 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 2, 'MLO_prior': 1}
+s_W_SE_3 w24 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 0}
+s_W_SE_3 w23 time 2 s regions {'CC_recent': 2, 'MLO_recent': 2, 'CC_prior': 1, 'MLO_prior': 1}
+s_W_SE_3 w25 time 1 s regions {'CC_recent': 2, 'MLO_recent': 2, 'CC_prior': 0, 'MLO_prior': 0}
+s_W_SE_3 w26 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 1, 'MLO_prior': 0}
+s_W_SE_3 w27 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 1}
+s_W_SE_3 w29 time 2 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 3, 'MLO_prior': 2}
+s_W_SE_3 w28 time 1 s regions {'CC_recent': 0, 'MLO_recent': 2, 'CC_prior': 2, 'MLO_prior': 2}
+s_W_SE_3 w31 time 1 s regions {'CC_recent': 1, 'MLO_recent': 2, 'CC_prior': 3, 'MLO_prior': 1}
+s_W_SE_3 w30 time 1 s regions {'CC_recent': 1, 'MLO_recent': 0, 'CC_prior': 1, 'MLO_prior': 0}
+s_W_SE_3 w32 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 3}
+s_W_SE_3 w34 time 0 s regions {'CC_recent': 0, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 0}
+s_W_SE_3 w35 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 0, 'MLO_prior': 1}
+s_W_SE_3 w33 time 1 s regions {'CC_recent': 3, 'MLO_recent': 2, 'CC_prior': 0, 'MLO_prior': 0}
+s_W_SE_3 w36 time 0 s regions {'CC_recent': 2, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 1}
+s_W_SE_3 w37 time 0 s regions {'CC_recent': 1, 'MLO_recent': 1, 'CC_prior': 0, 'MLO_prior': 2}
+s_W_SE_3 w38 time 1 s regions {'CC_recent': 0, 'MLO_recent': 0, 'CC_prior': 5, 'MLO_prior': 4}
+run s_W_SE_3: 34 s wall
+eval s_W_SE_3: 184 s wall
+done s_W_SE_3

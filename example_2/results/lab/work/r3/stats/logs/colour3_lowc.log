@@ -1,0 +1,9 @@
+lowc: built in 992 s
+lowc	D	73	31	21	42	37	32	26	8/16/19	18/2/7	5/3/16	4.6	restricted to FIDS[::3] for comparison
+lowc	A1	73	31	21	42	37	32	26	8/16/19	18/2/7	5/3/16	4.6	restricted to FIDS[::3] for comparison
+lowc	A2	73	31	21	42	37	32	26	8/16/19	18/2/7	5/3/16	4.6	every third frame (FIDS[::3])
+lowc	B1	73	32	21	41	37	32	27	8/16/19	18/2/7	6/3/15	4.6	restricted to FIDS[::3] for comparison
+lowc	B2	73	32	25	39	38	34	27	8/18/17	18/2/7	6/5/15	4.6	restricted to FIDS[::3] for comparison
+lowc	B3	73	31	21	40	37	33	29	8/15/19	18/2/6	5/4/15	4.6	every third frame (FIDS[::3])
+lowc: mean share of pixels with a channel at 0/255 0.0000, outside [0,255] 0.0000
+lowc wall 1096.23 s

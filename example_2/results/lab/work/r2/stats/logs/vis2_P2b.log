@@ -1,0 +1,14 @@
+== build P2b fields_P2b Sat Nov 28 03:31:08 PM AEDT 2026
+objects per frame: median 736
+build seconds 374
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:13.23
+	Maximum resident set size (kbytes): 110464
+TRIPLE 224 / 302 / 121  (equal-cost 647)  morn 16/79/52 (147)  noon 126/117/32 (275)  afte 82/106/37 (225)
+answers on no box: {'dup_in_box': 0, 'unboxed_mine': 25, 'non_mine': 82, 'unregistered': 14}
+frames with no answer: 4 (f0129 f0182 f0195 f0196); recall by boxes in frame: 1-3: 0.62; 4-5: 0.71; 6-8: 0.75; 9-99: 0.69
+at fixed answers on no box (AP/AT/no-box): 250/429/45  236/348/90  220/271/150
+TRIPLE 220 / 298 / 127  (equal-cost 645)  morn 16/79/51 (146)  noon 123/115/40 (278)  afte 81/104/36 (221)
+answers on no box: {'dup_in_box': 0, 'unboxed_mine': 26, 'non_mine': 86, 'unregistered': 15}
+frames with no answer: 3 (f0175 f0182 f0196); recall by boxes in frame: 1-3: 0.67; 4-5: 0.72; 6-8: 0.74; 9-99: 0.69
+at fixed answers on no box (AP/AT/no-box): 257/448/45  229/346/90  219/278/150
+== done P2b Sat Nov 28 03:38:45 PM AEDT 2026

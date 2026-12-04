@@ -1,0 +1,15 @@
+shift10	{"max_shift": 10}	thermal=1 context=1 tf=None	316	147	115	54	134	97	85	6.9
+shift10_z3	{"max_shift": 10, "shift_z": 3}	thermal=1 context=1 tf=None	318	147	114	57	137	96	85	8.8
+shift10_z12	{"max_shift": 10, "shift_z": 12}	thermal=1 context=1 tf=None	313	147	118	48	134	96	83	9.2
+square6	{"square_orient": 6}	thermal=1 context=1 tf=None	368	160	152	56	147	116	105	21.0
+square4	{"square_orient": 4}	thermal=1 context=1 tf=None	353	160	145	48	144	113	96	19.0
+base	{}	thermal=1 context=1 tf=None	316	147	122	47	135	98	83	7.8
+no_line	{"line_v": false}	thermal=1 context=1 tf=None	419	187	154	78	154	142	123	7.8
+line_sig0.7	{"sigmas_v": [0.7]}	thermal=1 context=1 tf=None	324	158	118	48	134	103	87	10.7
+line_sig1.4	{"sigmas_v": [1.4]}	thermal=1 context=1 tf=None	368	149	135	84	145	118	105	9.3
+xlog16	{}	thermal=1 context=1 tf=rgb_log16	346	174	115	57	121	118	107	11.4
+line_ms3	{"sigmas_v": [0.7, 1.0, 1.4]}	thermal=1 context=1 tf=None	302	138	114	50	134	93	75	8.9
+no_thermal	{}	thermal=0 context=1 tf=None	842	102	214	526	282	106	454	7.5
+no_context	{}	thermal=1 context=0 tf=None	334	154	135	45	142	103	89	8.3
+no_thermal_no_context	{}	thermal=0 context=0 tf=None	483	113	227	143	284	110	89	6.6
+xlog4	{}	thermal=1 context=1 tf=rgb_log4	363	183	114	66	127	127	109	7.3

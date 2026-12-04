@@ -1,0 +1,64 @@
+\subsection{Groups}\label{sec:groups}
+
+A suspicious region is a place where objects are closer together than tissue objects are. The operator tests this in the a-contrario way of Desolneux, Moisan and Morel~\cite{dmm08}: it counts the objects in a disc, computes the probability of that count if the objects fell at random, and multiplies by the number of discs tried.
+
+Let $x_1,\dots,x_n$ be the places of the objects of one image and $S_1,\dots,S_n$ their scores. The \emph{zone} $Z$ is the part of the breast at $6\mm$ or more from its edge. The thresholds are $\mathcal S=\{-3,-1.5,\dots,12\}$ ($11$ values) and the radii $\mathcal R=\{1,1.4,2,2.8,4,5.6,8\}\mm$ ($7$ values). For $s\in\mathcal S$ let $X(s)$ be the set of objects in $Z$ with $S_i\ge s$ and $n(s)$ their number. A \emph{test} is a triple $(i,r,s)$ with $i\in X(s)$. Its count $k$ is the number of objects of $X(s)$ in the disc $D(x_i,r)$, the centre included, and $m$ is the number of objects of $X(s)$ in $D(x_i,R_{\mathrm{loc}})$, $R_{\mathrm{loc}}=20\mm$. With
+\[
+p_g=\frac{|Z\cap D(x_i,r)|}{|Z|},\qquad p_l=\frac{|Z\cap D(x_i,r)|}{|Z\cap D(x_i,R_{\mathrm{loc}})|},
+\]
+the test has the two tail probabilities $P_g=\P\bigl(\Bin(n(s)-1,p_g)\ge k-1\bigr)$ and $P_l=\P\bigl(\Bin(m-1,p_l)\ge k-1\bigr)$ and the number of false alarms
+\begin{equation}\label{eq:nfa}
+\NFA(i,r,s)=77\,n(s)\,\max(P_g,P_l).
+\end{equation}
+Only tests with $k\ge3$ are considered \src{groups.best\_discs}. The two probabilities answer the two nulls of Assumption~\ref{A:group}. The global null $H_g(i,s)$ says: given $x_i$ and $n(s)$, the other objects of $X(s)$ are independent and uniform on $Z$. The local null $H_l(i,s)$ says: given $x_i$ and $m$, the other objects of $X(s)$ within $R_{\mathrm{loc}}$ of $x_i$ are independent and uniform on $Z\cap D(x_i,R_{\mathrm{loc}})$. The local null allows the density of tissue objects to vary across the breast on scales of $20\mm$ and more.
+
+\begin{proposition}[Expected number of false tests]\label{prop:groups}
+Suppose that for every test $(i,r,s)$ of an image at least one of $H_g(i,s)$, $H_l(i,s)$ holds. Then for every $\epsilon>0$ the expected number of tests with $\NFA(i,r,s)\le\epsilon$ is at most $\epsilon$. In particular the probability that the image has at least one such test is at most $\epsilon$.
+\end{proposition}
+\begin{proof}
+Fix $s$ and condition on $n(s)$. Fix a test $(i,r,s)$ and suppose $H_g(i,s)$. Given $x_i$, each of the other $n(s)-1$ objects lies in $D(x_i,r)$ with probability $p_g$, independently, so $k-1$ has the law $\Bin(n(s)-1,p_g)$ and $P_g=\bar F(k-1)$ is the survival function $\bar F(j)=\P(\Bin\ge j)$ of that law taken at the observed value. For a random variable $K$ with survival function $\bar F$ and any $u\in[0,1]$, $\P(\bar F(K)\le u)\le u$: the set $\{j:\bar F(j)\le u\}$ is an upper set $\{j\ge j_u\}$ and $\P(K\ge j_u)=\bar F(j_u)\le u$. Since $\NFA\ge77\,n(s)P_g$,
+\[
+\P\bigl(\NFA(i,r,s)\le\epsilon\bigr)\le\P\Bigl(P_g\le\frac{\epsilon}{77\,n(s)}\Bigr)\le\frac{\epsilon}{77\,n(s)}.
+\]
+Under $H_l(i,s)$ the same argument applies to $P_l$, conditionally on $x_i$ and $m$, with the law $\Bin(m-1,p_l)$. Summing over the $n(s)$ centres, the $7$ radii and the $11$ thresholds gives at most $\epsilon$. The last statement is Markov's inequality.
+\end{proof}
+
+A \emph{group} is found greedily \src{groups.regions}. The test of smallest $\NFA$ is taken; if its $\NFA$ is below $1$, its members are the objects of $X(s)$ in $D(x_i,r)$, the group is placed at their centroid $c$ and its score is $-\log_{10}\NFA$. The members and all objects within $\max(10\mm,r)$ of $c$ are removed, and the tests are computed again on the remaining objects. A group whose centroid is within $15\mm$ of an earlier one is not kept. Figure~\ref{fig:groups} shows the tests and the groups on one image.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{f_groups}
+\caption{The group test on w25 CC recent. (a) The breast with the limit of the zone (cyan dashed), the $126$ objects with $S\ge-3$ (red: $S\ge\ln7$; orange: $0\le S<\ln7$; blue: below $0$), the two target regions (yellow) and the three groups (green circles with $-\log_{10}\NFA=13.2$, $4.3$ and $3.6$). (b) The first group: the tested disc of radius $4\mm$ about its centre object (green cross), its $16$ members with $S\ge-1.5$ (red), the other objects (blue) and the paint (magenta). (c) $-\log_{10}\NFA$ at that centre for each radius and threshold, with the count $k$ in each cell; grey cells are not tested; the red frame marks the cell chosen \src{scripts/fig\_back1.py}.}\label{fig:groups}
+\end{figure}
+
+
+\paragraph{Calcifications of a group.} A weak object inside a group is more likely to be calcium than the same object alone. For a group with disc $D$ and threshold $s$ the operator takes the lowest threshold $t\ge s$ of $\mathcal S$ at which the expected number of tissue objects in $D$ is at most $\mu_{\max}=1$. The expectation is estimated outside $D$: $\mu(t)=\max\bigl(n_{\mathrm{out}}(t)\,|D\cap Z|/|Z\setminus D|,\ m_{\mathrm{out}}(t)\,|D\cap Z|/|(D(c',R_{\mathrm{loc}})\setminus D)\cap Z|\bigr)$, where $c'$ is the centre of the test and $n_{\mathrm{out}}$, $m_{\mathrm{out}}$ count the objects with $S\ge t$ outside $D$ in $Z$ and within $R_{\mathrm{loc}}$ \src{groups.members}. The objects of $D$ with $S\ge t$ are answered as calcifications with the score $\max(S,\ln7-\ln\max(\mu(t),10^{-3}))\ge\ln7$. This is an estimate of a density and a rule built on it; it carries no error bound. On the training data it adds $334$ of the $1306$ answered calcifications \src{scripts/m\_tissue.py}. No error is counted on it.
+
+\paragraph{Code and mathematics.} Four points separate the code from Proposition~\ref{prop:groups}.
+
+The areas are not exact. $|Z\cap D(x,r)|$ is read on a grid of $16\px$ (about $1.1\mm$), at the cell of $x$, from the convolution of $Z$ with a digital disc rescaled to the area $\pi r^2$; values under $1\mmq$ are raised to $1\mmq$. Inside $Z$, at more than $r$ from its border, the value is $\pi r^2$ and is exact. Near the border of $Z$ the error is at most the area of the cells cut by the border of the disc or of the zone. The floor raises $p$ and is conservative. The code also caps $p_g$ at $1/2$. A cap lowers $P_g$ and is not conservative, but it acts only when a disc covers more than half of the zone; the largest disc has $201\mmq$ and the smallest zone of the $152$ training images has $5385\mmq$ \src{scripts/minimal\_group.py}, so the cap never acts there.
+
+The proposition counts the tests of the first pass. After a group is removed the tests are recomputed on fewer objects, and $n(s)$ then depends on what was found. The statement that survives without change is the last one: the probability that an image gives at least one group with $\NFA\le\epsilon$ is at most $\epsilon$ under the nulls. The number of groups per image is measured, not bounded.
+
+The scores enter through the sets $X(s)$ only, and the nulls are assumed at each of the eleven thresholds. Nothing is assumed about the scores themselves.
+
+The nulls are false for tissue (Assumption~\ref{A:group}): tissue objects cluster at the scales of the discs. Table~\ref{tab:groupnull} gives the number of groups that do not lie at a target \src{scripts/m\_groups.py}. In the images of women without targets the numbers stay under $\epsilon$ at $\epsilon=1$ and $1/4$. At scores of $2$ or more they exceed the bound $0.01$ several times over: the test is conservative for weak groups and too lax for strong ones, which is what clustering does. In the prior images of women with targets the bound is exceeded at every level but the first; $43\,\%$ of the members of those groups lie at painted calcium, so many of these groups are real calcium that was there before, not tissue. A direct check of the proposition is the last line: the objects of each prior image relocated uniformly in its zone give $0.011$ groups per image at $\NFA<1$ and none at $\NFA\le1/4$ in $380$ draws. Under its own null the test is conservative by a factor near $100$, because the $77\,n(s)$ tests of an image are strongly dependent and the bound adds them.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Groups per image, not at a target & $\NFA<1$ & $\NFA\le1/4$ & score $\ge1$ & score $\ge2$\\
+\midrule
+Recent, women without targets & $0.32\pm0.10$ & $0.13\pm0.07$ & $0.03\pm0.03$ & $0.03\pm0.03$\\
+Prior, women without targets & $0.37\pm0.08$ & $0.18\pm0.06$ & $0.08\pm0.04$ & $0.08\pm0.04$\\
+Prior, women with targets & $0.74\pm0.13$ & $0.47\pm0.11$ & $0.34\pm0.09$ & $0.26\pm0.09$\\
+Recent, women with targets, away from them & $0.42\pm0.12$ & $0.21\pm0.07$ & $0.18\pm0.06$ & $0.03\pm0.03$\\
+\midrule
+Bound of Proposition~\ref{prop:groups} & $1$ & $0.25$ & $0.1$ & $0.01$\\
+Prior images, objects relocated uniformly & $0.011\pm0.005$ & $0$ & & \\
+\bottomrule
+\end{tabular}
+\caption{Single-image groups per image, mean and standard error over the $38$ images of each set, before the rules of time and of the two views. In the recent images of women with targets, $0.92$ groups per image lie at a target at $\NFA<1$ and $0.66$ at score $\ge2$.}\label{tab:groupnull}
+\end{table}

@@ -1,0 +1,40 @@
+fine objects with S >= 0 measured: 671 | replication of the front end: max |W - T - gamma(peak)| = 0.0000
+
+answers (S >= ln 7): population | n | l3 (second fibre) quartiles | share l3 = 0 | l3 >= T/4 | l3 >= T/2 | removed by T^x (S^x < ln 7) | arm 2 >= T/2 (the grain sits on a fibre)
+  TISSUE: priors + recent of women without target regions, >= 8 px from paint      |  50 | 0.0 0.0 2.8 | 0.58 | 0.16 | 0.06 | 0.38 | 0.04
+    of which images of women without target regions, recent                        |  11 | 0.0 3.0 4.3 | 0.36 | 0.27 | 0.09 | 0.55 | 0.00
+  CALCIUM: within 4 px of paint, outside target regions                            |  14 | 0.0 0.0 0.0 | 0.93 | 0.00 | 0.00 | 0.07 | 0.00
+  within 4 px of paint, inside target regions (recent)                             |  10 | 0.0 0.0 0.0 | 0.80 | 0.00 | 0.00 | 0.20 | 0.00
+  recent of women with target regions, >= 8 px from paint (not design material)    |  31 | 0.0 0.0 2.3 | 0.65 | 0.13 | 0.00 | 0.29 | 0.00
+  AUC calcium over tissue: S 0.503 | S^x 0.694 | -l3/T 0.675   (n 14, 50)
+
+S >= 0: population | n | l3 (second fibre) quartiles | share l3 = 0 | l3 >= T/4 | l3 >= T/2 | removed by T^x (S^x < ln 7) | arm 2 >= T/2 (the grain sits on a fibre)
+  TISSUE: priors + recent of women without target regions, >= 8 px from paint      | 408 | 0.0 0.0 1.8 | 0.67 | 0.14 | 0.03 | nan | 0.02
+    of which images of women without target regions, recent                        | 110 | 0.0 0.0 1.7 | 0.72 | 0.13 | 0.04 | nan | 0.03
+  CALCIUM: within 4 px of paint, outside target regions                            |  49 | 0.0 0.0 0.0 | 0.84 | 0.10 | 0.00 | nan | 0.04
+  within 4 px of paint, inside target regions (recent)                             |  41 | 0.0 0.0 0.0 | 0.80 | 0.02 | 0.00 | nan | 0.00
+  recent of women with target regions, >= 8 px from paint (not design material)    | 169 | 0.0 0.0 1.6 | 0.71 | 0.12 | 0.04 | nan | 0.04
+  AUC calcium over tissue: S 0.634 | S^x 0.667 | -l3/T 0.580   (n 49, 408)
+
+the fine K18 tiles (reading blind to this measure): no | read | kind | T | arm1 arm2 l3 | l3/T | S -> S^x
+   1 | T | soft blob        |   8.8 |  0.0  0.0  0.0 | 0.00 |  0.6 ->  0.6
+   2 | T | fibre crossing   |  12.2 |  0.0  0.0  0.0 | 0.00 |  0.8 ->  0.8
+   3 | T | fibre crossing   |  10.3 |  0.0  0.0  0.0 | 0.00 |  0.6 ->  0.6
+   4 | T | fibre segment    |  11.8 |  3.9  3.9  3.9 | 0.33 |  0.9 -> -2.6
+   9 | C | dot              |   9.8 |  2.1  0.0  0.0 | 0.00 |  1.2 ->  1.2
+  10 | T | soft blob        |  10.0 |  2.3  1.8  1.9 | 0.19 |  1.6 -> -0.0
+  11 | U | -                |   9.6 |  2.1  2.1  2.1 | 0.21 |  1.2 -> -0.7
+  12 | T | fibre segment    |  17.4 |  3.0  2.5  2.5 | 0.15 |  3.4 ->  1.4
+  17 | U | -                |  12.8 |  2.4  0.0  0.0 | 0.00 |  3.8 ->  3.8
+  22 | U | -                |  10.0 |  0.0  0.0  0.0 | 0.00 |  1.5 ->  1.5
+  23 | T | fibre crossing   |   8.8 |  0.0  0.0  0.0 | 0.00 |  1.0 ->  1.0
+  24 | T | fibre segment    |  10.9 |  0.0  0.0  0.0 | 0.00 |  0.7 ->  0.7
+  25 | T | fibre segment    |  14.3 |  0.0  0.0  0.0 | 0.00 |  1.7 ->  1.7
+  30 | C | dot              |  11.0 |  0.0  0.0  0.0 | 0.00 |  2.1 ->  2.1
+  31 | T | fibre segment    |  14.7 |  0.0  0.0  0.0 | 0.00 |  4.1 ->  4.1
+  32 | T | fibre segment    |  14.5 |  0.0  0.0  0.0 | 0.00 |  2.4 ->  2.4
+  33 | T | fibre crossing   |  13.9 | 12.9  7.1  6.0 | 0.43 |  4.1 -> -0.9
+  38 | C | dot              |  12.5 |  0.0  0.0  0.0 | 0.00 |  3.2 ->  3.2
+  39 | T | fibre crossing   |  18.4 |  1.8  1.8  1.8 | 0.10 |  6.4 ->  4.9
+  40 | T | fibre crossing   |  17.0 |  3.2  3.2  3.2 | 0.19 |  5.5 ->  2.7
+  41 | T | fibre crossing   |  14.5 |  3.8  3.8  3.8 | 0.26 |  4.8 ->  0.9

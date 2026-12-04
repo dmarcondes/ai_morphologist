@@ -1,0 +1,15 @@
+mine-free mirrored half-frames: 37 frames, 27 answers in total (each real object appears twice by the mirror)
+  morning   frames  11  answers   1  frames with an answer   1
+  noon      frames  17  answers  12  frames with an answer   5
+  afternoon frames   9  answers  14  frames with an answer   5
+  f0027 morning half=R answers: [(258, 319, 2.6)]
+  f0084 noon half=L answers: [(182, 414, 0.0), (182, 225, 0.0)]
+  f0085 noon half=L answers: [(199, 348, 3.2), (199, 291, 3.2), (380, 262, 1.4), (380, 377, 1.4)]
+  f0097 noon half=L answers: [(117, 248, 3.7), (120, 391, 3.7)]
+  f0099 noon half=L answers: [(246, 187, 0.2), (246, 452, 0.2)]
+  f0102 noon half=L answers: [(407, 320, 3.1), (129, 320, 1.0)]
+  f0173 afternoon half=R answers: [(209, 603, 0.8), (209, 36, 0.8), (240, 57, 0.8), (240, 582, 0.8)]
+  f0174 afternoon half=R answers: [(147, 606, 0.3), (147, 33, 0.3), (263, 600, 0.2), (263, 39, 0.2)]
+  f0178 afternoon half=L answers: [(12, 317, 1.0)]
+  f0197 afternoon half=R answers: [(122, 251, 2.7), (122, 388, 2.7), (46, 225, 0.5), (46, 414, 0.5)]
+  f0207 afternoon half=L answers: [(250, 319, 4.3)]

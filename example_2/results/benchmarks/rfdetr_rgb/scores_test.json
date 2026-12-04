@@ -1,0 +1,73 @@
+{
+ "run": "rfdetr_rgb",
+ "split": "test",
+ "threshold": 0.5,
+ "frames": 880,
+ "frames_without_points": [],
+ "answer_points_at_threshold": 6736,
+ "errors (three kinds, never added together)": {
+  "anti-personnel mines not found": 1676,
+  "anti-tank mines not found": 520,
+  "answer points that found no mine": 217
+ },
+ "mines": 8715,
+ "anti-personnel": 2241,
+ "anti-tank": 6474,
+ "average_precision": 0.8775,
+ "froc_sensitivity": {
+  "0.1 false per frame": {
+   "all": 0.6794,
+   "anti-personnel": 0.1691,
+   "anti-tank": 0.856
+  },
+  "0.5 false per frame": {
+   "all": 0.7751,
+   "anti-personnel": 0.3021,
+   "anti-tank": 0.9388
+  },
+  "1 false per frame": {
+   "all": 0.7984,
+   "anti-personnel": 0.3561,
+   "anti-tank": 0.9515
+  },
+  "2 false per frame": {
+   "all": 0.8242,
+   "anti-personnel": 0.423,
+   "anti-tank": 0.9631
+  },
+  "4 false per frame": {
+   "all": 0.8613,
+   "anti-personnel": 0.5395,
+   "anti-tank": 0.9727
+  }
+ },
+ "max_sensitivity": 0.9494,
+ "false_points_at_max": 255485,
+ "found_at_false_rate": {
+  "0.1": {
+   "all": 0.6794,
+   "anti-personnel": 0.1691,
+   "anti-tank": 0.856
+  },
+  "0.27": {
+   "all": 0.7524,
+   "anti-personnel": 0.2575,
+   "anti-tank": 0.9237
+  },
+  "0.36": {
+   "all": 0.7649,
+   "anti-personnel": 0.2842,
+   "anti-tank": 0.9313
+  },
+  "0.5": {
+   "all": 0.7751,
+   "anti-personnel": 0.3021,
+   "anti-tank": 0.9388
+  },
+  "1.0": {
+   "all": 0.7984,
+   "anti-personnel": 0.3561,
+   "anti-tank": 0.9515
+  }
+ }
+}

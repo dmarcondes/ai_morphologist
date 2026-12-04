@@ -1,0 +1,109 @@
+[
+ {
+  "rule": "keep3",
+  "removed_false": 9,
+  "removed_found": 10,
+  "lost_targets": [
+   [
+    "w01",
+    "CC",
+    1
+   ],
+   [
+    "w01",
+    "MLO",
+    1
+   ],
+   [
+    "w02",
+    "CC",
+    1
+   ],
+   [
+    "w02",
+    "MLO",
+    1
+   ],
+   [
+    "w03",
+    "CC",
+    1
+   ],
+   [
+    "w08",
+    "CC",
+    1
+   ],
+   [
+    "w08",
+    "MLO",
+    1
+   ],
+   [
+    "w09",
+    "MLO",
+    1
+   ],
+   [
+    "w18",
+    "MLO",
+    1
+   ],
+   [
+    "w27",
+    "MLO",
+    1
+   ]
+  ],
+  "targets_found_before": 35,
+  "women_lost": [
+   "w01",
+   "w02",
+   "w03",
+   "w08",
+   "w18"
+  ]
+ },
+ {
+  "rule": "keep2",
+  "removed_false": 5,
+  "removed_found": 6,
+  "lost_targets": [
+   [
+    "w01",
+    "MLO",
+    1
+   ],
+   [
+    "w08",
+    "CC",
+    1
+   ],
+   [
+    "w08",
+    "MLO",
+    1
+   ],
+   [
+    "w09",
+    "MLO",
+    1
+   ],
+   [
+    "w18",
+    "MLO",
+    1
+   ],
+   [
+    "w27",
+    "MLO",
+    1
+   ]
+  ],
+  "targets_found_before": 35,
+  "women_lost": [
+   "w08",
+   "w18"
+  ]
+ }
+]

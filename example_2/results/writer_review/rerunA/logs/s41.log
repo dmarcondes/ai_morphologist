@@ -1,0 +1,8 @@
+(a) AP below 10 px, thermal evidence 0 | f0049 | y 197 x 236 | {'cls': 'ap_plastic', 'size': '8.5', 'stage': 'silent', 'L': '-1.8797692434228706', 'L_sensor': '-3.7431444861447263', 'uV': '4.651736001248885', 'uT': '0.0'}
+(b) AT metal, morning, both sensors weak | f0021 | y 208 x 429 | {'cls': 'at_metal', 'size': '24.5', 'stage': 'silent', 'L': '-0.1632093644652667', 'L_sensor': '-0.3275235728527969', 'uV': '5.742862858892292', 'uT': '3.451368700692972'}
+(c) mine cut by the frame | f0026 | y 66 x 7 | {'cls': 'at_plastic', 'size': '17.3', 'stage': 'silent', 'L': '-0.24710142270225988', 'L_sensor': '-1.0046248818262924', 'uV': '7.185460664600242', 'uT': '1.493925025312256'}
+(d) AT below 10 px (high flight) | f0194 | y 42 x 272 | {'cls': 'at_plastic', 'size': '8.9', 'stage': 'silent', 'L': '-3.9376402985679557', 'L_sensor': '-3.9376402985679557', 'uV': '6.245679716891341', 'uT': '5.499926542202081'}
+(e) answered by the sensors, removed by the spacing law | f0016 | y 406 x 204 | {'cls': 'ap_plastic', 'size': '15.5', 'stage': 'demoted', 'L': '-0.04315573200765066', 'L_sensor': '0.4074925710941547', 'uV': '8.349084396278135', 'uT': '1.0216512475319814'}
+(f) point on a mine of the layout that has no box | f0006 | y 48 x 54 | {'L': '1.861002998656419', 'L_sensor': '1.7935076666294576', 'kind': 'far'}
+(g) point on no mine, answered by the sensors | f0074 | y 294 x 465 | {'L': '9.437983657778663', 'L_sensor': '5.956029488726598', 'kind': 'far'}
+(h) point on no mine, admitted by the spacing law | f0126 | y 132 x 282 | {'L': '0.38194193881852456', 'L_sensor': '-1.3494472231923205', 'kind': 'far'}

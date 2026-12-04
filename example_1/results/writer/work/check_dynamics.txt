@@ -1,0 +1,9 @@
+# check_dynamics: operator /lab_writer/writer/operator
+(1) the example
+    max|f-g| = 1.0
+    f: maxima (value, dynamics): [(10.0, 10.0), (7.0, 2.0)] | grains at h0 = 2.5: 1
+    g: maxima (value, dynamics): [(10.0, 10.0), (8.0, 4.0)] | grains at h0 = 2.5: 2
+    the highest maximum of the image is given its value as dynamics (it meets no higher one).
+(2) random images 40 x 40, values 2 + |smoothed noise|, perturbation uniform in [-eps, eps]
+    pairs of images: 400; inequalities of counts tested: 1271578; violated: 0
+    the (k+1)-th dynamics of g, k = number of maxima of f above 2 eps, in units of eps: largest 2.90 (bound 4)

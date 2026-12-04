@@ -1,0 +1,4 @@
+th_wc: 134 / 111 / 102 (347) [morning 20/74/66  noon 67/9/10  afternoon 47/28/26]
+th_pal: 147 / 138 / 68 (353) [morning 21/105/38  noon 72/5/8  afternoon 54/28/22]
+difference th_pal - th_wc at the threshold: sum +6 +- 18.6 ; AP +13 +- 6.4, AT +27 +- 16.2, no box -34 +- 7.2 ; by session +4 +- 17.1 / -1 +- 5.7 / +3 +- 4.9
+difference of misses at 138 answers on no box: +0.7 +- 15.1 (share of draws below 0: 0.49)

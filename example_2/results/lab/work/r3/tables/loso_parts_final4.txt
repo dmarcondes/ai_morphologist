@@ -1,0 +1,11 @@
+all-frames estimates: 89 / 63 / 146 (298) [morning 19/44/65  noon 50/2/29  afternoon 20/17/52]
+family replaced by its two-session estimate | held-out triple | by session | minus all-frames: sum +- sd ; misses at 138
+tail shapes                                    | 85 / 59 / 149 (293) | morning 17/40/66  noon 48/2/31  afternoon 20/17/52 | -5 +- 3.7 ; -7.3 +- 2.8
+candidate priors and c                         | 87 / 67 / 138 (292) | morning 19/48/59  noon 49/2/28  afternoon 19/17/51 | -6 +- 4.7 ; +0.0 +- 4.6
+object priors                                  | 85 / 63 / 141 (289) | morning 19/44/61  noon 46/2/29  afternoon 20/17/51 | -9 +- 3.5 ; -3.7 +- 2.5
+spacing laws                                   | 94 / 65 / 149 (308) | morning 20/46/66  noon 54/2/30  afternoon 20/17/53 | +10 +- 4.4 ; +6.3 +- 2.8
+mean number of mines                           | 87 / 63 / 145 (295) | morning 19/44/64  noon 48/2/29  afternoon 20/17/52 | -3 +- 2.1 ; -2.3 +- 1.6
+all (leave one session out)                    | 92 / 68 / 154 (314) | morning 20/49/68  noon 53/2/33  afternoon 19/17/53 | +16 +- 8.5 ; +12.0 +- 4.9
+all, priors of both mixtures at half weight    | 92 / 65 / 160 (317) | morning 19/45/74  noon 52/2/31  afternoon 21/18/55 | +22 +- 5.6 ; +16.1 +- 4.7 (against the same weights estimated on all frames: 91 / 57 / 147 (295)); against the final operator +19 +- 6.1
+all, priors at a quarter                       | 89 / 62 / 166 (317) | morning 19/42/79  noon 51/2/29  afternoon 19/18/58 | +15 +- 6.4 ; +1.8 +- 5.3 (against the same weights estimated on all frames: 88 / 56 / 158 (302)); against the final operator +19 +- 6.7
+all, tail shape 1 (no shape estimated)         | 93 / 81 / 135 (309) | morning 20/58/55  noon 54/2/32  afternoon 19/21/48 | +21 +- 8.6 ; +18.3 +- 6.7 (against the same weights estimated on all frames: 88 / 68 / 132 (288)); against the final operator +11 +- 8.8

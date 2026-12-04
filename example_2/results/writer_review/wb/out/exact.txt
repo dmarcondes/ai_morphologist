@@ -1,0 +1,11 @@
+f0001  float: max|dV| 8.82e-05   rounded-not-clipped: max|dV| 1.58  (mean |dV| 0.0262, V range -0..19.1)  px>255: 14143
+f0023  float: max|dV| 8.82e-05   rounded-not-clipped: max|dV| 1.4  (mean |dV| 0.0316, V range -0..30.8)  px>255: 11243
+f0045  float: max|dV| 8.92e-05   rounded-not-clipped: max|dV| 1.6  (mean |dV| 0.0318, V range -0..29.1)  px>255: 11227
+f0067  float: max|dV| 0.000139   rounded-not-clipped: max|dV| 2.48  (mean |dV| 0.0321, V range -0..27.5)  px>255: 12112
+f0089  float: max|dV| 0.000167   rounded-not-clipped: max|dV| 1.23  (mean |dV| 0.0417, V range -0..29.6)  px>255: 425
+f0111  float: max|dV| 8.8e-05   rounded-not-clipped: max|dV| 1.61  (mean |dV| 0.0481, V range -0..38.4)  px>255: 233
+f0133  float: max|dV| 8.8e-05   rounded-not-clipped: max|dV| 1.89  (mean |dV| 0.0576, V range -0..41.7)  px>255: 53
+f0155  float: max|dV| 9.44e-05   rounded-not-clipped: max|dV| 1.7  (mean |dV| 0.0244, V range -0..38.7)  px>255: 679
+f0177  float: max|dV| 8.63e-05   rounded-not-clipped: max|dV| 1.8  (mean |dV| 0.0438, V range -0..40.3)  px>255: 93
+f0199  float: max|dV| 0.000106   rounded-not-clipped: max|dV| 1.91  (mean |dV| 0.0422, V range -0..39.4)  px>255: 174
+ALL: float max 0.000167 ; rounded max 2.48 ; pixels >255 after rounding 50382 of 3276800 (1.538%)

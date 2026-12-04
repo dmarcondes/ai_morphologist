@@ -1,0 +1,4 @@
+w19 CC_recent 9390 7581 3.7
+w19 MLO_recent 17448 12907 6.2
+w19 CC_prior 8657 6873 2.5
+w19 MLO_prior 19153 14070 7.6

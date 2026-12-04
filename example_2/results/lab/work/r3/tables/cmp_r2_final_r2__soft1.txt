@@ -1,0 +1,4 @@
+r2:final_r2: 91 / 62 / 138 (291) [morning 21/44/67  noon 48/3/18  afternoon 22/15/53]
+soft1: 89 / 62 / 145 (296) [morning 19/43/64  noon 50/2/29  afternoon 20/17/52]
+difference soft1 - r2:final_r2 at the threshold: sum +5 +- 13.6 ; AP -2 +- 6.3, AT +0 +- 5.0, no box +7 +- 11.4 ; by session -6 +- 10.5 / +12 +- 7.3 / -1 +- 5.6
+difference of misses at 138 answers on no box: +2.8 +- 10.0 (share of draws below 0: 0.46)

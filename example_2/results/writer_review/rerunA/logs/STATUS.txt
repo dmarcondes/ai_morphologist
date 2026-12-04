@@ -1,0 +1,28 @@
+s01 | python3 -B writer/scripts/s01_dataset_summary.py  | exit 0 | 3 s
+s03 | python3 -B writer/scripts/s03_check_counting.py  | exit 0 | 2 s
+s30 | python3 -B writer/scripts/s30_layout_export.py  | exit 0 | 6 s
+s31 | python3 -B writer/scripts/s31_number_of_mines.py  | exit 0 | 1 s
+s04_lab_final | python3 -B writer/scripts/s04_run_intermediates.py lab/operators/final writer/work/run_lab_final 3 | exit 0 | 490 s
+s04_w2 | python3 -B writer/scripts/s04_run_intermediates.py writer/operator writer/work/run_w2 3 | exit 0 | 479 s
+s05 | python3 -B writer/scripts/s05_palette.py  | exit 0 | 12 s
+s06_lab_final | python3 -B writer/scripts/s06_anatomy.py writer/work/run_lab_final | exit 0 | 1 s
+s06_w2 | python3 -B writer/scripts/s06_anatomy.py writer/work/run_w2 | exit 0 | 1 s
+s12_lab_final | python3 -B writer/scripts/s12_unit_c.py writer/work/run_lab_final | exit 0 | 0 s
+s12_w2 | python3 -B writer/scripts/s12_unit_c.py writer/work/run_w2 | exit 0 | 1 s
+s08_w2 | python3 -B writer/scripts/s08_registration.py writer/operator writer/work/run_w2 writer/work/registration_w2.csv | exit 0 | 262 s
+s08_lab_final | python3 -B writer/scripts/s08_registration.py lab/operators/final writer/work/run_lab_final writer/work/registration_lab.csv | exit 0 | 255 s
+s20_arc | python3 -B writer/scripts/s20_isotropy_border.py writer/operator arc | exit 0 | 38 s
+s20_reflect | python3 -B writer/scripts/s20_isotropy_border.py writer/operator reflect | exit 0 | 30 s
+s27 | python3 -B writer/scripts/s27_null_sd.py  | exit 0 | 0 s
+s21 | python3 -B writer/scripts/s21_evidence.py writer/operator writer/work/run_w2 | exit 0 | 53 s
+s23 | python3 -B writer/scripts/s23_pattern_sizes.py writer/work/run_w2 | exit 0 | 5 s
+s25 | python3 -B writer/scripts/s25_em_starts.py writer/operator writer/work/run_w2 | exit 0 | 11 s
+s26 | python3 -B writer/scripts/s26_score_scale.py writer/work/run_lab_final writer/work/run_w2 | exit 0 | 1 s
+s28 | python3 -B writer/scripts/s28_quadrature.py writer/operator writer/work/run_w2 | exit 0 | 39 s
+s29 | python3 -B writer/scripts/s29_failure_numbers.py writer/work/run_w2 | exit 0 | 1 s
+s41 | python3 -B writer/scripts/s41_failure_crops.py writer/work/run_w2 | exit 0 | 3 s
+s21_lab_final | python3 -B writer/scripts/s21_evidence.py lab/operators/final writer/work/run_lab_final | exit 0 | 56 s
+s17_f0100 | python3 -B writer/scripts/s17_time_memory.py writer/operator f0100 | exit 0 | 8 s
+s17_f0020 | python3 -B writer/scripts/s17_time_memory.py writer/operator f0020 | exit 0 | 8 s
+s17_f0195 | python3 -B writer/scripts/s17_time_memory.py writer/operator f0195 | exit 0 | 8 s
+s18 | python3 -B writer/scripts/s18_degenerate.py  | exit 0 | 41 s

@@ -1,0 +1,2 @@
+zone area (mm2): min 5570 quartiles 15219 19107 24548 max 49122
+pi 15^2 / median zone area = 0.037

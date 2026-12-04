@@ -1,0 +1,4 @@
+w18 CC_recent 16566 12805 7.0
+w18 MLO_recent 19751 15440 7.1
+w18 CC_prior 16368 12340 5.7
+w18 MLO_prior 20570 15811 6.2

@@ -1,0 +1,14 @@
+[body] operator /lab_writer/writer/operator  runs /lab_writer/writer/work/runs/final  data /lab_writer/data
+f_body:
+  candidates (painted, eq. diameter 0.5-1 mm, >= half in a target region, holding a main body seed): 54; with one main body in the component and filled extent area / painted area in [0.7, 1.4]: 13; median S_G of these 12.22; chosen: the one with S_G closest to it
+  check w31 CC_recent: objects of the recomputed grains == runs table: True (243 vs 243 objects)
+  (a-c) w31 CC_recent painted component 2: 120 px = 0.588 mm2, eq. diameter 0.87 mm; main body row 0, seed (y, x) = (1606, 2670)
+      object S = 12.216; body table: G* = 11.086, S_G = 12.216, h = 35.20, A = 72 px, Af = 72 px = 0.353 mm2, extent Ae = 135 px (filled 135 px = 0.662 mm2)
+      image null (geo gfit): N = 522, b = 0.4377, threshold gmin = G0 + b ln N = 5.739 (G0 = 3.0)
+      recomputed chain: 6010 px (cap 6010, body cap 4007), 29 ring borders, touches window border: False; G* = 11.086 at ring 6 (areas 62-83 px, levels 83.42-76.98), h = 35.20; body set = first 72 px (table A = 72); _cut(ov, Ae) = 135 (Ae = 135); S_G recomputed = 12.216
+  check w35 MLO_prior: objects of the recomputed grains == runs table: True (259 vs 259 objects)
+  (d-f) w35 MLO_prior, painted component at (3483, 3043): 506 px = 2.479 mm2; grains with W >= TB in it: 5 (oct [0, 0, 1, 2, 3], W [6.05, 5.23, 5.11, 6.37, 7.2]), G* of their seeds [4.928, 4.788, 4.928, 4.928, 4.928], held by a body: 0
+      best seed (3487, 3036); image null: N = 977, b = 0.4889, gmin = 6.366; recomputed chain 6010 px, touches window border: False; G* = 4.928 (grain table 4.928) at ring 13 (areas 419-467 px), h = 12.10, S_G = -2.941; set at the sharpest ring 443 px = 2.171 mm2, share of the painted set in it 0.82; objects of the runs table within 20 px of the place: 0
+      panel b: 7 distinct level sets (whole components, body._cut) at the 26 ring borders inside the body cap; drawn every 1: areas [30, 44, 62, 83, 108, 135, 144] px (levels [92.6, 88.8, 83.4, 77.0, 73.2, 69.1, 68.5]); display window of J: 45.6..98.1 (0.5 and 99.5 percentiles of the 4 mm window)
+      panel e: 23 distinct level sets (whole components, body._cut) at the 30 ring borders inside the body cap; drawn every 3: areas [13, 62, 178, 362, 518, 717, 1104] px (levels [84.4, 82.7, 79.4, 75.6, 68.2, 65.1, 62.6]); display window of J: 50.6..84.6 (0.5 and 99.5 percentiles of the 4 mm window)
+  wrote writer/figs/f_body.png

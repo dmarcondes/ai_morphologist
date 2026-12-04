@@ -1,0 +1,39 @@
+w01 CC_recent  region (2135,2955) area   186 mm2 nipple distance  73.8 | objects  4 (in zone  4), answers  4, largest body  1.18 mm2, top S  18.1 | best disc log10 NFA -2.67 k 4 r 2.0 s 3.0
+w01 MLO_recent region (1446,2737) area   228 mm2 nipple distance  60.2 | objects  2 (in zone  2), answers  2, largest body  2.28 mm2, top S   4.6 | no disc with 3 objects
+w02 CC_recent  region (1548, 583) area   145 mm2 nipple distance  47.9 | objects  7 (in zone  7), answers  2, largest body  0.53 mm2, top S   6.8 | best disc log10 NFA -0.26 k 5 r 8.0 s 0.0
+w02 MLO_recent region (1952, 514) area   166 mm2 nipple distance  43.1 | objects  8 (in zone  8), answers  2, largest body  0.00 mm2, top S   3.7 | best disc log10 NFA -2.10 k 7 r 4.0 s -3.0
+w03 CC_recent  region (1222, 296) area   125 mm2 nipple distance 105.6 | objects  7 (in zone  7), answers  1, largest body  0.05 mm2, top S   2.9 | best disc log10 NFA -1.60 k 6 r 2.8 s -3.0
+w03 MLO_recent region (1826,1086) area   147 mm2 nipple distance  55.9 | objects  2 (in zone  2), answers  1, largest body  0.16 mm2, top S  10.1 | best disc log10 NFA  1.45 k 4 r 8.0 s -1.5
+w07 CC_recent  region (1656, 244) area   164 mm2 nipple distance  74.5 | objects  9 (in zone  9), answers  5, largest body  0.27 mm2, top S   8.7 | best disc log10 NFA -6.54 k 6 r 1.4 s -1.5
+w07 MLO_recent region (2607, 106) area   149 mm2 nipple distance  95.6 | objects 11 (in zone 11), answers  7, largest body  0.38 mm2, top S  35.1 | best disc log10 NFA -12.21 k 11 r 2.8 s -1.5
+w08 CC_recent  region (2801,1233) area   242 mm2 nipple distance  99.2 | objects  3 (in zone  3), answers  3, largest body  0.92 mm2, top S   4.3 | best disc log10 NFA -1.73 k 3 r 1.4 s 1.5
+w08 MLO_recent region (2645,1338) area   241 mm2 nipple distance 103.3 | objects  4 (in zone  4), answers  1, largest body  0.76 mm2, top S   3.7 | best disc log10 NFA -0.99 k 3 r 1.0 s -3.0
+w09 CC_recent  region ( 887, 233) area   376 mm2 nipple distance 125.6 | objects  4 (in zone  4), answers  2, largest body  2.20 mm2, top S  10.5 | best disc log10 NFA -1.82 k 4 r 2.8 s -1.5
+w09 MLO_recent region (2046, 450) area   295 mm2 nipple distance 109.0 | objects  4 (in zone  4), answers  3, largest body  1.99 mm2, top S  27.8 | best disc log10 NFA -0.75 k 3 r 2.8 s 1.5
+w11 CC_recent  region (2524, 827) area   166 mm2 nipple distance  44.9 | objects  6 (in zone  6), answers  0, largest body  0.00 mm2, top S  -1.3 | best disc log10 NFA -5.37 k 6 r 1.4 s -3.0
+w11 MLO_recent region (2024, 971) area   205 mm2 nipple distance  36.4 | objects  3 (in zone  3), answers  1, largest body  0.08 mm2, top S   2.4 | best disc log10 NFA  0.46 k 3 r 1.4 s -3.0
+w14 CC_recent  region (1961, 424) area   220 mm2 nipple distance  87.0 | objects 16 (in zone 16), answers  4, largest body  0.21 mm2, top S  14.2 | best disc log10 NFA -12.30 k 15 r 4.0 s -3.0
+w14 MLO_recent region (2674, 333) area   213 mm2 nipple distance  82.0 | objects  9 (in zone  9), answers  2, largest body  0.15 mm2, top S  14.6 | best disc log10 NFA -3.21 k 13 r 8.0 s -3.0
+w15 CC_recent  region (1410,2453) area   247 mm2 nipple distance  79.1 | objects 19 (in zone 19), answers  7, largest body  0.30 mm2, top S  13.8 | best disc log10 NFA -11.19 k 15 r 4.0 s -3.0
+w15 MLO_recent region (1748,2278) area   445 mm2 nipple distance  56.1 | objects 15 (in zone 15), answers  6, largest body  0.23 mm2, top S  13.0 | best disc log10 NFA -8.21 k 13 r 4.0 s -3.0
+w17 CC_recent  region (1650,1460) area   368 mm2 nipple distance  21.6 | objects 25 (in zone 24), answers 13, largest body  0.23 mm2, top S  13.5 | best disc log10 NFA -2.50 k 10 r 2.8 s -3.0
+w17 MLO_recent region (2508,1362) area   300 mm2 nipple distance  16.2 | objects 17 (in zone 13), answers  6, largest body  0.14 mm2, top S  15.7 | best disc log10 NFA -3.70 k 7 r 1.4 s -3.0
+w18 CC_recent  region (1439,2030) area   158 mm2 nipple distance  73.6 | objects  2 (in zone  2), answers  2, largest body  7.96 mm2, top S   7.3 | no disc with 3 objects
+w18 MLO_recent region (1982,2218) area   112 mm2 nipple distance  71.8 | objects  2 (in zone  2), answers  1, largest body  9.09 mm2, top S  26.6 | no disc with 3 objects
+w19 CC_recent  region ( 995,3284) area    50 mm2 nipple distance  86.2 | objects  6 (in zone  6), answers  5, largest body  0.23 mm2, top S  18.3 | best disc log10 NFA -1.89 k 4 r 1.4 s 3.0
+w19 MLO_recent region (1284,3010) area   437 mm2 nipple distance  48.3 | objects 13 (in zone 13), answers  9, largest body  0.62 mm2, top S  30.4 | best disc log10 NFA -3.68 k 5 r 1.4 s 0.0
+w21 CC_recent  region (1266, 495) area   182 mm2 nipple distance 115.3 | objects  9 (in zone  9), answers  3, largest body  0.16 mm2, top S   6.1 | best disc log10 NFA -1.85 k 11 r 8.0 s -3.0
+w21 MLO_recent region (1945, 436) area   202 mm2 nipple distance 108.0 | objects 18 (in zone 18), answers  5, largest body  0.17 mm2, top S  15.0 | best disc log10 NFA -7.21 k 14 r 4.0 s -3.0
+w23 CC_recent  region (1357,2462) area   411 mm2 nipple distance 114.1 | objects 10 (in zone 10), answers  8, largest body  3.05 mm2, top S  11.4 | best disc log10 NFA -6.46 k 10 r 5.6 s -1.5
+w23 MLO_recent region (1804,2142) area   366 mm2 nipple distance 114.5 | objects 15 (in zone 15), answers 12, largest body  4.46 mm2, top S  25.1 | best disc log10 NFA -9.39 k 14 r 5.6 s -3.0
+w25 CC_recent  region (1928, 805) area   301 mm2 nipple distance  82.4 | objects 27 (in zone 27), answers 11, largest body  0.08 mm2, top S  14.2 | best disc log10 NFA -13.87 k 17 r 4.0 s -1.5
+w25 CC_recent  region (2365,1100) area   254 mm2 nipple distance  76.3 | objects 23 (in zone 23), answers 11, largest body  1.11 mm2, top S  16.6 | best disc log10 NFA -4.06 k 14 r 5.6 s -1.5
+w25 MLO_recent region (2257, 891) area   188 mm2 nipple distance  78.2 | objects 17 (in zone 17), answers 10, largest body  0.17 mm2, top S  18.4 | best disc log10 NFA -7.17 k 15 r 5.6 s -3.0
+w25 MLO_recent region (2586, 985) area   313 mm2 nipple distance  76.0 | objects 24 (in zone 24), answers 11, largest body  1.19 mm2, top S  21.4 | best disc log10 NFA -3.28 k 20 r 8.0 s -3.0
+w27 CC_recent  region (1799,1799) area   135 mm2 nipple distance  31.3 | objects  7 (in zone  7), answers  5, largest body  0.16 mm2, top S  20.2 | best disc log10 NFA -2.52 k 6 r 2.8 s -1.5
+w27 MLO_recent region (2176,1499) area    91 mm2 nipple distance  27.2 | objects  4 (in zone  4), answers  3, largest body  0.05 mm2, top S   9.9 | best disc log10 NFA -1.25 k 3 r 1.4 s 4.5
+w28 CC_recent  region (2140, 606) area   246 mm2 nipple distance 100.3 | objects  8 (in zone  8), answers  5, largest body  1.00 mm2, top S  10.3 | best disc log10 NFA -4.88 k 7 r 4.0 s -1.5
+w28 MLO_recent region (2229, 876) area   370 mm2 nipple distance  83.2 | objects  8 (in zone  8), answers  3, largest body  0.75 mm2, top S  22.0 | best disc log10 NFA -3.23 k 7 r 4.0 s -3.0
+w31 CC_recent  region (1633,2671) area   331 mm2 nipple distance  60.8 | objects  3 (in zone  3), answers  3, largest body  1.00 mm2, top S  12.2 | best disc log10 NFA -0.43 k 3 r 4.0 s 3.0
+w31 MLO_recent region (2651,2577) area   266 mm2 nipple distance  60.4 | objects  5 (in zone  5), answers  3, largest body  0.54 mm2, top S  20.3 | best disc log10 NFA -0.43 k 3 r 4.0 s 9.0
+w34 MLO_recent region (2182,1476) area   169 mm2 nipple distance  47.3 | objects  5 (in zone  5), answers  4, largest body  0.56 mm2, top S  15.3 | best disc log10 NFA -2.98 k 4 r 2.0 s 1.5

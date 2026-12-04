@@ -1,0 +1,281 @@
+H6 m_time: runs = /lab_writer/writer/work/runs/final  operator = /lab_writer/writer_review/rerun/H4/op_final
+constants: RES=2.0 T_MAX=15.0 A_MAX=20 N_T=9225 LEVELS=(1.946, 0.0, -1.5) EPS_GROUP=1.0 EPS_NEW=0.01 ALPHA_E=0.01 TOL_T=15.0 RHO=1.0
+
+(a) OWN PAIRS: recent image vs prior of the same view (same woman)
+pairs: 76
+woman view  NFA_reg      LOG_NFA      m  n_r n_q level  rot(deg) shift(mm)        NFA_oldp     ratio_old/new
+w01 CC         23.8        23.8   2    8   6  0.00    -20   (  8.55, 12.89)        23.67  0.9945
+w01 MLO       21.59       21.59   3   15  17 -1.50     12   (  8.63, -4.68)        21.21  0.9822
+w02 CC        1.406       1.406   5   19  19 -1.50      5   ( -3.40,  1.68)        1.334  0.9483
+w02 MLO       33.99       33.99   4   30  19 -1.50      2   (  3.26,  7.08)        33.02  0.9714
+w03 CC      0.09564     0.09564   7   31  32 -1.50      4   (  1.72, -7.70)      0.08917  0.9324
+w03 MLO     0.01069     0.01069   5   14  22  0.00     -2   (  3.57,  0.68)      0.01039  0.9719
+w04 CC       0.5684      0.5684   4   13  23 -1.50    -14   ( -2.04, -3.74)       0.5538  0.9743
+w04 MLO       12.75       12.75   3   19  17 -1.50     -8   (  1.52,  7.78)        12.61  0.9884
+w05 CC       0.1603      0.1603   5   18  23 -1.50      8   ( 10.37, -4.36)       0.1546  0.9641
+w05 MLO       20.23       20.23   3   20  17 -1.50     15   ( 10.48, -5.25)        19.97  0.9872
+w06 CC        1.743       1.743   4   20  25 -1.50     20   ( 13.57, -2.31)        1.706  0.9789
+w06 MLO        6.56        6.56   4   27  32 -1.50      7   (  3.30, -4.76)        6.421  0.9787
+w07 CC        64.12       64.12   2    8   8  0.00      5   (-14.25,  3.64)        63.54  0.9910
+w07 MLO       10.61       10.61   5   31  27 -1.50    -11   ( -4.23, -6.47)        10.13  0.9547
+w08 CC        1.501       1.501   4   20  33 -1.50    -17   ( -6.72,-12.42)        1.471  0.9797
+w08 MLO       0.739       0.739   2    5   6  1.95      2   ( -5.31,  6.72)       0.7378  0.9984
+w09 CC      0.04216     0.04216   3    8   5  0.00     -2   ( -8.71, -1.20)      0.04197  0.9955
+w09 MLO      0.9239      0.9239   2    4   5  1.95     14   (  0.87,  9.28)       0.9217  0.9976
+w10 CC      0.00282     0.00282   3    5   4  1.95      1   (  1.26, -0.90)      0.00281  0.9968
+w10 MLO       39.77       39.77   2   10  12  0.00      1   ( -5.44, -5.36)        39.54  0.9944
+w11 CC         3.29        3.29   5   21  25 -1.50      6   ( -2.59, -1.22)        3.111  0.9454
+w11 MLO       100.1       100.1   3   21  20 -1.50     -2   ( -3.46,  6.77)        98.02  0.9793
+w12 CC      0.02422     0.02422   4    8  15  0.00      4   (  5.41, -3.90)      0.02372  0.9791
+w12 MLO       3.519       3.519   2    6   5  1.95      8   (  7.83, -0.47)        3.508  0.9971
+w13 CC        116.1       116.1   3   14  21 -1.50     -9   ( -2.26,  0.56)        112.3  0.9668
+w13 MLO      0.8223      0.8223   4   15  18 -1.50     -5   ( 13.80,  7.91)       0.8026  0.9760
+w14 CC       0.3233      0.3233   4   15  11  0.00    -13   (-12.87, -2.25)       0.3171  0.9810
+w14 MLO       44.28       44.28   2   13   7  1.95     -4   (-14.63,-13.69)        44.08  0.9955
+w15 CC        7.795       7.795   5   31  31 -1.50      1   ( -6.14, -4.57)        7.462  0.9573
+w15 MLO       1.284       1.284   3   10  15  0.00     -3   (  6.51,  2.99)         1.27  0.9891
+w16 CC        1.077       1.077   5   21  25 -1.50      5   (  4.70,  4.69)        1.029  0.9560
+w16 MLO       21.23       21.23   2   10   8  0.00    -20   (-12.66,  1.71)        21.15  0.9959
+w17 CC    1.092e-05   1.092e-05   5    9  10  1.95      4   ( -2.51,  0.15)    1.078e-05  0.9876
+w17 MLO    0.006965    0.006965   4   13  10  1.95     -4   (  2.85,  0.07)     0.006905  0.9914
+w18 CC    0.0001328   0.0001328   5    9   8  1.95      1   (  2.78,  0.00)    0.0001301  0.9796
+w18 MLO   2.312e-08   2.312e-08   7   11  10  1.95      3   (  0.06, -0.35)    2.246e-08  0.9717
+w19 CC         8.26        8.26   2    7   2  1.95     -1   (  4.91,  0.13)        8.229  0.9962
+w19 MLO       262.7       262.7   3   23  21 -1.50     -5   (-10.51,-10.67)        255.9  0.9742
+w20 CC     0.004511    0.004511   4   12   8  0.00     -4   ( -3.31,  1.49)     0.004472  0.9915
+w20 MLO      0.6163      0.6163   4   19  23 -1.50      1   ( -3.40, 14.87)       0.6057  0.9828
+w21 CC        3.643       3.643   5   27  27 -1.50      2   ( 12.16,  0.78)        3.487  0.9574
+w21 MLO       1.967       1.967   6   32  43 -1.50     -2   (  1.81, -1.27)        1.849  0.9401
+w22 CC        43.54       43.54   2   10   8  0.00      7   (  3.14,  2.87)        43.28  0.9941
+w22 MLO      0.8525      0.8525   2    3   6  1.95      0   (-10.67, -0.02)       0.8498  0.9968
+w23 CC       0.5837      0.5837   2    9   2  1.95      6   ( 13.51,  7.99)       0.5832  0.9992
+w23 MLO       1.355       1.355   4   28  20 -1.50      6   (  3.10, -9.69)        1.336  0.9861
+w24 CC       0.5023      0.5023   5   18  27 -1.50     18   ( 12.04, -8.21)       0.4797  0.9551
+w24 MLO      0.1022      0.1022   4   11  18  0.00     -1   (-14.54,  4.72)       0.1001  0.9797
+w25 CC     0.008423    0.008423   4   14   9  1.95      1   (  4.41, -1.04)     0.008353  0.9917
+w25 MLO     0.01209     0.01209   6   28  25 -1.50     -1   ( -0.90,  3.36)      0.01173  0.9698
+w26 CC       0.4435      0.4435   4   23  14 -1.50     -1   ( -1.77, -5.04)       0.4377  0.9871
+w26 MLO       9.379       9.379   2    5  15 -1.50     13   ( 11.43, -7.72)        9.324  0.9942
+w27 CC        1.694       1.694   3    9   7  0.00      9   (  0.26, -0.44)        1.672  0.9866
+w27 MLO      0.6232      0.6232   3   12   7  0.00     -5   ( -1.41,  3.61)       0.6189  0.9930
+w28 CC     0.005044    0.005044   4   11   9  1.95      3   ( -0.41,  2.60)     0.004996  0.9904
+w28 MLO       12.23       12.23   2    9   8  1.95    -20   ( 13.04, -4.58)        12.19  0.9965
+w29 CC        16.25       16.25   3   14  22 -1.50     -5   (  0.15, -0.06)        15.97  0.9826
+w29 MLO       11.05       11.05   3   20  18 -1.50      6   (-13.02, 14.71)        10.93  0.9895
+w30 CC         10.9        10.9   3   13  12 -1.50    -10   ( -8.88,  5.93)        10.72  0.9835
+w30 MLO      0.2675      0.2675   5   22  18 -1.50      2   (  5.72, -3.45)        0.259  0.9682
+w31 CC        6.653       6.653   4   19  19 -1.50      8   ( -1.17,  5.74)        6.447  0.9690
+w31 MLO        2.36        2.36   4   19  20 -1.50      7   ( -2.56,  7.50)        2.303  0.9760
+w32 CC      0.06551     0.06551   5   14  19 -1.50    -11   ( -0.19,  0.30)      0.06289  0.9599
+w32 MLO       89.04       89.04   2   10  15 -1.50    -17   (  5.21,  9.51)        88.29  0.9916
+w33 CC        1.056       1.056   3    9  12  0.00      2   (  3.28, -1.67)        1.044  0.9885
+w33 MLO      0.3146      0.3146   5   23  26 -1.50      4   ( -0.15,  3.59)       0.3048  0.9687
+w34 CC        1.177       1.177   4   18  24 -1.50     -5   (  0.26, -0.51)        1.152  0.9785
+w34 MLO    0.001926    0.001926   4    9  12  0.00      8   ( 12.90,  0.04)     0.001907  0.9904
+w35 CC       0.0769      0.0769   3    7   6  1.95     -1   ( -0.71,  1.86)       0.0764  0.9936
+w35 MLO     0.03928     0.03928   3    8   6  1.95      3   (  3.66, -1.40)      0.03911  0.9956
+w36 CC        21.34       21.34   2    5   8  0.00      7   (  5.50,  9.33)        21.15  0.9913
+w36 MLO       2.673       2.673   4   20  20 -1.50      3   (-13.14,-13.54)        2.611  0.9766
+w37 CC        6.416       6.416   3   23  21 -1.50     20   (-11.28,  7.95)        6.367  0.9924
+w37 MLO       7.862       7.862   3   26  19 -1.50     -1   ( -4.96,  4.06)        7.806  0.9929
+w38 CC    3.703e-10   3.703e-10   7    9   7  1.95     -7   ( -6.90,  0.01)    3.623e-10  0.9784
+w38 MLO   2.378e-10   2.378e-10   7   10   8  1.95      5   (  6.74, -0.58)    2.337e-10  0.9829
+LOG reproduced for 76/76 pairs (nfa, m, alpha, t)
+  NFA_reg <= 1: 34/76
+  NFA_reg <= 0.1: 19/76
+  NFA_reg <= 0.01: 11/76
+  NFA_reg <= 0.001: 5/76
+  not registered (NFA_reg > 1 or None): 42: w01CC, w01MLO, w02CC, w02MLO, w04MLO, w05MLO, w06CC, w06MLO, w07CC, w07MLO, w08CC, w10MLO, w11CC, w11MLO, w12MLO, w13CC, w14MLO, w15CC, w15MLO, w16CC, w16MLO, w19CC, w19MLO, w21CC, w21MLO, w22CC, w23MLO, w26MLO, w27CC, w28MLO, w29CC, w29MLO, w30CC, w31CC, w31MLO, w32MLO, w33CC, w34CC, w36CC, w36MLO, w37CC, w37MLO
+  register_exams None: 0
+  level chosen: 1.95: 19, 0.00: 17, -1.50: 40
+  m: min 2 median 4.0 max 7
+  nr: min 3 median 14.0 max 32
+  nq: min 2 median 16.0 max 43
+  |rotation| deg: median 5 q0.9 16 max 20
+  |shift| mm: median 7.65 q0.9 15.12 max 20.03
+  registered (NFA<=1) only: |rotation| median 4 max 18 deg; |shift| median 6.00 max 15.91 mm
+  residuals of matched landmark pairs, all 76 pairs: n=283 q0.5=0.837 q0.9=1.680 q0.95=1.872 max=1.996 share<=1mm 0.594
+  residuals of matched landmark pairs, registered pairs (NFA<=1): n=145 q0.5=0.837 q0.9=1.731 q0.95=1.920 max=1.996 share<=1mm 0.572
+  former p = 1-exp(-n_q pi RES^2/area): NFA_old/NFA_new ratio min 0.9324 max 0.9992 (the former p is smaller, so NFA_old <= NFA_new)
+  status changes at 1 or 0.01: 0 
+
+(b) FOREIGN PAIRS: recent image vs prior of the same view of each other woman
+foreign pairs: 2812 (all; none skipped); register_exams None: 0
+  NFA_reg <= 1     : 253/2812 = 0.0900 +- 0.0054  recent images 70, recent women 37, prior women 36  EPS_GROUP (group rule)
+      (former p: 256/2812 = 0.0910 +- 0.0054)
+  NFA_reg <= 0.1   : 49/2812 = 0.0174 +- 0.0025  recent images 36, recent women 27, prior women 19  
+      (former p: 52/2812 = 0.0185 +- 0.0025)
+  NFA_reg <= 0.01  : 7/2812 = 0.0025 +- 0.0009  recent images 6, recent women 6, prior women 6  EPS_NEW (new bodies)
+      (former p: 7/2812 = 0.0025 +- 0.0009)
+  NFA_reg <= 0.001 : 1/2812 = 0.0004 +- 0.0004  recent images 1, recent women 1, prior women 1  
+      (former p: 1/2812 = 0.0004 +- 0.0004)
+  (SE = binomial over pairs; pairs sharing a recent image are not independent)
+  foreign NFA_reg quantiles: q0.01=0.052 q0.05=0.436 q0.1=1.155 q0.5=22.528 max=4782.180; min 0.0008838
+  foreign m: median 3; own m: median 4
+  foreign pairs with NFA_reg <= 1 (recent<-prior woman: NFA_reg, m):
+    w01CC<-w17:0.932(m=3), w01CC<-w24:0.671(m=5), w01CC<-w27:0.131(m=6), w01MLO<-w03:0.935(m=5), w01MLO<-w08:0.0336(m=3), w01MLO<-w17:0.103(m=5), w02CC<-w17:0.932(m=3), w02CC<-w23:0.141(m=4)
+    w02CC<-w28:0.553(m=5), w02CC<-w34:0.339(m=3), w02CC<-w37:0.0743(m=4), w02MLO<-w17:0.282(m=6), w02MLO<-w24:0.31(m=3), w02MLO<-w26:0.789(m=4), w02MLO<-w31:0.982(m=5), w03CC<-w08:0.51(m=5)
+    w03CC<-w28:0.539(m=6), w03CC<-w34:0.652(m=5), w03MLO<-w06:0.102(m=6), w03MLO<-w08:0.485(m=5), w03MLO<-w17:0.0792(m=4), w04CC<-w29:0.392(m=4), w04MLO<-w13:0.717(m=2), w04MLO<-w20:0.616(m=4)
+    w05CC<-w08:0.964(m=4), w05CC<-w17:0.486(m=5), w05CC<-w25:0.0794(m=5), w05MLO<-w20:0.788(m=2), w05MLO<-w26:0.146(m=4), w05MLO<-w32:0.673(m=4), w06MLO<-w04:0.0656(m=5), w06MLO<-w08:0.157(m=3)
+    w07CC<-w23:0.262(m=4), w07CC<-w25:0.341(m=3), w07CC<-w36:0.308(m=6), w07MLO<-w08:0.527(m=3), w07MLO<-w09:0.455(m=5), w07MLO<-w20:0.304(m=3), w08MLO<-w31:0.993(m=2), w09CC<-w08:0.349(m=3)
+    w09CC<-w22:0.904(m=4), w09CC<-w37:0.272(m=2), w09MLO<-w11:0.849(m=5), w09MLO<-w15:0.0964(m=6), w09MLO<-w26:0.373(m=4), w09MLO<-w29:0.0264(m=5), w10CC<-w04:0.254(m=5), w10CC<-w08:0.0203(m=3)
+    w10CC<-w20:0.351(m=3), w10MLO<-w08:0.0519(m=5), w10MLO<-w26:0.794(m=2), w11CC<-w08:0.0667(m=5), w11MLO<-w17:0.642(m=5), w11MLO<-w23:0.412(m=4), w11MLO<-w24:0.152(m=4), w11MLO<-w27:0.028(m=6)
+    w11MLO<-w34:0.681(m=3), w11MLO<-w37:0.138(m=3), w12CC<-w08:0.964(m=4), w12CC<-w15:0.483(m=5), w12CC<-w35:0.443(m=5), w12MLO<-w03:0.222(m=8), w12MLO<-w14:0.925(m=4), w12MLO<-w30:0.369(m=6)
+    w12MLO<-w31:0.259(m=6), w13CC<-w04:0.0054(m=3), w13CC<-w08:0.326(m=4), w13CC<-w09:0.283(m=4), w13CC<-w14:0.532(m=5), w13CC<-w16:0.118(m=5), w13CC<-w29:0.544(m=4), w13CC<-w30:0.434(m=4)
+    w13CC<-w31:0.00154(m=6), w13MLO<-w34:0.312(m=4), w14CC<-w06:0.0435(m=6), w14CC<-w08:0.7(m=5), w14CC<-w17:0.0347(m=3), w14CC<-w24:0.00462(m=8), w14MLO<-w03:0.328(m=8), w14MLO<-w11:0.879(m=6)
+    w14MLO<-w16:0.517(m=6), w14MLO<-w36:0.019(m=7), w15CC<-w06:0.613(m=5), w15CC<-w08:0.51(m=5), w15CC<-w24:0.676(m=6), w15CC<-w25:0.00366(m=7), w15MLO<-w05:0.809(m=5), w15MLO<-w06:0.591(m=3)
+    w15MLO<-w14:0.757(m=7), w16CC<-w08:0.0667(m=5), w16MLO<-w18:0.154(m=3), w16MLO<-w21:0.16(m=3), w17CC<-w04:0.888(m=5), w17CC<-w06:0.364(m=5), w17CC<-w08:0.0124(m=6), w17CC<-w14:0.203(m=3)
+    w17CC<-w20:0.495(m=5), w17CC<-w23:0.713(m=4), w17CC<-w24:0.437(m=4), w17CC<-w25:0.816(m=5), w17CC<-w33:0.978(m=5), w17CC<-w34:0.388(m=5), w17CC<-w35:0.313(m=6), w17MLO<-w08:0.124(m=6)
+    w17MLO<-w15:0.65(m=4), w17MLO<-w20:0.949(m=3), w17MLO<-w22:0.0136(m=5), w17MLO<-w23:0.805(m=5), w17MLO<-w24:0.633(m=8), w17MLO<-w33:0.106(m=7), w17MLO<-w36:0.876(m=6), w18CC<-w03:0.697(m=4)
+    w18CC<-w14:0.0369(m=7), w18CC<-w17:0.287(m=3), w18CC<-w32:0.971(m=5), w18MLO<-w03:0.262(m=7), w18MLO<-w06:0.495(m=5), w18MLO<-w12:0.27(m=6), w18MLO<-w17:0.229(m=6), w18MLO<-w22:0.456(m=6)
+    w18MLO<-w38:0.101(m=4), w19CC<-w03:0.0456(m=7), w19CC<-w04:0.888(m=5), w19CC<-w07:0.678(m=7), w19CC<-w12:0.237(m=4), w19CC<-w17:0.0211(m=7), w19CC<-w24:0.363(m=6), w19CC<-w25:0.816(m=5)
+    w19CC<-w31:0.159(m=6), w19CC<-w34:0.0167(m=6), w19MLO<-w08:0.764(m=3), w19MLO<-w14:0.925(m=4), w19MLO<-w17:0.053(m=6), w19MLO<-w23:0.603(m=4), w19MLO<-w26:0.264(m=4), w19MLO<-w37:0.505(m=3)
+    w19MLO<-w38:0.168(m=4), w20CC<-w03:0.67(m=6), w20CC<-w04:0.888(m=5), w20CC<-w06:0.364(m=5), w20CC<-w08:0.303(m=5), w20CC<-w14:0.552(m=2), w20CC<-w17:0.0687(m=4), w20CC<-w28:0.289(m=6)
+    w20CC<-w37:0.378(m=4), w21CC<-w04:0.738(m=5), w21CC<-w06:0.302(m=5), w21CC<-w23:0.0872(m=3), w21MLO<-w08:0.232(m=5), w21MLO<-w15:0.54(m=4), w21MLO<-w22:0.829(m=6), w21MLO<-w34:0.419(m=3)
+    w22CC<-w08:0.74(m=3), w22CC<-w26:0.529(m=4), w22CC<-w34:0.719(m=3), w22CC<-w37:0.2(m=4), w22MLO<-w15:0.677(m=5), w22MLO<-w20:0.938(m=4), w22MLO<-w33:0.296(m=3), w23CC<-w28:0.54(m=4)
+    w23MLO<-w09:0.825(m=3), w23MLO<-w15:0.196(m=6), w23MLO<-w37:0.00712(m=5), w24CC<-w04:0.0865(m=5), w24CC<-w08:0.964(m=4), w24CC<-w10:0.553(m=4), w24CC<-w17:0.486(m=5), w24CC<-w23:0.609(m=2)
+    w24MLO<-w08:0.0792(m=5), w24MLO<-w17:0.00568(m=7), w24MLO<-w33:0.595(m=5), w24MLO<-w37:0.222(m=4), w25CC<-w21:0.391(m=6), w25MLO<-w03:0.203(m=7), w25MLO<-w36:0.176(m=3), w26CC<-w30:0.672(m=3)
+    w26MLO<-w13:0.529(m=3), w27CC<-w03:0.148(m=6), w27CC<-w08:0.0404(m=3), w27CC<-w14:0.0313(m=4), w27CC<-w17:0.0692(m=3), w27CC<-w37:0.139(m=4), w27MLO<-w08:0.209(m=3), w27MLO<-w16:0.539(m=5)
+    w27MLO<-w24:0.152(m=4), w27MLO<-w33:0.486(m=5), w29MLO<-w08:0.0195(m=5), w30CC<-w12:0.0817(m=5), w30CC<-w17:0.932(m=3), w30CC<-w25:0.53(m=4), w30CC<-w34:0.288(m=4), w30CC<-w37:0.0141(m=4)
+    w30MLO<-w17:0.919(m=3), w30MLO<-w20:0.0463(m=3), w30MLO<-w21:0.131(m=4), w30MLO<-w22:0.756(m=3), w30MLO<-w23:0.501(m=4), w30MLO<-w26:0.219(m=4), w31CC<-w03:0.057(m=6), w31CC<-w17:0.649(m=5)
+    w31CC<-w28:0.553(m=5), w31MLO<-w05:0.62(m=4), w31MLO<-w26:0.118(m=4), w31MLO<-w36:0.282(m=3), w32CC<-w04:0.787(m=4), w32CC<-w08:0.326(m=4), w32CC<-w17:0.121(m=5), w32CC<-w27:0.0162(m=6)
+    w32CC<-w29:0.544(m=4), w32MLO<-w08:0.0324(m=4), w32MLO<-w12:0.236(m=2), w32MLO<-w17:0.45(m=4), w32MLO<-w25:0.0697(m=4), w32MLO<-w34:0.223(m=2), w33CC<-w08:0.583(m=4), w33CC<-w29:0.969(m=4)
+    w33MLO<-w02:0.722(m=5), w33MLO<-w03:0.714(m=6), w34CC<-w02:0.199(m=3), w34CC<-w28:0.414(m=5), w34CC<-w37:0.408(m=2), w34MLO<-w08:0.0804(m=3), w34MLO<-w29:0.419(m=4), w34MLO<-w37:0.053(m=3)
+    w35CC<-w08:0.964(m=4), w35CC<-w09:0.838(m=4), w35MLO<-w06:0.0915(m=5), w35MLO<-w08:0.854(m=4), w35MLO<-w17:0.642(m=5), w35MLO<-w20:0.938(m=4), w36CC<-w33:0.431(m=4), w36CC<-w34:0.201(m=4)
+    w36MLO<-w11:0.264(m=5), w36MLO<-w16:0.167(m=5), w36MLO<-w26:0.146(m=4), w36MLO<-w33:0.15(m=5), w37CC<-w04:0.321(m=5), w37CC<-w23:0.316(m=4), w37MLO<-w08:0.429(m=3), w38CC<-w03:0.0956(m=7)
+    w38CC<-w06:0.613(m=5), w38CC<-w08:0.51(m=5), w38CC<-w12:0.675(m=6), w38CC<-w15:0.646(m=6), w38CC<-w17:0.0446(m=7), w38CC<-w29:0.948(m=5), w38CC<-w32:0.32(m=6), w38MLO<-w03:0.231(m=4)
+    w38MLO<-w23:0.72(m=4), w38MLO<-w24:0.532(m=6), w38MLO<-w26:0.315(m=4), w38MLO<-w27:0.623(m=3), w38MLO<-w37:0.000884(m=4)
+  prior women most often falsely registered (NFA<=1): w08:34, w17:23, w03:13, w37:13, w23:11, w34:11
+
+(c) REGISTERED RULE "was there" on OWN pairs (groups that reached Pair.unchanged in the run)
+woman image      cy     cx  score   r     s    k  nu       P_A       P_B       P_e n_old n_new n_gone   P_c  dism  tgt(d mm) has_tgt  LOG_ok
+w03 CC_recent    1209    288  0.92  4.0  -1.5   6   0         1         1         1     0     6      0 0.003 no   IN(  0.0) yes  ok
+w08 MLO_recent   2623   1320  3.39  1.0  -3.0   4   0         1         1         1     0     4      0 0.029 no   IN(  0.0) yes  ok
+w09 CC_recent     900    194  1.87  2.8  -1.5   4   4  0.000117         1  0.000233     4     0      0 1.000 yes  IN(  0.0) yes  ok
+w09 CC_recent    1812   1464  1.50  2.8  -3.0   6   1         1         1         1     1     5      0 0.014 no   out( 97.7) yes  ok
+w09 MLO_recent   2024    428  0.83  2.8   9.0   3   0         1         1         1     0     3      0 0.016 no   IN(  0.0) yes  ok
+w12 CC_recent    1332   2607  0.80  2.0  -3.0   5   2     0.409         1     0.819     2     3      0 0.118 no   out(  inf) no   ok
+w12 CC_recent    3320   2846  0.73  1.0  -1.5   3   2     0.185         1     0.371     2     1      0 0.412 no   out(  inf) no   ok
+w14 CC_recent    1964    439 11.27  4.0  -1.5  13   0         1         1         1     0    13      0 0.000 no   IN(  0.0) yes  ok
+w17 CC_recent    1692   1508  2.94  2.0  -1.5   7   0         1         1         1     0     7      0 0.008 no   IN(  0.0) yes  ok
+w17 MLO_recent   2523   1456  3.48  1.4  -3.0   7   2         1         1         1     2     5      0 0.041 no   IN(  0.0) yes  ok
+w17 MLO_recent   1501   1854  0.78  5.6  -3.0   7   0         1         1         1     0     7      0 0.011 no   out( 66.2) yes  ok
+w23 CC_recent    1386   2475  7.18  5.6  -3.0  11   4   0.00495         1    0.0099     4     7      0 0.007 no   IN(  0.0) yes  ok
+w23 CC_recent    2466   1165  1.49  5.6  -3.0  11   1         1         1         1     2     9      2 0.028 no   out(107.7) yes  ok
+w23 CC_recent    1987   1229  0.28  8.0  -3.0  11   1     0.679         1         1     1    10      0 0.001 no   out( 84.9) yes  ok
+w25 CC_recent    1925    876 13.21  4.0  -1.5  16   1         1         1         1     1    15      0 0.000 no   IN(  0.0) yes  ok
+w25 CC_recent    2317   1072  4.31  5.6  -1.5  13   7     0.173         1     0.347     7     6      0 0.038 no   IN(  0.0) yes  ok
+w25 CC_recent    2100   1234  3.62  2.8  -1.5   5   5  0.000723         1   0.00145     5     0      0 1.000 yes  out( 13.4) yes  ok
+w25 MLO_recent   2227    876  7.45  8.0  -3.0  20   2         1         1         1     2    18      3 0.019 no   IN(  0.0) yes  ok
+w25 MLO_recent   2536    887  2.00  5.6  -3.0  13   4     0.135         1      0.27     4     9      0 0.017 no   IN(  0.0) yes  ok
+w25 MLO_recent   2599   1100  1.85  8.0  -3.0  14   1         1         1         1     1    13      0 0.002 no   IN(  0.0) yes  ok
+w25 MLO_recent   1312   1206  0.49  5.6  -3.0   6   1     0.369         1     0.738     1     5      0 0.109 no   out( 62.3) yes  ok
+w27 MLO_recent   2187   1477  1.48  2.0  -3.0   5   2    0.0677         1     0.135     2     3      0 0.146 no   IN(  0.0) yes  ok
+w28 CC_recent    2159    631  4.89  4.0  -1.5   7   1     0.512         1         1     1     6      0 0.006 no   IN(  0.0) yes  ok
+w28 CC_recent    2184    128  1.25  8.0  -3.0  11   3     0.109         1     0.218     3     8      0 0.003 no   out( 24.7) yes  ok
+w32 CC_recent    2299   2189  0.30  1.4  -3.0   4   0         1         1         1     0     4      0 0.059 no   out(  inf) no   ok
+w34 MLO_recent   2180   1460  3.03  2.0   1.5   4   0         1         1         1     0     4      0 0.016 no   IN(  0.0) yes  ok
+w38 CC_recent    1855   2886  0.96  1.4   1.5   3   1       0.5   0.00841    0.0168     3     0      0 1.000 no   out(  inf) no   ok
+w38 CC_recent    3083   3041  0.00  5.6  -3.0   9   1         1         1         1     1     8      1 0.036 no   out(  inf) no   ok
+w38 MLO_recent   2303   2667  0.53  2.0   0.0   3   1     0.387         1     0.774     3     0      0 1.000 no   out(  inf) no   ok
+groups at the rule: 29; dismissed: 2; recomputation equals LOG: 29/29
+
+(d) "was there" on FOREIGN pairs: every recent group x every foreign prior of the same view, best displacement of register_exams
+recent groups submitted: 63 (in 42 images); tests: 2331 (pairs with no registration returned: 0)
+  all foreign tests: n = 2331
+    P_e <= 0.01 (nominal 0.01): 2/2331 = 0.0009 +- 0.0006
+    P_A <= 0.005 (nominal 0.005): 2/2331 = 0.0009 +- 0.0006
+    P_B <= 0.005 (nominal 0.005): 0/2331 = 0.0000 +- 0.0000
+    dismissed (P_e <= 0.01 and P_c > 0.5): 1/2331 = 0.0004 +- 0.0004
+    nu>0: 0.357; nu/k median 0.00
+  foreign tests with NFA_reg <= 1: n = 228
+    P_e <= 0.01 (nominal 0.01): 0/228 = 0.0000 +- 0.0000
+    P_A <= 0.005 (nominal 0.005): 0/228 = 0.0000 +- 0.0000
+    P_B <= 0.005 (nominal 0.005): 0/228 = 0.0000 +- 0.0000
+    dismissed (P_e <= 0.01 and P_c > 0.5): 0/228 = 0.0000 +- 0.0000
+    nu>0: 0.421; nu/k median 0.00
+  histogram of P_A (all foreign tests): P_A=1: 1769; [0.1,1): 516; [0.01,0.1): 42; [0.005,0.01): 2; [0.001,0.005): 2; [0.0001,0.001): 0; [1e-05,0.0001): 0; [0,1e-05): 0
+  H4 histogram of P_e (all foreign tests): P_e=1: 2020; [0.1,1): 284; [0.01,0.1): 25; [0.005,0.01): 1; [0.001,0.005): 1; [0.0001,0.001): 0; [1e-05,0.0001): 0; [0,1e-05): 0
+  (own registered groups of (c) for comparison: see (c))
+
+(e) FRAME RULES (stable, old) where the pair is not registered
+own pairs (groups of recent images with NFA_reg > 1 or no registration), as operator.answer: old only on groups not stable
+woman image      cy     cx  score  k  stable  old   j/k  NFA_match   dS    applied_outcome  tgt  has_tgt  DISMISSED_ok
+w01 CC_recent    2128   2962  2.67  4  False  False  1/4         16  19.18   kept            IN  yes     ok
+w02 CC_recent    1520    625  1.16  9  False  False  3/9       7.42   2.32   kept            IN  yes     ok
+w02 MLO_recent   1956    524  5.91  9  False  False  2/9       15.1   1.39   kept            IN  yes     ok
+w02 MLO_recent    454    501  0.37 16  False  False  3/16      3.02   0.00   kept            out  yes     ok
+w02 MLO_recent    225    481  1.26  7  False  False  0/7        inf   0.00   kept            out  yes     ok
+w07 CC_recent    1660    256  6.05  6  False  False  3/6       1.05   3.33   kept            IN  yes     ok
+w07 MLO_recent   2612     98 11.16 11  False  False  2/11      23.1   6.46   kept            IN  yes     ok
+w08 CC_recent    2806   1210  1.62  3  False  True   3/3    0.00317  -2.24   old             IN  yes     ok
+w11 CC_recent    2514    833  4.97  6  False  False  3/6      0.598  -4.89   kept            IN  yes     ok
+w12 MLO_recent   2566   2646  0.27  3  False  False  1/3         30  -7.17   kept            out  no      ok
+w13 CC_recent    3089     56  2.65  9  False  False  4/9      0.689   0.99   kept            out  no      ok
+w13 CC_recent    2212    992  0.29  5  False  False  1/5        110   2.19   kept            out  no      ok
+w14 MLO_recent   2675    360  8.07 16  False  False  6/16   0.00247   2.58   kept            IN  yes     ok
+w14 MLO_recent   2759   1058  1.23  4  False  False  2/4       7.84   6.21   kept            out  yes     ok
+w14 MLO_recent   2386   1298  0.54  6  False  False  2/6       9.33   3.60   kept            out  yes     ok
+w15 CC_recent    1421   2465 11.08 15  False  False  9/15  3.69e-07  -0.27   kept            IN  yes     ok
+w15 MLO_recent   1759   2260  7.79 13  False  False 10/13  1.31e-08   0.38   kept            IN  yes     ok
+w19 CC_recent     971   3291  2.37  4  False  False  2/4       19.5  12.96   kept            IN  yes     ok
+w19 MLO_recent   1352   2948  3.41  7  False  False  1/7        119  22.83   kept            IN  yes     ok
+w21 CC_recent    1244    514  3.14 11  False  False  3/11      2.33  -0.70   kept            IN  yes     ok
+w21 MLO_recent   1936    455  6.18 14  False  False  8/14  1.77e-06   3.67   kept            IN  yes     ok
+w23 MLO_recent   1829   2114  9.34 14  False  False  2/14      5.56  10.34   kept            IN  yes     ok
+w23 MLO_recent   2616    951  0.52  6  False  False  2/6       6.98   1.66   kept            out  yes     ok
+w27 CC_recent    1804   1790  2.52  6  False  False  3/6       4.86   3.27   kept            IN  yes     ok
+w28 MLO_recent   2230    862  1.59  5  False  False  1/5         25   9.86   kept            IN  yes     ok
+w30 CC_recent    1349    840  0.74  3  True   True   3/3      0.198  -3.61   stable          out  no      ok
+w31 CC_recent    1646   2659  0.43  3  False  False  2/3      0.543   9.84   kept            IN  yes     ok
+w31 MLO_recent   2655   2565  0.31  3  False  False  2/3      0.442  14.69   kept            IN  yes     ok
+w31 MLO_recent    672   2494  0.08  4  False  False  1/4         32  11.11   kept            out  yes     ok
+w34 CC_recent    1767   1648  1.20  3  False  True   3/3     0.0396   0.78   old             out  yes     ok
+w34 CC_recent    2881   1642  0.58 13  False  False  3/13      18.7   0.48   kept            out  yes     ok
+w34 CC_recent    2069   1566  0.59  4  False  False  2/4       5.63   0.23   kept            out  yes     ok
+w36 CC_recent    2297    805  0.29  7  False  False  3/7       3.11   0.09   kept            out  no      ok
+w36 MLO_recent   2468    445  0.32  4  False  False  2/4       1.45  -1.02   kept            out  no      ok
+groups: 34; outcome equals DISMISSED: 34/34
+foreign, all foreign tests: n = 2331
+  stable true: 23/2331 = 0.0099 +- 0.0020
+  old true:    6/2331 = 0.0026 +- 0.0010
+  old true among not stable (as applied): 2/2308 = 0.0009 +- 0.0006; dismissed by either: 25/2331 = 0.0107 +- 0.0021
+foreign, foreign tests with NFA_reg > 1 (where the operator applies them): n = 2103
+  stable true: 20/2103 = 0.0095 +- 0.0021
+  old true:    3/2103 = 0.0014 +- 0.0008
+  old true among not stable (as applied): 2/2083 = 0.0010 +- 0.0007; dismissed by either: 22/2103 = 0.0105 +- 0.0022
+  j/k (all foreign tests): 0.00-0.25: 1250; 0.25-0.50: 816; 0.50-0.75: 223; 0.75-1.00: 27; =1: 15
+  NFA_match (all foreign tests): <= 0.001: 2; <= 0.01: 11; <= 0.1: 32; <= 1: 157; <= 10: 690; inf (j=0): 304
+  NFA_match among j = k: <= 0.01: 3; <= 0.1: 10; <= 1: 15; <= 10: 15 of 15
+
+(f) NEW-BODY RULE (Pair.new_bodies(MC_THRESHOLD)) under NFA_reg <= EPS_NEW
+forward (own pairs):
+  w10 CC_recent  NFA_reg 0.00282: tested 1, new 0  has_tgt False  LOG ok
+  w17 CC_recent  NFA_reg 1.09e-05: tested 2, new 0  has_tgt True  LOG ok
+  w17 MLO_recent NFA_reg 0.00697: tested 2, new 0  has_tgt True  LOG ok
+  w18 CC_recent  NFA_reg 0.000133: tested 8, new 1  [(1437,2046) A=8.0mm2 score=0.13 IN(0.0mm)]  has_tgt True  LOG ok
+  w18 MLO_recent NFA_reg 2.31e-08: tested 8, new 1  [(1980,2208) A=9.1mm2 score=0.13 IN(0.0mm)]  has_tgt True  LOG ok
+  w20 CC_recent  NFA_reg 0.00451: tested 1, new 0  has_tgt False  LOG ok
+  w25 CC_recent  NFA_reg 0.00842: tested 3, new 1  [(2347,1135) A=1.1mm2 score=0.56 IN(0.0mm)]  has_tgt True  LOG ok
+  w28 CC_recent  NFA_reg 0.00504: tested 4, new 0  has_tgt True  LOG ok
+  w34 MLO_recent NFA_reg 0.00193: tested 1, new 0  has_tgt True  LOG ok
+  w38 CC_recent  NFA_reg 3.7e-10: tested 6, new 0  has_tgt False  LOG ok
+  w38 MLO_recent NFA_reg 2.38e-10: tested 5, new 0  has_tgt False  LOG ok
+  total: images 11, bodies tested 41, called new 3, of which in a target region 3; LOG reproduced 11/11
+reversed (prior as recent, recent as prior; register_exams and Pair applied with the roles exchanged):
+  w03 MLO_prior<-recent NFA_reg 0.000913: tested 0, new 0
+  w10 CC_prior<-recent NFA_reg 0.00219: tested 2, new 1 [(759,2892) A=2.1]
+  w17 CC_prior<-recent NFA_reg 2.79e-06: tested 2, new 0
+  w17 MLO_prior<-recent NFA_reg 0.00698: tested 3, new 0
+  w18 CC_prior<-recent NFA_reg 9.13e-05: tested 6, new 0
+  w18 MLO_prior<-recent NFA_reg 1.68e-08: tested 6, new 0
+  w20 CC_prior<-recent NFA_reg 0.00222: tested 1, new 0
+  w25 CC_prior<-recent NFA_reg 6.14e-05: tested 2, new 0
+  w28 CC_prior<-recent NFA_reg 0.00455: tested 3, new 0
+  w34 MLO_prior<-recent NFA_reg 0.0021: tested 2, new 0
+  w38 CC_prior<-recent NFA_reg 1.25e-10: tested 6, new 0
+  w38 MLO_prior<-recent NFA_reg 6.7e-11: tested 7, new 0
+  reversed NFA_reg <= 1: 35, <= 0.01: 12 of 76
+  total reversed: images 12, bodies tested 40, called new 1 (all false by the null used by the lab)
+  rate forward outside target regions: 0/41; reversed: 1/40; Q_NEW = 0.0231
+wrote /lab_writer/writer_review/rerun/H4/m_time_final.txt

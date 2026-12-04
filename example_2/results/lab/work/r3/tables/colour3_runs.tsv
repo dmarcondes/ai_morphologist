@@ -1,0 +1,106 @@
+set	variant	frames	AP_missed	AT_missed	no_box	sensors_AP	sensors_AT	sensors_no_box	morning	noon	afternoon	build_s_per_frame	note
+dev	D	217	93	64	141	108	101	112	19/48/61	53/2/26	21/14/54	11.6	all frames; candidate tables identical to cache base: False
+dev	A1	217	93	61	139	109	101	109	20/45/60	52/2/24	21/14/55	11.6	all frames
+dev	A2	217	120	134	135	139	165	103	29/112/62	66/7/21	25/15/52	11.6	all frames
+dev	B1	217	90	64	135	108	100	111	19/48/57	52/2/26	19/14/52	11.6	all frames
+dev	B2	217	103	66	131	116	108	99	21/48/61	57/2/23	25/16/47	11.6	all frames
+dev	B3	217	93	63	145	105	100	120	17/49/67	54/2/29	22/12/49	11.6	all frames
+green_both	D	217	105	69	181	122	100	158	23/53/83	53/2/37	29/14/61	5.3	all frames
+green_both	D	73	39	24	56	45	36	45	8/17/26	19/2/10	12/5/20	5.3	restricted to FIDS[::3] for comparison
+green_both	A1	217	107	69	178	124	100	157	23/53/77	53/2/36	31/14/65	5.3	all frames
+green_both	A1	73	39	24	51	45	35	43	8/17/22	19/2/9	12/5/20	5.3	restricted to FIDS[::3] for comparison
+green_both	A2	73	41	50	48	46	58	34	9/40/16	18/4/12	14/6/20	5.3	every third frame (FIDS[::3])
+green_both	B1	217	104	69	177	122	101	153	23/53/84	53/2/32	28/14/61	5.3	all frames
+green_both	B1	73	38	24	54	45	36	43	8/17/26	19/2/8	11/5/20	5.3	restricted to FIDS[::3] for comparison
+green_both	B2	217	107	73	167	126	105	143	23/57/79	56/2/32	28/14/56	5.3	all frames
+green_both	B2	73	36	26	49	44	34	41	8/20/26	17/2/6	11/4/17	5.3	restricted to FIDS[::3] for comparison
+green_both	B3	73	38	24	56	45	32	48	9/17/26	18/2/11	11/5/19	5.3	every third frame (FIDS[::3])
+green_both	rails	217	0.00918	0.00000									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received
+green_round	D	217	90	61	145	107	102	108	19/45/67	52/2/22	19/14/56	3.4	all frames
+green_round	D	73	29	20	41	38	34	28	6/13/20	17/2/5	6/5/16	3.4	restricted to FIDS[::3] for comparison
+green_round	A1	217	90	62	146	107	103	113	18/46/66	53/2/25	19/14/55	3.4	all frames
+green_round	A1	73	29	21	43	38	35	30	6/14/20	17/2/7	6/5/16	3.4	restricted to FIDS[::3] for comparison
+green_round	A2	73	30	23	44	39	35	26	6/16/17	18/2/7	6/5/20	3.4	every third frame (FIDS[::3])
+green_round	B1	217	92	63	148	105	99	111	19/47/70	54/2/22	19/14/56	3.4	all frames
+green_round	B1	73	32	22	42	37	34	29	6/15/21	19/2/5	7/5/16	3.4	restricted to FIDS[::3] for comparison
+green_round	B2	217	99	69	140	117	108	109	19/52/61	57/2/28	23/15/51	3.4	all frames
+green_round	B2	73	33	23	41	40	33	31	7/17/18	18/2/8	8/4/15	3.4	restricted to FIDS[::3] for comparison
+green_round	B3	73	32	22	38	37	34	30	6/16/19	18/2/5	8/4/14	3.4	every third frame (FIDS[::3])
+green_round	rails	217	0.00085	0.00839									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received
+jpeg40	D	217	139	120	139	152	162	109	27/77/59	80/14/29	32/29/51	4.1	all frames
+jpeg40	D	73	46	37	36	50	51	30	8/23/13	25/4/6	13/10/17	4.1	restricted to FIDS[::3] for comparison
+jpeg40	A1	217	138	121	143	149	164	111	25/77/61	80/15/29	33/29/53	4.1	all frames
+jpeg40	A1	73	48	37	39	50	52	32	8/22/12	26/5/8	14/10/19	4.1	restricted to FIDS[::3] for comparison
+jpeg40	A2	73	60	56	53	65	70	40	10/36/28	35/7/11	15/13/14	4.1	every third frame (FIDS[::3])
+jpeg40	B1	217	141	119	135	151	162	107	28/77/60	80/14/26	33/28/49	4.1	all frames
+jpeg40	B1	73	48	37	36	51	51	29	9/23/14	25/4/6	14/10/16	4.1	restricted to FIDS[::3] for comparison
+jpeg40	B2	217	153	122	126	157	166	96	26/77/54	85/14/28	42/31/44	4.1	all frames
+jpeg40	B2	73	50	40	37	53	55	30	8/23/13	27/5/10	15/12/14	4.1	restricted to FIDS[::3] for comparison
+jpeg40	B3	73	51	40	42	52	51	41	8/25/14	27/5/11	16/10/17	4.1	every third frame (FIDS[::3])
+jpeg40	rails	217	0.00479	0.00000									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received
+green_clip	D	217	104	70	177	125	103	156	25/54/81	52/2/36	27/14/60	4.2	all frames
+green_clip	D	73	38	23	57	46	35	46	9/18/28	19/2/9	10/3/20	4.2	restricted to FIDS[::3] for comparison
+green_clip	A1	217	105	71	182	123	101	159	23/55/84	53/2/36	29/14/62	4.2	all frames
+green_clip	A1	73	39	22	56	44	33	47	8/17/26	20/2/10	11/3/20	4.2	restricted to FIDS[::3] for comparison
+green_clip	A2	73	35	47	53	47	58	37	9/38/20	15/4/13	11/5/20	4.2	every third frame (FIDS[::3])
+green_clip	B1	217	104	70	171	125	103	151	24/54/83	52/2/30	28/14/58	4.2	all frames
+green_clip	B1	73	38	23	54	46	35	43	8/18/28	20/2/6	10/3/20	4.2	restricted to FIDS[::3] for comparison
+green_clip	B2	217	108	77	161	127	105	139	23/59/80	54/2/28	31/16/53	4.2	all frames
+green_clip	B2	73	36	24	49	43	32	42	8/19/27	17/2/6	11/3/16	4.2	restricted to FIDS[::3] for comparison
+green_clip	B3	73	38	23	55	43	33	49	9/18/25	19/2/9	10/3/21	4.2	every third frame (FIDS[::3])
+green_clip	rails	217	0.00879	0.00000									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received
+green_float	D	217	93	64	141	108	101	112	19/48/61	53/2/26	21/14/54	2.7	all frames
+green_float	D	73	30	21	43	38	32	30	6/16/20	17/2/7	7/3/16	2.7	restricted to FIDS[::3] for comparison
+green_float	A1	217	93	64	141	108	101	112	19/48/61	53/2/26	21/14/54	2.7	all frames
+green_float	A1	73	30	21	43	38	32	30	6/16/20	17/2/7	7/3/16	2.7	restricted to FIDS[::3] for comparison
+green_float	A2	73	30	21	43	38	32	30	6/16/20	17/2/7	7/3/16	2.7	every third frame (FIDS[::3])
+green_float	B1	217	90	64	135	108	100	111	19/48/57	52/2/26	19/14/52	2.7	all frames
+green_float	B1	73	29	21	40	38	31	29	6/16/17	17/2/7	6/3/16	2.7	restricted to FIDS[::3] for comparison
+green_float	B2	217	103	66	131	116	108	99	21/48/61	57/2/23	25/16/47	2.7	all frames
+green_float	B2	73	34	20	38	38	32	27	8/15/17	18/2/7	8/3/14	2.7	restricted to FIDS[::3] for comparison
+green_float	B3	73	30	19	44	36	33	34	5/15/21	17/2/7	8/2/16	2.7	every third frame (FIDS[::3])
+green_float	rails	217	0.00000	0.00879									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received
+lowc	D	217	92	70	142	108	106	104	22/53/65	53/2/25	17/15/52	4.6	all frames
+lowc	D	73	31	21	42	37	32	26	8/16/19	18/2/7	5/3/16	4.6	restricted to FIDS[::3] for comparison
+lowc	A1	217	92	70	142	108	106	104	22/53/65	53/2/25	17/15/52	4.6	all frames
+lowc	A1	73	31	21	42	37	32	26	8/16/19	18/2/7	5/3/16	4.6	restricted to FIDS[::3] for comparison
+lowc	A2	73	31	21	42	37	32	26	8/16/19	18/2/7	5/3/16	4.6	every third frame (FIDS[::3])
+lowc	B1	217	95	71	138	109	105	103	22/54/65	54/2/23	19/15/50	4.6	all frames
+lowc	B1	73	32	21	41	37	32	27	8/16/19	18/2/7	6/3/15	4.6	restricted to FIDS[::3] for comparison
+lowc	B2	217	99	75	137	115	113	97	21/56/61	57/2/23	21/17/53	4.6	all frames
+lowc	B2	73	32	25	39	38	34	27	8/18/17	18/2/7	6/5/15	4.6	restricted to FIDS[::3] for comparison
+lowc	B3	73	31	21	40	37	33	29	8/15/19	18/2/6	5/4/15	4.6	every third frame (FIDS[::3])
+lowc	rails	217	0.00000	0.00000									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received
+green_both	D	217	105	69	181	122	100	158	23/53/83	53/2/37	29/14/61	4.5	all frames
+green_both	D	73	39	24	56	45	36	45	8/17/26	19/2/10	12/5/20	4.5	restricted to FIDS[::3] for comparison
+green_both	A1	217	107	69	178	124	100	157	23/53/77	53/2/36	31/14/65	4.5	all frames
+green_both	A1	73	39	24	51	45	35	43	8/17/22	19/2/9	12/5/20	4.5	restricted to FIDS[::3] for comparison
+green_both	A2	73	41	50	48	46	58	34	9/40/16	18/4/12	14/6/20	4.5	every third frame (FIDS[::3])
+green_both	B1	217	104	69	177	122	101	153	23/53/84	53/2/32	28/14/61	4.5	all frames
+green_both	B1	73	38	24	54	45	36	43	8/17/26	19/2/8	11/5/20	4.5	restricted to FIDS[::3] for comparison
+green_both	B2	217	107	73	167	126	105	143	23/57/79	56/2/32	28/14/56	4.5	all frames
+green_both	B2	73	36	26	49	44	34	41	8/20/26	17/2/6	11/4/17	4.5	restricted to FIDS[::3] for comparison
+green_both	B3	73	38	24	56	45	32	48	9/17/26	18/2/11	11/5/19	4.5	every third frame (FIDS[::3])
+green_both	rails	217	0.00918	0.00000									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received
+green_round	D	217	90	61	145	107	102	108	19/45/67	52/2/22	19/14/56	4.5	all frames
+green_round	D	73	29	20	41	38	34	28	6/13/20	17/2/5	6/5/16	4.5	restricted to FIDS[::3] for comparison
+green_round	A1	217	90	62	146	107	103	113	18/46/66	53/2/25	19/14/55	4.5	all frames
+green_round	A1	73	29	21	43	38	35	30	6/14/20	17/2/7	6/5/16	4.5	restricted to FIDS[::3] for comparison
+green_round	A2	73	30	23	44	39	35	26	6/16/17	18/2/7	6/5/20	4.5	every third frame (FIDS[::3])
+green_round	B1	217	92	63	148	105	99	111	19/47/70	54/2/22	19/14/56	4.5	all frames
+green_round	B1	73	32	22	42	37	34	29	6/15/21	19/2/5	7/5/16	4.5	restricted to FIDS[::3] for comparison
+green_round	B2	217	99	69	140	117	108	109	19/52/61	57/2/28	23/15/51	4.5	all frames
+green_round	B2	73	33	23	41	40	33	31	7/17/18	18/2/8	8/4/15	4.5	restricted to FIDS[::3] for comparison
+green_round	B3	73	32	22	38	37	34	30	6/16/19	18/2/5	8/4/14	4.5	every third frame (FIDS[::3])
+green_round	rails	217	0.00085	0.00839									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received
+jpeg40	D	217	139	120	139	152	162	109	27/77/59	80/14/29	32/29/51	4.4	all frames
+jpeg40	D	73	46	37	36	50	51	30	8/23/13	25/4/6	13/10/17	4.4	restricted to FIDS[::3] for comparison
+jpeg40	A1	217	138	121	143	149	164	111	25/77/61	80/15/29	33/29/53	4.4	all frames
+jpeg40	A1	73	48	37	39	50	52	32	8/22/12	26/5/8	14/10/19	4.4	restricted to FIDS[::3] for comparison
+jpeg40	A2	73	60	56	53	65	70	40	10/36/28	35/7/11	15/13/14	4.4	every third frame (FIDS[::3])
+jpeg40	B1	217	141	119	135	151	162	107	28/77/60	80/14/26	33/28/49	4.4	all frames
+jpeg40	B1	73	48	37	36	51	51	29	9/23/14	25/4/6	14/10/16	4.4	restricted to FIDS[::3] for comparison
+jpeg40	B2	217	153	122	126	157	166	96	26/77/54	85/14/28	42/31/44	4.4	all frames
+jpeg40	B2	73	50	40	37	53	55	30	8/23/13	27/5/10	15/12/14	4.4	restricted to FIDS[::3] for comparison
+jpeg40	B3	73	51	40	42	52	51	41	8/25/14	27/5/11	16/10/17	4.4	every third frame (FIDS[::3])
+jpeg40	rails	217	0.00479	0.00000									mean share of pixels at the rails (col 4) / outside [0,255] (col 5) in the array received

@@ -1,0 +1,44 @@
+frame	sess	y	x	score	category	site	site_label	nearest_site	nearest_label	dist_at	site_class	site_n_boxed	frame_at
+f0006	morning	55.000	52.000	6.924	a_unboxed_lt5	116	morning:16	116	morning:16	0.032	ap_metal	4	54.394
+f0014	morning	398.000	183.000	0.149	b_no_site	-1		112	morning:12	5.818	ap_plastic	15	25.075
+f0026	morning	112.000	45.000	0.184	a_unboxed_lt5	116	morning:16	116	morning:16	0.160	ap_metal	4	26.432
+f0032	morning	39.000	282.000	0.519	a_unboxed_lt5	116	morning:16	116	morning:16	0.333	ap_metal	4	27.206
+f0043	morning	25.000	478.000	4.032	b_no_site	-1		107	morning:7	27.291	at_plastic	45	15.637
+f0043	morning	4.000	435.000	0.728	b_no_site	-1		107	morning:7	27.577	at_plastic	45	15.637
+f0058	morning	3.000	570.000	0.280	b_no_site	-1		101	morning:1	12.831	at_plastic	45	28.759
+f0066	morning	236.000	227.000	8.472	a_unboxed_ge5	105	morning:5	105	morning:5	0.050	at_plastic	44	15.408
+f0066	morning	189.000	333.000	4.445	a_unboxed_ge5	109	morning:9	109	morning:9	0.179	at_plastic	51	15.408
+f0067	morning	185.000	211.000	3.519	a_unboxed_ge5	105	morning:5	105	morning:5	0.098	at_plastic	44	15.710
+f0068	morning	245.000	135.000	4.436	a_unboxed_ge5	105	morning:5	105	morning:5	0.118	at_plastic	44	15.542
+f0069	morning	389.000	207.000	0.789	b_no_site	-1		112	morning:12	5.583	ap_plastic	15	15.876
+f0070	morning	186.000	238.000	3.351	a_unboxed_ge5	105	morning:5	105	morning:5	0.089	at_plastic	44	15.412
+f0071	morning	355.000	102.000	13.915	a_unboxed_lt5	116	morning:16	116	morning:16	0.145	ap_metal	4	54.126
+f0071	morning	258.000	559.000	1.325	b_no_site	-1		118	morning:18	4.513	ap_metal	9	54.126
+f0072	morning	80.000	42.000	6.785	a_unboxed_lt5	116	morning:16	116	morning:16	0.052	ap_metal	4	53.637
+f0072	morning	486.000	470.000	3.313	a_unboxed_lt5	122	morning:22	122	morning:22	0.119	ap_metal	3	53.637
+f0074	morning	295.000	465.000	2.796	a_unboxed_lt5	122	morning:22	122	morning:22	0.198	ap_metal	3	53.827
+f0076	noon	182.000	354.000	2.620	a_unboxed_ge5	215	noon:15	215	noon:15	0.070	ap_metal	27	36.662
+f0076	noon	450.000	578.000	0.325	b_no_site	-1		210	noon:10	3.237	at_plastic	41	36.662
+f0077	noon	369.000	37.000	0.707	b_no_site	-1		209	noon:9	4.497	at_plastic	42	41.998
+f0081	noon	275.000	185.000	0.844	b_no_site	-1		200	noon:0	1.147	ap_metal	27	48.343
+f0097	noon	118.000	248.000	2.629	b_no_site	-1		205	noon:5	5.651	at_plastic	36	51.658
+f0105	noon	175.000	105.000	0.314	b_no_site	-1		206	noon:6	6.555	at_plastic	41	27.094
+f0131	noon	281.000	542.000	0.057	c_unregistered	-1		-1				-1	15.427
+f0132	noon	366.000	12.000	0.718	b_no_site	-1		204	noon:4	21.404	ap_plastic	39	13.798
+f0142	noon	481.000	237.000	0.781	a_unboxed_lt5	220	noon:20	220	noon:20	0.058	ap_metal	2	28.873
+f0142	noon	42.000	571.000	0.582	b_no_site	-1		214	noon:14	6.066	at_plastic	36	28.873
+f0143	noon	376.000	153.000	0.852	a_unboxed_lt5	220	noon:20	220	noon:20	0.117	ap_metal	2	29.662
+f0161	afternoon	208.000	525.000	0.935	b_no_site	-1		317	afternoon:17	4.067	ap_plastic	13	48.894
+f0162	afternoon	208.000	512.000	2.864	b_no_site	-1		317	afternoon:17	4.064	ap_plastic	13	47.507
+f0171	afternoon	159.000	350.000	0.364	a_unboxed_ge5	320	afternoon:20	320	afternoon:20	0.077	ap_metal	7	29.026
+f0173	afternoon	216.000	600.000	0.631	b_no_site	-1		313	afternoon:13	13.652	at_plastic	31	26.430
+f0173	afternoon	177.000	547.000	0.201	b_no_site	-1		317	afternoon:17	11.605	ap_plastic	13	26.430
+f0184	afternoon	254.000	222.000	0.231	b_no_site	-1		313	afternoon:13	9.905	at_plastic	31	11.139
+f0192	afternoon	444.000	207.000	0.826	c_unregistered	-1		-1				-1	9.000
+f0197	afternoon	122.000	571.000	4.534	b_no_site	-1		317	afternoon:17	53.200	ap_plastic	13	5.801
+f0197	afternoon	46.000	545.000	1.321	b_no_site	-1		311	afternoon:11	47.420	at_plastic	31	5.801
+f0201	afternoon	334.000	360.000	0.294	b_no_site	-1		318	afternoon:18	1.193	ap_plastic	1	25.485
+f0213	afternoon	324.000	372.000	1.421	b_no_site	-1		310	afternoon:10	2.667	at_plastic	22	48.420
+f0213	afternoon	15.000	585.000	0.310	b_no_site	-1		301	afternoon:1	2.587	ap_plastic	11	48.420
+f0216	afternoon	280.000	426.000	1.708	c_unregistered	-1		-1				-1	35.986
+f0217	afternoon	510.000	283.000	0.514	c_unregistered	-1		-1				-1	49.408

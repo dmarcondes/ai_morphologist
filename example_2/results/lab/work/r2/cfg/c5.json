@@ -1,0 +1,22 @@
+{
+ "P": {
+  "layout": {
+   "miss": {
+    "m": -0.161,
+    "sigma": 0.2827,
+    "eta": 0.0133
+   },
+   "ans": {
+    "m": 0.0022,
+    "sigma": 0.1208,
+    "eta": 0.0927
+   }
+  },
+  "layout_grow": true
+ },
+ "prior": "work/r2/cache/prior_c4_A1L2.pkl",
+ "stats": null,
+ "stages": 1,
+ "level2": true,
+ "post": "work/r2/pipe/layout.py:post"
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/lab/work/scripts/k9_size.py", line 8, in <module>
+    K = pickle.load(open(f'work/r2/k9_pairs_{tag}.pkl', 'rb')); rows = []
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/r2/k9_pairs_b3.pkl'

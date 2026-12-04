@@ -1,0 +1,6 @@
+AP not found 84 | AT not found 58 | answer points that found no mine 151 | frames without an answer 2
+   morning    18 |  39 |  69
+   noon       49 |   2 |  29
+   afternoon  17 |  17 |  53
+A: 84 | 58 | 151    B: 84 | 58 | 151   (AP not found | AT not found | answer points that found no mine)
+B - A: AP +0 +- 0.0 | AT +0 +- 0.0 | false +0 +- 0.0 ; frames whose errors differ: 0

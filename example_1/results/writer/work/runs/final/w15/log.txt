@@ -1,0 +1,1 @@
+w15 65.6s {'CC_recent': (20, 1), 'MLO_recent': (20, 1), 'CC_prior': (13, 1), 'MLO_prior': (21, 1)}

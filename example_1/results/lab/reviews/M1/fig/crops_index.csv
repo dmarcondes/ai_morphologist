@@ -1,0 +1,55 @@
+kind,woman,view,cy,cx,score,dist_mm_nearest_target,n_mc_ge_thr_in_label,n_paint_strokes_in_label,file,note,prior_cy,prior_cx
+found,w01,CC,2126.3,2960.1,4.145,0.0,4,3,found_w01_CC_1.png,target 1,2359,3027
+found,w01,MLO,1429.9,2724.5,4.145,0.0,3,2,found_w01_MLO_1.png,target 1,2051,2706
+found,w02,CC,1517.0,579.6,3.112,0.0,5,5,found_w02_CC_1.png,target 1,1073,643
+false,w02,MLO,406.1,485.3,3.123,101.5,5,0,false_w02_MLO_1.png,nearest target 101.5 mm,43,629
+found,w02,MLO,1953.8,520.6,3.112,0.0,6,4,found_w02_MLO_1.png,target 1,1591,665
+found,w03,CC,1221.7,286.4,0.989,0.0,5,3,found_w03_CC_1.png,target 1,1260,399
+miss,w03,MLO,1826.3,1086.3,,0.0,1,3,miss_w03_MLO_1.png,no answer region on image,1863,990
+found,w07,CC,1660.2,255.9,5.959,0.0,6,3,found_w07_CC_1.png,target 1,1797,168
+found,w07,MLO,2612.1,97.6,11.631,0.0,11,6,found_w07_MLO_1.png,target 1,2469,-32
+found,w08,CC,2803.7,1209.1,2.970,0.0,4,5,found_w08_CC_1.png,target 1,2431,1033
+found,w08,MLO,2622.7,1322.7,2.970,0.0,3,1,found_w08_MLO_1.png,target 1,2464,1338
+false,w09,CC,1806.7,1468.6,1.810,97.75,7,0,false_w09_CC_1.png,nearest target 97.7 mm,1935,1501
+miss,w09,CC,887.7,233.0,,0.0,2,4,miss_w09_CC_1.png,nearest answer centroid 107.8 mm,1016,265
+found,w09,MLO,2017.6,420.4,0.082,0.0,3,2,found_w09_MLO_1.png,target 1,2026,357
+false,w10,MLO,713.8,2450.6,0.083,,4,0,false_w10_MLO_1.png,no target on image,665,2458
+found,w11,CC,2513.6,835.2,2.867,0.0,5,2,found_w11_CC_1.png,target 1,2636,915
+miss,w11,MLO,2024.1,971.9,,0.0,0,3,miss_w11_MLO_1.png,no answer region on image,2142,1053
+false,w12,CC,3320.0,2845.7,0.740,,3,0,false_w12_CC_1.png,no target on image,3182,2817
+found,w14,CC,1961.7,436.6,13.443,0.0,14,3,found_w14_CC_1.png,target 1,1581,389
+found,w14,MLO,2680.9,332.7,13.443,0.0,7,5,found_w14_MLO_1.png,target 1,2092,429
+false,w14,MLO,2386.3,1297.5,0.502,57.99,6,2,false_w14_MLO_1.png,nearest target 58.0 mm,1798,1394
+found,w15,CC,1422.7,2465.9,11.122,0.0,14,16,found_w15_CC_1.png,target 1,1388,2511
+found,w15,MLO,1764.5,2260.4,6.860,0.0,12,14,found_w15_MLO_1.png,target 1,2141,2162
+found,w17,CC,1704.6,1501.7,3.634,0.0,9,2,found_w17_CC_1.png,target 1,1838,1447
+found,w17,MLO,2524.0,1456.7,3.634,0.0,6,4,found_w17_MLO_1.png,target 1,2272,1324
+false,w17,MLO,2994.3,1626.6,0.154,23.12,8,0,false_w17_MLO_1.png,nearest target 23.1 mm,2743,1494
+miss,w18,CC,1439.3,2030.7,,0.0,1,1,miss_w18_CC_1.png,no answer region on image,1689,2844
+found,w18,MLO,1974.8,2219.6,0.534,0.0,4,2,found_w18_MLO_1.png,target 1,2011,3024
+false,w18,MLO,1597.3,2054.7,0.479,23.28,3,2,false_w18_MLO_1.png,nearest target 23.3 mm,1634,2859
+found,w19,CC,986.8,3297.0,8.923,0.0,4,11,found_w19_CC_1.png,target 1,1184,3407
+found,w19,MLO,1350.8,2940.2,8.923,0.0,11,5,found_w19_MLO_1.png,target 1,1345,2836
+found,w21,CC,1244.2,514.0,8.373,0.0,11,27,found_w21_CC_1.png,target 1,1125,481
+found,w21,MLO,1936.2,455.0,8.373,0.0,14,26,found_w21_MLO_1.png,target 1,-600,1080
+false,w21,MLO,3061.5,1312.9,0.831,89.93,3,6,false_w21_MLO_1.png,nearest target 89.9 mm,526,1938
+found,w23,CC,1387.2,2466.6,15.546,0.0,9,9,found_w23_CC_1.png,target 1,1514,2453
+found,w23,MLO,1827.6,2114.4,15.546,0.0,16,9,found_w23_MLO_1.png,target 1,1292,2175
+false,w23,MLO,2595.5,940.5,1.623,88.09,8,5,false_w23_MLO_1.png,nearest target 88.1 mm,2060,1001
+found,w25,CC,1924.4,876.1,18.783,0.0,17,32,found_w25_CC_1.png,target 1,2306,1004
+found,w25,CC,2323.9,1077.6,10.128,0.0,9,24,found_w25_CC_2.png,target 2,2706,1206
+found,w25,MLO,2259.6,879.8,18.783,0.0,10,22,found_w25_MLO_1.png,target 1,2604,912
+found,w25,MLO,2560.8,939.2,15.366,0.0,6,34,found_w25_MLO_2.png,target 2,2905,971
+found,w27,CC,1803.5,1790.3,2.845,0.0,6,4,found_w27_CC_1.png,target 1,2067,2633
+found,w27,MLO,2188.0,1466.7,2.845,0.0,3,3,found_w27_MLO_1.png,target 1,2303,2223
+found,w28,CC,2157.8,632.2,6.591,0.0,8,3,found_w28_CC_1.png,target 1,2004,632
+false,w28,CC,2186.3,99.7,0.440,26.69,9,0,false_w28_CC_1.png,nearest target 26.7 mm,2033,99
+found,w28,MLO,2227.3,863.7,6.591,0.0,7,3,found_w28_MLO_1.png,target 1,2191,1021
+found,w31,CC,1646.2,2658.8,0.475,0.0,3,3,found_w31_CC_1.png,target 1,1769,2681
+false,w31,MLO,668.2,2476.8,3.005,128.98,4,0,false_w31_MLO_1.png,nearest target 129.0 mm,740,2528
+found,w31,MLO,2656.2,2565.8,0.475,0.0,3,3,found_w31_MLO_1.png,target 1,2728,2617
+false,w34,CC,2876.7,1635.3,4.183,,4,1,false_w34_CC_1.png,no target on image,2882,1526
+false,w34,CC,1768.3,1646.3,3.620,,3,3,false_w34_CC_2.png,no target on image,1774,1537
+false,w34,CC,2069.1,1566.3,2.799,,4,0,false_w34_CC_3.png,no target on image,2074,1457
+found,w34,MLO,2180.1,1460.7,4.183,0.0,4,2,found_w34_MLO_1.png,target 1,2005,1366
+false,w38,CC,1858.9,2891.1,0.655,,3,1,false_w38_CC_1.png,no target on image,1976,2776

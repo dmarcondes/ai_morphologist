@@ -1,0 +1,46 @@
+== V4 Sat Nov 28 02:44:43 PM AEDT 2026
+objects per frame: median 868
+
+real	13m41.641s
+user	0m1.152s
+sys	0m0.418s
+TRIPLE 134 / 134 / 63  (equal-cost 331)  morn 22/102/34 (158)  noon 75/5/13 (93)  afte 37/27/16 (80)
+answers on no box: {'dup_in_box': 4, 'unboxed_mine': 26, 'non_mine': 24, 'unregistered': 9}
+frames with no answer: 2 (f0164 f0195); recall by boxes in frame: 1-3: 0.75; 4-5: 0.81; 6-8: 0.90; 9-99: 0.84
+at fixed answers on no box (AP/AT/no-box): 143/142/45  117/108/90  106/98/150
+reliability (registered frames) bin: n | posterior | target | unboxed mine | non-mine
+   [0.05,0.20):   848 | 0.09 | 0.10 | 0.06 | 0.82
+   [0.20,0.40):   160 | 0.28 | 0.29 | 0.15 | 0.54
+   [0.40,0.60):    78 | 0.49 | 0.56 | 0.14 | 0.27
+   [0.60,0.80):    71 | 0.71 | 0.82 | 0.07 | 0.10
+   [0.80,0.95):   121 | 0.89 | 0.90 | 0.04 | 0.04
+   [0.95,0.99):   138 | 0.98 | 0.98 | 0.02 | 0.00
+   [0.99,1.01):  1185 | 1.00 | 0.99 | 0.01 | 0.00
+   non-mine objects, stat 0: observed/nominal P(u>t): t=2: 1.99 (44918)  t=4: 1.86 (5665)  t=6: 1.70 (702)  t=8: 1.54 (86)  t=10: 1.32 (10)  t=12: 0.98 (1)  atom at 0: 0.47
+   non-mine objects, stat 1: observed/nominal P(u>t): t=2: 0.52 (11607)  t=4: 0.44 (1346)  t=6: 0.16 (65)  t=8: 0.16 (9)  t=10: 0.53 (4)  t=12: 0.98 (1)  atom at 0: 0.32
+   params: median a=[0.1, 0.19] IQR [0.08, 0.15]..[0.12, 0.28] ; median q=[0.98, 0.84] ; mode 2 in 42 frames
+frames used: 193
+a_0: mean 0.075 sd 0.023 quartiles [0.057, 0.071, 0.09] -> Gamma(shape 10.60, rate 140.53)
+q_0: mean 0.996 sd 0.027 quartiles [0.999, 0.999, 0.999] -> shrink to 0.996, weight 4.9
+a_1: mean 0.240 sd 0.205 quartiles [0.129, 0.168, 0.253] -> Gamma(shape 1.37, rate 5.69)
+q_1: mean 0.620 sd 0.332 quartiles [0.385, 0.752, 0.999] -> shrink to 0.620, weight 1.1
+  pooled targets band 0 (n=82): stat 0 a 0.114 q 1.00  stat 1 a 0.674 q 0.02
+  pooled targets band 1 (n=580): stat 0 a 0.076 q 0.99  stat 1 a 0.196 q 0.26
+  pooled targets band 2 (n=881): stat 0 a 0.064 q 1.00  stat 1 a 0.160 q 0.86
+  pooled targets band 3 (n=211): stat 0 a 0.067 q 1.00  stat 1 a 0.116 q 1.00
+TRIPLE 135 / 131 / 60  (equal-cost 326)  morn 22/102/32 (156)  noon 77/6/14 (97)  afte 36/23/14 (73)
+answers on no box: {'dup_in_box': 4, 'unboxed_mine': 27, 'non_mine': 21, 'unregistered': 8}
+frames with no answer: 0 (); recall by boxes in frame: 1-3: 0.79; 4-5: 0.82; 6-8: 0.90; 9-99: 0.84
+at fixed answers on no box (AP/AT/no-box): 138/142/45  115/112/90  104/99/150
+reliability (registered frames) bin: n | posterior | target | unboxed mine | non-mine
+   [0.05,0.20):   880 | 0.09 | 0.09 | 0.07 | 0.82
+   [0.20,0.40):   169 | 0.29 | 0.30 | 0.15 | 0.53
+   [0.40,0.60):    72 | 0.49 | 0.58 | 0.14 | 0.26
+   [0.60,0.80):    72 | 0.71 | 0.82 | 0.07 | 0.10
+   [0.80,0.95):   124 | 0.89 | 0.90 | 0.05 | 0.04
+   [0.95,0.99):   131 | 0.98 | 0.98 | 0.02 | 0.00
+   [0.99,1.01):  1194 | 1.00 | 0.99 | 0.01 | 0.00
+   non-mine objects, stat 0: observed/nominal P(u>t): t=2: 2.07 (47087)  t=4: 1.94 (5975)  t=6: 1.78 (740)  t=8: 1.58 (89)  t=10: 1.31 (10)  t=12: 0.97 (1)  atom at 0: 0.45
+   non-mine objects, stat 1: observed/nominal P(u>t): t=2: 0.49 (11178)  t=4: 0.42 (1279)  t=6: 0.14 (58)  t=8: 0.12 (7)  t=10: 0.52 (4)  t=12: 0.97 (1)  atom at 0: 0.34
+   params: median a=[0.09, 0.17] IQR [0.08, 0.13]..[0.1, 0.24] ; median q=[1.0, 0.76] ; mode 2 in 66 frames
+== done V4 Sat Nov 28 03:02:13 PM AEDT 2026

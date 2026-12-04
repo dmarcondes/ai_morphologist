@@ -1,0 +1,24 @@
+objects per frame: median 724
+	Command being timed: "python3 work/r2/pipe/run3.py build out2 3 stats="work/r2/stats/outline.py:fields_outline" groups=[["V","C"],["Th"]] outline_step=2"
+	User time (seconds): 1.28
+	System time (seconds): 0.39
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 17:07.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 122944
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6676
+	Minor (reclaiming a frame) page faults: 45678
+	Voluntary context switches: 9126
+	Involuntary context switches: 1749
+	Swaps: 0
+	File system inputs: 167720
+	File system outputs: 149768
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

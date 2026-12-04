@@ -1,0 +1,7 @@
+minefree ['V0', 'V1', 'V2', 'V3', 'V4'] 1085 jobs, 2138 s wall, 5.9 s per frame
+fewmine ['V0', 'V1', 'V2'] 582 jobs, 948 s wall, 4.9 s per frame
+orig ['V0', 'V1', 'V2'] 69 jobs, 101 s wall, 4.3 s per frame
+
+real	53m8.107s
+user	0m1.774s
+sys	0m0.313s

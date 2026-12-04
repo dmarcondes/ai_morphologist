@@ -1,0 +1,9 @@
+jpeg40: built in 948 s
+jpeg40	D	73	46	37	36	50	51	30	8/23/13	25/4/6	13/10/17	4.4	restricted to FIDS[::3] for comparison
+jpeg40	A1	73	48	37	39	50	52	32	8/22/12	26/5/8	14/10/19	4.4	restricted to FIDS[::3] for comparison
+jpeg40	A2	73	60	56	53	65	70	40	10/36/28	35/7/11	15/13/14	4.4	every third frame (FIDS[::3])
+jpeg40	B1	73	48	37	36	51	51	29	9/23/14	25/4/6	14/10/16	4.4	restricted to FIDS[::3] for comparison
+jpeg40	B2	73	50	40	37	53	55	30	8/23/13	27/5/10	15/12/14	4.4	restricted to FIDS[::3] for comparison
+jpeg40	B3	73	51	40	42	52	51	41	8/25/14	27/5/11	16/10/17	4.4	every third frame (FIDS[::3])
+jpeg40: mean share of pixels with a channel at 0/255 0.0048, outside [0,255] 0.0000
+jpeg40 wall 1049.16 s

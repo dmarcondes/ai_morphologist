@@ -1,0 +1,4 @@
+site	label	class	boxed	missed	med_v_state0	med_v_state1	med_L_sensor	med_L_final
+110	morning:10	at_metal	50	44	3.74	0.23	-3.52	-2.70
+112	morning:12	ap_plastic	15	15	2.24	0.00	-4.84	-3.76
+106	morning:6	at_plastic	45	14	1.50	7.29	-0.13	1.19

@@ -1,0 +1,42 @@
+# derived_numbers: runs /lab_writer/writer/work/runs/final | operator /lab_writer/writer/operator
+
+(1) blur: share of the height of a flat disc of diameter d left at its centre by G_1, 1 - exp(-(d/a)^2/8)
+    pixel a = 0.0700 mm: d = 0.30 mm: 0.899; d = 0.20 mm: 0.640; d = 0.14 mm: 0.393; d = 0.10 mm: 0.225
+    pixel a = 0.0652 mm: d = 0.30 mm: 0.929; d = 0.20 mm: 0.692; d = 0.14 mm: 0.438; d = 0.10 mm: 0.255
+
+(2) F(n, k, r) = N_tests n P(Bin(n-1, pi r^2/|Z|) >= k-1), N_tests = 7 radii x 11 thresholds = 77
+    radii of the test (mm): 1.00 1.40 2.00 2.80 4.00 5.60 8.00
+    median zone |Z| = 18772 mm2; median n(-3) = 91, n(-1.5) = 23, n(0) = 10 (152 images)
+    k = 3, r = 1 mm, median zone: F < 1 for n <= 98; F <= 1/4 for n <= 62
+    k = 3, r = 2 mm, median zone: F < 1 for n <= 39; F <= 1/4 for n <= 25
+    images with n(-3) <= that first bound: 99 of 152; with n(-3) <= the second: 1
+    n = 91, r = 4 mm, median zone: expected objects in the disc under the uniform law 0.24; smallest k with F < 1: 5; with F <= 1/4: 6
+    w11 MLO_recent: |Z| = 15872 mm2, n(-3.0) = 93; three objects need a disc of 1.11 mm, the smallest radius of the test that holds it is 1.40 mm: F(n, 3, r) = 4.41; smallest k with F < 1: 4
+    w03 MLO_recent: |Z| = 22153 mm2, n(-1.5) = 44; three objects need a disc of 5.11 mm, the smallest radius of the test that holds it is 5.60 mm: F(n, 3, r) = 53.62; smallest k with F < 1: 5
+
+(3) shift of the score at S = ln 7 for a scale wrong by 5 %: |ln_tail(x*/(1 +- 0.05)) - ln_tail(x*)|, x* the median over images
+    cell (0, 0): x* = 12.724 | scale 5 % too high: 0.241 | 5 % too low: 0.267
+    cell (0, 1): x* = 11.779 | scale 5 % too high: 0.392 | 5 % too low: 0.433
+    cell (0, 2): x* = 11.415 | scale 5 % too high: 0.437 | 5 % too low: 0.483
+    cell (1, 0): x* = 7.939 | scale 5 % too high: 0.330 | 5 % too low: 0.364
+    cell (1, 1): x* = 9.902 | scale 5 % too high: 0.321 | 5 % too low: 0.355
+    cell (1, 2): x* = 9.715 | scale 5 % too high: 0.390 | 5 % too low: 0.431
+    range over the six cells: too high 0.24 to 0.44; too low 0.27 to 0.48
+
+(4) Q_NEW: operator 0.02308 = 1.5/65
+    work/m_time.txt: total: images 11, bodies tested 41, called new 3, of which in a target region 3; LOG reproduced 11/11
+    work/m_time.txt: total reversed: images 12, bodies tested 40, called new 1 (all false by the null used by the lab)
+    the lab (0 of 30 forward outside targets, 1 of 34 exchanged): (k + 1/2)/(n + 1) = 0.0231 = 1.00 x Q_NEW; score with 8 bodies tested: 0.13; non-negative up to 10 bodies
+    my count, every tested body a trial (0 of 41 forward called new outside targets, 1 of 40 exchanged): (k + 1/2)/(n + 1) = 0.0183 = 0.79 x Q_NEW; score with 8 bodies tested: 0.23; non-negative up to 13 bodies
+    the lab, exchanged trials alone (1 of 34): (k + 1/2)/(n + 1) = 0.0429 = 1.86 x Q_NEW; score with 8 bodies tested: -0.14; non-negative up to 5 bodies
+    my count, exchanged trials alone (1 of 40): (k + 1/2)/(n + 1) = 0.0366 = 1.59 x Q_NEW; score with 8 bodies tested: -0.07; non-negative up to 6 bodies
+    exact one-sided 95 % upper limit for 1 event in 64 trials: 0.0720; two-sided 90 % interval: 0.0008 to 0.0720
+
+(5) rule `old`: z = dS sqrt(k)/SD_S of the own groups of m_time.txt (e) with j = k and NFA_match <= 1; the rule needs z < 1.645
+    w08 CC_recent: k = 3, NFA_match = 0.00317, dS = -2.24: z = -0.99 with SD_S = 3.9; -0.33 with 11.9 | stable False
+    w30 CC_recent: k = 3, NFA_match = 0.198, dS = -3.61: z = -1.60 with SD_S = 3.9; -0.53 with 11.9 | stable True
+    w34 CC_recent: k = 3, NFA_match = 0.0396, dS = 0.78: z = 0.35 with SD_S = 3.9; 0.11 with 11.9 | stable False
+    with SD_S = 11.9 a rise is shown only when dS >= 11.3 for k = 3 (3.7 with 3.9)
+    all own groups with j = k: w08 CC_recent NFA_match 0.00317 dS -2.24
+    all own groups with j = k: w30 CC_recent NFA_match 0.198 dS -3.61
+    all own groups with j = k: w34 CC_recent NFA_match 0.0396 dS 0.78

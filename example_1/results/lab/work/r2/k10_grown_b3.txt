@@ -1,0 +1,21 @@
+bodies (answers) whose place is inside the other breast, registered pairs; n | new | grown   (forward outside target regions; forward in target regions; reversed)
+  area  0.3- 1.0 NFA_reg (0, 0.01] :  10 |  2 |  2 ;   1 |  0 |  0 ;  12 |  2 |  0
+  area  0.3- 1.0 NFA_reg (0.01, 1] :  19 |  7 |  5 ;   5 |  2 |  1 ;  20 |  9 |  2
+  area  1.0- 3.0 NFA_reg (0, 0.01] :  14 |  1 |  1 ;   2 |  1 |  1 ;  15 |  1 |  1
+  area  1.0- 3.0 NFA_reg (0.01, 1] :  16 |  6 |  1 ;   5 |  4 |  1 ;  16 |  5 |  2
+  area  3.0-99.0 NFA_reg (0, 0.01] :  18 |  1 |  0 ;   2 |  2 |  0 ;  19 |  0 |  4
+  area  3.0-99.0 NFA_reg (0.01, 1] :   7 |  2 |  0 ;   0 |  0 |  0 ;   5 |  0 |  0
+  area  1.0-99.0 NFA_reg (0, 0.01] :  32 |  2 |  1 ;   4 |  3 |  1 ;  34 |  1 |  5
+  area  1.0-99.0 NFA_reg (0.01, 1] :  23 |  8 |  1 ;   5 |  4 |  1 ;  21 |  5 |  2
+GROWN / SHRUNK bodies of 1 mm2 or more:
+  w38 MLO prior  (2782,2252) area  5.20 S  21.3 bodies 2 paint 1 in target region 0 NFA_reg 3.0e-09 nearest free like body inf mm
+  w38 MLO prior  (2785,2225) area  5.19 S  31.7 bodies 1 paint 1 in target region 0 NFA_reg 3.0e-09 nearest free like body inf mm
+  w38 CC  prior  (1989,2755) area  4.48 S  10.2 bodies 1 paint 1 in target region 0 NFA_reg 1.2e-09 nearest free like body inf mm
+  w38 MLO prior  (2401,2661) area  4.41 S  19.1 bodies 5 paint 1 in target region 0 NFA_reg 3.0e-09 nearest free like body inf mm
+  w08 CC  recent (1039, 903) area  2.84 S  17.5 bodies 1 paint 1 in target region 0 NFA_reg 6.0e-01 nearest free like body 67.4 mm
+  w38 CC  recent (1841,2883) area  1.45 S   4.1 bodies 1 paint 1 in target region 0 NFA_reg 1.2e-09 nearest free like body inf mm
+  w09 CC  recent ( 874, 180) area  1.29 S  10.5 bodies 1 paint 1 in target region 1 NFA_reg 1.0e-03 nearest free like body inf mm
+  w35 CC  prior  ( 573,3267) area  1.22 S   3.9 bodies 1 paint 0 in target region 0 NFA_reg 1.2e-01 nearest free like body 49.4 mm
+  w34 MLO prior  (2600,1494) area  1.18 S  10.9 bodies 1 paint 0 in target region 0 NFA_reg 1.2e-02 nearest free like body 52.7 mm
+  w17 MLO prior  (2047,1181) area  1.01 S  10.6 bodies 1 paint 0 in target region 0 NFA_reg 3.8e-06 nearest free like body 42.8 mm
+  w28 CC  recent (2148, 596) area  1.00 S   8.4 bodies 1 paint 1 in target region 1 NFA_reg 2.3e-02 nearest free like body 85.6 mm

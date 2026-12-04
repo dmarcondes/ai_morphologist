@@ -1,0 +1,240 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Task, data and result on the training data}{2}{section.1}\protected@file@percent }
+\newlabel{sec:task}{{1}{2}{Task, data and result on the training data}{section.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Errors on the $38$ training women, each kind on its own. The corrected operator differs from the lab's on the two recent images of one woman (w38), where the corrected time rule, with its level divided equally between its two statistics, keeps a group that the lab's rule removed (Section~\ref {sec:changes}).}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:result}{{1}{2}{Errors on the $38$ training women, each kind on its own. The corrected operator differs from the lab's on the two recent images of one woman (w38), where the corrected time rule, with its level divided equally between its two statistics, keeps a group that the lab's rule removed (Section~\ref {sec:changes})}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}The image model}{3}{section.2}\protected@file@percent }
+\newlabel{sec:model}{{2}{3}{The image model}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Notation.}{3}{section*.2}\protected@file@percent }
+\newlabel{A:field}{{A1}{3}{Field and breast}{assumption.1}{}}
+\newlabel{A:add}{{A2}{3}{Structures add}{assumption.2}{}}
+\newlabel{A:noise}{{A3}{4}{Noise}{assumption.3}{}}
+\newlabel{A:grain}{{A4}{4}{Small calcifications}{assumption.4}{}}
+\newlabel{A:tissue}{{A5}{4}{Tissue grains}{assumption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Fine objects (grains without a body) per image at more than $8\,\mathrm  {px}$ from the paint, mean and standard error over images.}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:tissue}{{2}{5}{Fine objects (grains without a body) per image at more than $8\px $ from the paint, mean and standard error over images}{table.2}{}}
+\newlabel{A:body}{{A6}{5}{Large calcifications}{assumption.6}{}}
+\newlabel{A:object}{{A7}{5}{One calcification, one object}{assumption.7}{}}
+\newlabel{A:group}{{A8}{5}{Groups}{assumption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Every body found in the $16$ images of the four women without any paint (w04, w06, w13, w29): $27$ bodies, by decreasing score. Tiles of $3\,\mathrm  {mm}$ of $J$; yellow: outline of the extent. Under each tile: $S$, $S_\Gamma $ and the area of the filled extent in $\mathrm  {mm}^2$. Eighteen of the $27$ are in w06, and $15$ have $S\ge \ln 7$ {\footnotesize  [\texttt  {scripts/fig\_front2.py}]}.}}{6}{figure.1}\protected@file@percent }
+\newlabel{fig:nopaint}{{1}{6}{Every body found in the $16$ images of the four women without any paint (w04, w06, w13, w29): $27$ bodies, by decreasing score. Tiles of $3\mm $ of $J$; yellow: outline of the extent. Under each tile: $S$, $S_\Gamma $ and the area of the filled extent in $\mathrm {mm}^2$. Eighteen of the $27$ are in w06, and $15$ have $S\ge \ln 7$ \src {scripts/fig\_front2.py}}{figure.1}{}}
+\newlabel{A:time}{{A9}{6}{Time}{assumption.9}{}}
+\citation{karssemeijer93}
+\newlabel{A:views}{{A10}{7}{Views}{assumption.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}The operator, step by step}{7}{section.3}\protected@file@percent }
+\newlabel{sec:operator}{{3}{7}{The operator, step by step}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Field and breast}{7}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:field}{{3.1}{7}{Field and breast}{subsection.3.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Field, breast and bands on two images: (a) w25 CC recent (pixel $0.07\,\mathrm  {mm}$), (b) w11 MLO recent ($0.0652\,\mathrm  {mm}$). Whole arrays, shown as $4\times 4$ block means. Yellow dashed: the field. Cyan: the breast $M$. Orange: $d=2\,\mathrm  {mm}$. Magenta dashed: $d=6\,\mathrm  {mm}$, the limit of the zone of the group tests. Red: target regions. Green cross: the nipple of Section~\ref {sec:time}. In (a) the burned-in label and the clipped band at the lower left are outside the field and outside the breast {\footnotesize  [\texttt  {scripts/fig\_front1.py}]}.}}{8}{figure.2}\protected@file@percent }
+\newlabel{fig:field}{{2}{8}{Field, breast and bands on two images: (a) w25 CC recent (pixel $0.07\mm $), (b) w11 MLO recent ($0.0652\mm $). Whole arrays, shown as $4\times 4$ block means. Yellow dashed: the field. Cyan: the breast $M$. Orange: $d=2\mm $. Magenta dashed: $d=6\mm $, the limit of the zone of the group tests. Red: target regions. Green cross: the nipple of Section~\ref {sec:time}. In (a) the burned-in label and the clipped band at the lower left are outside the field and outside the breast \src {scripts/fig\_front1.py}}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Noise equalisation}{8}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:noise}{{3.2}{8}{Noise equalisation}{subsection.3.2}{}}
+\newlabel{eq:phi}{{1}{8}{Noise equalisation}{equation.1}{}}
+\newlabel{prop:flat}{{1}{8}{Flat operators commute with $\Phi $}{proposition.1}{}}
+\citation{meyer79}
+\citation{serra82}
+\citation{grimaud92}
+\newlabel{eq:W}{{2}{9}{Flat operators commute with $\Phi $}{equation.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Thin top-hat}{9}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:tophat}{{3.3}{9}{Thin top-hat}{subsection.3.3}{}}
+\newlabel{prop:tophat}{{2}{9}{The top-hat reproduces a thin additive object}{proposition.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Where no grain is sought.}{9}{section*.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Noise equalisation. (a) The noise scale $\sigma (g)$ at octave~0 for six images; within one image it varies by a factor of $2.9$ to $8.9$. (b) $I$ and (c) $J$ on a patch of $20\,\mathrm  {mm}$ of w25 CC recent, the patch of that image in which $\sigma $ varies most (factor $3.1$); each is shown in a window of four robust standard deviations about its median. (d) Robust scale of the fine band in blocks of $5\,\mathrm  {mm}$ before the equalisation (left, band $H$ of $I$) and after it (right, the same band of $J$), each divided by its median, on one logarithmic colour scale from $0.5$ to $2$; blocks with paint or within $2\,\mathrm  {mm}$ of the breast edge are grey. The ratio of the 95th to the 5th percentile of the block scales falls from $2.45$ to $1.33$ {\footnotesize  [\texttt  {scripts/fig\_front1.py}]}.}}{10}{figure.3}\protected@file@percent }
+\newlabel{fig:noise}{{3}{10}{Noise equalisation. (a) The noise scale $\sigma (g)$ at octave~0 for six images; within one image it varies by a factor of $2.9$ to $8.9$. (b) $I$ and (c) $J$ on a patch of $20\mm $ of w25 CC recent, the patch of that image in which $\sigma $ varies most (factor $3.1$); each is shown in a window of four robust standard deviations about its median. (d) Robust scale of the fine band in blocks of $5\mm $ before the equalisation (left, band $H$ of $I$) and after it (right, the same band of $J$), each divided by its median, on one logarithmic colour scale from $0.5$ to $2$; blocks with paint or within $2\mm $ of the breast edge are grey. The ratio of the 95th to the 5th percentile of the block scales falls from $2.45$ to $1.33$ \src {scripts/fig\_front1.py}}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Grains: maxima selected by their dynamics}{10}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:grains}{{3.4}{10}{Grains: maxima selected by their dynamics}{subsection.3.4}{}}
+\newlabel{prop:dyn}{{3}{10}{Stability of the dynamics}{proposition.3}{}}
+\citation{cseh07}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Thin top-hat and grains on a target region of w25 CC recent (window of $12\,\mathrm  {mm}$). (a) $J$ at octave~0. (b) $W$ at octave~0 and (c) at octave~1, on a scale of $0$ to $10$ noise units. (d) The grains of the four octaves on $J$: octave~0 cyan, 1 yellow, 2 green, 3 magenta; each circle has the diameter of the structuring element; thick circles have $W\ge 4$. Paint contours in red. The window holds $193$ grains of octave~0, of which $72$ have $W\ge 4$ and $30$ are at the paint {\footnotesize  [\texttt  {scripts/fig\_front1.py}]}.}}{11}{figure.4}\protected@file@percent }
+\newlabel{fig:tophat}{{4}{11}{Thin top-hat and grains on a target region of w25 CC recent (window of $12\mm $). (a) $J$ at octave~0. (b) $W$ at octave~0 and (c) at octave~1, on a scale of $0$ to $10$ noise units. (d) The grains of the four octaves on $J$: octave~0 cyan, 1 yellow, 2 green, 3 magenta; each circle has the diameter of the structuring element; thick circles have $W\ge 4$. Paint contours in red. The window holds $193$ grains of octave~0, of which $72$ have $W\ge 4$ and $30$ are at the paint \src {scripts/fig\_front1.py}}{figure.4}{}}
+\citation{breenjones96}
+\@writefile{toc}{\contentsline {paragraph}{Code and mathematics.}{12}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Length contrasts}{12}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:length}{{3.5}{12}{Length contrasts}{subsection.3.5}{}}
+\newlabel{eq:Tmono}{{3}{12}{Length contrasts}{equation.3}{}}
+\newlabel{prop:length}{{4}{12}{What the length contrast measures}{proposition.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Length contrasts on a vessel that carries calcifications (w25 CC recent, window of $12\,\mathrm  {mm}$). (a) $J$. (b) $W$ at octave~0. (c) to (e) The residue $W'-\gamma _L$ for $L=8$, $15$ and $30\,\mathrm  {px}$, on a scale of $0$ to $10$. (f) The grains of octaves $0$ and $1$ with their $T^\times _{30}$: white numbers are read from the table of objects, yellow numbers are recomputed for grains with $W\ge 6$ that are not objects. The vessel leaves the residue at every $L$: its grains, with $W$ from $6.8$ to $11.2$, have $T^\times _{30}\le 1.4$. Three painted calcifications keep their whole height ($13.6$ to $18.3$); a fourth, beside the vessel, keeps $7.1$ of $11.4$ {\footnotesize  [\texttt  {scripts/fig\_front1.py}]}.}}{13}{figure.5}\protected@file@percent }
+\newlabel{fig:length}{{5}{13}{Length contrasts on a vessel that carries calcifications (w25 CC recent, window of $12\mm $). (a) $J$. (b) $W$ at octave~0. (c) to (e) The residue $W'-\gamma _L$ for $L=8$, $15$ and $30\px $, on a scale of $0$ to $10$. (f) The grains of octaves $0$ and $1$ with their $T^\times _{30}$: white numbers are read from the table of objects, yellow numbers are recomputed for grains with $W\ge 6$ that are not objects. The vessel leaves the residue at every $L$: its grains, with $W$ from $6.8$ to $11.2$, have $T^\times _{30}\le 1.4$. Three painted calcifications keep their whole height ($13.6$ to $18.3$); a fourth, beside the vessel, keeps $7.1$ of $11.4$ \src {scripts/fig\_front1.py}}{figure.5}{}}
+\newlabel{prop:select}{{5}{13}{No contrast is lost by the selection}{proposition.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Crossings.}{14}{section*.5}\protected@file@percent }
+\newlabel{prop:cross}{{6}{14}{What the correction subtracts}{proposition.6}{}}
+\citation{dmm08}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces The crossing correction at a branching of three vessel segments (w25 CC recent; grain of octave~0 with $W=8.1$, not at the paint). (a) $J$, (b) $W$ and (c) $\gamma _{15}$ in a window of $5\,\mathrm  {mm}$, on a scale of $0$ to $10$. (d) $W$ in a window of $2\,\mathrm  {mm}$ with the ring of radii $4$, $5$ and $6\,\mathrm  {px}$ in $24$ directions; the area of a dot grows with $\gamma _{15}$ at the ring point. Arm~1 cyan, arm~2 green, the direction of $\ell _3$ red. Here $\ell _3=3.9$ at $L=8$ and $15$ and $3.4$ at $L=30$; the three contrasts go from $3.2$, $3.7$ and $4.7$ to $0$, $0$ and $1.3$ {\footnotesize  [\texttt  {scripts/fig\_front1.py}]}.}}{15}{figure.6}\protected@file@percent }
+\newlabel{fig:crossing}{{6}{15}{The crossing correction at a branching of three vessel segments (w25 CC recent; grain of octave~0 with $W=8.1$, not at the paint). (a) $J$, (b) $W$ and (c) $\gamma _{15}$ in a window of $5\mm $, on a scale of $0$ to $10$. (d) $W$ in a window of $2\mm $ with the ring of radii $4$, $5$ and $6\px $ in $24$ directions; the area of a dot grows with $\gamma _{15}$ at the ring point. Arm~1 cyan, arm~2 green, the direction of $\ell _3$ red. Here $\ell _3=3.9$ at $L=8$ and $15$ and $3.4$ at $L=30$; the three contrasts go from $3.2$, $3.7$ and $4.7$ to $0$, $0$ and $1.3$ \src {scripts/fig\_front1.py}}{figure.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Code and mathematics.}{15}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}The score of a grain}{15}{subsection.3.6}\protected@file@percent }
+\newlabel{sec:score}{{3.6}{15}{The score of a grain}{subsection.3.6}{}}
+\newlabel{eq:shrink}{{4}{15}{The score of a grain}{equation.4}{}}
+\newlabel{eq:score}{{5}{15}{The score of a grain}{equation.5}{}}
+\citation{efronmorris73}
+\newlabel{prop:shrink}{{7}{16}{Shrinkage of the scale}{proposition.7}{}}
+\newlabel{prop:cell}{{8}{16}{Expected number of tissue grains above a score}{proposition.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Code and mathematics.}{16}{section*.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces The tail of tissue grains. (a) Octave~0 and (b) octave~1: share of the grains of the $76$ prior images, more than $6\,\mathrm  {px}$ from the paint, whose scaled excess $(T^\times _L-T_0)/b_c$ is at least $x$ (solid), the operator's table $\bar  G_c$ (dashed) and $e^{-x}$ (dotted); $L=8$ blue, $15$ orange, $30$ green. Below: the ratio of the empirical tail to $\bar  G_c$ for all those grains (solid) and for those not held by a body (dotted); the markers are at the levels $1/7$, $1/50$ and $1/400$ of the table. (c) Mean number per image of fine objects with $S\ge s$, away from the paint and outside the target regions, on the $76$ recent images (band: one standard error), against the bound $6e^{-s}$ (dashed) {\footnotesize  [\texttt  {scripts/fig\_front2.py}]}.}}{17}{figure.7}\protected@file@percent }
+\newlabel{fig:tail}{{7}{17}{The tail of tissue grains. (a) Octave~0 and (b) octave~1: share of the grains of the $76$ prior images, more than $6\px $ from the paint, whose scaled excess $(T^\times _L-T_0)/b_c$ is at least $x$ (solid), the operator's table $\bar G_c$ (dashed) and $e^{-x}$ (dotted); $L=8$ blue, $15$ orange, $30$ green. Below: the ratio of the empirical tail to $\bar G_c$ for all those grains (solid) and for those not held by a body (dotted); the markers are at the levels $1/7$, $1/50$ and $1/400$ of the table. (c) Mean number per image of fine objects with $S\ge s$, away from the paint and outside the target regions, on the $76$ recent images (band: one standard error), against the bound $6e^{-s}$ (dashed) \src {scripts/fig\_front2.py}}{figure.7}{}}
+\citation{evansgariepy92}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Bodies}{18}{subsection.3.7}\protected@file@percent }
+\newlabel{sec:body}{{3.7}{18}{Bodies}{subsection.3.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Chain and rings.}{18}{section*.8}\protected@file@percent }
+\newlabel{eq:gamma}{{6}{18}{Chain and rings}{equation.6}{}}
+\newlabel{prop:coarea}{{9}{18}{What the sharpness of a ring measures}{proposition.9}{}}
+\newlabel{lem:perim}{{10}{18}{Perimeter count}{proposition.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{Sharpest ring, height and width.}{18}{section*.9}\protected@file@percent }
+\newlabel{prop:step}{{11}{19}{A blurred step}{proposition.11}{}}
+\@writefile{toc}{\contentsline {paragraph}{The null of an image.}{19}{section*.10}\protected@file@percent }
+\newlabel{prop:bodynull}{{12}{19}{Expected number of tissue bodies}{proposition.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{From chains to bodies.}{19}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Objects and the calcifications answered}{19}{subsection.3.8}\protected@file@percent }
+\newlabel{sec:objects}{{3.8}{19}{Objects and the calcifications answered}{subsection.3.8}{}}
+\citation{dmm08}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces How a body is found. Top row: a painted calcification of $0.87\,\mathrm  {mm}$ in a target of w31 CC recent, accepted. Bottom row: a painted calcification of $2.5\,\mathrm  {mm}^2$ in w35 MLO prior, rejected. (a), (d) $J$ in a window of $4\,\mathrm  {mm}$; paint in green, seed as a red cross. (b), (e) Level sets of the chain of the seed, from red (inner) to yellow (outer); cyan: the set at the sharpest ring; blue dashed: the extent. (c), (f) Area of the sets of the chain against their level (black) and sharpness $\Gamma _j$ of each ring (red); star: $\Gamma ^*$; red dashed: the threshold $G_0+b_\Gamma \ln N_\Gamma $. Top: $\Gamma ^*=11.1$ against $5.7$, $h=35$, $S_\Gamma =12.2$, body of $0.35\,\mathrm  {mm}^2$, extent of $0.66\,\mathrm  {mm}^2$. Bottom: $\Gamma ^*=4.9$ against $6.4$, $h=12$, $S_\Gamma =-2.9$; the sharpest ring holds $82\,\%$ of the stroke, so the border is found, but the calcification is too low for its border width {\footnotesize  [\texttt  {scripts/fig\_front2.py}]}.}}{20}{figure.8}\protected@file@percent }
+\newlabel{fig:body}{{8}{20}{How a body is found. Top row: a painted calcification of $0.87\mm $ in a target of w31 CC recent, accepted. Bottom row: a painted calcification of $2.5\mmq $ in w35 MLO prior, rejected. (a), (d) $J$ in a window of $4\mm $; paint in green, seed as a red cross. (b), (e) Level sets of the chain of the seed, from red (inner) to yellow (outer); cyan: the set at the sharpest ring; blue dashed: the extent. (c), (f) Area of the sets of the chain against their level (black) and sharpness $\Gamma _j$ of each ring (red); star: $\Gamma ^*$; red dashed: the threshold $G_0+b_\Gamma \ln N_\Gamma $. Top: $\Gamma ^*=11.1$ against $5.7$, $h=35$, $S_\Gamma =12.2$, body of $0.35\mmq $, extent of $0.66\mmq $. Bottom: $\Gamma ^*=4.9$ against $6.4$, $h=12$, $S_\Gamma =-2.9$; the sharpest ring holds $82\,\%$ of the stroke, so the border is found, but the calcification is too low for its border width \src {scripts/fig\_front2.py}}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Objects on two target regions (white dashed), drawn on $J$: (a) w25 MLO recent, found; (b) w11 MLO recent, not found. Red: $S\ge \ln 7$; yellow: $0\le S<\ln 7$; cyan: $-3\le S<0$. A circle is a fine object; a square with an outline is a body with its extent. Paint in thin green. In (a), $23$ of the $34$ strokes carry an object with $S\ge -3$ and $16$ an object with $S\ge \ln 7$ by its own score. In (b) none of the three strokes has an object within $6\,\mathrm  {px}$; the region holds one body and two faint objects, all away from the paint {\footnotesize  [\texttt  {scripts/fig\_front2.py}]}.}}{21}{figure.9}\protected@file@percent }
+\newlabel{fig:objects}{{9}{21}{Objects on two target regions (white dashed), drawn on $J$: (a) w25 MLO recent, found; (b) w11 MLO recent, not found. Red: $S\ge \ln 7$; yellow: $0\le S<\ln 7$; cyan: $-3\le S<0$. A circle is a fine object; a square with an outline is a body with its extent. Paint in thin green. In (a), $23$ of the $34$ strokes carry an object with $S\ge -3$ and $16$ an object with $S\ge \ln 7$ by its own score. In (b) none of the three strokes has an object within $6\px $; the region holds one body and two faint objects, all away from the paint \src {scripts/fig\_front2.py}}{figure.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}Groups}{21}{subsection.3.9}\protected@file@percent }
+\newlabel{sec:groups}{{3.9}{21}{Groups}{subsection.3.9}{}}
+\newlabel{eq:nfa}{{7}{21}{Groups}{equation.7}{}}
+\newlabel{prop:groups}{{13}{21}{Expected number of false tests}{proposition.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{Calcifications of a group.}{22}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Code and mathematics.}{22}{section*.13}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces The group test on w25 CC recent. (a) The breast with the limit of the zone (cyan dashed), the $126$ objects with $S\ge -3$ (red: $S\ge \ln 7$; orange: $0\le S<\ln 7$; blue: below $0$), the two target regions (yellow) and the three groups (green circles with $-\log _{10}\mathrm  {NFA}=13.2$, $4.3$ and $3.6$). (b) The first group: the tested disc of radius $4\,\mathrm  {mm}$ about its centre object (green cross), its $16$ members with $S\ge -1.5$ (red), the other objects (blue) and the paint (magenta). (c) $-\log _{10}\mathrm  {NFA}$ at that centre for each radius and threshold, with the count $k$ in each cell; grey cells are not tested; the red frame marks the cell chosen {\footnotesize  [\texttt  {scripts/fig\_back1.py}]}.}}{23}{figure.10}\protected@file@percent }
+\newlabel{fig:groups}{{10}{23}{The group test on w25 CC recent. (a) The breast with the limit of the zone (cyan dashed), the $126$ objects with $S\ge -3$ (red: $S\ge \ln 7$; orange: $0\le S<\ln 7$; blue: below $0$), the two target regions (yellow) and the three groups (green circles with $-\log _{10}\NFA =13.2$, $4.3$ and $3.6$). (b) The first group: the tested disc of radius $4\mm $ about its centre object (green cross), its $16$ members with $S\ge -1.5$ (red), the other objects (blue) and the paint (magenta). (c) $-\log _{10}\NFA $ at that centre for each radius and threshold, with the count $k$ in each cell; grey cells are not tested; the red frame marks the cell chosen \src {scripts/fig\_back1.py}}{figure.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.10}Time}{23}{subsection.3.10}\protected@file@percent }
+\newlabel{sec:time}{{3.10}{23}{Time}{subsection.3.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Single-image groups per image, mean and standard error over the $38$ images of each set, before the rules of time and of the two views. In the recent images of women with targets, $0.92$ groups per image lie at a target at $\mathrm  {NFA}<1$ and $0.66$ at score $\ge 2$.}}{24}{table.3}\protected@file@percent }
+\newlabel{tab:groupnull}{{3}{24}{Single-image groups per image, mean and standard error over the $38$ images of each set, before the rules of time and of the two views. In the recent images of women with targets, $0.92$ groups per image lie at a target at $\NFA <1$ and $0.66$ at score $\ge 2$}{table.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{The frame of the nipple.}{24}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Places and traces.}{24}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Registration.}{24}{section*.16}\protected@file@percent }
+\newlabel{eq:nfareg}{{8}{24}{Registration}{equation.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Registration of the two CC exams of w38. (a) Recent and (b) prior image with the nipple (star) and the landmarks at the level $\ln 7$ ($n_r=9$, red; $n_q=7$, blue). (c) Both sets in the frames of their nipples, before registration. (d) After a rotation of $-7^\circ $ and a shift of $6.9\,\mathrm  {mm}$: $m=7$ recent landmarks have a prior landmark within $\mathrm  {RES}=2\,\mathrm  {mm}$ (green discs), with residuals of $0.1$ to $1.3\,\mathrm  {mm}$; $\mathrm  {NFA}_{\mathrm  {reg}}=3.7\times 10^{-10}$. (e) $\log _{10}\mathrm  {NFA}_{\mathrm  {reg}}$ over the $76$ pairs of exams of the training women, with the levels $1$ and $0.01$: $34$ pairs are under the first and $11$ under the second {\footnotesize  [\texttt  {scripts/fig\_back1.py}]}.}}{25}{figure.11}\protected@file@percent }
+\newlabel{fig:registration}{{11}{25}{Registration of the two CC exams of w38. (a) Recent and (b) prior image with the nipple (star) and the landmarks at the level $\ln 7$ ($n_r=9$, red; $n_q=7$, blue). (c) Both sets in the frames of their nipples, before registration. (d) After a rotation of $-7^\circ $ and a shift of $6.9\mm $: $m=7$ recent landmarks have a prior landmark within $\mathrm {RES}=2\mm $ (green discs), with residuals of $0.1$ to $1.3\mm $; $\NFA _{\mathrm {reg}}=3.7\times 10^{-10}$. (e) $\log _{10}\NFA _{\mathrm {reg}}$ over the $76$ pairs of exams of the training women, with the levels $1$ and $0.01$: $34$ pairs are under the first and $11$ under the second \src {scripts/fig\_back1.py}}{figure.11}{}}
+\@writefile{toc}{\contentsline {paragraph}{``It was there'': the registered rule.}{25}{section*.17}\protected@file@percent }
+\citation{hopcroftkarp73}
+\newlabel{eq:pe}{{9}{26}{``It was there'': the registered rule}{equation.9}{}}
+\newlabel{prop:wasthere}{{14}{26}{Level of the test ``it was there''}{proposition.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{Growth.}{27}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Code and mathematics.}{27}{section*.19}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces The registered rule on three groups, one per row (CC views). (a) Recent image: members (red circles) with their discs of radius $\mathrm  {RES}+\rho _i$ (red dashed), paint (magenta), target (yellow). (b) Prior image at the carried place: traces paired with a member in the maximum matching (cyan squares) and the others (orange). (c) The frame of the recent nipple: members (red), traces (blue) and the edges of the matching (black). First row, w09: $k=4$, $\nu =4$, $P_e=2.3\times 10^{-4}$, dismissed; the group is in a target. Second row, w25: $k=5$, $\nu =5$, $P_e=1.45\times 10^{-3}$, dismissed. Third row, w38: three members on one large prior calcification, $\nu =1$, $P_A=0.5$, $P_B=8.4\times 10^{-3}$, $P_e=0.017$, kept {\footnotesize  [\texttt  {scripts/fig\_back1.py}]}.}}{28}{figure.12}\protected@file@percent }
+\newlabel{fig:wasthere}{{12}{28}{The registered rule on three groups, one per row (CC views). (a) Recent image: members (red circles) with their discs of radius $\mathrm {RES}+\rho _i$ (red dashed), paint (magenta), target (yellow). (b) Prior image at the carried place: traces paired with a member in the maximum matching (cyan squares) and the others (orange). (c) The frame of the recent nipple: members (red), traces (blue) and the edges of the matching (black). First row, w09: $k=4$, $\nu =4$, $P_e=2.3\times 10^{-4}$, dismissed; the group is in a target. Second row, w25: $k=5$, $\nu =5$, $P_e=1.45\times 10^{-3}$, dismissed. Third row, w38: three members on one large prior calcification, $\nu =1$, $P_A=0.5$, $P_B=8.4\times 10^{-3}$, $P_e=0.017$, kept \src {scripts/fig\_back1.py}}{figure.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{Pairs that do not register: the rules of the frame.}{28}{section*.20}\protected@file@percent }
+\newlabel{prop:old}{{15}{29}{Chance constellations}{proposition.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces The new body of w18 CC. (a) Recent image ($J$, window of $10\,\mathrm  {mm}$): the body (red contour, $8.0\,\mathrm  {mm}^2$, $S=7.3$). (b) Prior image at the carried place: no trace lies within the dashed circle, of radius $\mathrm  {RES}$ plus the radius of the body; the nearest trace is $8.5\,\mathrm  {mm}$ away. (c) The recent image with the place (red) and the target (green). Here $\mathrm  {NFA}_{\mathrm  {reg}}=1.3\times 10^{-4}$ and $n_t=8$, so the score is $-\log _{10}(8\,Q_{\mathrm  {new}}/0.25)=0.13$ {\footnotesize  [\texttt  {scripts/fig\_back2.py}]}.}}{30}{figure.13}\protected@file@percent }
+\newlabel{fig:newbody}{{13}{30}{The new body of w18 CC. (a) Recent image ($J$, window of $10\mm $): the body (red contour, $8.0\mmq $, $S=7.3$). (b) Prior image at the carried place: no trace lies within the dashed circle, of radius $\mathrm {RES}$ plus the radius of the body; the nearest trace is $8.5\mm $ away. (c) The recent image with the place (red) and the target (green). Here $\NFA _{\mathrm {reg}}=1.3\times 10^{-4}$ and $n_t=8$, so the score is $-\log _{10}(8\,Q_{\mathrm {new}}/0.25)=0.13$ \src {scripts/fig\_back2.py}}{figure.13}{}}
+\@writefile{toc}{\contentsline {paragraph}{What a wrong registration costs.}{30}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A single new body.}{30}{section*.22}\protected@file@percent }
+\citation{fisher32}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.11}Two views}{31}{subsection.3.11}\protected@file@percent }
+\newlabel{sec:views}{{3.11}{31}{Two views}{subsection.3.11}{}}
+\newlabel{eq:pair}{{10}{31}{Two views}{equation.10}{}}
+\newlabel{lem:lower}{{16}{31}{}{proposition.16}{}}
+\newlabel{prop:pairs}{{17}{31}{Pairs of groups under independence}{proposition.17}{}}
+\newlabel{cor:pairs}{{18}{32}{}{proposition.18}{}}
+\@writefile{toc}{\contentsline {paragraph}{Code and mathematics.}{32}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.12}Decision}{32}{subsection.3.12}\protected@file@percent }
+\newlabel{sec:decision}{{3.12}{32}{Decision}{subsection.3.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces The pair rule on w31: (a) CC and (b) MLO recent images. Yellow circle: the nipple. Red discs: the two groups of the pair, with single-image scores $0.43$ and $0.31$; yellow disc: another group. Cyan: the cells of the breast whose nipple distance is within $20\,\mathrm  {mm}$ of that of the partner group ($59.7\,\mathrm  {mm}$ in both views); they hold $0.39$ and $0.27$ of the two zones, so $f=0.39$. Green: targets. Neither group is answered alone (final scores $-0.17$ and $-0.29$); the pair gives $0.42$ to both {\footnotesize  [\texttt  {scripts/fig\_back2.py}]}.}}{33}{figure.14}\protected@file@percent }
+\newlabel{fig:views}{{14}{33}{The pair rule on w31: (a) CC and (b) MLO recent images. Yellow circle: the nipple. Red discs: the two groups of the pair, with single-image scores $0.43$ and $0.31$; yellow disc: another group. Cyan: the cells of the breast whose nipple distance is within $20\mm $ of that of the partner group ($59.7\mm $ in both views); they hold $0.39$ and $0.27$ of the two zones, so $f=0.39$. Green: targets. Neither group is answered alone (final scores $-0.17$ and $-0.29$); the pair gives $0.42$ to both \src {scripts/fig\_back2.py}}{figure.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{What is returned.}{33}{section*.24}\protected@file@percent }
+\gdef \LT@i {\LT@entry 
+    {1}{94.2037pt}\LT@entry 
+    {1}{85.97733pt}\LT@entry 
+    {1}{248.15796pt}\LT@entry 
+    {1}{31.6073pt}}
+\@writefile{toc}{\contentsline {paragraph}{When a step fails.}{34}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Constants and their origin}{34}{section.4}\protected@file@percent }
+\newlabel{sec:constants}{{4}{34}{Constants and their origin}{section.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{Constants of the operator. Lengths in pixels are pixels of the octave. Origin: E estimated, D derived, J judgement.}}{34}{table.4}\protected@file@percent }
+\newlabel{tab:constants}{{4}{34}{Constants of the operator. Lengths in pixels are pixels of the octave. Origin: E estimated, D derived, J judgement}{table.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Where the operator must fail}{37}{section.5}\protected@file@percent }
+\newlabel{sec:failures}{{5}{37}{Where the operator must fail}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Target regions that are lost}{37}{subsection.5.1}\protected@file@percent }
+\newlabel{F:few}{{F1}{37}{Fewer than three objects}{failure.1}{}}
+\newlabel{F:sparse}{{F2}{38}{A cluster too small for the image}{failure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Smallest number $k$ of objects, one at the centre and the others on a circle just inside the radius given, that the group test accepts, against the number $n(s)$ of objects of the image at the threshold. Zone of $18\,800\,\mathrm  {mm}^2$, the cluster at the point of the zone farthest from its border ($58\,\mathrm  {mm}$); the $n(s)-k$ other objects uniform in the zone, median of $20$ draws. The other objects that fall in the disc are counted with the cluster, so an entry can lie under the value that the formula gives for the cluster alone.}}{38}{table.5}\protected@file@percent }
+\newlabel{tab:kmin}{{5}{38}{Smallest number $k$ of objects, one at the centre and the others on a circle just inside the radius given, that the group test accepts, against the number $n(s)$ of objects of the image at the threshold. Zone of $18\,800\mmq $, the cluster at the point of the zone farthest from its border ($58\mm $); the $n(s)-k$ other objects uniform in the zone, median of $20$ draws. The other objects that fall in the disc are counted with the cluster, so an entry can lie under the value that the formula gives for the cluster alone}{table.5}{}}
+\newlabel{F:small}{{F3}{38}{Calcifications under $0.3\mm $}{failure.3}{}}
+\newlabel{F:soft}{{F4}{39}{A large calcification with a soft, low or open border}{failure.4}{}}
+\newlabel{F:vessel}{{F5}{39}{A calcification on or beside a wide linear structure}{failure.5}{}}
+\newlabel{F:border}{{F6}{39}{The border of the field and the skin}{failure.6}{}}
+\newlabel{F:present}{{F7}{40}{A lesion that was already there}{failure.7}{}}
+\newlabel{F:unreg}{{F8}{40}{Exams that do not register}{failure.8}{}}
+\newlabel{F:views}{{F9}{40}{A lesion seen at different depths in the two views}{failure.9}{}}
+\newlabel{F:detector}{{F10}{40}{Another detector, another population, an incomplete exam}{failure.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Answer regions where there is no target}{41}{subsection.5.2}\protected@file@percent }
+\newlabel{F:rim}{{F11}{41}{One calcification counted as several}{failure.11}{}}
+\newlabel{F:benign}{{F12}{42}{Calcium that is not suspicious}{failure.12}{}}
+\newlabel{F:linear}{{F13}{42}{Tissue objects along a line}{failure.13}{}}
+\newlabel{F:pair}{{F14}{42}{Two weak groups in band}{failure.14}{}}
+\newlabel{F:double}{{F15}{42}{Two regions in one target}{failure.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}What I changed, and why}{42}{section.6}\protected@file@percent }
+\newlabel{sec:changes}{{6}{42}{What I changed, and why}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Changes to the operator}{42}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Code that is never run.}{42}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The probability in the registration index.}{43}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The test ``it was there''.}{43}{section*.28}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces The test ``it was there'' under three rules. Foreign tests: each of the $63$ groups of the recent training images against the prior image of each other woman, where every dismissal is false; a test is registered when the foreign pair passes $\mathrm  {NFA}_{\mathrm  {reg}}\le 1$, and a group is dismissed when $P_e\le 0.01$ and the count shows no growth. In brackets, the share and its exact $95\,\%$ interval in per cent, with the tests treated as independent, which they are not. Last column: groups dismissed in the women's own registered pairs {\footnotesize  [\texttt  {scripts/m\_time.py}]}.}}{44}{table.6}\protected@file@percent }
+\newlabel{tab:foreign}{{6}{44}{The test ``it was there'' under three rules. Foreign tests: each of the $63$ groups of the recent training images against the prior image of each other woman, where every dismissal is false; a test is registered when the foreign pair passes $\NFA _{\mathrm {reg}}\le 1$, and a group is dismissed when $P_e\le 0.01$ and the count shows no growth. In brackets, the share and its exact $95\,\%$ interval in per cent, with the tests treated as independent, which they are not. Last column: groups dismissed in the women's own registered pairs \src {scripts/m\_time.py}}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Corrections to the account}{44}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Results on the training data}{45}{section.7}\protected@file@percent }
+\newlabel{sec:results}{{7}{45}{Results on the training data}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Women with a suspicious region left undiagnosed}{45}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Women without a suspicious region who are diagnosed}{45}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Target regions not found}{45}{subsection.7.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces The five target regions not found. Strokes: painted components that meet the region. Objects: those with $S\ge -3$ in the region or within $2\,\mathrm  {mm}$ of it.}}{46}{table.7}\protected@file@percent }
+\newlabel{tab:missed}{{7}{46}{The five target regions not found. Strokes: painted components that meet the region. Objects: those with $S\ge -3$ in the region or within $2\mm $ of it}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Answer regions that found no target}{46}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}What each rule contributes}{46}{subsection.7.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces The five target regions not found, one per row: w01 MLO, w03 MLO, w08 CC, w09 CC and w11 MLO. (a) The region (green) with the paint (magenta), the objects with $S\ge -3$ (red: $S\ge \ln 7$; yellow: $0\le S<\ln 7$; cyan: below $0$) and the groups (white dashed). (b) For w08 and w09, the prior image at the carried place with the carried region (dashed); for the others, an enlargement by three about the densest paint {\footnotesize  [\texttt  {scripts/fig\_back2.py}]}.}}{47}{figure.15}\protected@file@percent }
+\newlabel{fig:missed}{{15}{47}{The five target regions not found, one per row: w01 MLO, w03 MLO, w08 CC, w09 CC and w11 MLO. (a) The region (green) with the paint (magenta), the objects with $S\ge -3$ (red: $S\ge \ln 7$; yellow: $0\le S<\ln 7$; cyan: below $0$) and the groups (white dashed). (b) For w08 and w09, the prior image at the carried place with the carried region (dashed); for the others, an enlargement by three about the densest paint \src {scripts/fig\_back2.py}}{figure.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces The $16$ answer regions that found no target, by woman. Tiles of $15\,\mathrm  {mm}$ about the centroid of the region. Cyan crosses: members of the group; magenta: paint; green: target. Under each tile: woman, view, final score, rule and number of members {\footnotesize  [\texttt  {scripts/fig\_back2.py}]}.}}{48}{figure.16}\protected@file@percent }
+\newlabel{fig:false}{{16}{48}{The $16$ answer regions that found no target, by woman. Tiles of $15\mm $ about the centroid of the region. Cyan crosses: members of the group; magenta: paint; green: target. Under each tile: woman, view, final score, rule and number of members \src {scripts/fig\_back2.py}}{figure.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces The $16$ answer regions that found no target. Score: final score. $k$: members of the group. At paint: members within $6\,\mathrm  {px}$ of the paint. The description of each region is my reading of the image and of the paint, not a radiologist's. ``Alone'': the final score of the group without the pair.}}{49}{table.8}\protected@file@percent }
+\newlabel{tab:false}{{8}{49}{The $16$ answer regions that found no target. Score: final score. $k$: members of the group. At paint: members within $6\px $ of the paint. The description of each region is my reading of the image and of the paint, not a radiologist's. ``Alone'': the final score of the group without the pair}{table.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Calcifications}{49}{subsection.7.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7}Time and memory}{49}{subsection.7.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}The sealed test}{50}{section.8}\protected@file@percent }
+\newlabel{sec:test}{{8}{50}{The sealed test}{section.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Errors of the lab's operator at the end of its first round, of the lab's final operator and of the delivered operator, each kind on its own. Training: $19$ women with a suspicious region, $19$ without, $39$ target regions. Test: $30$, $30$ and $64$. All counts are the organiser's (\texttt  {lab/organiser\_runs}, \texttt  {organiser\_run}, \texttt  {test}) {\footnotesize  [\texttt  {scripts/test\_errors.py}]}.}}{50}{table.9}\protected@file@percent }
+\newlabel{tab:test}{{9}{50}{Errors of the lab's operator at the end of its first round, of the lab's final operator and of the delivered operator, each kind on its own. Training: $19$ women with a suspicious region, $19$ without, $39$ target regions. Test: $30$, $30$ and $64$. All counts are the organiser's (\code {lab/organiser\_runs}, \code {organiser\_run}, \code {test}) \src {scripts/test\_errors.py}}{table.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Women with a suspicious region left undiagnosed}{50}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Women without a suspicious region who are diagnosed}{51}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Target regions not found}{51}{subsection.8.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces The fourteen target regions of the test that are not found. Each tile holds the region (green) with a margin of $2.5\,\mathrm  {mm}$ and is at least $18\,\mathrm  {mm}$ wide. Magenta: paint. Circles: objects with $S\ge -3$ (red: $S\ge \ln 7$; yellow: $0\le S<\ln 7$; cyan: below $0$). White dashed: answer regions of the scored output. Under each tile: woman, view, painted strokes that meet the region, objects of the target {\footnotesize  [\texttt  {scripts/fig\_test.py}]}.}}{52}{figure.17}\protected@file@percent }
+\newlabel{fig:testmissed}{{17}{52}{The fourteen target regions of the test that are not found. Each tile holds the region (green) with a margin of $2.5\mm $ and is at least $18\mm $ wide. Magenta: paint. Circles: objects with $S\ge -3$ (red: $S\ge \ln 7$; yellow: $0\le S<\ln 7$; cyan: below $0$). White dashed: answer regions of the scored output. Under each tile: woman, view, painted strokes that meet the region, objects of the target \src {scripts/fig\_test.py}}{figure.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces The fourteen target regions not found. Strokes: painted components that meet the region. Objects: those with $S\ge -3$ in the zone within $2\,\mathrm  {mm}$ of the region. Smallest $\mathrm  {NFA}$: over the discs centred on an object of the target, with the two nulls as in the operator. Quantity: the left side of the inequality of failure~\ref {F:sparse}, minimised over thresholds and radii. Failure: the predicted failure that announces the loss, or none.}}{53}{table.10}\protected@file@percent }
+\newlabel{tab:testmissed}{{10}{53}{The fourteen target regions not found. Strokes: painted components that meet the region. Objects: those with $S\ge -3$ in the zone within $2\mm $ of the region. Smallest $\NFA $: over the discs centred on an object of the target, with the two nulls as in the operator. Quantity: the left side of the inequality of failure~\ref {F:sparse}, minimised over thresholds and radii. Failure: the predicted failure that announces the loss, or none}{table.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Answer regions that found no target}{53}{subsection.8.4}\protected@file@percent }
+\gdef \LT@ii {\LT@entry 
+    {1}{25.21803pt}\LT@entry 
+    {4}{56.23824pt}\LT@entry 
+    {4}{50.48964pt}\LT@entry 
+    {1}{31.35542pt}\LT@entry 
+    {4}{17.99757pt}\LT@entry 
+    {1}{44.93544pt}\LT@entry 
+    {1}{181.56198pt}\LT@entry 
+    {4}{47.15712pt}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces The $14$ answer regions in the women of the test without a target. Tiles of $15\,\mathrm  {mm}$ about the centroid of the region. Cyan crosses: members of the group; magenta: paint; white dashed: answer regions. Under each tile: woman, view, final score, rule and number of members {\footnotesize  [\texttt  {scripts/fig\_test.py}]}.}}{54}{figure.18}\protected@file@percent }
+\newlabel{fig:testfalsea}{{18}{54}{The $14$ answer regions in the women of the test without a target. Tiles of $15\mm $ about the centroid of the region. Cyan crosses: members of the group; magenta: paint; white dashed: answer regions. Under each tile: woman, view, final score, rule and number of members \src {scripts/fig\_test.py}}{figure.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{The $47$ answer regions of the test that found no target. Score: final score. $k$: members of the group. At paint: members within $6\,\mathrm  {px}$ of the paint. ``Alone'': the final score of the group without the pair. ``Writer only'': not answered by the lab's final operator. The description of each region is my reading of the image and of the paint, not a radiologist's.}}{54}{table.11}\protected@file@percent }
+\newlabel{tab:testfalse}{{11}{54}{The $47$ answer regions of the test that found no target. Score: final score. $k$: members of the group. At paint: members within $6\px $ of the paint. ``Alone'': the final score of the group without the pair. ``Writer only'': not answered by the lab's final operator. The description of each region is my reading of the image and of the paint, not a radiologist's}{table.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}The lab's operators and the one change}{56}{subsection.8.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces The $33$ answer regions that found no target in the women of the test with targets. Layout as in Figure~\ref {fig:testfalsea}; green: target {\footnotesize  [\texttt  {scripts/fig\_test.py}]}.}}{57}{figure.19}\protected@file@percent }
+\newlabel{fig:testfalseb}{{19}{57}{The $33$ answer regions that found no target in the women of the test with targets. Layout as in Figure~\ref {fig:testfalsea}; green: target \src {scripts/fig\_test.py}}{figure.19}{}}
+\bibcite{breenjones96}{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.6}What the test says about the model}{58}{subsection.8.6}\protected@file@percent }
+\bibcite{cseh07}{2}
+\bibcite{dmm08}{3}
+\bibcite{efronmorris73}{4}
+\bibcite{evansgariepy92}{5}
+\bibcite{fisher32}{6}
+\bibcite{grimaud92}{7}
+\bibcite{hopcroftkarp73}{8}
+\bibcite{karssemeijer93}{9}
+\bibcite{meyer79}{10}
+\bibcite{serra82}{11}
+\citation{cseh07}
+\gdef \@abspage@last{59}

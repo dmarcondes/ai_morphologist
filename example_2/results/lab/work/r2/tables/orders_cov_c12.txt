@@ -1,0 +1,66 @@
+=== cov
+objects per frame: median 751
+TRIPLE 111 / 97 / 103  (equal-cost 311)  morn 23/77/46 (146)  noon 65/6/17 (88)  afte 23/14/40 (77)
+a_0: mean 0.086 sd 0.031 quartiles [0.062, 0.079, 0.103] -> Gamma(shape 7.73, rate 89.91)
+q_0: mean 0.997 sd 0.020 quartiles [0.999, 0.999, 0.999] -> shrink to 0.997, weight 6.5
+a_1: mean 0.236 sd 0.206 quartiles [0.117, 0.161, 0.246] -> Gamma(shape 1.31, rate 5.57)
+q_1: mean 0.627 sd 0.307 quartiles [0.431, 0.728, 0.895] -> shrink to 0.627, weight 1.5
+TRIPLE 105 / 101 / 104  (equal-cost 310)  morn 24/83/44 (151)  noon 61/5/21 (87)  afte 20/13/39 (72)
+answers on no box: {'dup_in_box': 0, 'unboxed_mine': 47, 'non_mine': 51, 'unregistered': 6}
+frames with no answer: 1 (f0164); recall by boxes in frame: 1-3: 0.83; 4-5: 0.84; 6-8: 0.93; 9-99: 0.88
+at fixed answers on no box (AP/AT/no-box): 136/136/45  110/105/90  95/91/150
+reliability (registered frames) bin: n | posterior | target | unboxed mine | non-mine
+   [0.05,0.20):  1439 | 0.09 | 0.04 | 0.04 | 0.92
+   [0.20,0.40):   247 | 0.28 | 0.20 | 0.13 | 0.67
+   [0.40,0.60):   117 | 0.50 | 0.39 | 0.17 | 0.44
+   [0.60,0.80):   113 | 0.70 | 0.60 | 0.16 | 0.24
+   [0.80,0.95):   110 | 0.89 | 0.87 | 0.08 | 0.05
+   [0.95,0.99):   145 | 0.97 | 0.96 | 0.03 | 0.01
+   [0.99,1.01):  1239 | 1.00 | 0.99 | 0.01 | 0.00
+missed boxes (a mine the sensors did not answer): n=178  m=-0.136  sigma=0.266  eta=0.011
+answered boxes (an answer, the others as anchors): n=1425  m=0.002  sigma=0.127  eta=0.100
+TRIPLE 85 / 63 / 150  (equal-cost 298)  morn 22/46/68 (136)  noon 47/3/22 (72)  afte 16/14/60 (90)
+answers on no box: {'dup_in_box': 0, 'unboxed_mine': 67, 'non_mine': 77, 'unregistered': 6}
+frames with no answer: 1 (f0164); recall by boxes in frame: 1-3: 0.83; 4-5: 0.84; 6-8: 0.95; 9-99: 0.92
+at fixed answers on no box (AP/AT/no-box): 139/114/45  106/84/90  85/63/150
+reliability (registered frames) bin: n | posterior | target | unboxed mine | non-mine
+   [0.05,0.20):  1893 | 0.09 | 0.03 | 0.04 | 0.93
+   [0.20,0.40):   317 | 0.27 | 0.11 | 0.08 | 0.81
+   [0.40,0.60):   136 | 0.50 | 0.32 | 0.25 | 0.43
+   [0.60,0.80):   112 | 0.71 | 0.49 | 0.20 | 0.31
+   [0.80,0.95):   114 | 0.88 | 0.75 | 0.11 | 0.13
+   [0.95,0.99):   114 | 0.98 | 0.95 | 0.04 | 0.01
+   [0.99,1.01):  1348 | 1.00 | 0.99 | 0.01 | 0.00
+=== covP2
+objects per frame: median 751
+TRIPLE 103 / 77 / 115  (equal-cost 295)  morn 15/57/58 (130)  noon 65/6/17 (88)  afte 23/14/40 (77)
+a_0: mean 0.092 sd 0.043 quartiles [0.062, 0.08, 0.108] -> Gamma(shape 4.53, rate 49.20)
+q_0: mean 0.998 sd 0.016 quartiles [0.999, 0.999, 0.999] -> shrink to 0.998, weight 8.0
+a_1: mean 0.235 sd 0.206 quartiles [0.117, 0.158, 0.246] -> Gamma(shape 1.30, rate 5.54)
+q_1: mean 0.626 sd 0.307 quartiles [0.431, 0.733, 0.949] -> shrink to 0.626, weight 1.5
+TRIPLE 94 / 76 / 122  (equal-cost 292)  morn 14/58/60 (132)  noon 61/5/21 (87)  afte 19/13/41 (73)
+answers on no box: {'dup_in_box': 1, 'unboxed_mine': 52, 'non_mine': 62, 'unregistered': 7}
+frames with no answer: 1 (f0164); recall by boxes in frame: 1-3: 0.83; 4-5: 0.84; 6-8: 0.93; 9-99: 0.91
+at fixed answers on no box (AP/AT/no-box): 134/126/45  108/82/90  88/73/150
+reliability (registered frames) bin: n | posterior | target | unboxed mine | non-mine
+   [0.05,0.20):  1466 | 0.09 | 0.03 | 0.04 | 0.93
+   [0.20,0.40):   237 | 0.27 | 0.21 | 0.13 | 0.67
+   [0.40,0.60):   125 | 0.50 | 0.37 | 0.14 | 0.48
+   [0.60,0.80):   112 | 0.70 | 0.64 | 0.15 | 0.21
+   [0.80,0.95):   140 | 0.88 | 0.84 | 0.09 | 0.08
+   [0.95,0.99):   161 | 0.97 | 0.94 | 0.04 | 0.02
+   [0.99,1.01):  1231 | 1.00 | 0.99 | 0.00 | 0.00
+missed boxes (a mine the sensors did not answer): n=142  m=-0.159  sigma=0.272  eta=0.007
+answered boxes (an answer, the others as anchors): n=1473  m=0.002  sigma=0.136  eta=0.090
+TRIPLE 71 / 54 / 164  (equal-cost 289)  morn 9/37/80 (126)  noon 46/3/21 (70)  afte 16/14/63 (93)
+answers on no box: {'dup_in_box': 1, 'unboxed_mine': 70, 'non_mine': 85, 'unregistered': 8}
+frames with no answer: 1 (f0164); recall by boxes in frame: 1-3: 0.83; 4-5: 0.86; 6-8: 0.95; 9-99: 0.94
+at fixed answers on no box (AP/AT/no-box): 135/102/45  97/66/90  73/55/150
+reliability (registered frames) bin: n | posterior | target | unboxed mine | non-mine
+   [0.05,0.20):  1968 | 0.09 | 0.02 | 0.04 | 0.94
+   [0.20,0.40):   320 | 0.28 | 0.10 | 0.09 | 0.81
+   [0.40,0.60):   121 | 0.50 | 0.25 | 0.21 | 0.53
+   [0.60,0.80):   124 | 0.70 | 0.52 | 0.15 | 0.33
+   [0.80,0.95):   121 | 0.89 | 0.74 | 0.13 | 0.12
+   [0.95,0.99):   132 | 0.98 | 0.89 | 0.09 | 0.02
+   [0.99,1.01):  1359 | 1.00 | 0.99 | 0.01 | 0.00

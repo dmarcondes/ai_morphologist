@@ -1,0 +1,5 @@
+E[min(W,5)^2] = 1.919
+r =  3.12  N =  24  sd predicted (independent pixels) 0.283  measured 0.465  variance ratio 2.7
+r =  6.10  N =  56  sd predicted (independent pixels) 0.185  measured 0.394  variance ratio 4.5
+r = 11.92  N = 120  sd predicted (independent pixels) 0.126  measured 0.302  variance ratio 5.7
+r = 23.28  N = 204  sd predicted (independent pixels) 0.097  measured 0.228  variance ratio 5.5

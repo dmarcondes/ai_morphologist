@@ -1,0 +1,271 @@
+5 missed / 89 false / 0 women missed [] / 18 false women ['w04', 'w05', 'w06', 'w10', 'w12', 'w13', 'w20', 'w22', 'w24', 'w26', 'w29', 'w30', 'w32', 'w33', 'w35', 'w36', 'w37', 'w38'] / 96 regions on priors
+  FALSE w01 CC_recent (2040,2135) score 1.42
+  FALSE w01 CC_recent (1630,2163) score 0.89
+  MISS  w01 MLO_recent: 1 of 1 targets
+  FALSE w02 CC_recent (2139,918) score 2.72
+  FALSE w02 MLO_recent (413,478) score 10.17
+  FALSE w03 CC_recent (1440,880) score 0.23
+  MISS  w03 MLO_recent: 1 of 1 targets
+  FALSE w04 CC_recent (2311,1750) score 0.71
+  FALSE w04 MLO_recent (2949,1878) score 4.95
+  FALSE w04 MLO_recent (2484,2014) score 0.71
+  FALSE w05 CC_recent (2279,1385) score 0.34
+  FALSE w05 MLO_recent (213,801) score 2.49
+  FALSE w06 CC_recent (2302,1383) score 3.66
+  FALSE w06 CC_recent (2486,1690) score 0.69
+  FALSE w06 MLO_recent (3079,1442) score 0.69
+  FALSE w07 MLO_recent (1106,690) score 1.10
+  FALSE w09 CC_recent (1807,1467) score 1.94
+  FALSE w10 CC_recent (2269,1210) score 1.19
+  FALSE w10 CC_recent (877,2445) score 0.10
+  FALSE w10 MLO_recent (762,2473) score 4.82
+  FALSE w10 MLO_recent (2251,2093) score 0.55
+  FALSE w10 MLO_recent (3063,2552) score 0.21
+  MISS  w11 MLO_recent: 1 of 1 targets
+  FALSE w12 CC_recent (3320,2846) score 1.74
+  FALSE w12 CC_recent (1322,2587) score 1.60
+  FALSE w12 CC_recent (3103,2467) score 1.00
+  FALSE w12 CC_recent (2567,2254) score 0.92
+  FALSE w12 MLO_recent (1555,2369) score 1.60
+  FALSE w12 MLO_recent (2566,2646) score 1.23
+  FALSE w12 MLO_recent (530,2766) score 0.41
+  FALSE w12 MLO_recent (2517,2407) score 0.40
+  FALSE w13 CC_recent (3096,88) score 2.29
+  FALSE w13 CC_recent (2212,992) score 2.15
+  FALSE w13 CC_recent (2442,862) score 0.78
+  FALSE w13 CC_recent (1896,1047) score 0.00
+  FALSE w14 CC_recent (2266,1190) score 2.65
+  FALSE w14 MLO_recent (3197,218) score 13.75
+  FALSE w14 MLO_recent (2759,1058) score 2.65
+  FALSE w14 MLO_recent (2386,1298) score 2.33
+  FALSE w15 CC_recent (2066,1755) score 0.09
+  FALSE w15 MLO_recent (2117,3261) score 1.41
+  FALSE w17 CC_recent (1527,1802) score 10.86
+  FALSE w17 CC_recent (1751,1688) score 9.91
+  FALSE w17 MLO_recent (2992,1612) score 10.86
+  FALSE w17 MLO_recent (2775,1728) score 2.51
+  MISS  w18 CC_recent: 1 of 1 targets
+  FALSE w18 CC_recent (1996,1440) score 0.71
+  MISS  w18 MLO_recent: 1 of 1 targets
+  FALSE w20 CC_recent (2323,1348) score 3.74
+  FALSE w20 CC_recent (909,2627) score 2.59
+  FALSE w20 CC_recent (2437,1558) score 1.29
+  FALSE w20 CC_recent (1029,2189) score 0.29
+  FALSE w20 MLO_recent (1018,2458) score 2.61
+  FALSE w20 MLO_recent (3196,1584) score 1.29
+  FALSE w20 MLO_recent (3329,1859) score 0.76
+  FALSE w21 CC_recent (2554,1386) score 1.95
+  FALSE w21 MLO_recent (1684,523) score 2.47
+  FALSE w22 MLO_recent (2742,1541) score 0.12
+  FALSE w23 CC_recent (2466,1166) score 9.93
+  FALSE w23 CC_recent (1994,1217) score 9.44
+  FALSE w23 MLO_recent (3138,1181) score 9.93
+  FALSE w23 MLO_recent (2616,951) score 9.44
+  FALSE w24 MLO_recent (2759,1947) score 0.65
+  FALSE w24 MLO_recent (3055,2407) score 0.54
+  FALSE w24 MLO_recent (2301,1910) score 0.31
+  FALSE w25 CC_recent (2112,1230) score 20.66
+  FALSE w25 MLO_recent (2526,1156) score 27.10
+  FALSE w25 MLO_recent (2983,1233) score 22.94
+  FALSE w25 MLO_recent (1326,1172) score 22.77
+  FALSE w26 CC_recent (1780,1814) score 1.05
+  FALSE w27 MLO_recent (853,1913) score 0.21
+  FALSE w28 CC_recent (2184,121) score 6.06
+  FALSE w29 CC_recent (3616,3226) score 0.52
+  FALSE w30 CC_recent (1340,854) score 4.83
+  FALSE w30 MLO_recent (2589,801) score 4.83
+  FALSE w30 MLO_recent (2245,623) score 3.82
+  FALSE w32 CC_recent (2299,2189) score 1.64
+  FALSE w32 MLO_recent (2485,2375) score 1.64
+  FALSE w32 MLO_recent (2758,2508) score 0.21
+  FALSE w33 MLO_recent (3281,2664) score 0.66
+  FALSE w34 CC_recent (2877,1635) score 15.91
+  FALSE w34 CC_recent (1767,1648) score 7.34
+  FALSE w34 CC_recent (2069,1566) score 6.19
+  FALSE w34 MLO_recent (357,2617) score 0.28
+  FALSE w35 CC_recent (2204,1874) score 4.00
+  FALSE w35 CC_recent (1948,1883) score 0.57
+  FALSE w35 CC_recent (3391,2332) score 0.50
+  FALSE w36 CC_recent (2297,805) score 0.37
+  FALSE w36 MLO_recent (2468,444) score 0.24
+  FALSE w37 MLO_recent (2023,2384) score 1.31
+  FALSE w38 CC_recent (1855,2886) score 2.51
+  FALSE w38 CC_recent (3065,3025) score 0.26
+  FALSE w38 CC_recent (1985,2208) score 0.06
+  FALSE w38 MLO_recent (2303,2667) score 2.51
+time per woman (s): median 1 max 2
+  + w01 CC_recent (2040,2135) 1.42
+  + w01 CC_recent (1630,2163) 0.89
+  + w01 MLO_prior (2409,2152) 4.49
+  + w02 CC_recent (1518,619) 4.13
+  - w02 CC_recent (1517,580) 1.95
+  + w03 CC_prior (1807,881) 1.47
+  + w03 CC_prior (1397,1005) 3.83
+  + w03 CC_recent (1440,880) 0.23
+  + w03 MLO_prior (3148,1002) 2.88
+  + w03 MLO_prior (2560,692) 3.83
+  + w03 MLO_prior (2141,581) 2.73
+  + w03 MLO_prior (1786,1132) 3.42
+  + w03 MLO_prior (2569,1132) 3.52
+  + w04 CC_prior (2438,1766) 2.85
+  + w04 CC_prior (2693,1982) 4.47
+  + w04 CC_recent (2311,1750) 0.71
+  + w04 MLO_prior (2884,1895) 4.47
+  + w04 MLO_recent (2949,1878) 4.95
+  + w04 MLO_recent (2484,2014) 0.71
+  + w05 CC_prior (1959,1404) 1.78
+  + w05 CC_prior (1700,1356) 0.42
+  + w05 CC_recent (2279,1385) 0.34
+  + w05 MLO_recent (213,801) 2.49
+  + w06 CC_prior (1804,1604) 2.53
+  + w06 CC_recent (2302,1383) 3.66
+  + w06 CC_recent (2486,1690) 0.69
+  + w06 MLO_prior (2968,1657) 0.53
+  + w06 MLO_prior (2659,1622) 2.56
+  + w06 MLO_recent (3079,1442) 0.69
+  + w07 MLO_recent (1106,690) 1.10
+  + w08 CC_prior (1791,2122) 2.33
+  + w09 CC_prior (2116,1424) 0.98
+  + w09 CC_recent (1807,1467) 1.94
+  + w09 CC_recent (900,194) 3.98
+  + w09 MLO_prior (2926,1412) 5.50
+  - w09 MLO_prior (2919,1451) 0.51
+  + w10 CC_prior (918,2214) 0.26
+  + w10 CC_recent (2269,1210) 1.19
+  + w10 CC_recent (877,2445) 0.10
+  + w10 MLO_recent (2251,2093) 0.55
+  + w10 MLO_recent (3063,2552) 0.21
+  + w10 MLO_recent (762,2473) 4.82
+  - w10 MLO_recent (756,2483) 0.22
+  + w11 CC_prior (2717,844) 0.59
+  + w12 CC_prior (3156,2598) 0.43
+  + w12 CC_prior (1157,2567) 4.58
+  + w12 CC_recent (1322,2587) 1.60
+  + w12 CC_recent (2567,2254) 0.92
+  + w12 CC_recent (3103,2467) 1.00
+  + w12 MLO_prior (1614,2601) 4.58
+  + w12 MLO_recent (2566,2646) 1.23
+  + w12 MLO_recent (2517,2407) 0.40
+  + w12 MLO_recent (530,2766) 0.41
+  + w12 MLO_recent (1555,2369) 1.60
+  + w13 CC_prior (2993,155) 1.10
+  + w13 CC_recent (3096,88) 2.29
+  + w13 CC_recent (1896,1047) 0.00
+  + w13 CC_recent (2442,862) 0.78
+  + w13 CC_recent (2212,992) 2.15
+  + w13 MLO_prior (1009,232) 1.06
+  + w13 MLO_prior (1206,64) 1.10
+  + w14 CC_recent (2266,1190) 2.65
+  + w14 MLO_prior (2309,1334) 8.97
+  - w14 MLO_prior (2313,1339) 5.55
+  + w14 MLO_recent (3197,218) 13.75
+  + w14 MLO_recent (2681,333) 17.11
+  - w14 MLO_recent (2679,389) 13.99
+  + w15 CC_prior (3153,3199) 0.86
+  + w15 CC_prior (2036,1828) 1.34
+  + w15 CC_recent (2066,1755) 0.09
+  + w15 MLO_prior (2969,1946) 9.33
+  + w15 MLO_recent (2117,3261) 1.41
+  + w16 CC_prior (3488,3238) 0.06
+  + w17 CC_prior (1637,1575) 7.75
+  + w17 CC_recent (1527,1802) 10.86
+  + w17 CC_recent (1630,1441) 24.59
+  + w17 CC_recent (1751,1688) 9.91
+  - w17 CC_recent (1703,1501) 5.77
+  + w17 MLO_prior (2467,1586) 2.92
+  + w17 MLO_prior (1913,1355) 9.78
+  + w17 MLO_prior (2347,1326) 9.23
+  + w17 MLO_prior (2733,1451) 7.75
+  - w17 MLO_prior (2663,1443) 1.06
+  + w17 MLO_recent (2775,1728) 2.51
+  + w17 MLO_recent (2992,1612) 10.86
+  - w17 MLO_recent (3034,1649) 1.40
+  + w18 CC_prior (2488,2380) 0.75
+  + w18 CC_recent (1996,1440) 0.71
+  - w18 CC_recent (1437,2046) 0.13
+  - w18 MLO_recent (1980,2208) 0.13
+  + w19 MLO_recent (1353,2943) 6.50
+  - w19 MLO_recent (1357,2960) 3.08
+  + w20 CC_prior (952,2598) 0.73
+  + w20 CC_prior (2269,1584) 5.55
+  + w20 CC_recent (2323,1348) 3.74
+  + w20 CC_recent (909,2627) 2.59
+  + w20 CC_recent (1029,2189) 0.29
+  + w20 CC_recent (2437,1558) 1.29
+  + w20 MLO_prior (3080,1583) 2.28
+  + w20 MLO_recent (1018,2458) 2.61
+  + w20 MLO_recent (3196,1584) 1.29
+  + w20 MLO_recent (3329,1859) 0.76
+  + w21 CC_prior (1061,428) 3.45
+  + w21 CC_recent (2554,1386) 1.95
+  + w21 MLO_recent (1684,523) 2.47
+  + w22 MLO_prior (2686,1463) 2.78
+  + w22 MLO_recent (2742,1541) 0.12
+  + w23 CC_prior (1455,2663) 1.98
+  + w23 CC_prior (2343,1168) 1.79
+  + w23 CC_recent (1994,1217) 9.44
+  + w23 CC_recent (1380,2479) 26.14
+  - w23 CC_recent (1384,2472) 14.52
+  + w23 MLO_recent (3138,1181) 9.93
+  + w23 MLO_recent (2616,951) 9.44
+  + w24 MLO_prior (2555,1831) 0.92
+  + w24 MLO_recent (2301,1910) 0.31
+  + w24 MLO_recent (3055,2407) 0.54
+  + w24 MLO_recent (2759,1947) 0.65
+  + w25 CC_prior (2622,1210) 9.02
+  - w25 CC_prior (2627,1238) 1.46
+  + w25 CC_recent (1934,887) 38.97
+  + w25 CC_recent (2112,1230) 20.66
+  + w25 CC_recent (2331,1090) 33.73
+  - w25 CC_recent (1924,876) 19.56
+  - w25 CC_recent (2322,1074) 7.11
+  + w25 MLO_prior (2573,811) 7.08
+  + w25 MLO_prior (119,1086) 4.45
+  + w25 MLO_prior (2853,880) 7.76
+  + w25 MLO_recent (1326,1172) 22.77
+  + w25 MLO_recent (2983,1233) 22.94
+  + w25 MLO_recent (2526,1156) 27.10
+  + w25 MLO_recent (2258,887) 38.97
+  - w25 MLO_recent (2534,1151) 0.80
+  - w25 MLO_recent (2245,879) 19.56
+  + w26 CC_prior (2717,1747) 0.33
+  + w26 CC_recent (1780,1814) 1.05
+  + w27 CC_prior (2070,2453) 0.27
+  + w27 MLO_prior (1876,3079) 0.01
+  + w27 MLO_recent (853,1913) 0.21
+  + w28 CC_recent (2184,121) 6.06
+  - w28 CC_recent (2186,100) 0.39
+  + w29 CC_recent (3616,3226) 0.52
+  + w29 MLO_prior (156,2501) 2.83
+  + w30 CC_prior (1456,862) 4.87
+  + w30 CC_prior (3044,243) 1.74
+  - w30 CC_prior (1464,850) 2.46
+  + w30 CC_recent (1340,854) 4.83
+  + w30 MLO_recent (2589,801) 4.83
+  + w30 MLO_recent (2245,623) 3.82
+  + w31 CC_prior (1831,2139) 0.05
+  + w31 MLO_prior (1764,2281) 0.84
+  + w32 CC_prior (2558,2171) 0.67
+  + w32 MLO_prior (140,2463) 1.58
+  + w32 MLO_prior (3048,3051) 0.46
+  + w32 MLO_recent (2485,2375) 1.64
+  + w32 MLO_recent (2758,2508) 0.21
+  + w33 MLO_recent (3281,2664) 0.66
+  + w34 CC_prior (2222,1338) 0.46
+  + w34 MLO_recent (357,2617) 0.28
+  + w35 CC_prior (2249,1959) 0.20
+  + w35 CC_recent (3391,2332) 0.50
+  + w35 CC_recent (2204,1874) 4.00
+  + w35 CC_recent (1948,1883) 0.57
+  + w36 CC_recent (2297,805) 0.37
+  + w36 MLO_recent (2468,444) 0.24
+  + w37 CC_prior (2131,196) 13.24
+  + w37 CC_prior (2368,157) 6.63
+  + w37 MLO_prior (1974,351) 9.60
+  + w37 MLO_prior (2807,337) 13.24
+  + w37 MLO_recent (2023,2384) 1.31
+  + w38 CC_prior (2278,2127) 3.61
+  + w38 CC_recent (3065,3025) 0.26
+  + w38 CC_recent (1985,2208) 0.06
+  + w38 CC_recent (1855,2886) 2.51
+  + w38 MLO_recent (2303,2667) 2.51

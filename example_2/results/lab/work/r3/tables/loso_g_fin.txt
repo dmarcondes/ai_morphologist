@@ -1,0 +1,4 @@
+held out morning: sensors only 24/77/33 ; final 22/55/47 ; with the all-frames estimates 20/41/58 ; c = 3.13 ; priors a_V Gamma(8.7, 113.7), a_Th Gamma(2.1, 8.3), object a Gamma(11.9, 177.0)
+held out noon: sensors only 62/3/42 ; final 49/3/44 ; with the all-frames estimates 44/4/41 ; c = 3.49 ; priors a_V Gamma(11.6, 106.3), a_Th Gamma(2.8, 16.2), object a Gamma(13.7, 169.1)
+held out afternoon: sensors only 34/18/36 ; final 28/17/41 ; with the all-frames estimates 28/16/41 ; c = 3.38 ; priors a_V Gamma(7.5, 76.4), a_Th Gamma(1.6, 8.6), object a Gamma(16.4, 227.2)
+all three held out: sensors only 120/98/111 ; final 99/75/132 (306) ; all-frames estimates 92 / 61 / 140 (293) ; difference +13 +- 5.9

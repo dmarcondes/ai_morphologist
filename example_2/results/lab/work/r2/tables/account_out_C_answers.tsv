@@ -1,0 +1,42 @@
+frame	sess	y	x	score	category	site	site_label	nearest_site	nearest_label	dist_at	site_class	site_n_boxed	frame_at
+f0006	morning	55.000	49.000	3.545	a_unboxed_lt5	116	morning:16	116	morning:16	0.083	ap_metal	4	54.394
+f0021	morning	178.000	359.000	1.076	a_unboxed_lt5	116	morning:16	116	morning:16	0.214	ap_metal	4	27.344
+f0026	morning	112.000	45.000	1.070	a_unboxed_lt5	116	morning:16	116	morning:16	0.160	ap_metal	4	26.432
+f0026	morning	212.000	506.000	0.504	b_no_site	-1		114	morning:14	7.204	at_plastic	1	26.432
+f0032	morning	42.000	278.000	1.645	a_unboxed_lt5	116	morning:16	116	morning:16	0.205	ap_metal	4	27.206
+f0043	morning	30.000	482.000	8.078	b_no_site	-1		107	morning:7	27.105	at_plastic	45	15.637
+f0058	morning	480.000	257.000	0.896	a_unboxed_lt5	116	morning:16	116	morning:16	0.097	ap_metal	4	28.759
+f0066	morning	238.000	228.000	7.363	a_unboxed_ge5	105	morning:5	105	morning:5	0.108	at_plastic	44	15.408
+f0066	morning	188.000	334.000	1.619	a_unboxed_ge5	109	morning:9	109	morning:9	0.157	at_plastic	51	15.408
+f0067	morning	185.000	211.000	6.965	a_unboxed_ge5	105	morning:5	105	morning:5	0.098	at_plastic	44	15.710
+f0068	morning	242.000	130.000	4.415	a_unboxed_ge5	105	morning:5	105	morning:5	0.282	at_plastic	44	15.542
+f0069	morning	388.000	203.000	0.480	b_no_site	-1		112	morning:12	5.813	ap_plastic	15	15.876
+f0070	morning	187.000	239.000	2.294	a_unboxed_ge5	105	morning:5	105	morning:5	0.059	at_plastic	44	15.412
+f0071	morning	354.000	102.000	9.235	a_unboxed_lt5	116	morning:16	116	morning:16	0.152	ap_metal	4	54.126
+f0071	morning	511.000	25.000	1.247	b_no_site	-1		104	morning:4	0.868	at_plastic	46	54.126
+f0072	morning	481.000	468.000	4.960	a_unboxed_lt5	122	morning:22	122	morning:22	0.129	ap_metal	3	53.637
+f0072	morning	79.000	42.000	2.635	a_unboxed_lt5	116	morning:16	116	morning:16	0.037	ap_metal	4	53.637
+f0074	morning	295.000	467.000	0.099	a_unboxed_lt5	122	morning:22	122	morning:22	0.209	ap_metal	3	53.827
+f0075	morning	102.000	317.000	0.078	c_unregistered	-1		-1				-1	49.497
+f0098	noon	186.000	317.000	0.087	c_unregistered	-1		-1				-1	52.991
+f0114	noon	369.000	94.000	0.175	a_unboxed_lt5	220	noon:20	220	noon:20	0.066	ap_metal	2	28.844
+f0117	noon	209.000	392.000	0.775	b_no_site	-1		200	noon:0	5.626	ap_metal	27	19.999
+f0125	noon	219.000	163.000	0.292	b_no_site	-1		200	noon:0	5.405	ap_metal	27	18.547
+f0126	noon	270.000	231.000	1.425	b_no_site	-1		200	noon:0	5.721	ap_metal	27	18.263
+f0126	noon	0.000	282.000	0.465	a_unboxed_ge5	209	noon:9	209	noon:9	0.467	at_plastic	42	18.263
+f0128	noon	436.000	531.000	0.247	c_unregistered	-1		-1				-1	18.974
+f0132	noon	264.000	392.000	1.875	b_no_site	-1		200	noon:0	5.983	ap_metal	27	13.798
+f0139	noon	511.000	346.000	1.352	a_unboxed_ge5	211	noon:11	211	noon:11	0.438	at_plastic	39	26.077
+f0160	afternoon	231.000	552.000	0.564	b_no_site	-1		317	afternoon:17	3.998	ap_plastic	13	50.027
+f0161	afternoon	208.000	525.000	1.557	b_no_site	-1		317	afternoon:17	4.067	ap_plastic	13	48.894
+f0162	afternoon	208.000	512.000	2.590	b_no_site	-1		317	afternoon:17	4.064	ap_plastic	13	47.507
+f0171	afternoon	160.000	350.000	2.215	a_unboxed_ge5	320	afternoon:20	320	afternoon:20	0.042	ap_metal	7	29.026
+f0171	afternoon	451.000	339.000	0.246	b_no_site	-1		313	afternoon:13	7.612	at_plastic	31	29.026
+f0176	afternoon	501.000	447.000	0.242	b_no_site	-1		303	afternoon:3	15.783	at_plastic	14	26.529
+f0179	afternoon	50.000	375.000	0.065	a_unboxed_lt5	319	afternoon:19	319	afternoon:19	0.216	ap_plastic	1	27.442
+f0197	afternoon	122.000	571.000	5.022	b_no_site	-1		317	afternoon:17	53.200	ap_plastic	13	5.801
+f0197	afternoon	46.000	545.000	1.837	b_no_site	-1		311	afternoon:11	47.420	at_plastic	31	5.801
+f0213	afternoon	15.000	585.000	0.499	b_no_site	-1		301	afternoon:1	2.587	ap_plastic	11	48.420
+f0213	afternoon	327.000	367.000	0.082	b_no_site	-1		310	afternoon:10	2.777	at_plastic	22	48.420
+f0216	afternoon	280.000	425.000	3.522	c_unregistered	-1		-1				-1	35.986
+f0217	afternoon	509.000	286.000	6.139	c_unregistered	-1		-1				-1	49.408

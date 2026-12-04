@@ -1,0 +1,4 @@
+w11 CC_recent 17697 13025 4.8
+w11 MLO_recent 27537 17699 7.4
+w11 CC_prior 18093 13297 6.9
+w11 MLO_prior 26135 17086 9.5

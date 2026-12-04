@@ -1,0 +1,12 @@
+{
+ "model": "rfdetr",
+ "input": "fuse30",
+ "weights": "rfdetr_fuse30/last_ema.pth",
+ "threshold": 0.5,
+ "epochs": 100,
+ "imgsz": 1024,
+ "train_frames": 217,
+ "test_frames": 880,
+ "train_seconds": 1453,
+ "predict_seconds": 25
+}

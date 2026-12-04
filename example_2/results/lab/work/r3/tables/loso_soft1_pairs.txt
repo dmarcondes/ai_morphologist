@@ -1,0 +1,8 @@
+held out, test at 5%: 98 / 73 / 156 (327) [morning 20/52/72  noon 55/2/36  afternoon 23/19/48]
+held out, posterior probability of a pattern: 93 / 68 / 154 (315) [morning 20/49/68  noon 53/2/33  afternoon 20/17/53]
+difference held out, posterior probability of a pattern - held out, test at 5% at the threshold: sum -12 +- 7.8 ; AP -5 +- 3.9, AT -5 +- 2.7, no box -2 +- 5.9 ; by session -7 +- 5.3 / -5 +- 3.5 / +0 +- 4.5
+difference of misses at 138 answers on no box: -12.8 +- 4.2 (share of draws below 0: 1.00)
+round 2 held out (re-run): 108 / 76 / 116 (300) [morning 21/56/55  noon 61/3/13  afternoon 26/17/48]
+held out, posterior probability of a pattern: 93 / 68 / 154 (315) [morning 20/49/68  noon 53/2/33  afternoon 20/17/53]
+difference held out, posterior probability of a pattern - round 2 held out (re-run) at the threshold: sum +15 +- 13.0 ; AP -15 +- 9.6, AT -8 +- 4.9, no box +38 +- 12.8 ; by session +5 +- 8.3 / +11 +- 8.5 / -1 +- 6.2
+difference of misses at 138 answers on no box: -2.3 +- 12.0 (share of draws below 0: 0.58)

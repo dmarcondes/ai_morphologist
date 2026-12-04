@@ -1,0 +1,8 @@
+(1) box half-size (mean of half height and half width), px: AP min 2.2, 5% 3.2, median 6.2, max 23.8; AT min 2.8, 5% 6.0, median 10.5, 95% 23.2, max 32.2
+    boxes with half-size below 2 px: 0 (AP 0); below 2.5 px: 1; above 29.1 px: 12; of 1763
+(2) pairs of boxes in one frame: 7765; pairs whose discs (radius = half-size) overlap: 0
+(3) frames with >= 4 boxes: 194. rho = nearest-neighbour distance / median of the frame: share in [0.8, 1.25]: boxes 0.74, uniform points 0.41; sd of ln rho: boxes 0.22, uniform 0.64
+    coefficient of variation of the nearest-neighbour distances: boxes median 0.15 (10% 0.08, 90% 0.33); uniform points median 0.50 (10% 0.25, 90% 0.77)
+(4) frames without a main group of anchors (spacing law not applied): 27; with one: 190. P1: median 0.89, share below 1/2: 0.29, share above 0.9: 0.48
+    objects admitted by the spacing law (sensor log-odds < 0, final >= 0): on a box 75, on an unboxed site of the layout 29, on neither 35
+    objects removed by it (sensor log-odds >= 0, final < 0): on a box 7, on an unboxed site 5, on neither 26

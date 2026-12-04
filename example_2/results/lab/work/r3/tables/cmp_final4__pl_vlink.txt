@@ -1,0 +1,4 @@
+final4: 89 / 63 / 146 (298) [morning 19/44/65  noon 50/2/29  afternoon 20/17/52]
+pl_vlink: 89 / 63 / 145 (297) [morning 19/44/64  noon 50/2/30  afternoon 20/17/51]
+difference pl_vlink - final4 at the threshold: sum -1 +- 1.6 ; AP +0 +- 0.0, AT +0 +- 0.0, no box -1 +- 1.6 ; by session -1 +- 0.9 / +1 +- 1.0 / -1 +- 0.9
+difference of misses at 138 answers on no box: -0.8 +- 0.9 (share of draws below 0: 0.79)

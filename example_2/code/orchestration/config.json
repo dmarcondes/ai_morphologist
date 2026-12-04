@@ -1,0 +1,19 @@
+{
+ "lab": "/lab",
+ "writer_root": "/lab_writer",
+ "state": "/home/user/organiser/state",
+ "repo": "<repo>/example_2",
+ "results_dir": "<repo>/example_2/results",
+ "lab_shell": "/home/user/organiser/lab_shell.sh",
+ "unit_prefix": "mnf",
+ "director_model": "claude-fable-5-2",
+ "writer_model": "claude-fable-5-2",
+ "writer_reviewer_model": "claude-fable-5-2",
+ "effort": "high",
+ "max_rounds": 3,
+ "git_commit": false,
+ "git_dir": "",
+ "operator_run_par": 3,
+ "min_free_gb": 10,
+ "login_dir": "/home/user/organiser/state/claude_config"
+}

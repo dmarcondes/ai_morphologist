@@ -1,0 +1,104 @@
+women with target regions on the recent exam: 19; without: 19 (w04 w05 w06 w10 w12 w13 w16 w20 w22 w24 w26 w29 w30 w32 w33 w35 w36 w37 w38); target regions: 39
+
+A. at the operating point (threshold 0): 34 true regions, 14 false, 5 targets missed
+  true regions, scores sorted: 0.13 0.13 0.23 0.32 0.42 0.42 1.77 2.07 2.79 2.81 3.09 3.37 3.37 4.36 5.32 5.32 5.45 5.48 5.48 5.87 5.87 5.96 5.96 7.19 8.03 8.03 10.48 10.56 15.17 15.17 17.72 17.72 19.19 19.19
+  false regions, scores sorted: 0.13 0.18 0.63 0.63 0.63 0.65 0.66 0.88 0.90 1.25 1.35 1.35 2.05 3.09
+  quantiles (q10, q25, median, q75, q90): true [ 0.35  2.8   5.46  8.03 16.96] | false [0.31 0.63 0.77 1.32 1.84]
+  score >= 0.5: true 28 of 34, false 12 of 14
+  score >= 1: true 28 of 34, false 5 of 14
+  score >= 2: true 27 of 34, false 2 of 14
+  score >= 3: true 24 of 34, false 1 of 14
+  score >= 5: true 20 of 34, false 0 of 14
+  false regions, on paint or not (painted pixels within max(r, 2 mm) of the centre):
+    w34 CC_recent  (2069,1566) score  3.09  paint px 0  woman has targets: True
+    w13 CC_recent  (3089,  56) score  2.05  paint px 0  woman has targets: False
+    w23 CC_recent  (1987,1229) score  1.35  paint px 0  woman has targets: True
+    w23 MLO_recent (2616, 951) score  1.35  paint px 1781  woman has targets: True
+    w25 MLO_recent (2599,1100) score  1.25  paint px 441  woman has targets: True
+    w09 CC_recent  (1812,1464) score  0.90  paint px 0  woman has targets: True
+    w23 CC_recent  (2466,1165) score  0.88  paint px 868  woman has targets: True
+    w02 MLO_recent ( 225, 481) score  0.66  paint px 0  woman has targets: True
+    w28 CC_recent  (2184, 128) score  0.65  paint px 0  woman has targets: True
+    w12 CC_recent  (1332,2607) score  0.63  paint px 0  woman has targets: False
+    w12 MLO_recent (2566,2646) score  0.63  paint px 0  woman has targets: False
+    w14 MLO_recent (2759,1058) score  0.63  paint px 579  woman has targets: True
+    w17 MLO_recent (1501,1854) score  0.18  paint px 109  woman has targets: True
+    w12 CC_recent  (3320,2846) score  0.13  paint px 0  woman has targets: False
+
+B. best region per woman on the recent exam (from the run with every candidate; "-" = no candidate group at all: single-image NFA > 1 everywhere)
+  women WITH targets: best score of a region that finds a target (her margin above 0), and of any other region
+    w18: true   0.13 | other    -  
+    w09: true   0.23 | other   0.90
+    w03: true   0.32 | other    -  
+    w31: true   0.42 | other  -0.52
+    w01: true   2.07 | other    -  
+    w08: true   2.79 | other    -  
+    w19: true   2.81 | other    -  
+    w34: true   3.09 | other   3.09
+    w27: true   3.37 | other    -  
+    w11: true   4.36 | other    -  
+    w28: true   5.48 | other   0.65
+    w02: true   5.87 | other   0.66
+    w17: true   5.96 | other   0.18
+    w21: true   8.03 | other    -  
+    w15: true  10.48 | other    -  
+    w07: true  10.56 | other    -  
+    w23: true  15.17 | other   1.35
+    w14: true  17.72 | other   0.63
+    w25: true  19.19 | other  -0.11
+  women WITHOUT targets: best score of any region (negative: her margin of safety)
+    w13:   2.05
+    w12:   0.63
+    w36:  -0.29
+    w32:  -0.30
+    w38:  -0.60
+    w04:    -  
+    w05:    -  
+    w06:    -  
+    w10:    -  
+    w16:    -  
+    w20:    -  
+    w22:    -  
+    w24:    -  
+    w26:    -  
+    w29:    -  
+    w30:    -  
+    w33:    -  
+    w35:    -  
+    w37:    -  
+  women with targets whose best true region is below 0.5: 4, below 1: 4, below 2: 4 of 19
+  women without targets whose best region is above -0.5: 4, above 0: 2, above 0.5: 2 of 19
+
+C. regions on the prior exams (no earlier exam: no time rule, no new body); allowance of the nulls: 1 per exam
+  30 regions in 38 exams (0.79 per exam); on paint 20, off paint 10 (off paint per exam 0.26)
+  scores on paint: 0.04 0.05 0.15 0.52 0.85 0.91 1.40 1.73 1.82 1.82 1.87 1.96 1.96 2.80 2.80 4.03 4.68 4.68 8.63 8.63
+  scores off paint: 0.09 0.10 0.54 0.54 0.85 1.14 1.14 1.54 1.54 3.76
+  women with a region on the prior exam: 16 of 38 (with targets 11 of 19, without 5 of 19); with one >= 3: 4
+  recent exams, false regions: on paint 5, off paint 9, in 38 exams (off paint per exam 0.24; the three families allow 1.5 per exam under the nulls)
+  recent exams of the women without targets: 4 false regions in 19 exams (0.21 per exam), off paint 4
+
+D. the four error counts against the threshold (candidate groups only: K10 answers held at their own score). In-sample; not used to choose.
+  threshold | missed | false | women missed | false women
+   -0.6 |  5 | 24 | 0  | 5 w12 w13 w32 w36 w38
+   -0.3 |  5 | 20 | 0  | 4 w12 w13 w32 w36
+    0.0 |  5 | 14 | 0  | 2 w12 w13
+    0.1 |  5 | 14 | 0  | 2 w12 w13
+    0.2 |  7 | 12 | 1 w18 | 2 w12 w13
+    0.3 |  8 | 12 | 1 w18 | 2 w12 w13
+    0.5 | 11 | 12 | 3 w03 w18 w31 | 2 w12 w13
+    0.7 | 11 |  7 | 3 w03 w18 w31 | 1 w13
+    1.0 | 11 |  5 | 4 w03 w09 w18 w31 | 1 w13
+    1.5 | 11 |  2 | 4 w03 w09 w18 w31 | 1 w13
+    2.0 | 12 |  2 | 4 w03 w09 w18 w31 | 1 w13
+    3.0 | 15 |  1 | 7 w01 w03 w08 w09 w18 w19 w31 | 0 
+
+E. prediction on a set of 30 women with regions and 30 without (bootstrap over women within each stratum, 20000 draws; per woman:
+   her targets missed, her false regions, missed woman, false woman, as measured here in-sample at threshold 0)
+  target regions missed        mean   7.9 | 5 %    4 | median    8 | 95 %   12
+  false regions                mean  22.1 | 5 %   13 | median   22 | 95 %   32
+  women missed                 mean   0.0 | 5 %    0 | median    0 | 95 %    0
+  false women                  mean   3.2 | 5 %    1 | median    3 | 95 %    6
+  target regions (for scale)   mean  61.6 | 5 %   57 | median   61 | 95 %   66
+  per stratum, in-sample: women with targets: 5 missed regions of 39, 10 false regions, 0 women missed of 19; women without: 4 false regions, 2 false women of 19
+  women missed: 0 of 19; 90 % interval of the rate (0.000, 0.146) -> of 30: 0.0 to 4.4
+  false women: 2 of 19; 90 % interval of the rate (0.019, 0.296) -> of 30: 0.6 to 8.9

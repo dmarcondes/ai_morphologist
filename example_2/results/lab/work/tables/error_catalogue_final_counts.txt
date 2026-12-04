@@ -1,0 +1,8 @@
+final misses 269, false alarms 47
+all: {'F-border': 2, 'F-hole': 6, 'F-mine': 14, 'F-other': 2, 'F-soil': 2, 'F-stone': 5, 'F-thermal': 8, 'F-vegetation': 3, 'M-border': 23, 'M-clear': 120, 'M-invisible': 2, 'M-lowcontrast': 46, 'M-tiny': 78, 'uncatalogued-fa': 5}
+morning: {'M-border': 12, 'M-clear': 68, 'M-invisible': 1, 'M-lowcontrast': 27, 'M-tiny': 1}
+noon: {'M-border': 6, 'M-clear': 31, 'M-invisible': 1, 'M-lowcontrast': 5, 'M-tiny': 48}
+afternoon: {'M-border': 5, 'M-clear': 21, 'M-lowcontrast': 14, 'M-tiny': 29}
+AP: {'M-border': 7, 'M-clear': 50, 'M-invisible': 1, 'M-lowcontrast': 23, 'M-tiny': 66}
+AT: {'M-border': 16, 'M-clear': 70, 'M-invisible': 1, 'M-lowcontrast': 23, 'M-tiny': 12}
+catalogued misses found by the final operator: 16 {'M-clear': 14, 'M-tiny': 2}

@@ -1,0 +1,90 @@
+fig_front1.py: operator /lab_writer/writer_review/rerun/H5/op, runs /lab_writer/writer/work/runs/final, data /lab_writer/data, figures /lab_writer/writer_review/rerun/H5/figs/front1
+check ('w25', 'CC_recent'): octave 0: 30254 grains recomputed, 157 objects of this octave in the table, 152 matched to a grain (same W, dyn), max |T difference| 0
+check ('w25', 'CC_recent'): octave 1: 5622 grains recomputed, 119 objects of this octave in the table, 117 matched to a grain (same W, dyn), max |T difference| 0
+check ('w25', 'CC_recent'): octave 2: 1387 grains recomputed, 1 objects of this octave in the table, 1 matched to a grain (same W, dyn), max |T difference| 0
+check ('w25', 'CC_recent'): octave 3: 385 grains recomputed, 1 objects of this octave in the table, 1 matched to a grain (same W, dyn), max |T difference| 0
+== f_field.png ==
+(a) w25 CC_recent px 0.07 mm, array (4096, 3328), field rows 134:4084 cols 0:1976 (3950x1976 px), breast area 248.0 cm2, display window 335..2618 (grey 1st-99.5th pct of the breast)
+    pyramid crop offset (np.int64(134), np.int64(0)); nipple (temporal.nipple on geo d>0) at y=1694, x=1960 px, chest side left; geo d grid equal to the run's: True
+    target regions: 2; band edge at octave 0 = MARGIN_MM + W_SE*px = 2.350 mm (line drawn at 2.0 mm); group zone line at D_ZONE = 6 mm
+(b) w11 MLO_recent px 0.065238 mm, array (4096, 3328), field rows 12:3128 cols 0:1540 (3116x1540 px), breast area 174.7 cm2, display window 291..2795 (grey 1st-99.5th pct of the breast)
+    pyramid crop offset (np.int64(12), np.int64(0)); nipple (temporal.nipple on geo d>0) at y=1967, x=1528 px, chest side left; geo d grid equal to the run's: True
+    target regions: 1; band edge at octave 0 = MARGIN_MM + W_SE*px = 2.326 mm (line drawn at 2.0 mm); group zone line at D_ZONE = 6 mm
+== f_noise.png ==
+(a) w25 CC_recent px 0.07: class centres g = 345..2557; sigma(g) 14.92..47.41 grey levels (max/min 3.18); sigma at the lowest centre 14.92, at the highest 47.41
+(a) w11 MLO_recent px 0.065238: class centres g = 388..2538; sigma(g) 13.93..45.32 grey levels (max/min 3.25); sigma at the lowest centre 13.93, at the highest 40.91
+(a) w14 CC_recent px 0.065238: class centres g = 121..3058; sigma(g) 5.54..49.13 grey levels (max/min 8.87); sigma at the lowest centre 5.54, at the highest 39.18
+(a) w21 MLO_recent px 0.07: class centres g = 262..3217; sigma(g) 11.58..54.94 grey levels (max/min 4.74); sigma at the lowest centre 11.58, at the highest 32.81
+(a) w10 CC_prior px 0.065238: class centres g = 432..2898; sigma(g) 21.47..62.03 grey levels (max/min 2.89); sigma at the lowest centre 21.47, at the highest 62.03
+(a) w03 MLO_prior px 0.07: class centres g = 300..3527; sigma(g) 13.78..47.46 grey levels (max/min 3.45); sigma at the lowest centre 13.78, at the highest 24.50
+(b,c) w25 CC_recent: patch 286x286 px = 20.0 mm, full-array rows 2078:2364 cols 1440:1726; chosen as the patch (grid 2.5 mm, >= 6 mm inside the mask) with the largest q95/q05 of sigma(G8*I) over its pixels: 3.07 (sigma(G8*I) q05 14.9, q95 45.8 grey levels)
+    (b) I: median 814.00, robust scale (1.4826 MAD of the patch values) 544.114, window median +- 4 scales
+    (c) J: median 46.97, robust scale (1.4826 MAD of the patch values) 20.929, window median +- 4 scales
+(d) w25 CC_recent: 905 blocks of 71x71 px (5 mm), >= 2 mm inside the mask, no paint (grey: other blocks); block scale = 1.4826 MAD (m_noise.block_rs); shown divided by the median block scale of the image (median H 33.135 grey levels, median H_J 1.006 noise units); colour scale log 0.5..2 for both
+    q95/q05 of block scales: H 2.45, H_J 1.33; max/min: H 4.11, H_J 2.35; robust scale of H_J over the eroded breast (30 px) 1.012
+== f_tophat.png ==
+w25 CC_recent px 0.07: window 172x172 px = 12.0 mm, full-array rows 1859:2031 cols 804:976, centre (1945, 890); inside target region: True
+    painted strokes (8-connected components of mc_mask) in the window: 36, areas 1..98 px (median 22)
+    H1 = 1.5, H0 = 2.5, W_SE = 5 px, TB = 4.0; J display window 40.1..79.7; W colour scale 0..10
+    octave 0: grains in window 193 (W >= TB: 72; on paint (peak within 2 px of mc_mask): 30, of which W >= TB: 28; object representatives in the run table: 25)
+    octave 1: grains in window 44 (W >= TB: 22; on paint (peak within 2 px of mc_mask): 14, of which W >= TB: 12; object representatives in the run table: 0)
+    octave 2: grains in window 7 (W >= TB: 5; on paint (peak within 2 px of mc_mask): 3, of which W >= TB: 3; object representatives in the run table: 0)
+    octave 3: grains in window 3 (W >= TB: 3; on paint (peak within 2 px of mc_mask): 1, of which W >= TB: 1; object representatives in the run table: 0)
+== f_length.png ==
+w25 CC_recent px 0.07: window 172x172 px = 12.0 mm, full-array rows 2014:2186 cols 1099:1271, centre (2100, 1185)
+    residues W' - gamma_L(W'), W' = W 1[W >= H1 = 1.5], gamma_L = morpho.diam_open(W, H1, L) (octave 0); colour scale 0..10
+    labels in (f): T30 of the grain (after the crossing correction); white = from the object table of the run, yellow = recomputed (same functions; equal to the table where both exist) for octave-0 grains with W >= 6.0 that are no object representative
+    oct 0 grain at y=2105.0 x=1216.0: W 18.25 T8 9.76 T15 18.25 T30 18.25 (before crossing correction 18.25); label table; on paint (within 2 px): True
+    oct 0 grain at y=2126.0 x=1246.0: W 15.60 T8 10.57 T15 15.60 T30 15.60 (before crossing correction 15.60); label table; on paint (within 2 px): True
+    oct 0 grain at y=2107.0 x=1221.0: W 13.55 T8 5.07 T15 13.55 T30 13.55 (before crossing correction 13.55); label table; on paint (within 2 px): True
+    oct 0 grain at y=2091.0 x=1229.0: W 11.52 T8 8.26 T15 8.26 T30 8.26 (before crossing correction 9.89); label table; on paint (within 2 px): False
+    oct 0 grain at y=2133.0 x=1239.0: W 11.43 T8 6.90 T15 7.05 T30 7.05 (before crossing correction 9.24); label table; on paint (within 2 px): True
+    oct 0 grain at y=2085.0 x=1157.0: W 11.17 T8 0.00 T15 0.00 T30 0.00 (before crossing correction 4.29); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2078.0 x=1150.0: W 9.80 T8 0.00 T15 0.00 T30 0.00 (before crossing correction 2.92); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2061.0 x=1131.0: W 8.80 T8 0.00 T15 0.00 T30 0.16 (before crossing correction 4.48); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2022.0 x=1102.0: W 7.98 T8 0.00 T15 0.00 T30 1.47 (before crossing correction 4.73); label recomputed, not labelled (within 5 px of the window border); on paint (within 2 px): False
+    oct 0 grain at y=2125.0 x=1224.0: W 7.96 T8 0.00 T15 0.00 T30 3.58 (before crossing correction 5.77); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2085.0 x=1168.0: W 7.51 T8 0.00 T15 0.60 T30 1.42 (before crossing correction 5.54); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2043.0 x=1114.0: W 7.30 T8 0.00 T15 0.21 T30 0.80 (before crossing correction 4.05); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2083.0 x=1237.0: W 7.20 T8 1.45 T15 3.76 T30 3.76 (before crossing correction 5.48); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2104.0 x=1193.0: W 7.12 T8 0.00 T15 0.00 T30 0.00 (before crossing correction 3.44); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2128.0 x=1232.0: W 7.06 T8 1.51 T15 2.67 T30 2.67 (before crossing correction 4.87); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2097.0 x=1180.0: W 6.78 T8 0.00 T15 0.00 T30 0.00 (before crossing correction 3.10); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2073.0 x=1259.0: W 6.63 T8 0.00 T15 1.25 T30 3.19 (before crossing correction 4.91); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2119.0 x=1200.0: W 6.39 T8 3.00 T15 6.39 T30 6.39 (before crossing correction 6.39); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2167.0 x=1214.0: W 6.34 T8 0.00 T15 2.04 T30 2.04 (before crossing correction 4.19); label recomputed; on paint (within 2 px): False
+    oct 0 grain at y=2074.0 x=1251.0: W 6.19 T8 1.70 T15 0.81 T30 2.75 (before crossing correction 4.47); label recomputed; on paint (within 2 px): False
+    oct 1 grain at y=2126.5 x=1226.5: W 12.81 T8 0.00 T15 1.33 T30 7.75 (before crossing correction 10.28); label table; on paint (within 2 px): False
+    oct 1 grain at y=2072.5 x=1258.5: W 8.82 T8 3.18 T15 8.82 T30 8.82 (before crossing correction 8.82); label table; on paint (within 2 px): False
+    L = 8: share of the window pixels with W' >= 1.5 where the residue is < 1: 0.492; max residue 14.00
+    L = 15: share of the window pixels with W' >= 1.5 where the residue is < 1: 0.239; max residue 18.25
+    L = 30: share of the window pixels with W' >= 1.5 where the residue is < 1: 0.132; max residue 18.25
+== crossing search ==
+octave 0: grains W >= TB 6558; drop of T30 by the correction: median 0.00, q99 3.35, max 7.56; grains with a drop >= 4 in some L: 55
+    candidate oct 0 y=917 x=1167 W 16.4 T before [3.2 3.6 7.6] after [0. 0. 0.]
+    candidate oct 0 y=1426 x=1824 W 13.1 T before [2.2 2.6 6. ] after [0. 0. 0.]
+    candidate oct 0 y=2319 x=1095 W 13.7 T before [ 6.4  7.3 13.7] after [ 0.9  1.8 13.7]
+    candidate oct 0 y=2220 x=1533 W 14.0 T before [3.4 5.4 8.7] after [0.6 0.  3.4]
+    candidate oct 0 y=1565 x=1921 W 5.3 T before [2.5 3.5 5.3] after [0. 0. 0.]
+octave 1: grains W >= TB 1838; drop of T30 by the correction: median 0.00, q99 4.24, max 8.83; grains with a drop >= 4 in some L: 53
+    candidate oct 1 y=2352 x=1142 W 21.1 T before [ 4.8 11.8 21.1] after [ 0.   2.6 21.1]
+    candidate oct 1 y=2816 x=1262 W 18.3 T before [2.3 7.2 8.8] after [0. 0. 0.]
+    candidate oct 1 y=2230 x=1500 W 16.5 T before [2.6 4.8 7.6] after [0. 0. 0.]
+    candidate oct 1 y=2994 x=990 W 15.8 T before [2.5 6.8 8.5] after [0.  0.  1.1]
+    candidate oct 1 y=3078 x=886 W 15.3 T before [ 2.6  6.8 11.4] after [0.  0.  7.5]
+octave 0: grains (W >= TB) whose largest drop over L is >= 3: 220; at that L, the l3 direction is >= 60 deg from both arms (a third arm: a crossing or branching) for 2, 30-45 deg from an arm (the same structure read again beside arm 1 or 2) for 218
+    third-arm candidate oct 0 y=2242 x=1479 W 9.7 T before [4.27 4.27 4.48] after [0.41 1.55 2.2 ]
+    third-arm candidate oct 0 y=2211 x=1464 W 8.1 T before [3.16 3.67 4.7 ] after [0.   0.   1.29]
+octave 1: grains (W >= TB) whose largest drop over L is >= 3: 187; at that L, the l3 direction is >= 60 deg from both arms (a third arm: a crossing or branching) for 6, 30-45 deg from an arm (the same structure read again beside arm 1 or 2) for 181
+    third-arm candidate oct 1 y=3056 x=968 W 12.4 T before [ 5.85 10.16 10.16] after [0.92 6.92 7.9 ]
+    third-arm candidate oct 1 y=1852 x=1608 W 20.1 T before [15.95 20.09 20.09] after [11.82 20.09 20.09]
+    third-arm candidate oct 1 y=2780 x=1272 W 21.1 T before [6.85 7.07 8.25] after [3.11 4.4  6.29]
+    third-arm candidate oct 1 y=2328 x=612 W 10.2 T before [4.01 4.01 6.72] after [0.82 0.85 4.74]
+    third-arm candidate oct 1 y=2324 x=1102 W 19.0 T before [ 9.46 16.87 19.04] after [ 6.31 14.7  19.04]
+== f_crossing.png ==
+w25 CC_recent px 0.07: grain of octave 0 at full-array y=2211.0 x=1464.0 (octave-0 pixel 2077,1464), W 8.10, dyn 8.10; window 72 px = 5.0 mm, full-array rows 2175:2247 cols 1428:1500; on paint (mc_mask within 2 px): False; inside a target region: False
+    object row in the run table: -1 (none)
+    L = 8: T before 3.16, after 0.00; gamma_L at peak 4.94; ring: arm 1 75 deg (4.94), arm 2 315 deg (4.66), l3 210 deg (3.92) [angles: image x axis = 0, y down = 90]; l3 equal to detect.second_fibre: True
+    L = 15: T before 3.67, after 0.00; gamma_L at peak 4.43; ring: arm 1 75 deg (4.43), arm 2 315 deg (4.06), l3 210 deg (3.92) [angles: image x axis = 0, y down = 90]; l3 equal to detect.second_fibre: True
+    L = 30: T before 4.70, after 1.29; gamma_L at peak 3.40; ring: arm 1 75 deg (3.40), arm 2 210 deg (3.40), l3 105 deg (3.40) [angles: image x axis = 0, y down = 90]; l3 equal to detect.second_fibre: True
+    panels: (a) J octave 0; (b) W octave 0; (c) gamma_L octave 0, L = 15 (the length with the largest drop); (d) W, zoom 28 px = 2.0 mm, with the ring (radii (4.0, 5.0, 6.0) px of octave 0, 24 directions; yellow dots, area ~ (gamma_L/W)^2) and the directions of arm 1 (cyan), arm 2 (green), l3 (red) at L = 15; grey scale of (b)-(d) 0..10; circle in (a)-(c): the grain (#00e5ff)

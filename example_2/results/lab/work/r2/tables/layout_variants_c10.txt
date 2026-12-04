@@ -1,0 +1,9 @@
+== one pass
+TRIPLE 94 / 70 / 135  (equal-cost 299)  morn 21/50/64 (135)  noon 51/3/18 (72)  afte 22/17/53 (92)
+answers on no box: {'dup_in_box': 2, 'unboxed_mine': 61, 'non_mine': 63, 'unregistered': 9}
+== growth, no demotion
+TRIPLE 82 / 58 / 163  (equal-cost 303)  morn 19/42/75 (136)  noon 46/2/31 (79)  afte 17/14/57 (88)
+answers on no box: {'dup_in_box': 2, 'unboxed_mine': 69, 'non_mine': 83, 'unregistered': 9}
+== growth and demotion
+TRIPLE 91 / 62 / 138  (equal-cost 291)  morn 21/44/67 (132)  noon 48/3/18 (69)  afte 22/15/53 (90)
+answers on no box: {'dup_in_box': 2, 'unboxed_mine': 62, 'non_mine': 65, 'unregistered': 9}

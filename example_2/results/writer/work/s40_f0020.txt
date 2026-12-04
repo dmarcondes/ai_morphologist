@@ -1,0 +1,19 @@
+wrote /lab_writer/writer/figs/pipe_f0020_visible.pdf/.png
+wrote /lab_writer/writer/figs/pipe_f0020_thermal.pdf/.png
+wrote /lab_writer/writer/figs/pipe_f0020_inference.pdf/.png
+f0020 (morning): t=(0, -1)  candidates=3077  objects=636  anchors(L_sensor>=0)=12  admitted=2  removed=0  d0=84.2873577018489  P1=0.9705644889577192  answers=14  errors(AP missed, AT missed, false)=(0, 0, 2)  boxes=12  registration objects=9
+  candidates with Lc >= -2: 84 (at a box: 65); candidates at a box: 268; background candidates with Lc >= 0: 3
+  answer y=344 x=262 r= 9.54 L_sensor=+17.37 final=+19.02 found at_plastic 
+  answer y=488 x=265 r= 9.54 L_sensor=+14.59 final=+15.46 found at_plastic 
+  answer y=251 x=254 r= 9.54 L_sensor=+13.21 final=+15.08 found at_plastic 
+  answer y= 84 x=304 r= 7.63 L_sensor=+12.93 final=+14.11 found at_plastic 
+  answer y=416 x=334 r= 9.54 L_sensor=+11.19 final=+11.41 found at_plastic 
+  answer y=509 x=387 r=11.92 L_sensor= +9.85 final=+10.01 found at_plastic 
+  answer y=222 x=374 r= 7.63 L_sensor= +7.70 final= +9.11 found at_plastic 
+  answer y=180 x=448 r=11.92 L_sensor= +5.83 final= +7.85 found at_plastic 
+  answer y=119 x=391 r=11.92 L_sensor= +4.30 final= +6.11 found at_metal 
+  answer y=150 x=267 r=11.92 L_sensor= +2.97 final= +3.84 found at_plastic 
+  answer y=379 x=453 r= 6.10 L_sensor= +2.14 final= +1.17 FALSE 
+  answer y=300 x=364 r= 7.63 L_sensor= -0.13 final= +0.74 FALSE admitted
+  answer y=331 x=430 r= 9.54 L_sensor= +1.53 final= +0.50 found at_metal 
+  answer y=300 x=185 r= 6.10 L_sensor= -0.85 final= +0.25 found ap_plastic admitted

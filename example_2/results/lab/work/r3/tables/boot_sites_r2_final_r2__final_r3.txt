@@ -1,0 +1,5 @@
+morning    27 physical mines and pseudo-sites: difference of missed boxes -4 +- 4.1
+noon       33 physical mines and pseudo-sites: difference of missed boxes +1 +- 3.0
+afternoon  33 physical mines and pseudo-sites: difference of missed boxes +1 +- 3.3
+all: difference of missed boxes (final_r3 minus r2:final_r2) -2 +- 6.1 (bootstrap over physical mines within session)
+for comparison, frame blocks: missed boxes -2 +- 7.8

@@ -1,0 +1,13 @@
+# h_body_loss: five painted calcifications without an object; operator /lab_writer/writer_review/rerun/op_H3
+Traceback (most recent call last):
+  File "/lab_writer/writer/scripts/h_body_loss.py", line 217, in <module>
+    main()
+    ~~~~^^
+  File "/lab_writer/writer/scripts/h_body_loss.py", line 127, in main
+    out, geo, I = front(a, px, detect, morpho, body)
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lab_writer/writer/scripts/h_body_loss.py", line 52, in front
+    if y1 == af.shape[0] or D.ABS_GRID: band[-w:] = True
+                            ^^^^^^^^^^
+AttributeError: module 'detect' has no attribute 'ABS_GRID'
+exit 1

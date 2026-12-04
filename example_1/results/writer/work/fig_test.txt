@@ -1,0 +1,62 @@
+m1 tst06 CC_recent target 1: tile 20.4 mm, strokes 6, objects in zone 6, with S >= 0 0
+m2 tst12 CC_recent target 1: tile 18.8 mm, strokes 3, objects in zone 2, with S >= 0 2
+m3 tst17 CC_recent target 1: tile 26.5 mm, strokes 3, objects in zone 1, with S >= 0 0
+m4 tst33 CC_recent target 1: tile 25.9 mm, strokes 14, objects in zone 19, with S >= 0 11
+m5 tst44 CC_recent target 1: tile 20.3 mm, strokes 5, objects in zone 8, with S >= 0 2
+m6 tst44 MLO_recent target 1: tile 20.3 mm, strokes 9, objects in zone 7, with S >= 0 1
+m7 tst49 MLO_recent target 1: tile 25.4 mm, strokes 3, objects in zone 3, with S >= 0 2
+m8 tst50 CC_recent target 1: tile 19.7 mm, strokes 3, objects in zone 8, with S >= 0 2
+m9 tst51 MLO_recent target 1: tile 28.4 mm, strokes 13, objects in zone 11, with S >= 0 1
+m10 tst53 CC_recent target 2: tile 18.0 mm, strokes 7, objects in zone 5, with S >= 0 1
+m11 tst53 CC_recent target 3: tile 18.0 mm, strokes 6, objects in zone 3, with S >= 0 2
+m12 tst53 MLO_recent target 2: tile 18.0 mm, strokes 6, objects in zone 5, with S >= 0 0
+m13 tst53 MLO_recent target 3: tile 18.0 mm, strokes 4, objects in zone 4, with S >= 0 0
+m14 tst58 CC_recent target 1: tile 18.0 mm, strokes 1, objects in zone 5, with S >= 0 1
+a1 tst02 MLO_recent final 3.11 rule single k 4 centroid (244, 806)
+a2 tst07 CC_recent final 0.49 rule single k 3 centroid (2714, 1617)
+a3 tst18 CC_recent final 8.31 rule pair k 19 centroid (1926, 2163)
+a4 tst18 MLO_recent final 8.31 rule pair k 11 centroid (1986, 1507)
+a5 tst18 MLO_recent final 1.02 rule single k 6 centroid (2998, 2159)
+a6 tst19 CC_recent final 0.03 rule single k 4 centroid (2515, 2595)
+a7 tst19 MLO_recent final 0.34 rule single k 4 centroid (3647, 2656)
+a8 tst20 CC_recent final 6.08 rule pair k 5 centroid (2177, 342)
+a9 tst20 MLO_recent final 6.08 rule pair k 4 centroid (1331, 1324)
+a10 tst24 CC_recent final 0.12 rule single k 6 centroid (1465, 1123)
+a11 tst26 MLO_recent final 1.26 rule single k 5 centroid (210, 664)
+a12 tst39 CC_recent final 0.02 rule single k 6 centroid (2430, 1430)
+a13 tst41 CC_recent final 0.59 rule single k 4 centroid (2360, 504)
+a14 tst56 CC_recent final 0.14 rule single k 9 centroid (2632, 1424)
+b1 tst04 CC_recent final 1.93 rule single k 6 centroid (2816, 628)
+b2 tst04 MLO_recent final 2.15 rule single k 4 centroid (1833, 1598)
+b3 tst12 CC_recent final 0.89 rule single k 3 centroid (3613, 442)
+b4 tst37 CC_recent final 2.03 rule pair k 3 centroid (1340, 2661)
+b5 tst37 MLO_recent final 2.03 rule pair k 3 centroid (1658, 2784)
+b6 tst44 MLO_recent final 0.01 rule single k 4 centroid (1013, 2734)
+b7 tst47 CC_recent final 0.57 rule single k 7 centroid (1958, 2294)
+b8 tst47 CC_recent final 0.26 rule single k 3 centroid (1424, 2555)
+b9 tst47 CC_recent final 0.10 rule single k 5 centroid (1735, 1903)
+b10 tst48 CC_recent final 3.40 rule pair k 5 centroid (2585, 1130)
+b11 tst48 CC_recent final 2.81 rule pair k 4 centroid (2062, 897)
+b12 tst48 MLO_recent final 2.81 rule pair k 5 centroid (1992, 735)
+b13 tst48 MLO_recent final 1.73 rule single k 10 centroid (2740, 1602)
+b14 tst48 MLO_recent final 1.09 rule single k 4 centroid (1570, 904)
+b15 tst50 CC_recent final 0.82 rule pair k 7 centroid (2123, 2886)
+b16 tst53 MLO_recent final 1.14 rule single k 13 centroid (146, 1866)
+b17 tst57 CC_recent final 9.73 rule pair k 20 centroid (1769, 1370)
+b18 tst57 CC_recent final 2.82 rule single k 7 centroid (1023, 789)
+b19 tst57 CC_recent final 1.92 rule single k 7 centroid (2299, 1501)
+b20 tst57 CC_recent final 0.66 rule single k 4 centroid (1236, 1051)
+b21 tst57 MLO_recent final 9.73 rule pair k 9 centroid (1748, 1311)
+b22 tst58 CC_recent final 8.82 rule pair k 19 centroid (1404, 392)
+b23 tst58 CC_recent final 8.28 rule pair k 18 centroid (1711, 400)
+b24 tst58 CC_recent final 2.13 rule pair k 10 centroid (1027, 90)
+b25 tst58 MLO_recent final 8.28 rule pair k 18 centroid (2414, 562)
+b26 tst58 MLO_recent final 2.17 rule single k 12 centroid (1584, 53)
+b27 tst58 MLO_recent final 2.10 rule single k 7 centroid (1327, 134)
+b28 tst58 MLO_recent final 0.64 rule single k 10 centroid (1785, 251)
+b29 tst58 MLO_recent final 0.28 rule single k 4 centroid (2081, 188)
+b30 tst59 CC_recent final 0.34 rule new body k 1 centroid (2773, 432)
+b31 tst59 CC_recent final 0.34 rule new body k 1 centroid (1550, 1016)
+b32 tst60 CC_recent final 10.59 rule pair k 7 centroid (2233, 805)
+b33 tst60 MLO_recent final 3.42 rule pair k 4 centroid (2736, 1100)
+missed 14, false in women without targets 14, with targets 33

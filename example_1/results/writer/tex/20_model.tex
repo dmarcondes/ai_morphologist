@@ -1,0 +1,93 @@
+\section{The image model}\label{sec:model}
+
+The operator rests on ten assumptions about the images. Each is stated here with the measurement on the training data that supports it or shows where it does not hold. The measurements use the paint as evidence of calcium, with the reading the problem card prescribes: paint marks calcium the radiologists saw, small dabs may mark nothing, and calcium can be present where there is no paint. A \emph{stroke} is an 8-connected component of the paint; its diameter is that of the disc of equal area, and it is larger than the calcification beneath. An object is \emph{at} a stroke when it lies within $6\px$ of it.
+
+\paragraph{Notation.} $I$ is an image on its pixel grid, with grey levels in $\{0,\dots,4095\}$ and pixel size $a$ ($0.07$ or $0.0652\mm$). The image at octave $k\in\{0,1,2,3\}$ is $I$ averaged over $2\times2$ blocks $k$ times; its pixel is $2^ka$. Lengths written in px are pixels of the octave at hand. $G_s$ is the Gaussian kernel of standard deviation $s\px$. $U=G_1*I$ is the smoothed image and $J=\Phi(U)$ the noise-equalised image defined in Section~\ref{sec:noise}. For a function $f$ on the grid and a level $t$, $\{f\ge t\}$ is the set of pixels where $f\ge t$, and $C_t(f,p)$ is its 8-connected component that holds the pixel $p$ (empty if $f(p)<t$). The $38$ women are named w01 to w38.
+
+\begin{assumption}[Field and breast]\label{A:field}
+An image holds a rectangular exposed field. Inside the field, air has one grey value $g_{\mathrm{air}}<1000$, and the breast is the largest connected set brighter than $g_{\mathrm{air}}+40$. The only other bright sets are bands at the saturation level (at or above $4000$) that touch the border of the field.
+\end{assumption}
+
+The assumption holds on the $152$ training images as far as the operator needs it \src{scripts/m\_field.py}. Rows or columns without exposure are removed on two or three sides in $151$ images. The air value is $0$ in most images and $54$ at most. None of the $1330$ strokes has a pixel outside the breast mask. The field cuts the breast: the mask touches the border of the field on at least two sides in every image and on all four in $115$. The \emph{breast edge} of the operator is the skin line alone; the border of the field is not an edge, and the distance $d$ to the breast edge used below is the distance to the skin line \src{detect.grains}. The operator works on a rectangle whose sides are multiples of $16\px$, so up to $15\px$ of the field are trimmed at the bottom and at the right, and $151$ images lose mask pixels in this way. The zone $d\ge6\mm$ in which groups are sought holds between $81$ and $94\,\%$ of the mask inside the working rectangle (median $90\,\%$). Twelve strokes, eight of them among the $812$ of $0.3\mm$ or more, have their centre at $d<6\mm$ or in the trimmed part; they lie in images of w15, w17, w19 and w20. Two more have their centre in the band excluded at the border of the field (w15 CC prior and w19 CC recent). No target region has its centroid there: the nearest is at $d=11.0\mm$. Two target regions, both of w17, have more than a tenth of their area at $d<6\mm$, and one (w19 CC) has its centroid $3.0\mm$ from the border of the field.
+
+\begin{assumption}[Structures add]\label{A:add}
+In the equalised image the structures crossed by a ray add to first order: $J=b+\sum_ic_i+n$, where $b$ is the tissue, $c_i\ge0$ is the contribution of the calcification $i$, zero outside its projection, and $n$ is the noise.
+\end{assumption}
+
+The reason is physical. The attenuations of the structures along a ray add, the stored intensity is an increasing function of their sum, and $\Phi$ is increasing. A thin structure of small attenuation $\delta$ therefore adds $\lambda\,\delta$ to $J$, where the factor $\lambda$ depends on the local level; this is additive as long as $\lambda$ does not change over the contrast added. The training data hold no pair of images with and without a structure, so I have no direct test. Two measurements bound the assumption from outside. The noise scale $\sigma(g)$, which is one factor of $\lambda$, changes by a median factor of $3.8$ over the grey levels of an image (Assumption~\ref{A:noise}), so a contrast that spans a large part of the grey range is not additive. Pixels at the saturation level carry no sum at all. The operator uses the assumption in two places: on the support of one object (Proposition~\ref{prop:tophat}), where it is mild, and at the crossing of two fibres (Proposition~\ref{prop:cross}), where it is used exactly.
+
+\begin{assumption}[Noise]\label{A:noise}
+The scale of the noise at a pixel depends on the local grey level only: the fine band $H=G_1*I-G_2*I$ has standard deviation $\sigma(\bar U)$ at a pixel where the level $\bar U=G_8*I$ is given.
+\end{assumption}
+
+This holds in part \src{scripts/m\_noise.py}. I measured the robust scale of the fine band in blocks of $5\mm$ that hold no paint and lie $2\mm$ or more inside the breast, before and after the equalisation of Section~\ref{sec:noise}. Before it, the ratio of the 95th to the 5th percentile of the block scales of an image has median $2.75$ over the $152$ images at octave~0 and $3.27$ at octave~1. After it the medians are $1.40$ and $1.91$, and the ratio is lower in every image. The level therefore explains most of the variation of the scale, and not all. What remains depends on the place: within an image the block scale after equalisation has a median rank correlation of $-0.23$ with the level, $+0.21$ with the position from the chest to the nipple and $-0.17$ with the distance to the breast edge. Near the edge (2 to $6\mm$) the median block scale is $0.91$, against $1.00$ beyond $30\mm$. The largest residual ratios are in MLO images (w31 recent $1.75$, w33 prior $1.66$, w18 prior $1.65$). The residue is partly tissue: the fine band holds fine texture as well as noise, and the two cannot be separated in one image. Consequence: a ratio of $1.40$ between the ends is a factor of $\sqrt{1.40}\approx1.2$ about the middle, so a threshold in noise units is too strict or too lax by up to about that factor from place to place at octave~0, and by about $1.4$ at octave~1.
+
+\begin{assumption}[Small calcifications]\label{A:grain}
+A calcification under about $2.8\mm$ appears, at one of the four octaves at least, as a set brighter than the tissue around it that cannot hold a disc of $5\px$, with a height of several noise units.
+\end{assumption}
+
+The paint supports this above $0.3\mm$ and contradicts it below \src{scripts/m\_paint.py}. Of the $654$ strokes between $0.3$ and $1.5\mm$, between $81$ and $90\,\%$ per size class have an object at the stroke, and $60$ to $75\,\%$ have one that the operator answers as a calcification. Of the $158$ strokes of $1.5\mm$ or more, $152$ have an object and $148$ an answered one. Of the $469$ strokes under $0.2\mm$, $45$ ($10\,\%$) have an object and $32$ ($7\,\%$) an answered one; between $0.2$ and $0.3\mm$ the shares are $23$ and $12$ of $49$. Some of the smallest strokes are marks with nothing beneath, as the problem card warns, so $7\,\%$ is a lower bound of the recall there. But the blur of $U$ leaves a calcification of $0.2\mm$ about two thirds of its height ($0.64$ at pixels of $0.07\mm$, $0.69$ at $0.0652\mm$) and one of $0.14\mm$ about four tenths ($0.39$ and $0.44$) \src{scripts/derived\_numbers.py}, and the model predicts that most are lost unless they are dense (failure~\ref{F:small}).
+
+\begin{assumption}[Tissue grains]\label{A:tissue}
+Tissue produces grains as well. For the octaves $k\in\{0,1\}$ and the lengths $L\in\{8,15,30\}$, the corrected length contrasts $T$ of the tissue grains of an image that exceed $T_0=4$ follow the law $\P(T\ge t\mid T\ge T_0)=\bar G_c\bigl((t-T_0)/b\bigr)$, where the shape $\bar G_c$ of the cell $c=(k,L)$ is the same for all images and the scale $b$ belongs to the image.
+\end{assumption}
+
+The shapes $\bar G_c$ and the prior law of $b$ were estimated by the lab on the $76$ prior images of these $38$ women, the shapes on the grains away from the paint and the prior law on all grains (Section~\ref{sec:constants}). I did not re-estimate them. The check available to me is the consequence the operator relies on (Proposition~\ref{prop:cell}): per image, the expected number of tissue grains with score $S\ge s$ is at most $6e^{-s}$. Table~\ref{tab:tissue} gives the number of fine objects per image at more than $8\px$ from any paint \src{scripts/m\_tissue.py}. These objects are tissue grains and unpainted calcium together, so the counts bound the tissue grains from above. The counts are within the bound at $s=0$ and at $s=\ln7$ in all four sets of images. At $s=4$ they are at the bound, with few events. The recent images are not independent material: they are the same breasts as the priors on which the shapes were estimated. The assumption is therefore supported on these women and untested on others; the constants are tied to this detector and this population (failure~\ref{F:detector}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Images (38 in each set) & $S\ge0$ & $S\ge\ln7$ & $S\ge4$\\
+\midrule
+Recent, women without targets & $3.66\pm0.31$ & $0.37\pm0.10$ & $0.08\pm0.04$\\
+Prior, women without targets & $4.26\pm0.49$ & $0.61\pm0.12$ & $0.11\pm0.05$\\
+Recent, women with targets, outside the regions & $4.87\pm0.53$ & $0.82\pm0.21$ & $0.16\pm0.06$\\
+Prior, women with targets & $5.00\pm0.63$ & $0.79\pm0.18$ & $0.03\pm0.03$\\
+\midrule
+Bound $6e^{-s}$ & $6$ & $0.857$ & $0.110$\\
+\bottomrule
+\end{tabular}
+\caption{Fine objects (grains without a body) per image at more than $8\px$ from the paint, mean and standard error over images.}\label{tab:tissue}
+\end{table}
+
+\begin{assumption}[Large calcifications]\label{A:body}
+A calcification too large to be a grain is a connected set bounded by a level line of $J$ along which the slope of $J$ is larger than tissue produces. Precisely: the sharpness $\Gamma^*$ defined in Section~\ref{sec:body} has, over the level-set chains of the tissue of one image, an exponential law above $G_0=3$ with a scale $b_\Gamma$ that belongs to the image.
+\end{assumption}
+
+Two measurements bear on it, and they disagree with the lab's account \src{scripts/m\_tissue.py, scripts/h\_body\_loss.py}. First, the exponential law implies at most one tissue body per image on average (Proposition~\ref{prop:bodynull}). The operator finds $3.2$ to $4.7$ bodies per image away from the paint, depending on the set of images, and $1.69\pm0.47$ per image in the $16$ images of the four women without any paint; with $S_\Gamma\ge\ln7$ the last number is $0.69\pm0.30$ against a bound of $1/7$. Either the exponential law fails for tissue, or these bodies are calcium that was not painted; the problem card says that bright objects near the skin and isolated ones were often left unpainted. I cannot decide between the two from the data given, and Figure~\ref{fig:nopaint} shows the bodies of the women without paint so that the reader can judge. Second, the assumption fails for calcifications with a soft or low edge. Of five large painted calcifications without any object that I traced through the code, four ($2.3$ to $3.5\mmq$) have $\Gamma^*$ between $3.7$ and $4.9$, under the thresholds $6.0$ to $6.9$ of their images: one because its level sets leak into brighter tissue before its border is reached, two because the border is $4.2$ and $5.2\px$ wide against medians of $3.2$ and $2.6\px$ for the accepted bodies of the same images, and one because its height is $12$ noise units against a median of $26$ (failure~\ref{F:soft}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{f_bodies_nopaint}
+\caption{Every body found in the $16$ images of the four women without any paint (w04, w06, w13, w29): $27$ bodies, by decreasing score. Tiles of $3\mm$ of $J$; yellow: outline of the extent. Under each tile: $S$, $S_\Gamma$ and the area of the filled extent in $\mathrm{mm}^2$. Eighteen of the $27$ are in w06, and $15$ have $S\ge\ln7$ \src{scripts/fig\_front2.py}.}\label{fig:nopaint}
+\end{figure}
+
+
+\begin{assumption}[One calcification, one object]\label{A:object}
+Each calcification gives one object: one body, or one grain not held by a body.
+\end{assumption}
+
+This is false in known cases. Of the $158$ strokes of $1.5\mm$ or more, $25$ carry two or more answered calcifications; inside target regions they are $15$ of $22$ \src{scripts/m\_paint.py}. A stroke can cover several calcifications, so not all of these are one calcification counted twice. The clear cases are rims and bodies with a lucent centre, which the operator breaks into several objects along the rim (Figure~\ref{fig:wasthere}, third row). The group test counts objects, so a single benign calcification of this kind can count as a group (failure~\ref{F:rim}).
+
+\begin{assumption}[Groups]\label{A:group}
+A suspicious region holds at least three calcifications inside a disc of radius between $1$ and $8\mm$, at $6\mm$ or more from the breast edge. The objects that tissue produces with score at least $s$ fall independently and uniformly, either over the whole zone or within $20\mm$ of the place considered.
+\end{assumption}
+
+The first sentence holds for most targets and fails for some \src{scripts/m\_paint.py}. All $39$ target regions hold a stroke of $0.3\mm$ or more, and $38$ hold an object with $S\ge\ln7$. In $35$ there are three objects with $S\ge-3$ inside the region within a disc of radius $8\mm$; in four there are not (both regions of w18, w01 MLO, w03 MLO). When the objects within $2\mm$ of the region are counted too, and the disc is centred on one of them as the operator requires, three regions remain without three objects (both of w18 and w01 MLO) \src{scripts/target\_geometry.py}. Only $24$ hold three objects with $S\ge\ln7$. The targets with one or two visible calcifications are outside the model of a group (failure~\ref{F:few}), and those with three faint or scattered ones are at its limit (failure~\ref{F:sparse}).
+
+The second sentence is false, in the direction that matters, and the operator survives it for a reason that is not in the model \src{scripts/m\_groups.py}. On the $76$ prior images the objects with $S\ge-3$ at more than $1\mm$ from the paint ($89$ per image) have a pair correlation of $3.4\pm0.3$ under $1\mm$, $2.8$ between $1$ and $2\mm$, $2.1$ between $2$ and $4\mm$ and $1.7$ between $4$ and $8\mm$ against the uniform law over the zone, and $2.4$, $2.0$, $1.4$ and $1.2$ against the local law. Tissue objects cluster: they follow fibres, ducts and vessels. At $S\ge0$ the clustering under $1\mm$ is stronger still ($24\pm9$ and $10\pm5$). Against this, the test of Section~\ref{sec:groups} is conservative under its own null by a large factor: when the same objects are relocated uniformly in the zone, $0.011$ groups per image pass where the bound is $1$. The two effects compensate in part. Table~\ref{tab:groupnull} in Section~\ref{sec:groups} gives the outcome: the number of groups away from targets stays under the bound of the test at $\NFA<1$ and $\NFA\le1/4$ in the images of women without targets, and exceeds it in the prior images of women with targets and for every set at high scores.
+
+\begin{assumption}[Time]\label{A:time}
+Between the two exams an unchanged structure keeps its objects at the same places, within $2\mm$, after one rigid displacement of the frame of the nipple (a rotation of at most $20^\circ$ and a shift of at most $15\mm$ on each axis). A suspicious group was not there at the prior exam, or has gained objects since.
+\end{assumption}
+
+The first sentence can be checked only where the operator finds a displacement \src{scripts/m\_time.py}. With the index of Section~\ref{sec:time}, $34$ of the $76$ pairs of exams are registered at the level the group rule uses and $11$ at the level the new-body rule uses; for $42$ pairs no displacement is established. The residuals of the matched landmarks, over all $76$ pairs, have median $0.84\mm$ and 95th percentile $1.87\mm$, with $59\,\%$ under $1\mm$; they are cut at $2\mm$ by construction, so the tolerance is not shown to be wide enough, only to be used in full. A breast is compressed differently at each exam and the deformation is not rigid; the assumption is a local approximation, and where it fails the pair is not registered and the operator falls back on rules without an error bound (failure~\ref{F:unreg}).
+
+The second sentence is false for some targets. The prior exams were all read as normal or benign, yet in two of the $39$ target regions the operator finds the group of the recent image again in the prior image, object for object (w09 CC and w08 CC, Section~\ref{sec:results}), and removes it. A lesion that was already present and was judged suspicious only at the recent exam, without new calcifications that the operator sees, contradicts the assumption (failure~\ref{F:present}).
+
+\begin{assumption}[Views]\label{A:views}
+A lesion appears in the CC and in the MLO view at distances from the nipple that differ by less than $20\mm$. Groups made by tissue in the two views are independent.
+\end{assumption}
+
+Of the $19$ pairs of target regions seen in both views, $15$ have nipple distances within $20\mm$; the differences have median $5.4\mm$, and the four outside are w03 ($49.7\mm$), w19 ($37.9$), w15 ($23.0$) and w07 ($21.1$) \src{scripts/m\_views.py}. For w19 the nipple of the MLO image has a prominence of $1.1\mm$ and is poorly placed. The assumption therefore fails for about one lesion in five, and the pair rule cannot help those (failure~\ref{F:views}). Independence under the null was measured by pairing the CC image of each woman with the MLO image of each other woman (Section~\ref{sec:views}).

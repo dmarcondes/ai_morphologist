@@ -1,0 +1,3 @@
+frames compared 217 (re-run has 217 pkl)
+frames whose mines differ: 0 (of which shape differs: 0); max abs difference over frames of equal shape: 0
+frames whose offset t differs: 0; frames whose error triple differs: 0

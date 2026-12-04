@@ -1,0 +1,26 @@
+{
+ "frames": 217,
+ "mines": {
+  "anti-personnel": 399,
+  "anti-tank": 1364
+ },
+ "answer_points": 1531,
+ "errors (three kinds, never added together)": {
+  "anti-personnel mines not found": 149,
+  "anti-tank mines not found": 128,
+  "answer points that found no mine": 45
+ },
+ "shares": {
+  "anti-personnel mines not found": 0.3734,
+  "anti-tank mines not found": 0.0938,
+  "answer points that found no mine, per frame": 0.2074
+ },
+ "crashes": [],
+ "over 1 min": [],
+ "over 4 GB": [],
+ "thresholds_used": [
+  0.0
+ ],
+ "longest_s": 4.6,
+ "largest_memory_mb": 330
+}

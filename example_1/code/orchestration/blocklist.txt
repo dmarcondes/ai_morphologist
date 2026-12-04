@@ -1,0 +1,15 @@
+# hosts the lab may not reach (dataset record and its mirrors; model-weight hosts)
+zenodo.org
+huggingface.co
+hf.co
+download.pytorch.org
+mcp-proxy.anthropic.com
+# only test-data hosts are blocked; the dataset authors' publication hosts are not
+# web archives and dataset-hosting sites, where copies of the dataset record or its files may sit
+web.archive.org
+archive.org
+archive.ph
+archive.today
+archive.is
+kaggle.com
+figshare.com

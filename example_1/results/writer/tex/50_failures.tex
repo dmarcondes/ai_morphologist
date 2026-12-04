@@ -1,0 +1,127 @@
+\section{Where the operator must fail}\label{sec:failures}
+
+This section states, before the test, the cases in which the operator gives a wrong answer. Each case is a condition on the image, or on the tables the operator builds from it, and follows from the model and from the propositions of Section~\ref{sec:operator}. The cases that lose a target region come first, because they are the ones that can leave a woman undiagnosed. The cases that answer a region where there is no target follow.
+
+A target region can be found in three ways only (Section~\ref{sec:decision}). A group at the target has $\NFA\le1/4$ and survives the rules of time. Or a group at the target has $\NFA<1$, survives the rules of time, and has a partner group with $\NFA<1$ in the other view, in band, that survives them too. Or one body at the target is answered as new. A target is lost when none of the three happens, and a woman with targets is left undiagnosed when all her targets are lost in both views and no other region is answered on her recent images. On the training data no woman is left undiagnosed, but four of the nineteen are diagnosed by one rule alone with a final score under one half: w18 by the new body ($0.13$), w09 by one group of three objects in one view ($0.23$), w03 by one group in one view ($0.32$) and w31 by the pair of two groups of three objects ($0.42$) \src{scripts/m\_errors.py}. Each of failures~\ref{F:few} to~\ref{F:views} names a way in which such a woman is lost. I expect undiagnosed women in the test, and I expect them among the women whose lesion has few calcifications.
+
+\subsection{Target regions that are lost}
+
+\begin{failure}[Fewer than three objects]\label{F:few}
+A target for which fewer than three objects with $S\ge-3$ lie in the zone within $8\mm$ of one of them is not a group. It is found only if one of its calcifications is answered as a new body, which requires $\NFA_{\mathrm{reg}}\le0.01$ for the two exams of the view, a body of $1\mmq$ or more with $S\ge\ln7$, no trace at its place, no prior body of like size within $15\mm$, and at most ten bodies tested in the image.
+\end{failure}
+
+The group test requires $k\ge3$ in a disc of radius at most $8\mm$ centred on an object (Section~\ref{sec:groups}), so the first sentence is immediate. The conditions of the new body are those of Section~\ref{sec:time}; the score is non-negative only for $n_t\le10$. The strict level of registration is reached by $11$ of the $76$ pairs of exams of the training women, so a lesion of one or two calcifications is found in about one view in seven. On the training data three targets are of this kind: two hold fewer than three such objects, and in w18 CC three objects need a radius of $8.9\mm$ \src{scripts/target\_geometry.py}. Both targets of w18 hold one large new calcification; the pairs of exams are registered at $1.3\times10^{-4}$ and $2.3\times10^{-8}$, and both are found, with $n_t=8$ and a score of $0.13$. The target of w01 MLO holds two objects, its pair of exams is not registered ($\NFA_{\mathrm{reg}}=21.6$), and it is not found. A lesion that is one calcification under $1\mmq$, or that appears in a breast with more than ten large bodies, cannot be found at all.
+
+\begin{failure}[A cluster too small for the image]\label{F:sparse}
+Let $n(s)$ be the number of objects of the image with $S\ge s$ in the zone $Z$. A cluster of $k$ objects with $S\ge s$ within $r\in\mathcal R$ of one of them is not a group when
+\[
+77\,n(s)\,\P\Bigl(\Bin\bigl(n(s)-1,\ \pi r^2/|Z|\bigr)\ge k-1\Bigr)\ge1
+\]
+for every threshold $s$ and radius $r$ at which it is counted, and it is not answered alone when the same quantity exceeds $1/4$.
+\end{failure}
+
+The quantity is $77\,n(s)P_g$ for a disc inside the zone, and $\NFA\ge77\,n(s)P_g$ by~\eqref{eq:nfa}. Table~\ref{tab:kmin} gives the smallest $k$ that passes, computed with the operator's own test on the zone of a training image of median area ($18\,800\mmq$), with the other objects placed uniformly \src{scripts/minimal\_group.py}. The number of objects per image has medians $n(-3)=91$, $n(-1.5)=23$, $n(0)=10$ and $n(1.5)=5$ over the $152$ images. Three faint objects, with scores under $-1.5$, are therefore three of about ninety. By the quantity above on the median zone, three objects within $1\mm$ are a group only if $n(s)\le98$, and are answered alone only if $n(s)\le62$; $99$ of the $152$ training images have $n(-3)\le98$ and one has $n(-3)\le62$. Three objects with $S\ge0$ within $2\mm$ are a group if $n(0)\le39$ and are answered alone if $n(0)\le25$, which the median image satisfies \src{scripts/derived\_numbers.py}. The cluster must be the tighter the fainter its calcifications are, and what decides is the number of objects of the whole image at the score of the third strongest calcification.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rcccc@{\qquad}cccc}
+\toprule
+ & \multicolumn{4}{c}{$\NFA<1$ (a group)} & \multicolumn{4}{c}{$\NFA\le1/4$ (answered alone)}\\
+$n(s)$ & $1\mm$ & $2\mm$ & $4\mm$ & $8\mm$ & $1\mm$ & $2\mm$ & $4\mm$ & $8\mm$\\
+\midrule
+$5$ & 3 & 3 & 3 & 5 & 3 & 3 & 4 & --\\
+$10$ & 3 & 3 & 4 & 5 & 3 & 3 & 4 & 6\\
+$20$ & 3 & 3 & 4 & 6 & 3 & 4 & 5 & 7\\
+$50$ & 3 & 4 & 5 & 7 & 3 & 4 & 6 & 8\\
+$100$ & 4 & 4 & 6 & 9 & 4 & 5 & 7 & 11\\
+$200$ & 4 & 5 & 7 & 11 & 4 & 5 & 8 & 12\\
+\bottomrule
+\end{tabular}
+\caption{Smallest number $k$ of objects, one at the centre and the others on a circle just inside the radius given, that the group test accepts, against the number $n(s)$ of objects of the image at the threshold. Zone of $18\,800\mmq$, the cluster at the point of the zone farthest from its border ($58\mm$); the $n(s)-k$ other objects uniform in the zone, median of $20$ draws. The other objects that fall in the disc are counted with the cluster, so an entry can lie under the value that the formula gives for the cluster alone.}\label{tab:kmin}
+\end{table}
+
+Two training targets are lost in this way. In w11 MLO the target holds three objects with $S\ge-3$, two of them under $-1.5$, within $1.11\mm$, in an image with $n(-3)=93$: the radius of the test that holds them is $1.4\mm$, where the quantity of the failure is $4.4$ for three objects and four are needed. In w03 MLO it holds three objects with $S\ge-1.5$ that need a disc of $5.1\mm$, in an image with $n(-1.5)=44$: at the radius $5.6\mm$ of the test the quantity is $54$ for three objects and five are needed. Both values are computed with the zone of the image \src{scripts/derived\_numbers.py}. The same count explains the targets that pass narrowly: w09 MLO (three objects, final score $0.23$) and both targets of w31 (three objects each, $\NFA$ between $1/4$ and $1$ in each view, answered through the pair only). Of the $39$ training targets, seven hold fewer than three objects with $S\ge0$ and five fewer than three with $S\ge-1.5$.
+
+\begin{failure}[Calcifications under $0.3\mm$]\label{F:small}
+A calcification of diameter $\delta$ pixels and contrast $C$ in the image has a height of at most $C\,(1-e^{-\delta^2/8})$ in $U$. A target whose calcifications are all under $0.3\mm$ ($4\px$) gives too few objects to be a group, unless they are several times denser than larger ones.
+\end{failure}
+
+The bound is the value at its centre of a disc of height $C$ and radius $\delta/2$ smoothed by $G_1$: $C\int_0^{\delta/2}\rho\,e^{-\rho^2/2}d\rho=C(1-e^{-\delta^2/8})$. At pixels of $0.07\mm$ the factor is $0.90$ at $0.3\mm$, $0.64$ at $0.2\mm$, $0.39$ at $0.14\mm$ and $0.23$ at $0.1\mm$; at pixels of $0.0652\mm$ it is $0.93$, $0.69$, $0.44$ and $0.26$ \src{scripts/derived\_numbers.py}. An object enters the group tests with $S\ge-3$, which needs a contrast of about $6$ noise units at octave~0 in the median image, and is answered alone at about $10.6$ (Section~\ref{sec:score}). If the noise of $I$ were white with standard deviation $\sigma_0$, a noise unit would be $0.19\,\sigma_0$, so the two levels are $C\ge1.1\,\sigma_0$ and $C\ge2.0\,\sigma_0$ divided by the factor above. The contrast of a calcification grows with its thickness, hence with $\delta$; the density needed thus grows as $\delta^{-3}$ for small $\delta$, and a calcification half as large must be eight times as dense. The detector noise is not white and I did not measure $\sigma_0$, so these are orders of magnitude. The paint agrees: $7\,\%$ of the strokes under $0.2\mm$ and $24\,\%$ of those between $0.2$ and $0.3\mm$ carry an answered calcification, against $60$ to $75\,\%$ between $0.3$ and $1.5\mm$ \src{scripts/m\_paint.py}. Every training target holds a stroke of $0.3\mm$ or more, so the training data hold no target of this kind.
+
+\begin{failure}[A large calcification with a soft, low or open border]\label{F:soft}
+A calcification wider than the thin element at octave~1 ($0.7\mm$) is an object only as a body. It is not a body when its height $h$ and the width $e$ of its border give $h/e<G_0+b_\Gamma\ln N_\Gamma$, about $6.3$ noise units per pixel in the median image, or when its level sets reach brighter tissue before they close around it.
+\end{failure}
+
+The threshold is $S_\Gamma\ge0$ with the medians $b_\Gamma=0.49$ and $N_\Gamma=780$ of Section~\ref{sec:body}; it is $7.2$ for the body to be answered alone. By Proposition~\ref{prop:step} the sharpness of a blurred step is $h/e$ with $e=2.51\,\varsigma$. The accepted bodies of the five images I examined have median borders of $1.9$, $2.5$, $2.6$, $3.2$ and $3.7\px$, for which the height needed is about $12$, $15.5$, $16.5$, $20$ and $23$ noise units; with a border of $5\px$ it is $31$. The sharpness of a ring is a harmonic mean along the level line (Proposition~\ref{prop:coarea}), so a border that is soft on one side fails as a whole, and a chain that leaks into adjacent tissue gets rings whose area grows outside the calcification. The grains of octaves $2$ and $3$ are not scored, so nothing else can make such a calcification an object. Four large painted calcifications of the prior images of w03, w26 and w35 are lost in this way, with $\Gamma^*$ between $3.7$ and $4.9$ against thresholds of $6.0$ to $6.9$ \src{scripts/h\_body\_loss.py}. None of them is in a target. A target made of large, soft calcifications would lose its objects and fall under failure~\ref{F:few}.
+
+\begin{failure}[A calcification on or beside a wide linear structure]\label{F:vessel}
+A grain of height $c$ on a strip of height $\alpha$ that the ring of radius $4$ to $6\px$ reads in directions outside the two windows of Proposition~\ref{prop:cross} has the corrected contrast $\max(c-\alpha,0)$ at the lengths the strip reaches. This is the case for a strip of three pixels or more through the grain.
+\end{failure}
+
+This is Proposition~\ref{prop:cross}(ii). The loss is partial, because the score is the largest over three lengths and the tails are estimated on the corrected contrasts. Measured with and without the correction, tails refitted, the fine objects at the paint are $304$ against $325$ at $S\ge-3$ and $25$ against $25$ at $S\ge\ln7$ \src{scripts/m\_cells.py}. The failure therefore removes about one faint calcification in sixteen from the group tests. Figure~\ref{fig:length} shows a case: a painted calcification of height $11.4$ beside a vessel has $T_{30}=9.2$ and $T^\times_{30}=7.1$. I can attribute no lost training target to this failure.
+
+\begin{failure}[The border of the field and the skin]\label{F:border}
+No grain of octave $k$ is found within $5\cdot2^k\px$ of the border of the working rectangle ($0.35$, $0.7$, $1.4$ and $2.8\mm$), to which up to $15\px$ of trimmed field are added at the bottom and at the right, nor at less than $2\mm+5\cdot2^k\px$ from the skin line. No object at less than $6\mm$ from the skin line enters a group. A grain joined above $h_1$ to either excluded band has its length contrasts taken above the level of the junction only.
+\end{failure}
+
+The first two sentences are the definitions of Sections~\ref{sec:tophat} and~\ref{sec:groups}. The third follows from the value $10^4$ given to the rim: a component that reaches the rim holds a higher maximum and a set of unbounded extent, so its dynamics and its $\gamma_L$ are the level at which it reaches the rim. The breast is cut by the field on the chest side in every image, so calcifications deep against the chest wall can lie in the band. One painted calcification of w19 CC lies within the $12\px$ excluded there at the border of the field and gives no grain. Fourteen of the $1330$ strokes of the training images have their centre in the excluded parts, and no target centroid does (Assumption~\ref{A:field}). A target in the $6\mm$ under the skin is lost by construction; the operator cannot tell it from the skin calcifications the band is meant to remove.
+
+\begin{failure}[A lesion that was already there]\label{F:present}
+A target whose calcifications are objects of the prior image at the same places is removed. In a registered pair of exams this happens when $P_e\le0.01$ and the new objects do not outnumber the lost ones at even odds. In an unregistered pair it happens when one shift carries every member onto a prior object within $1\mm$ and the scores have not risen.
+\end{failure}
+
+The rules are those of Section~\ref{sec:time}, and they do what they were made for; the failure is in Assumption~\ref{A:time}. The prior exams of the training women were read as normal or benign, and two of the $39$ targets are nevertheless found again in the prior image by the operator, object for object: w09 CC under the registered rule ($k=4$, $\nu=4$, no new member) and w08 CC under the rule of the frame (three members of three). They are two of the five targets not found (Figure~\ref{fig:missed}). Both women are diagnosed by the other view, w09 with a final score of $0.23$. A lesion that was present at the prior exam in both views, and has not gained objects that the operator sees, leaves its woman undiagnosed.
+
+\begin{failure}[Exams that do not register]\label{F:unreg}
+When $\NFA_{\mathrm{reg}}>1$ for a pair of exams, a group within $15\mm$, in the frame of the nipple, of a group of the prior image with a score at least as high is removed, whether or not the two are the same structure. No single new body is answered when $\NFA_{\mathrm{reg}}>0.01$.
+\end{failure}
+
+The registration needs calcifications that persist, at least a few of them, and breasts without them do not register: $42$ of the $76$ training pairs are above $1$ and $65$ above $0.01$. The rule of stability has no proved level (Section~\ref{sec:time}). On the training data it removes one group, outside any target (w30 CC). The case it cannot handle is a new lesion that appears within $15\mm$ of an older benign group: the new group is removed if the old one scored as high. No training target is lost in this way; the prediction rests on the rule alone.
+
+\begin{failure}[A lesion seen at different depths in the two views]\label{F:views}
+A lesion whose groups in the two views are at nipple distances that differ by more than $20\mm$ gets no pair, and each of its groups is answered only with $\NFA\le1/4$. A group with $\NFA$ between $1/4$ and $1$ is lost whenever its partner is lost, by any of the failures above.
+\end{failure}
+
+This is the definition of the band (Section~\ref{sec:views}). Four of the $19$ training lesions seen in both views are outside the band (w03, w07, w15, w19), one of them because the nipple of one view is poorly placed. Their groups all pass alone where they exist. The second sentence is the fragile case: both targets of w31 are answered through the pair only, and the loss of either group would lose both and leave the woman undiagnosed.
+
+\begin{failure}[Another detector, another population, an incomplete exam]\label{F:detector}
+The lengths of the front end are in pixels, and the tails $\bar G_c$, the priors $(b_{0c},\tau_c)$, $Q_{\mathrm{new}}$ and the spread $3.9$ were estimated on these $38$ women at pixels of $0.07$ and $0.0652\mm$. On images of another pixel size or noise texture the scores have no stated meaning. An image on which a step of the operator raises an error gets no answer, and the views that would be compared with it lose the pair or the rule of time.
+\end{failure}
+
+The shrinkage ties the scale of each image to the population value (Section~\ref{sec:score}): in each of the six cells the $5\,\%$ and $95\,\%$ quantiles of $b_c/b_{0c}$ over the training images lie between $0.91$ and $1.09$. An image whose own tails differ is scored with the wrong scale. At the threshold $\ln7$ the score moves by $0.24$ to $0.44$, according to the cell, when the scale is $5\,\%$ too high, and by $0.27$ to $0.48$ when it is $5\,\%$ too low \src{scripts/derived\_numbers.py}. The scores of the answered fine calcifications also rest on the extrapolated part of the tables. The operator was never run on an exam without its prior or with a single view, nor on an input that makes one of its steps fail. The code catches such an error in three places and prints a line, which nothing reads (Section~\ref{sec:decision}). An image whose analysis fails gets no calcification and no region; its other view then has no pair and is answered alone at $\NFA\le1$, and if it is the prior image the recent one is answered without any rule of time. If the step that forms the answer of an exam fails, both views of that exam get no region. A woman with a target can be left undiagnosed in this way with nothing in the output to show it. No image of the training data raises an error, in my runs or in the organiser's. With the prior exam ignored, the tables of the training run give one woman with a target left undiagnosed, four women without a target diagnosed, five targets not found and $18$ answer regions without a target, each count on its own \src{scripts/m\_notime.py}.
+
+\subsection{Answer regions where there is no target}
+
+A woman without a target is diagnosed as soon as one region is answered in one of her two recent images. In the recent images of the training women without targets there are $0.13\pm0.07$ groups per image with $\NFA\le1/4$ (Table~\ref{tab:groupnull}), and three of these $19$ women are diagnosed. The model does not bound this number: the nulls of the group test are false for tissue, and what follows are the ways in which they are false. I expect about one woman without a target in six to be diagnosed in the test, from this rate alone.
+
+\begin{failure}[One calcification counted as several]\label{F:rim}
+A large calcification that the operator breaks into three objects or more is a group. If it was there at the prior exam as one body, with no other trace at its members, the registered rule removes it only when every member lies within the radius of a prior body about that body's carried centre, with no allowance for the error of registration, and $2P_B\le0.01$, where $P_B$ is the bound of Proposition~\ref{prop:wasthere} for that event. This needs the prior bodies within $20\mm$ to cover at most $6.3\mmq$ in all.
+\end{failure}
+
+Rims, lucent centres and coarse textured calcifications give several seeds whose chains are not nested (Section~\ref{sec:body}), against Assumption~\ref{A:object}. Their objects have high scores, at which an image holds few objects, so three of them within $2\mm$ pass the test (Table~\ref{tab:kmin}). At the prior exam the calcification is one body. One trace vouches for one member only, so $\nu=1$ and $P_A=e_1(q)=\sum_iq_i$. Each $q_i$ is at least $\mathrm{RES}^2/R_{\mathrm{loc}}^2=0.01$, since the body is a trace within $20\mm$ and $|Q_c|\le\pi(20\mm)^2$; three members give $P_A\ge0.03$. The removal then rests on the event $B$, and two conditions stand in its way. The first is its size. The bound $P_B$ is at least the share $a/|Q_c|$ of the neighbourhood that the discs of the prior bodies cover, $a$ being their total area, and $|Q_c|\le\pi(20\mm)^2$, so $2P_B\le0.01$ needs $a\le6.3\mmq$. The factor $2$ is the equal division of the level between $\nu$ and $B$, which is a judgement (Section~\ref{sec:time}); a division that gave $B$ nine tenths of the level would allow $a\le11.3\mmq$. The second is its exactness. The event asks each member to lie within the radius $\sigma$ of the prior body about its carried centre, and the registration carries a landmark with a median residual of $0.84\mm$ (Assumption~\ref{A:time}), so a member at the edge of the calcification falls outside by chance. A tolerance is not a free repair, since it enlarges the discs and with them $P_B$ (Section~\ref{sec:time}).
+
+On the training data the case is w38, in both views, which is one of the three women without a target who are diagnosed \src{scripts/event\_B.py}. In the CC view $B$ holds. The prior body is $2.4\mm$ across and covers $4.5\mmq$, a second prior body within $20\mm$ brings the covered area to $10.6\mmq$, and $P_B=0.0084$, so $P_e=0.017$ and the group is kept; with nine tenths of the level given to $B$ it would be dismissed, and the outputs would be those of the lab's operator (Section~\ref{sec:changes}). In the MLO view one member lies $0.33\mm$ outside the radius, $B$ fails, and $P_e=2P_A=0.77$. The false region of w34 CC is one curved bright structure, not painted, counted as four objects, in an unregistered pair.
+
+\begin{failure}[Calcium that is not suspicious]\label{F:benign}
+A group of real calcifications that the radiologists do not judge suspicious is answered, unless it is removed by a rule of time. A single new benign calcification of $1\mmq$ or more is answered under the conditions of failure~\ref{F:few}.
+\end{failure}
+
+The operator has no description of a benign group other than ``it was there''. Calcifications along a vessel are the plain case: they are real, numerous and aligned, and they pass every test. Three of the $16$ answer regions without a target on the training data are of this kind in my reading of the images: two along a vessel in the two views of w23 and one in w14 MLO. Three more are made of painted calcium and fall under other failures: the two of w38 (failure~\ref{F:rim}) and a second region inside a target of w25 (failure~\ref{F:double}).
+
+\begin{failure}[Tissue objects along a line]\label{F:linear}
+Tissue objects that follow one fibre, vessel wall or edge are counted against a density per area. A structure that carries $k$ objects with $S\ge s$ along a length of $2r$ is a group when $k$ reaches the value of Table~\ref{tab:kmin} for $n(s)$ and $r$.
+\end{failure}
+
+Assumption~\ref{A:group} is false in this direction: the pair correlation of tissue objects is $3.4$ under $1\mm$ and still $1.7$ between $4$ and $8\mm$. A disc of $4\mm$ holds $0.24$ of the $91$ faint objects of a median image under the uniform law, and by the quantity of failure~\ref{F:sparse} five objects are a group there and six are answered alone \src{scripts/derived\_numbers.py}. Six of the $16$ false regions of the training data are of this kind in my reading of the images (w02 MLO, w17 MLO, w28 CC, and the three of w12): their members lie along one linear structure and at most one is at the paint (Figure~\ref{fig:false}). This is my reading and not a radiologist's.
+
+\begin{failure}[Two weak groups in band]\label{F:pair}
+Two groups with $\NFA<1$, one in each view, at nipple distances within $20\mm$, are both answered when the band holds at most half of the zone, whatever their scores.
+\end{failure}
+
+This is Corollary~\ref{cor:pairs}. Within a woman, groups outside targets pair about four times as often as between women (Section~\ref{sec:views}). Five of the $16$ false regions of the training data have $\NFA>1/4$ and are answered through the pair only. On the other side, $19$ of the $21$ targets found with a pair score would have been found alone; the rule finds two targets that nothing else finds, both of w31.
+
+\begin{failure}[Two regions in one target]\label{F:double}
+Two groups farther apart than $15\mm$ are answered as two regions. If both lie in one target, the second counts as an answer region that found none.
+\end{failure}
+
+The greedy selection merges groups within $15\mm$ only (Section~\ref{sec:groups}), and the problem counts one answer per target. A target wider than $15\mm$ with calcifications at both ends gives this error; one training target does (w25 MLO, $313\mmq$).

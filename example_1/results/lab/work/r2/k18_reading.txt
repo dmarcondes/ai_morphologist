@@ -1,0 +1,49 @@
+# K18: reading of the 45 tiles of work/r2/fig/k18_sheet_{0,1}.png (answers of run C3 away from paint, sampled by stratum, work/scripts/k18_sheet.py).
+# Read by the lab director on the tiles (raw image, 2 scales), 2026-11-21 ~22:20, BEFORE the pooled tail shape (K21) was estimated or run.
+# C = calcium-like (sharp bright dot or body, edge on all sides), T = tissue (named kind), U = unclear. Not a specialist's reading.
+# no | label | kind
+1 | T | soft blob
+2 | T | fibre crossing
+3 | T | fibre crossing
+4 | T | fibre segment
+5 | T | fibre segment
+6 | T | fibre segment
+7 | C | dot
+8 | C | dot
+9 | C | dot
+10 | T | soft blob
+11 | U | -
+12 | T | fibre segment
+13 | C | body
+14 | C | body
+15 | U | -
+16 | C | body
+17 | U | -
+18 | C | body
+19 | C | body
+20 | C | body
+21 | C | body
+22 | U | -
+23 | T | fibre crossing
+24 | T | fibre segment
+25 | T | fibre segment
+26 | C | dot
+27 | C | dot
+28 | U | -
+29 | T | fibre segment
+30 | C | dot
+31 | T | fibre segment
+32 | T | fibre segment
+33 | T | fibre crossing
+34 | U | -
+35 | C | dot
+36 | C | vascular track (w36 CC prior)
+37 | C | dot
+38 | C | dot
+39 | T | fibre crossing
+40 | T | fibre crossing
+41 | T | fibre crossing
+42 | U | -
+43 | C | dot
+44 | C | body
+45 | C | body

@@ -1,0 +1,7 @@
+pixels 71106560, already at 255 in some channel before transform: 288822 (0.4062%)
+wb_a      clipped (any channel) 975680 = 1.3721%  per channel R,G,B [975064, 79270, 0]
+wb_b      clipped (any channel) 651448 = 0.9162%  per channel R,G,B [0, 0, 651448]
+wb_c      clipped (any channel) 2172148 = 3.0548%  per channel R,G,B [2172148, 0, 0]
+expo_up   clipped (any channel) 5925640 = 8.3335%  per channel R,G,B [5530882, 4362320, 2739454]
+expo_down clipped (any channel) 0 = 0.0000%  per channel R,G,B [0, 0, 0]
+gamma     clipped (any channel) 0 = 0.0000%  per channel R,G,B [0, 0, 0]

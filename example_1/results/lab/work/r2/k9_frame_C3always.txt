@@ -1,0 +1,11 @@
+w08 CC_recent  (2806,1210) score  1.73 dismissed by old    TARGET | registration NFA 6.0e-01
+w09 CC_recent  ( 900, 194) score  1.82 dismissed by stable TARGET | registration NFA 1.0e-03
+w12 CC_recent  (1322,2587) score  0.09 dismissed by stable        | registration NFA 2.2e-04
+w21 CC_recent  (2553,1386) score  1.92 dismissed by old           | registration NFA 6.9e+00
+w30 CC_recent  (1340, 854) score  1.71 dismissed by stable        | registration NFA 4.5e+01
+w36 CC_recent  (2296, 805) score  0.19 dismissed by stable        | registration NFA 4.8e+00
+rule old, in a target region 0, registered 0: 1
+rule old, in a target region 1, registered 1: 1
+rule stable, in a target region 0, registered 0: 2
+rule stable, in a target region 0, registered 1: 1
+rule stable, in a target region 1, registered 1: 1

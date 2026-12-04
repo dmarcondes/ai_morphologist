@@ -1,0 +1,294 @@
+idx	kind	fid	session	y	x	cls	half_size_px	site	frame_at_px	dist_border_px	best_in_box_score	best_in_box_y	best_in_box_x	displaced_score	displaced_dist_px	fa_score	fa_class	fa_site_cls	fa_dist_site_at
+1	missAT	f0042	morning	2.5	43.5	at_metal	10.0	morning:2	17.66	2.5	-0.031	1	38						
+2	missAT	f0044	morning	399.5	272.0	at_plastic	8.5	morning:6	15.25	111.5	-0.014	396	269						
+3	missAT	f0046	morning	164.5	312.0	at_plastic	9.0	morning:6	15.97	164.5	-0.485	165	312						
+4	missAT	f0050	morning	149.5	270.5	at_plastic	8.0	morning:6	12.99	149.5	-0.905	147	269						
+5	missAT	f0053	morning	127.0	273.0	at_plastic	7.5	morning:6	12.48	127.0	-0.238	123	271						
+6	missAT	f0030	morning	506.5	367.0	at_plastic	10.5	morning:7	28.11	4.5	-1.896	511	368						
+7	missAT	f0026	morning	66.5	7.0	at_plastic	10.0	morning:8	26.43	7.0	-0.926	65	2						
+8	missAP	f0008	morning	160.0	443.0	ap_metal	9.5	morning:9	51.51	160.0	-1.129	160	439						
+9	missAT	f0026	morning	3.5	25.5	at_plastic	12.0	morning:9	26.43	3.5	-4.060	2	20						
+10	missAT	f0051	morning	132.0	404.5	at_plastic	8.5	morning:9	12.43	132.0	-0.526	127	406						
+11	missAT	f0018	morning	435.5	445.0	at_metal	11.5	morning:10	26.36	75.5	-0.320	435	444						
+12	missAT	f0030	morning	311.5	168.0	at_metal	13.5	morning:10	28.11	168.0	-1.141	312	169						
+13	missAT	f0031	morning	130.5	178.0	at_metal	13.5	morning:10	28.48	130.5	-1.343	130	178						
+14	missAT	f0034	morning	425.0	464.5	at_metal	9.0	morning:10	19.13	86.0	-3.059	426	464						
+15	missAT	f0035	morning	381.5	438.5	at_metal	9.0	morning:10	19.12	129.5	-3.140	380	438						
+16	missAT	f0036	morning	354.0	398.5	at_metal	9.0	morning:10	19.77	157.0	-3.350	356	401						
+17	missAT	f0037	morning	165.5	379.5	at_metal	11.0	morning:10	19.65	165.5	-2.108	170	382						
+18	missAT	f0038	morning	311.5	177.5	at_metal	8.0	morning:10	18.95	177.5	-1.649	313	175						
+19	missAT	f0040	morning	131.5	137.0	at_metal	9.5	morning:10	19.20	131.5	-3.494	131	135						
+20	missAT	f0041	morning	168.0	80.0	at_metal	8.5	morning:10	18.24	80.0	-2.118	170	80						
+21	missAT	f0042	morning	99.5	65.0	at_metal	9.5	morning:10	17.66	65.0	-3.193	99	63						
+22	missAT	f0044	morning	505.5	359.0	at_metal	9.5	morning:10	15.25	5.5	-1.489	507	357						
+23	missAT	f0045	morning	254.0	309.5	at_metal	9.5	morning:10	15.60	254.0	-1.614	254	309						
+24	missAT	f0046	morning	238.0	434.5	at_metal	8.5	morning:10	15.97	204.5	-1.524	237	434						
+25	missAT	f0047	morning	190.0	419.5	at_metal	9.0	morning:10	15.91	190.0	-1.378	187	418						
+26	missAT	f0048	morning	216.5	380.5	at_metal	9.0	morning:10	16.05	216.5	-1.669	214	380						
+27	missAT	f0049	morning	171.0	379.5	at_metal	6.5	morning:10	15.94	171.0	-0.553	169	378						
+28	missAT	f0054	morning	177.0	459.5	at_metal	5.5	morning:10	12.45	177.0	-0.142	175	459						
+29	missAT	f0059	morning	339.0	174.5	at_metal	14.0	morning:10	28.45	172.0	-0.670	341	175						
+30	missAT	f0061	morning	339.5	445.0	at_metal	9.5	morning:10	19.00	171.5	-3.083	337	443						
+31	missAT	f0062	morning	232.5	398.0	at_metal	10.0	morning:10	19.93	232.5	-3.300	236	401						
+32	missAT	f0063	morning	53.0	365.0	at_metal	8.5	morning:10	20.22	53.0	-2.178	52	364						
+33	missAT	f0064	morning	501.0	248.5	at_metal	12.0	morning:10	19.37	10.0	-3.315	505	247						
+34	missAT	f0066	morning	275.0	329.5	at_metal	7.5	morning:10	15.41	236.0	-1.778	272	329						
+35	missAT	f0067	morning	223.5	313.0	at_metal	8.5	morning:10	15.71	223.5	-1.012	221	314						
+36	missAT	f0068	morning	258.0	241.5	at_metal	8.0	morning:10	15.54	241.5	-1.398	257	240						
+37	missAT	f0069	morning	426.5	416.0	at_metal	7.5	morning:10	15.88	84.5	-1.942	424	416						
+38	missAT	f0070	morning	200.5	347.5	at_metal	9.0	morning:10	15.41	200.5	-1.485	199	346						
+39	missAT	f0021	morning	7.0	384.5	at_metal	16.0	morning:11	27.34	7.0	-0.166	0	386						
+40	missAT	f0055	morning	90.0	317.0	at_metal	7.5	morning:11	12.52	90.0	-0.269	90	319						
+41	missAP	f0017	morning	449.0	231.5	ap_plastic	7.5	morning:12	25.45	62.0	-1.108	451	232						
+42	missAP	f0018	morning	385.0	210.0	ap_plastic	9.5	morning:12	26.36	126.0	-1.909	386	213						
+43	missAP	f0019	morning	384.5	212.5	ap_plastic	9.0	morning:12	27.12	126.5	-3.871	375	216						
+44	missAP	f0031	morning	89.5	434.5	ap_plastic	9.0	morning:12	28.48	89.5	-2.779	89	435						
+45	missAP	f0038	morning	471.5	247.5	ap_plastic	6.0	morning:12	18.95	39.5	-1.923	474	248						
+46	missAP	f0049	morning	197.0	235.5	ap_plastic	4.5	morning:12	15.94	197.0	-1.992	196	236						
+47	missAP	f0056	morning	217.5	180.0	ap_plastic	8.0	morning:12	27.33	180.0	-0.134	220	182						
+48	missAP	f0057	morning	190.5	422.0	ap_plastic	9.0	morning:12	27.95	190.5	-0.584	191	425						
+49	missAP	f0058	morning	423.0	440.0	ap_plastic	9.5	morning:12	28.76	88.0	-0.962	423	437						
+50	missAP	f0059	morning	293.5	435.5	ap_plastic	9.0	morning:12	28.45	203.5	-3.114	295	437						
+51	missAP	f0073	morning	6.5	68.5	ap_metal	12.0	morning:16	53.55	6.5	-0.654	4	66						
+52	missAP	f0001	morning	504.5	330.5	ap_metal	12.0	morning:18	48.57	6.5	-1.377	506	329						
+53	missAP	f0024	morning	12.0	397.5	ap_metal	7.5	morning:18	27.92	12.0	-0.595	12	397						
+54	missAP	f0025	morning	4.5	404.5	ap_metal	9.0	morning:18	26.84	4.5	-2.504	1	402						
+55	missAT	f0014	morning	330.5	407.5	at_metal	14.0	slip	25.07	180.5	-5.432	330	402						
+56	missAP	f0044	morning	475.0	410.0	ap_plastic	9.5	slip	15.25	36.0	-1.836	470	411						
+57	missAT	f0048	morning	339.0	455.0	at_plastic	8.5	slip	16.05	172.0	-4.872	338	457						
+58	missAT	f0003	morning	232.0	7.5	at_plastic	22.5	none	NaN	7.5	-1.736	222	4						
+59	missAP	f0005	morning	135.0	27.5	ap_metal	7.0	none	NaN	27.5	-4.189	135	27						
+60	missAP	f0009	morning	206.0	510.0	ap_metal	7.5	none	NaN	129.0	-0.022	207	508						
+61	missAP	f0009	morning	422.5	396.0	ap_metal	8.5	none	NaN	88.5	-4.837	424	394						
+62	missAP	f0118	noon	177.5	434.5	ap_metal	3.0	noon:0	18.31	177.5	-1.048	178	435						
+63	missAP	f0125	noon	128.0	205.0	ap_metal	3.5	noon:0	18.55	128.0	-1.240	128	205						
+64	missAP	f0126	noon	176.0	274.5	ap_plastic	3.0	noon:0	18.26	176.0	-0.279	176	275						
+65	missAP	f0144	noon	225.0	351.0	ap_metal	3.5	noon:0	18.19	225.0	-2.070	225	350						
+66	missAP	f0117	noon	360.0	282.0	ap_plastic	4.5	noon:1	20.00	151.0	-0.403	361	281						
+67	missAP	f0118	noon	221.0	383.5	ap_plastic	3.5	noon:1	18.31	221.0	-0.243	221	384						
+68	missAP	f0125	noon	75.0	252.0	ap_plastic	2.5	noon:1	18.55	75.0	-1.525	76	252						
+69	missAP	f0126	noon	123.0	321.5	ap_plastic	4.0	noon:1	18.26	123.0	-0.468	123	321						
+70	missAP	f0132	noon	389.0	345.0	ap_plastic	3.5	noon:1	13.80	122.0	-1.653	390	344						
+71	missAP	f0133	noon	458.5	358.0	ap_plastic	3.0	noon:1	14.65	52.5	-3.640	458	357						
+72	missAP	f0135	noon	114.0	317.0	ap_plastic	2.5	noon:1	14.61	114.0	-0.790	114	317						
+73	missAP	f0136	noon	300.5	275.5	ap_plastic	3.0	noon:1	14.90	210.5	-0.031	301	275						
+74	missAP	f0138	noon	395.5	200.5	ap_plastic	3.0	noon:1	13.82	115.5	-1.558	397	201						
+75	missAP	f0144	noon	276.0	303.5	ap_plastic	4.5	noon:1	18.19	235.0	-0.924	276	303						
+76	missAP	f0145	noon	186.0	353.5	ap_plastic	4.5	noon:1	17.64	186.0	-2.490	187	354						
+77	missAP	f0146	noon	98.5	384.5	ap_plastic	4.0	noon:1	18.62	98.5	-1.921	99	384						
+78	missAP	f0149	noon	215.5	343.0	ap_plastic	3.5	noon:1	14.74	215.5	-1.754	216	343						
+79	missAP	f0150	noon	443.0	320.5	ap_plastic	3.0	noon:1	14.08	68.0	-2.803	445	320						
+80	missAP	f0151	noon	366.0	312.0	ap_plastic	5.5	noon:1	14.75	145.0	-3.159	368	310						
+81	missAP	f0118	noon	252.5	413.5	ap_plastic	3.0	noon:2	18.31	225.5	-1.554	254	415						
+82	missAP	f0125	noon	49.5	217.5	ap_plastic	3.0	noon:2	18.55	49.5	-1.363	50	217						
+83	missAP	f0126	noon	97.5	287.0	ap_plastic	3.0	noon:2	18.26	97.5	-0.207	98	286						
+84	missAP	f0140	noon	9.0	363.5	ap_plastic	6.0	noon:2	26.09	9.0	-1.403	9	362						
+85	missAP	f0142	noon	457.5	228.5	ap_plastic	5.0	noon:2	28.87	53.5	-0.355	458	227						
+86	missAP	f0133	noon	419.5	366.0	ap_plastic	4.5	noon:3	14.65	91.5	-0.993	420	365						
+87	missAP	f0138	noon	427.0	184.5	ap_plastic	4.0	noon:3	13.82	84.0	-0.397	428	186						
+88	missAP	f0153	noon	375.0	233.0	ap_plastic	4.5	noon:3	14.31	136.0	-0.131	377	233						
+89	missAP	f0133	noon	420.5	320.5	ap_plastic	5.0	noon:4	14.65	90.5	-0.466	421	319						
+90	missAP	f0153	noon	388.0	274.5	ap_plastic	6.5	noon:4	14.31	123.0	-0.003	387	272						
+91	missAT	f0121	noon	3.0	444.5	at_plastic	9.0	noon:9	17.42	3.0	-4.528	1	441						
+92	missAT	f0112	noon	508.0	446.0	at_plastic	11.5	noon:13	24.57	3.0	-2.980	511	442						
+93	missAP	f0077	noon	160.5	304.5	ap_metal	10.0	noon:15	42.00	160.5	-0.038	161	304						
+94	missAP	f0089	noon	418.0	263.5	ap_metal	12.5	noon:15	43.95	93.0	-1.764	419	262						
+95	missAP	f0091	noon	7.5	554.5	ap_metal	11.0	noon:15	52.61	7.5	-2.450	5	555						
+96	missAP	f0106	noon	330.0	417.5	ap_metal	6.0	noon:15	28.01	181.0	-0.229	330	417						
+97	missAP	f0107	noon	240.5	342.0	ap_metal	6.0	noon:15	26.26	240.5	-1.273	241	341						
+98	missAP	f0108	noon	59.5	252.5	ap_metal	6.0	noon:15	26.53	59.5	-0.482	60	252						
+99	missAP	f0112	noon	396.0	356.5	ap_metal	6.5	noon:15	24.57	115.0	-0.584	396	356						
+100	missAP	f0119	noon	233.5	380.0	ap_metal	4.0	noon:15	17.66	233.5	-0.729	233	381						
+101	missAP	f0120	noon	94.0	363.5	ap_metal	4.5	noon:15	17.31	94.0	-0.356	94	363						
+102	missAP	f0134	noon	116.5	340.0	ap_plastic	4.0	noon:15	14.50	116.5	-1.754	116	341						
+103	missAP	f0140	noon	323.0	305.0	ap_metal	6.5	noon:15	26.09	188.0	-0.204	322	305						
+104	missAP	f0146	noon	358.5	367.0	ap_metal	4.5	noon:15	18.62	152.5	-1.284	360	368						
+105	missAP	f0151	noon	159.0	331.5	ap_metal	6.0	noon:15	14.75	159.0	-2.070	161	328						
+106	missAP	f0154	noon	66.0	272.0	ap_metal	8.5	noon:15	37.29	66.0	-0.274	68	272						
+107	missAP	f0152	noon	246.5	262.5	ap_plastic	5.0	noon:18	14.61	246.5	-5.432	244	268						
+108	missAP	f0153	noon	357.0	227.5	ap_plastic	5.0	noon:18	14.31	154.0	-5.129	360	226						
+109	missAP	f0125	noon	63.5	227.0	ap_metal	2.5	noon:20	18.55	63.5									
+110	missAP	f0126	noon	112.0	295.5	ap_metal	3.0	noon:20	18.26	112.0									
+111	missAP	f0098	noon	275.0	636.5	ap_plastic	10.5	none	NaN	2.5	-4.944	272	639						
+112	missAP	f0127	noon	46.5	24.5	ap_metal	3.0	none	NaN	24.5	-2.113	47	25						
+113	missAP	f0131	noon	478.0	328.0	ap_plastic	6.5	none	NaN	33.0	-0.781	478	325						
+114	missAP	f0209	afternoon	287.5	140.5	ap_plastic	6.0	afternoon:0	14.48	140.5	-1.183	288	139						
+115	missAP	f0206	afternoon	116.5	496.0	ap_plastic	5.0	afternoon:1	17.55	116.5	-1.614	117	497						
+116	missAP	f0187	afternoon	152.5	317.5	ap_plastic	3.0	afternoon:2	11.19	152.5	-3.703	151	317						
+117	missAP	f0188	afternoon	103.0	473.0	ap_metal	3.5	afternoon:2	11.17	103.0	-1.210	102	473						
+118	missAP	f0208	afternoon	317.5	229.0	ap_plastic	9.5	afternoon:3	14.54	193.5				1.099	11.9				
+119	missAT	f0211	afternoon	50.0	453.5	at_plastic	9.5	afternoon:3	14.17	50.0	-0.772	54	453						
+120	missAT	f0206	afternoon	95.0	460.0	at_plastic	5.5	afternoon:8	17.55	95.0	-1.225	96	460						
+121	missAP	f0208	afternoon	270.0	222.5	ap_plastic	5.5	afternoon:8	14.54	222.5	-0.229	271	222						
+122	missAT	f0194	afternoon	41.5	272.5	at_plastic	5.0	afternoon:9	6.54	41.5	-4.126	41	272						
+123	missAT	f0197	afternoon	28.0	208.0	at_plastic	5.5	afternoon:9	5.80	28.0									
+124	missAT	f0194	afternoon	17.5	327.0	at_plastic	5.5	afternoon:10	6.54	17.5	-3.029	17	327						
+125	missAT	f0197	afternoon	6.0	255.5	at_plastic	6.0	afternoon:10	5.80	6.0	-4.378	7	258						
+126	missAT	f0194	afternoon	46.0	343.5	at_plastic	6.0	afternoon:11	6.54	46.0	-4.115	45	343						
+127	missAT	f0197	afternoon	32.0	271.0	at_plastic	4.5	afternoon:11	5.80	32.0	-3.863	31	270						
+128	missAT	f0194	afternoon	108.0	299.5	at_plastic	6.0	afternoon:13	6.54	108.0	-2.343	107	297						
+129	missAT	f0197	afternoon	86.0	231.0	at_plastic	5.5	afternoon:13	5.80	86.0	-4.119	87	231						
+130	missAP	f0186	afternoon	107.0	245.0	ap_plastic	6.5	afternoon:14	11.15	107.0	-1.456	107	245						
+131	missAP	f0188	afternoon	215.0	433.5	ap_plastic	7.0	afternoon:14	11.17	205.5	-0.037	212	433						
+132	missAP	f0190	afternoon	210.0	332.5	ap_plastic	6.0	afternoon:14	9.79	210.0	-0.526	209	332						
+133	missAT	f0172	afternoon	4.0	141.5	at_plastic	14.0	afternoon:15	27.18	4.0	-5.287	1	138						
+134	missAP	f0213	afternoon	321.0	152.5	ap_plastic	8.0	afternoon:19	48.42	152.5	-3.628	321	152						
+135	missAP	f0160	afternoon	200.5	36.5	ap_metal	7.0	afternoon:20	50.03	36.5	-2.766	199	35						
+136	missAP	f0180	afternoon	3.0	306.0	ap_metal	4.5	afternoon:20	24.58	3.0	-3.333	2	305						
+137	missAP	f0198	afternoon	309.0	387.0	ap_metal	4.5	afternoon:20	28.28	202.0	-0.200	308	387						
+138	missAP	f0164	afternoon	165.0	91.5	ap_metal	4.0	none	NaN	91.5	-5.634	165	91						
+139	missAP	f0164	afternoon	219.5	432.5	ap_metal	4.0	none	NaN	206.5	-0.587	219	433						
+140	missAP	f0166	afternoon	24.5	102.5	ap_metal	7.0	none	NaN	24.5	-0.108	25	102						
+141	missAP	f0167	afternoon	67.5	136.0	ap_metal	5.5	none	NaN	67.5	-0.298	67	135						
+142	missAP	f0167	afternoon	124.5	501.5	ap_metal	6.0	none	NaN	124.5	-3.869	123	501						
+143	missAP	f0168	afternoon	228.0	263.0	ap_metal	4.5	none	NaN	228.0	-5.188	227	262						
+144	missAP	f0181	afternoon	18.5	416.5	ap_plastic	6.0	none	NaN	18.5	-1.580	21	416						
+145	missAT	f0191	afternoon	4.5	309.5	at_plastic	5.0	none	NaN	4.5	-12.022	5	308						
+146	missAT	f0191	afternoon	62.5	305.0	at_plastic	5.5	none	NaN	62.5	-7.719	62	304						
+147	missAT	f0195	afternoon	2.5	437.5	at_plastic	5.0	none	NaN	2.5	-12.706	0	436						
+148	missAT	f0195	afternoon	8.0	397.0	at_plastic	3.5	none	NaN	8.0	-11.005	8	396						
+149	missAT	f0195	afternoon	59.5	394.5	at_plastic	5.0	none	NaN	59.5	-9.204	59	393						
+150	missAP	f0217	afternoon	23.5	56.0	ap_metal	6.5	none	NaN	23.5	-2.183	24	55						
+151	missAT	f0217	afternoon	467.5	18.5	at_plastic	24.0	none	NaN	18.5	-0.717	467	11						
+152	FA	f0043	morning	510.0	268.0			morning:5	15.64	1.0						7.478	unboxed_site	at_plastic	0.03
+153	FA	f0066	morning	237.0	228.0			morning:5	15.41	228.0						9.245	unboxed_site	at_plastic	0.05
+154	FA	f0067	morning	188.0	212.0			morning:5	15.71	188.0						10.940	unboxed_site	at_plastic	0.15
+155	FA	f0068	morning	243.0	135.0			morning:5	15.54	135.0						12.316	unboxed_site	at_plastic	0.06
+156	FA	f0070	morning	187.0	239.0			morning:5	15.41	187.0						6.828	unboxed_site	at_plastic	0.06
+157	FA	f0054	morning	119.0	361.0			morning:6	12.45	119.0						1.071	unboxed_site	at_plastic	0.43
+158	FA	f0066	morning	188.0	334.0			morning:9	15.41	188.0						4.049	unboxed_site	at_plastic	0.16
+159	FA	f0006	morning	48.0	54.0			morning:16	54.39	48.0						1.638	unboxed_site	ap_metal	0.11
+160	FA	f0017	morning	468.0	397.0			morning:16	25.45	43.0						0.540	unboxed_site	ap_metal	0.14
+161	FA	f0019	morning	403.0	389.0			morning:16	27.12	108.0						0.289	unboxed_site	ap_metal	0.10
+162	FA	f0020	morning	300.0	364.0			morning:16	26.90	211.0						0.677	unboxed_site	ap_metal	0.10
+163	FA	f0021	morning	178.0	359.0			morning:16	27.34	178.0						0.905	unboxed_site	ap_metal	0.21
+164	FA	f0023	morning	50.0	325.0			morning:16	27.41	50.0						1.290	unboxed_site	ap_metal	0.15
+165	FA	f0026	morning	112.0	43.0			morning:16	26.43	43.0						2.541	unboxed_site	ap_metal	0.09
+166	FA	f0030	morning	319.0	243.0			morning:16	28.11	192.0						1.679	unboxed_site	ap_metal	0.08
+167	FA	f0032	morning	43.0	276.0			morning:16	27.21	43.0						6.721	unboxed_site	ap_metal	0.17
+168	FA	f0038	morning	363.0	182.0			morning:16	18.95	148.0						1.451	unboxed_site	ap_metal	0.37
+169	FA	f0056	morning	233.0	356.0			morning:16	27.33	233.0						1.737	unboxed_site	ap_metal	0.21
+170	FA	f0057	morning	244.0	241.0			morning:16	27.95	241.0						1.718	unboxed_site	ap_metal	0.11
+171	FA	f0058	morning	480.0	257.0			morning:16	28.76	31.0						2.046	unboxed_site	ap_metal	0.10
+172	FA	f0063	morning	40.0	315.0			morning:16	20.22	40.0						2.311	unboxed_site	ap_metal	0.08
+173	FA	f0065	morning	405.0	271.0			morning:16	19.61	106.0						0.783	unboxed_site	ap_metal	0.14
+174	FA	f0071	morning	354.0	102.0			morning:16	54.13	102.0						11.230	unboxed_site	ap_metal	0.15
+175	FA	f0072	morning	79.0	42.0			morning:16	53.64	42.0						5.775	unboxed_site	ap_metal	0.04
+176	FA	f0020	morning	379.0	453.0			morning:18	26.90	132.0						1.224	unboxed_site	ap_metal	0.14
+177	FA	f0030	morning	269.0	131.0			morning:18	28.11	131.0						2.435	unboxed_site	ap_metal	0.14
+178	FA	f0057	morning	199.0	129.0			morning:18	27.95	129.0						1.950	unboxed_site	ap_metal	0.18
+179	FA	f0058	morning	428.0	143.0			morning:18	28.76	83.0						0.425	unboxed_site	ap_metal	0.09
+180	FA	f0059	morning	297.0	138.0			morning:18	28.45	138.0						0.304	unboxed_site	ap_metal	0.17
+181	FA	f0063	morning	88.0	388.0			morning:18	20.22	88.0						2.324	unboxed_site	ap_metal	0.06
+182	FA	f0021	morning	305.0	415.0			morning:21	27.34	206.0						0.771	unboxed_site	ap_metal	0.07
+183	FA	f0056	morning	361.0	400.0			morning:21	27.33	150.0						2.171	unboxed_site	ap_metal	0.10
+184	FA	f0057	morning	136.0	151.0			morning:21	27.95	136.0						0.472	unboxed_site	ap_metal	0.12
+185	FA	f0072	morning	480.0	472.0			morning:22	53.64	31.0						14.337	unboxed_site	ap_metal	0.06
+186	FA	f0074	morning	294.0	465.0			morning:22	53.83	174.0						9.119	unboxed_site	ap_metal	0.22
+187	FA	f0021	morning	375.0	182.0			morning:90	27.34	136.0						0.039	unboxed_site	unknown	0.05
+188	FA	f0029	morning	373.0	419.0			morning:90	27.69	138.0						1.397	unboxed_site	unknown	0.48
+189	FA	f0035	morning	500.0	273.0			morning:90	19.12	11.0						1.561	unboxed_site	unknown	0.17
+190	FA	f0048	morning	346.0	267.0			morning:90	16.05	165.0						0.233	unboxed_site	unknown	0.01
+191	FA	f0027	morning	469.0	85.0			morning:91	26.59	42.0						1.717	unboxed_site	unknown	0.26
+192	FA	f0030	morning	105.0	391.0			morning:91	28.11	105.0						1.769	unboxed_site	unknown	0.06
+193	FA	f0057	morning	30.0	387.0			morning:91	27.95	30.0						0.371	unboxed_site	unknown	0.06
+194	FA	f0058	morning	263.0	403.0			morning:91	28.76	236.0						3.435	unboxed_site	unknown	0.08
+195	FA	f0037	morning	379.0	283.0			(near morning:0)	19.65	132.0						0.088	no_site		2.21
+196	FA	f0040	morning	0.0	210.0			(near morning:1)	19.20	0.0						0.425	no_site		0.76
+197	FA	f0007	morning	286.0	299.0			(near morning:2)	55.04	225.0						0.025	no_site		0.96
+198	FA	f0061	morning	474.0	495.0			(near morning:2)	19.00	37.0						0.301	no_site		3.13
+199	FA	f0072	morning	415.0	307.0			(near morning:2)	53.64	96.0						3.180	no_site		1.01
+200	FA	f0073	morning	347.0	320.0			(near morning:2)	53.55	164.0						0.938	no_site		1.01
+201	FA	f0042	morning	0.0	135.0			(near morning:4)	17.66	0.0						0.291	no_site		2.41
+202	FA	f0043	morning	30.0	482.0			(near morning:7)	15.64	30.0						9.711	no_site		27.10
+203	FA	f0047	morning	55.0	236.0			(near morning:7)	15.91	55.0						0.055	no_site		4.55
+204	FA	f0014	morning	406.0	188.0			(near morning:12)	25.07	105.0						0.131	no_site		5.44
+205	FA	f0016	morning	460.0	191.0			(near morning:12)	26.13	51.0						0.012	no_site		2.10
+206	FA	f0019	morning	440.0	207.0			(near morning:12)	27.12	71.0						0.131	no_site		2.10
+207	FA	f0031	morning	34.0	416.0			(near morning:12)	28.48	34.0						0.577	no_site		2.02
+208	FA	f0060	morning	80.0	542.0			(near morning:12)	28.44	80.0						0.091	no_site		5.13
+209	FA	f0069	morning	389.0	206.0			(near morning:12)	15.88	122.0						0.053	no_site		5.63
+210	FA	f0071	morning	409.0	452.0			(near morning:18)	54.13	102.0						0.101	no_site		2.23
+211	FA	f0031	morning	4.0	63.0			(near morning:21)	28.48	4.0						0.032	no_site		3.74
+212	FA	f0036	morning	467.0	464.0			(near morning:21)	19.77	44.0						0.184	no_site		4.22
+213	FA	f0046	morning	354.0	493.0			(near morning:22)	15.97	146.0						0.195	no_site		3.01
+214	FA	f0009	morning	94.0	5.0				NaN	5.0						4.485	unregistered		
+215	FA	f0075	morning	102.0	317.0				NaN	102.0						0.337	unregistered		
+216	FA	f0147	noon	130.0	258.0			noon:15	17.33	130.0						4.288	unboxed_site	ap_metal	0.14
+217	FA	f0078	noon	466.0	207.0			noon:20	45.63	45.0						0.752	unboxed_site	ap_metal	0.21
+218	FA	f0080	noon	122.0	290.0			noon:20	45.01	122.0						0.433	unboxed_site	ap_metal	0.08
+219	FA	f0081	noon	86.0	315.0			noon:20	48.34	86.0						0.391	unboxed_site	ap_metal	0.07
+220	FA	f0095	noon	72.0	376.0			noon:20	47.44	72.0						2.260	unboxed_site	ap_metal	0.11
+221	FA	f0113	noon	187.0	185.0			noon:20	28.96	185.0						0.721	unboxed_site	ap_metal	0.08
+222	FA	f0143	noon	376.0	153.0			noon:20	29.66	135.0						1.708	unboxed_site	ap_metal	0.12
+223	FA	f0156	noon	220.0	320.0			noon:20	44.71	220.0						0.012	unboxed_site	ap_metal	0.07
+224	FA	f0081	noon	279.0	169.0			(near noon:0)	48.34	169.0						1.018	no_site		1.46
+225	FA	f0097	noon	117.0	248.0			(near noon:0)	51.66	117.0						2.337	no_site		5.65
+226	FA	f0117	noon	209.0	392.0			(near noon:0)	20.00	209.0						2.247	no_site		5.63
+227	FA	f0139	noon	70.0	495.0			(near noon:0)	26.08	70.0						1.097	no_site		4.95
+228	FA	f0143	noon	322.0	240.0			(near noon:0)	29.66	189.0						0.625	no_site		0.74
+229	FA	f0143	noon	302.0	422.0			(near noon:0)	29.66	209.0						0.401	no_site		5.68
+230	FA	f0157	noon	340.0	183.0			(near noon:0)	46.43	171.0						1.413	no_site		1.49
+231	FA	f0096	noon	244.0	197.0			(near noon:5)	48.33	197.0						1.159	no_site		5.49
+232	FA	f0102	noon	201.0	513.0			(near noon:5)	24.66	126.0						0.833	no_site		5.66
+233	FA	f0104	noon	226.0	562.0			(near noon:5)	25.40	77.0						0.081	no_site		5.39
+234	FA	f0116	noon	164.0	469.0			(near noon:5)	29.23	164.0						0.427	no_site		5.43
+235	FA	f0144	noon	493.0	264.0			(near noon:14)	18.19	18.0						0.199	no_site		1.90
+236	FA	f0107	noon	325.0	598.0			(near noon:17)	26.26	41.0						3.045	no_site		7.79
+237	FA	f0121	noon	177.0	590.0			(near noon:17)	17.42	49.0						0.218	no_site		8.53
+238	FA	f0140	noon	406.0	574.0			(near noon:17)	26.09	65.0						0.317	no_site		8.40
+239	FA	f0146	noon	421.0	547.0			(near noon:17)	18.62	90.0						2.868	no_site		7.79
+240	FA	f0146	noon	455.0	601.0			(near noon:17)	18.62	38.0						0.270	no_site		10.90
+241	FA	f0142	noon	505.0	177.0			(near noon:18)	28.87	6.0						0.193	no_site		2.01
+242	FA	f0144	noon	264.0	362.0			(near noon:18)	18.19	247.0						0.075	no_site		1.85
+243	FA	f0151	noon	368.0	266.0			(near noon:18)	14.75	143.0						0.765	no_site		1.65
+244	FA	f0152	noon	237.0	244.0			(near noon:18)	14.61	237.0						0.131	no_site		1.44
+245	FA	f0183	afternoon	7.0	372.0			afternoon:2	11.21	7.0						1.812	unboxed_site	ap_plastic	0.19
+246	FA	f0187	afternoon	35.0	331.0			afternoon:3	11.19	35.0						0.303	unboxed_site	at_plastic	0.32
+247	FA	f0190	afternoon	9.0	376.0			afternoon:3	9.79	9.0						1.731	unboxed_site	at_plastic	0.30
+248	FA	f0187	afternoon	86.0	254.0			afternoon:5	11.19	86.0						1.713	unboxed_site	at_plastic	0.17
+249	FA	f0188	afternoon	21.0	498.0			afternoon:8	11.17	21.0						1.313	unboxed_site	ap_metal	0.34
+250	FA	f0183	afternoon	131.0	383.0			afternoon:16	11.21	131.0						1.216	unboxed_site	ap_metal	0.17
+251	FA	f0184	afternoon	134.0	326.0			afternoon:16	11.14	134.0						0.344	unboxed_site	ap_metal	0.06
+252	FA	f0185	afternoon	152.0	371.0			afternoon:16	11.09	152.0						1.266	unboxed_site	ap_metal	0.12
+253	FA	f0188	afternoon	227.0	490.0			afternoon:16	11.17	149.0						1.613	unboxed_site	ap_metal	0.07
+254	FA	f0189	afternoon	201.0	337.0			afternoon:16	11.20	201.0						1.597	unboxed_site	ap_metal	0.04
+255	FA	f0190	afternoon	221.0	384.0			afternoon:16	9.79	221.0						0.558	unboxed_site	ap_metal	0.08
+256	FA	f0203	afternoon	331.0	381.0			afternoon:16	18.13	180.0						1.150	unboxed_site	ap_metal	0.02
+257	FA	f0206	afternoon	410.0	372.0			afternoon:16	17.55	101.0						1.816	unboxed_site	ap_metal	0.12
+258	FA	f0207	afternoon	133.0	452.0			afternoon:16	17.70	133.0						0.991	unboxed_site	ap_metal	0.04
+259	FA	f0208	afternoon	13.0	304.0			afternoon:16	14.54	13.0						1.523	unboxed_site	ap_metal	0.02
+260	FA	f0209	afternoon	36.0	303.0			afternoon:16	14.48	36.0						0.417	unboxed_site	ap_metal	0.02
+261	FA	f0211	afternoon	358.0	406.0			afternoon:16	14.17	153.0						2.177	unboxed_site	ap_metal	0.03
+262	FA	f0207	afternoon	167.0	492.0			afternoon:17	17.70	147.0						0.535	unboxed_site	ap_plastic	0.03
+263	FA	f0211	afternoon	386.0	441.0			afternoon:17	14.17	125.0						0.940	unboxed_site	ap_plastic	0.23
+264	FA	f0171	afternoon	159.0	350.0			afternoon:20	29.03	159.0						3.279	unboxed_site	ap_metal	0.08
+265	FA	f0172	afternoon	150.0	115.0			afternoon:20	27.18	115.0						0.028	unboxed_site	ap_metal	0.11
+266	FA	f0175	afternoon	76.0	51.0			(near afternoon:0)	26.92	51.0						0.011	no_site		2.70
+267	FA	f0213	afternoon	14.0	586.0			(near afternoon:1)	48.42	14.0						1.700	no_site		2.56
+268	FA	f0208	afternoon	329.0	226.0			(near afternoon:3)	14.54	182.0						1.099	no_site		0.59
+269	FA	f0175	afternoon	76.0	249.0			(near afternoon:4)	26.92	76.0						0.236	no_site		2.69
+270	FA	f0176	afternoon	107.0	176.0			(near afternoon:4)	26.53	107.0						0.154	no_site		2.73
+271	FA	f0210	afternoon	263.0	377.0			(near afternoon:5)	14.47	248.0						1.342	no_site		2.32
+272	FA	f0202	afternoon	315.0	272.0			(near afternoon:9)	26.61	196.0						0.088	no_site		2.71
+273	FA	f0205	afternoon	330.0	279.0			(near afternoon:9)	17.55	181.0						0.208	no_site		2.94
+274	FA	f0210	afternoon	104.0	429.0			(near afternoon:9)	14.47	104.0						0.142	no_site		2.81
+275	FA	f0213	afternoon	326.0	368.0			(near afternoon:10)	48.42	185.0						0.254	no_site		2.75
+276	FA	f0190	afternoon	137.0	441.0			(near afternoon:11)	9.79	137.0						0.471	no_site		3.19
+277	FA	f0197	afternoon	32.0	546.0			(near afternoon:11)	5.80	32.0						0.886	no_site		47.53
+278	FA	f0202	afternoon	508.0	622.0			(near afternoon:12)	26.61	3.0						0.899	no_site		2.97
+279	FA	f0183	afternoon	200.0	359.0			(near afternoon:13)	11.21	200.0						0.654	no_site		3.70
+280	FA	f0212	afternoon	247.0	295.0			(near afternoon:13)	14.82	247.0						1.163	no_site		4.84
+281	FA	f0205	afternoon	492.0	408.0			(near afternoon:16)	17.55	19.0						4.786	no_site		0.64
+282	FA	f0160	afternoon	236.0	555.0			(near afternoon:17)	50.03	84.0						0.899	no_site		4.00
+283	FA	f0161	afternoon	210.0	524.0			(near afternoon:17)	48.89	115.0						1.469	no_site		4.03
+284	FA	f0162	afternoon	209.0	512.0			(near afternoon:17)	47.51	127.0						2.528	no_site		4.05
+285	FA	f0163	afternoon	123.0	495.0			(near afternoon:17)	45.11	123.0						0.851	no_site		4.14
+286	FA	f0179	afternoon	241.0	594.0			(near afternoon:17)	27.44	45.0						0.495	no_site		3.58
+287	FA	f0196	afternoon	354.0	501.0			(near afternoon:17)	5.88	138.0						1.155	no_site		57.83
+288	FA	f0196	afternoon	299.0	620.0			(near afternoon:17)	5.88	19.0						0.538	no_site		63.95
+289	FA	f0197	afternoon	122.0	571.0			(near afternoon:17)	5.80	68.0						4.208	no_site		53.20
+290	FA	f0207	afternoon	259.0	568.0			(near afternoon:17)	17.70	71.0						0.510	no_site		6.71
+291	FA	f0187	afternoon	167.0	311.0			(near afternoon:18)	11.19	167.0						1.719	no_site		1.07
+292	FA	f0216	afternoon	280.0	425.0				NaN	214.0						4.385	unregistered		
+293	FA	f0217	afternoon	509.0	286.0				NaN	2.0						5.332	unregistered		

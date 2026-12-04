@@ -1,0 +1,112 @@
+groups of the recent images against the objects of the prior exam (one shift of at most 30 mm, within 1 mm); m of k matched; m0 = median over the prior images of the other 59 women; p = share of them with at least m
+  false                tst02 MLO score   3.11 k  4 m  3 m0 1 p 0.03 shift (-14.3, -20.6) mm; nearest region of the prior answer after the shift: 21.4 mm, score 1.28
+  false                tst04 CC  score   1.93 k  6 m  4 m0 1 p 0.02 shift (+9.5, -15.8) mm; nearest region of the prior answer after the shift: 1.6 mm, score 2.17
+  false                tst04 MLO score   2.15 k  4 m  3 m0 1 p 0.02 shift (+4.6, -5.6) mm; nearest region of the prior answer after the shift: 1.1 mm, score 1.35
+  false                tst07 CC  score   0.49 k  3 m  2 m0 1 p 0.27 shift (-1.4, -5.0) mm; no region in the prior answer
+  false                tst12 CC  score   0.89 k  3 m  3 m0 0 p 0.00 shift (+8.3, -14.8) mm; nearest region of the prior answer after the shift: 0.1 mm, score 1.58
+  false                tst18 CC  score   8.31 k 19 m 11 m0 2 p 0.00 shift (+13.0, +6.0) mm; nearest region of the prior answer after the shift: 3.4 mm, score 15.70
+  false                tst18 MLO score   8.31 k 11 m 10 m0 2 p 0.00 shift (+4.1, +2.9) mm; nearest region of the prior answer after the shift: 1.5 mm, score 15.70
+  false                tst18 MLO score   1.02 k  6 m  5 m0 1 p 0.00 shift (+11.3, -4.1) mm; nearest region of the prior answer after the shift: 0.5 mm, score 2.38
+  false                tst19 CC  score   0.03 k  4 m  3 m0 0 p 0.07 shift (+11.2, -11.6) mm; no region in the prior answer
+  false                tst19 MLO score   0.34 k  4 m  3 m0 0 p 0.00 shift (+11.9, -7.2) mm; no region in the prior answer
+  false                tst20 CC  score   6.08 k  5 m  5 m0 1 p 0.02 shift (-5.7, -0.3) mm; nearest region of the prior answer after the shift: 0.4 mm, score 6.34
+  false                tst20 MLO score   6.08 k  4 m  1 m0 1 p 0.56 shift (+10.2, -19.2) mm; nearest region of the prior answer after the shift: 112.0 mm, score 6.34
+  false                tst24 CC  score   0.12 k  6 m  3 m0 2 p 0.20 shift (+26.4, +3.8) mm; no region in the prior answer
+  false                tst26 MLO score   1.26 k  5 m  4 m0 1 p 0.00 shift (-0.5, -5.3) mm; no region in the prior answer
+  false                tst37 CC  score   2.03 k  3 m  1 m0 0 p 0.42 shift (-17.7, +15.1) mm; no region in the prior answer
+  false                tst37 MLO score   2.03 k  3 m  1 m0 0 p 0.44 shift (+6.2, -24.8) mm; no region in the prior answer
+  false                tst39 CC  score   0.02 k  6 m  3 m0 2 p 0.22 shift (-13.7, -14.1) mm; no region in the prior answer
+  false                tst41 CC  score   0.59 k  4 m  3 m0 1 p 0.15 shift (+24.8, -4.0) mm; no region in the prior answer
+  false                tst44 MLO score   0.01 k  4 m  2 m0 0 p 0.20 shift (+17.1, -10.8) mm; no region in the prior answer
+  false                tst47 CC  score   0.57 k  7 m  4 m0 1 p 0.05 shift (+3.6, -23.3) mm; no region in the prior answer
+  false                tst47 CC  score   0.26 k  3 m  2 m0 0 p 0.37 shift (+23.5, +5.2) mm; no region in the prior answer
+  false                tst47 CC  score   0.10 k  5 m  3 m0 1 p 0.20 shift (+15.1, -5.1) mm; no region in the prior answer
+  false                tst48 CC  score   3.40 k  5 m  3 m0 1 p 0.12 shift (-6.1, -24.6) mm; nearest region of the prior answer after the shift: 81.3 mm, score 1.27
+  false                tst48 CC  score   2.81 k  4 m  2 m0 2 p 0.51 shift (-22.9, -5.3) mm; nearest region of the prior answer after the shift: 88.6 mm, score 1.27
+  false                tst48 MLO score   2.81 k  5 m  2 m0 1 p 0.34 shift (-6.9, +11.0) mm; nearest region of the prior answer after the shift: 24.2 mm, score 1.27
+  false                tst48 MLO score   1.73 k 10 m  1 m0 2 p 0.76 shift (-5.2, +14.0) mm; nearest region of the prior answer after the shift: 94.6 mm, score 1.27
+  false                tst48 MLO score   1.09 k  4 m  3 m0 1 p 0.07 shift (+0.6, +7.7) mm; nearest region of the prior answer after the shift: 0.7 mm, score 1.27
+  false                tst50 CC  score   0.82 k  7 m  2 m0 0 p 0.27 shift (-1.1, -26.2) mm; nearest region of the prior answer after the shift: 42.9 mm, score 0.04
+  false                tst53 MLO score   1.14 k 13 m  4 m0 0 p 0.00 shift (+1.6, +2.8) mm; no region in the prior answer
+  false                tst56 CC  score   0.14 k  9 m  4 m0 2 p 0.08 shift (-21.2, +13.8) mm; no region in the prior answer
+  false                tst57 CC  score   9.73 k 20 m 11 m0 3 p 0.00 shift (+3.8, +5.6) mm; nearest region of the prior answer after the shift: 1.1 mm, score 0.60
+  false                tst57 CC  score   2.82 k  7 m  4 m0 1 p 0.05 shift (+8.7, +8.3) mm; nearest region of the prior answer after the shift: 23.0 mm, score 0.78
+  false                tst57 CC  score   1.92 k  7 m  3 m0 2 p 0.25 shift (-29.6, -1.5) mm; nearest region of the prior answer after the shift: 5.2 mm, score 0.60
+  false                tst57 CC  score   0.66 k  4 m  3 m0 1 p 0.07 shift (-15.2, -16.2) mm; nearest region of the prior answer after the shift: 33.4 mm, score 0.78
+  false                tst57 MLO score   9.73 k  9 m  4 m0 1 p 0.03 shift (-21.1, -15.5) mm; nearest region of the prior answer after the shift: 2.2 mm, score 0.78
+  false                tst58 CC  score   8.82 k 19 m 11 m0 1 p 0.00 shift (+18.0, +12.0) mm; nearest region of the prior answer after the shift: 2.2 mm, score 14.58
+  false                tst58 CC  score   8.28 k 18 m 10 m0 1 p 0.00 shift (-1.4, +14.6) mm; nearest region of the prior answer after the shift: 0.9 mm, score 14.58
+  false                tst58 CC  score   2.13 k 10 m  5 m0 1 p 0.02 shift (-7.9, +5.1) mm; nearest region of the prior answer after the shift: 3.6 mm, score 3.98
+  false                tst58 MLO score   8.28 k 18 m 15 m0 1 p 0.00 shift (+9.5, -0.3) mm; nearest region of the prior answer after the shift: 3.2 mm, score 14.58
+  false                tst58 MLO score   2.17 k 12 m  8 m0 1 p 0.00 shift (+15.3, +4.4) mm; nearest region of the prior answer after the shift: 9.2 mm, score 1.90
+  false                tst58 MLO score   2.10 k  7 m  5 m0 1 p 0.00 shift (+4.2, +2.6) mm; nearest region of the prior answer after the shift: 0.5 mm, score 7.20
+  false                tst58 MLO score   0.64 k 10 m  9 m0 1 p 0.00 shift (+11.4, -10.1) mm; nearest region of the prior answer after the shift: 0.4 mm, score 1.90
+  false                tst58 MLO score   0.28 k  4 m  4 m0 1 p 0.02 shift (-9.0, -6.5) mm; nearest region of the prior answer after the shift: 0.9 mm, score 1.90
+  false                tst60 CC  score  10.59 k  7 m  4 m0 1 p 0.03 shift (-10.4, -1.9) mm; nearest region of the prior answer after the shift: 0.7 mm, score 2.26
+  false                tst60 MLO score   3.42 k  4 m  3 m0 1 p 0.02 shift (+13.0, -5.9) mm; nearest region of the prior answer after the shift: 0.4 mm, score 0.74
+  found                tst04 CC  score   6.51 k  6 m  4 m0 1 p 0.07 shift (+6.7, -8.3) mm; nearest region of the prior answer after the shift: 1.2 mm, score 10.75
+  found                tst04 MLO score   6.51 k  8 m  4 m0 1 p 0.02 shift (-12.4, -0.8) mm; nearest region of the prior answer after the shift: 19.5 mm, score 2.17
+  found                tst06 MLO score   0.47 k  7 m  3 m0 2 p 0.15 shift (+3.8, -16.8) mm; no region in the prior answer
+  found                tst12 MLO score   1.65 k  4 m  1 m0 1 p 0.56 shift (+26.7, -3.5) mm; nearest region of the prior answer after the shift: 27.3 mm, score 2.52
+  found                tst17 MLO score   1.00 k  4 m  3 m0 1 p 0.07 shift (+12.7, +3.1) mm; nearest region of the prior answer after the shift: 1.0 mm, score 3.07
+  found                tst33 MLO score   1.76 k 14 m  4 m0 0 p 0.02 shift (-24.8, +0.9) mm; nearest region of the prior answer after the shift: 19.2 mm, score 6.46
+  found                tst37 CC  score   1.41 k  3 m  3 m0 0 p 0.02 shift (+16.1, +24.9) mm; no region in the prior answer
+  found                tst37 MLO score   1.41 k  5 m  2 m0 0 p 0.20 shift (-21.3, -18.3) mm; no region in the prior answer
+  found                tst47 CC  score   1.53 k 13 m  3 m0 0 p 0.24 shift (+5.4, -5.6) mm; no region in the prior answer
+  found                tst47 MLO score   1.53 k  7 m  4 m0 0 p 0.05 shift (+4.3, -1.8) mm; nearest region of the prior answer after the shift: 4.0 mm, score 1.14
+  found                tst48 CC  score   1.47 k  5 m  2 m0 0 p 0.08 shift (-26.8, +12.2) mm; nearest region of the prior answer after the shift: 49.2 mm, score 1.27
+  found                tst48 MLO score   3.40 k  5 m  1 m0 1 p 0.59 shift (-6.4, +3.5) mm; nearest region of the prior answer after the shift: 98.0 mm, score 1.27
+  found                tst49 CC  score   2.03 k  4 m  1 m0 0 p 0.49 shift (-19.8, -14.4) mm; no region in the prior answer
+  found                tst50 MLO score   0.82 k 12 m  2 m0 0 p 0.36 shift (+9.5, -26.5) mm; no region in the prior answer
+  found                tst51 CC  score   5.92 k 14 m  3 m0 0 p 0.08 shift (+6.6, -21.3) mm; no region in the prior answer
+  found                tst53 CC  score   7.91 k  7 m  2 m0 1 p 0.47 shift (-9.1, -27.7) mm; nearest region of the prior answer after the shift: 69.4 mm, score 1.30
+  found                tst53 MLO score   7.91 k 10 m  3 m0 2 p 0.22 shift (-5.0, -29.5) mm; no region in the prior answer
+  found                tst57 CC  score   5.34 k  6 m  2 m0 1 p 0.41 shift (-6.5, -2.4) mm; nearest region of the prior answer after the shift: 37.0 mm, score 1.27
+  found                tst57 MLO score   5.34 k  6 m  4 m0 1 p 0.03 shift (+10.3, +16.4) mm; nearest region of the prior answer after the shift: 1.1 mm, score 1.27
+  found                tst58 MLO score   8.82 k  9 m  6 m0 1 p 0.02 shift (+7.8, -25.4) mm; nearest region of the prior answer after the shift: 8.7 mm, score 1.90
+  found                tst59 CC  score   7.26 k  7 m  4 m0 0 p 0.05 shift (-11.1, -4.1) mm; no region in the prior answer
+  found                tst59 MLO score   1.70 k  5 m  2 m0 1 p 0.27 shift (-25.4, -7.7) mm; no region in the prior answer
+  found                tst60 CC  score   3.42 k  3 m  3 m0 1 p 0.00 shift (-17.3, +18.5) mm; nearest region of the prior answer after the shift: 0.2 mm, score 3.32
+  found                tst60 MLO score  10.59 k  7 m  3 m0 1 p 0.10 shift (-1.3, -1.5) mm; nearest region of the prior answer after the shift: 0.5 mm, score 2.26
+  found                tst60 MLO score   2.48 k  4 m  3 m0 1 p 0.00 shift (-12.9, +13.9) mm; nearest region of the prior answer after the shift: 0.2 mm, score 3.32
+  removed, elsewhere   tst04 MLO score   9.98 k  9 m  1 m0 1 p 0.64 shift (-20.6, +13.7) mm; nearest region of the prior answer after the shift: 19.6 mm, score 10.75
+  removed, elsewhere   tst12 MLO score   3.66 k  4 m  4 m0 1 p 0.02 shift (+28.1, +3.9) mm; nearest region of the prior answer after the shift: 0.1 mm, score 2.52
+  removed, elsewhere   tst20 MLO score   3.31 k  4 m  3 m0 1 p 0.07 shift (+20.6, -16.6) mm; nearest region of the prior answer after the shift: 0.3 mm, score 6.34
+  removed, in a target tst06 CC  score   0.51 k  6 m  2 m0 1 p 0.44 shift (+2.0, -22.1) mm; nearest region of the prior answer after the shift: 29.1 mm, score 0.63
+  removed, in a target tst33 CC  score   3.18 k 14 m  5 m0 0 p 0.02 shift (-28.8, +8.0) mm; nearest region of the prior answer after the shift: 1.2 mm, score 6.46
+
+false: 45 groups; all members matched 3; at least two thirds (and three) matched 19; m reached by at most 5 % of the other women 23; a region of the prior answer within 15 mm after the shift 21; median m/k 0.60
+found: 25 groups; all members matched 2; at least two thirds (and three) matched 7; m reached by at most 5 % of the other women 7; a region of the prior answer within 15 mm after the shift 8; median m/k 0.40
+removed, in a target: 2 groups; all members matched 0; at least two thirds (and three) matched 0; m reached by at most 5 % of the other women 1; a region of the prior answer within 15 mm after the shift 1; median m/k 0.35
+removed, elsewhere: 3 groups; all members matched 1; at least two thirds (and three) matched 2; m reached by at most 5 % of the other women 1; a region of the prior answer within 15 mm after the shift 2; median m/k 0.75
+
+regions answered on the prior exam (final scores), per image of the cases:
+  tst02: CC prior [] recent []; MLO prior [1.28] recent [3.11]
+  tst04: CC prior [10.75, 2.17] recent [6.51, 1.93]; MLO prior [10.75, 1.35, 2.17] recent [2.15, 6.51]
+  tst06: CC prior [0.63] recent []; MLO prior [] recent [0.47]
+  tst07: CC prior [] recent [0.49]; MLO prior [] recent []
+  tst12: CC prior [1.58, 2.52, 0.19] recent [0.89]; MLO prior [2.52] recent [1.65]
+  tst17: CC prior [3.07] recent []; MLO prior [3.07, 0.83] recent [1.0]
+  tst18: CC prior [15.7, 0.81] recent [8.31]; MLO prior [15.7, 2.38] recent [8.31, 1.02]
+  tst19: CC prior [] recent [0.03]; MLO prior [] recent [0.34]
+  tst20: CC prior [6.34, 0.64] recent [6.08]; MLO prior [6.34] recent [6.08]
+  tst24: CC prior [] recent [0.12]; MLO prior [] recent []
+  tst26: CC prior [0.98] recent []; MLO prior [] recent [1.26]
+  tst33: CC prior [6.46, 0.13] recent []; MLO prior [6.46] recent [1.76]
+  tst37: CC prior [] recent [1.41, 2.03]; MLO prior [] recent [1.41, 2.03]
+  tst39: CC prior [] recent [0.02]; MLO prior [] recent []
+  tst41: CC prior [] recent [0.59]; MLO prior [] recent []
+  tst44: CC prior [] recent []; MLO prior [] recent [0.01]
+  tst47: CC prior [] recent [1.53, 0.57, 0.26, 0.1]; MLO prior [1.14] recent [1.53]
+  tst48: CC prior [1.27] recent [1.47, 3.4, 2.81]; MLO prior [2.98, 1.27] recent [1.73, 3.4, 2.81, 1.09]
+  tst49: CC prior [] recent [2.03]; MLO prior [] recent []
+  tst50: CC prior [0.04] recent [0.82]; MLO prior [] recent [0.82]
+  tst51: CC prior [] recent [5.92]; MLO prior [] recent []
+  tst53: CC prior [1.3] recent [7.91]; MLO prior [] recent [7.91, 1.14]
+  tst56: CC prior [] recent [0.14]; MLO prior [] recent []
+  tst57: CC prior [0.6, 0.78, 1.27] recent [9.73, 5.34, 2.82, 1.92, 0.66]; MLO prior [1.27, 0.78] recent [9.73, 5.34]
+  tst58: CC prior [7.2, 3.98, 14.58, 2.5, 1.9, 0.88] recent [8.28, 8.82, 2.13]; MLO prior [14.58, 7.2, 1.9, 2.5] recent [8.82, 8.28, 2.17, 2.1, 0.64, 0.28]
+  tst59: CC prior [] recent [7.26, 0.34, 0.34]; MLO prior [] recent [1.7]
+  tst60: CC prior [3.32, 2.26] recent [10.59, 3.42]; MLO prior [0.74, 3.32, 2.26] recent [10.59, 3.42, 2.48]
+women with targets: regions answered on the prior images 48 (women with at least one: 17 of 30); on the recent images 83 (women with at least one: 30)
+women without targets: regions answered on the prior images 13 (women with at least one: 8 of 30); on the recent images 14 (women with at least one: 10)

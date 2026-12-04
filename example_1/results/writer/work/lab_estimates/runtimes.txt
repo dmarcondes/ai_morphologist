@@ -1,0 +1,6 @@
+k21_front_x1: exit 0 wall 1:22.05
+k21_shape_x1: exit 0 wall 0:30.63
+k10_new_b3: exit 0 wall 0:43.86
+k22_qnew: exit 0 wall 0:00.84
+time14: exit 0 wall 0:44.30
+time14_onetoone: exit 0 wall 0:07.87

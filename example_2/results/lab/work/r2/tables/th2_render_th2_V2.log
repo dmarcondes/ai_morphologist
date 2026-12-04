@@ -1,0 +1,3 @@
+therm_arclen     frames 217  AP 133/399  AT 135/1364  FA 58  zero-answer frames 1  max 17.2s   [604 s elapsed]
+therm_rank       frames 217  AP 143/399  AT 247/1364  FA 45  zero-answer frames 1  max 6.2s   [1031 s elapsed]
+therm_gauss      frames 217  AP 139/399  AT 198/1364  FA 56  zero-answer frames 0  max 5.8s   [1414 s elapsed]

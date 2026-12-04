@@ -1,0 +1,190 @@
+event_B: operator = /lab_writer/writer/operator; runs = /lab_writer/writer/work/runs/final; RES = 2.0 mm, R_LOC = 20.0 mm, ALPHA_E = 0.01
+w03 group at (-56.9,-90.1) mm r=4.00 s=-1.50: k=6 nu=0 P_A=1 P_B=1 P_e=1 n_old=0 n_new=6 P_c=0.00262
+    prior breast 17984 mm2, within R_LOC 1252 mm2; prior traces 132, bodies (sigma > 0) 9, within R_LOC 0: 
+    P_B if B holds: 9.618e-05 (global 9.618e-05, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.007712
+    member 0: radius 0.12 mm; nearest prior body: centre at 23.97 mm, sigma 0.16 mm, excess +23.81 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 1: radius 0.00 mm; nearest prior body: centre at 25.49 mm, sigma 0.16 mm, excess +25.33 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 2: radius 0.00 mm; nearest prior body: centre at 25.93 mm, sigma 0.16 mm, excess +25.77 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 3: radius 0.00 mm; nearest prior body: centre at 24.10 mm, sigma 0.16 mm, excess +23.94 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 4: radius 0.00 mm; nearest prior body: centre at 25.23 mm, sigma 0.31 mm, excess +24.92 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 5: radius 0.00 mm; nearest prior body: centre at 22.71 mm, sigma 0.16 mm, excess +22.55 mm; in extent (B) False; within sigma + RES False; old (matched) False
+w08 group at (8.7,-104.1) mm r=1.00 s=-3.00: k=4 nu=0 P_A=1 P_B=1 P_e=1 n_old=0 n_new=4 P_c=0.0286
+    prior breast 44860 mm2, within R_LOC 1269 mm2; prior traces 119, bodies (sigma > 0) 7, within R_LOC 2: sigma 0.52 mm (diameter 1.04, area 0.86 mm2); sigma 0.30 mm (diameter 0.61, area 0.29 mm2)
+    P_B if B holds: 0.0009032 (global 0.0001727, local 0.0009032; sum of areas within R_LOC 1.15 mm2); with radii sigma + RES it would be 0.02888
+    member 0: radius 0.00 mm; nearest prior body: centre at 6.00 mm, sigma 0.52 mm, excess +5.47 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 1: radius 0.00 mm; nearest prior body: centre at 5.21 mm, sigma 0.52 mm, excess +4.69 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 2: radius 0.00 mm; nearest prior body: centre at 5.60 mm, sigma 0.52 mm, excess +5.08 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 3: radius 0.00 mm; nearest prior body: centre at 4.40 mm, sigma 0.52 mm, excess +3.87 mm; in extent (B) False; within sigma + RES False; old (matched) False
+w09 group at (-72.8,-104.5) mm r=2.80 s=-1.50: k=4 nu=4 P_A=0.0001165 P_B=1 P_e=0.000233 n_old=4 n_new=0 P_c=1
+    prior breast 20029 mm2, within R_LOC 1249 mm2; prior traces 89, bodies (sigma > 0) 5, within R_LOC 3: sigma 0.16 mm (diameter 0.33, area 0.08 mm2); sigma 0.12 mm (diameter 0.25, area 0.05 mm2); sigma 0.69 mm (diameter 1.39, area 1.51 mm2)
+    P_B if B holds: 0.001318 (global 0.000124, local 0.001318; sum of areas within R_LOC 1.65 mm2); with radii sigma + RES it would be 0.04137
+    member 0: radius 0.64 mm; nearest prior body: centre at 0.92 mm, sigma 0.16 mm, excess +0.75 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 1: radius 0.84 mm; nearest prior body: centre at 0.30 mm, sigma 0.69 mm, excess -0.40 mm; in extent (B) True; within sigma + RES True; old (matched) True
+    member 2: radius 0.00 mm; nearest prior body: centre at 2.02 mm, sigma 0.69 mm, excess +1.33 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 3: radius 0.00 mm; nearest prior body: centre at 0.00 mm, sigma 0.12 mm, excess -0.12 mm; in extent (B) True; within sigma + RES True; old (matched) True
+w09 group at (-8.9,-15.7) mm r=2.84 s=-3.00: k=6 nu=1 P_A=1 P_B=1 P_e=1 n_old=1 n_new=5 P_c=0.0144
+    prior breast 20029 mm2, within R_LOC 1147 mm2; prior traces 89, bodies (sigma > 0) 5, within R_LOC 0: 
+    P_B if B holds: 0.000124 (global 0.000124, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.004335
+    member 0: radius 0.00 mm; nearest prior body: centre at 39.23 mm, sigma 0.35 mm, excess +38.88 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 1: radius 0.00 mm; nearest prior body: centre at 37.94 mm, sigma 0.35 mm, excess +37.59 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 2: radius 0.00 mm; nearest prior body: centre at 37.14 mm, sigma 0.35 mm, excess +36.79 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 3: radius 0.00 mm; nearest prior body: centre at 36.80 mm, sigma 0.35 mm, excess +36.45 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 4: radius 0.00 mm; nearest prior body: centre at 35.87 mm, sigma 0.35 mm, excess +35.52 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 5: radius 0.00 mm; nearest prior body: centre at 34.26 mm, sigma 0.35 mm, excess +33.91 mm; in extent (B) False; within sigma + RES False; old (matched) False
+w09 group at (-36.1,-104.9) mm r=2.80 s=9.00: k=3 nu=0 P_A=1 P_B=1 P_e=1 n_old=0 n_new=3 P_c=0.0156
+    prior breast 25625 mm2, within R_LOC 1029 mm2; prior traces 102, bodies (sigma > 0) 7, within R_LOC 0: 
+    P_B if B holds: 0.0001323 (global 0.0001323, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.004743
+    member 0: radius 0.58 mm; nearest prior body: centre at 32.11 mm, sigma 0.48 mm, excess +31.62 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 1: radius 0.80 mm; nearest prior body: centre at 29.94 mm, sigma 0.48 mm, excess +29.46 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 2: radius 0.27 mm; nearest prior body: centre at 28.95 mm, sigma 0.48 mm, excess +28.47 mm; in extent (B) False; within sigma + RES False; old (matched) False
+w12 group at (-48.2,-62.5) mm r=2.21 s=-3.00: k=5 nu=2 P_A=0.4093 P_B=1 P_e=0.8185 n_old=2 n_new=3 P_c=0.118
+    prior breast 16816 mm2, within R_LOC 1254 mm2; prior traces 106, bodies (sigma > 0) 9, within R_LOC 6: sigma 0.12 mm (diameter 0.23, area 0.04 mm2); sigma 0.08 mm (diameter 0.16, area 0.02 mm2); sigma 0.34 mm (diameter 0.68, area 0.37 mm2); sigma 0.12 mm (diameter 0.23, area 0.04 mm2); sigma 0.15 mm (diameter 0.30, area 0.07 mm2); sigma 0.12 mm (diameter 0.23, area 0.04 mm2)
+    P_B if B holds: 0.0004683 (global 8.732e-05, local 0.0004683; sum of areas within R_LOC 0.59 mm2); with radii sigma + RES it would be 0.06986
+    member 0: radius 0.08 mm; nearest prior body: centre at 2.85 mm, sigma 0.12 mm, excess +2.74 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 1: radius 0.00 mm; nearest prior body: centre at 1.52 mm, sigma 0.12 mm, excess +1.40 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 2: radius 0.00 mm; nearest prior body: centre at 2.25 mm, sigma 0.12 mm, excess +2.13 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 3: radius 0.00 mm; nearest prior body: centre at 2.50 mm, sigma 0.12 mm, excess +2.38 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 4: radius 0.00 mm; nearest prior body: centre at 2.85 mm, sigma 0.34 mm, excess +2.51 mm; in extent (B) False; within sigma + RES False; old (matched) True
+w12 group at (81.5,-78.1) mm r=1.00 s=-1.50: k=3 nu=2 P_A=0.1853 P_B=1 P_e=0.3706 n_old=2 n_new=1 P_c=0.412
+    prior breast 16816 mm2, within R_LOC 1142 mm2; prior traces 106, bodies (sigma > 0) 9, within R_LOC 2: sigma 0.39 mm (diameter 0.78, area 0.47 mm2); sigma 0.15 mm (diameter 0.30, area 0.07 mm2)
+    P_B if B holds: 0.0004771 (global 8.732e-05, local 0.0004771; sum of areas within R_LOC 0.54 mm2); with radii sigma + RES it would be 0.02843
+    member 0: radius 0.00 mm; nearest prior body: centre at 2.08 mm, sigma 0.15 mm, excess +1.93 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 1: radius 0.00 mm; nearest prior body: centre at 1.49 mm, sigma 0.15 mm, excess +1.33 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 2: radius 0.00 mm; nearest prior body: centre at 1.76 mm, sigma 0.15 mm, excess +1.61 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w14 group at (-33.2,-79.3) mm r=4.05 s=-1.50: k=13 nu=0 P_A=1 P_B=1 P_e=1 n_old=0 n_new=13 P_c=5.97e-05
+    prior breast 13421 mm2, within R_LOC 1255 mm2; prior traces 113, bodies (sigma > 0) 7, within R_LOC 0: 
+    P_B if B holds: 4.281e-05 (global 4.281e-05, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.007626
+w17 group at (-5.2,-23.2) mm r=2.08 s=-1.50: k=7 nu=0 P_A=1 P_B=1 P_e=1 n_old=0 n_new=7 P_c=0.00781
+    prior breast 24172 mm2, within R_LOC 1208 mm2; prior traces 130, bodies (sigma > 0) 15, within R_LOC 8: sigma 2.01 mm (diameter 4.03, area 12.74 mm2); sigma 0.95 mm (diameter 1.90, area 2.84 mm2); sigma 0.23 mm (diameter 0.45, area 0.16 mm2); sigma 0.08 mm (diameter 0.16, area 0.02 mm2); sigma 0.17 mm (diameter 0.34, area 0.09 mm2); sigma 0.17 mm (diameter 0.35, area 0.09 mm2); sigma 0.25 mm (diameter 0.49, area 0.19 mm2); sigma 0.20 mm (diameter 0.40, area 0.12 mm2)
+    P_B if B holds: 0.01346 (global 0.0007036, local 0.01346; sum of areas within R_LOC 16.26 mm2); with radii sigma + RES it would be 0.1389
+w17 group at (12.5,-17.5) mm r=1.40 s=-3.00: k=7 nu=2 P_A=1 P_B=1 P_e=1 n_old=2 n_new=5 P_c=0.0406
+    prior breast 27794 mm2, within R_LOC 1190 mm2; prior traces 144, bodies (sigma > 0) 8, within R_LOC 4: sigma 0.87 mm (diameter 1.75, area 2.40 mm2); sigma 1.95 mm (diameter 3.91, area 12.00 mm2); sigma 0.17 mm (diameter 0.35, area 0.09 mm2); sigma 0.57 mm (diameter 1.13, area 1.01 mm2)
+    P_B if B holds: 0.01303 (global 0.000577, local 0.01303; sum of areas within R_LOC 15.50 mm2); with radii sigma + RES it would be 0.09296
+    member 0: radius 0.21 mm; nearest prior body: centre at 3.87 mm, sigma 1.95 mm, excess +1.92 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 3: radius 0.00 mm; nearest prior body: centre at 3.30 mm, sigma 1.95 mm, excess +1.34 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w17 group at (-54.2,-43.4) mm r=5.60 s=-3.00: k=7 nu=0 P_A=1 P_B=1 P_e=1 n_old=0 n_new=7 P_c=0.0106
+    prior breast 27794 mm2, within R_LOC 1250 mm2; prior traces 144, bodies (sigma > 0) 8, within R_LOC 1: sigma 0.25 mm (diameter 0.49, area 0.19 mm2)
+    P_B if B holds: 0.000577 (global 0.000577, local 0.0001533; sum of areas within R_LOC 0.19 mm2); with radii sigma + RES it would be 0.01269
+w23 group at (-41.5,-106.4) mm r=5.60 s=-3.00: k=11 nu=4 P_A=0.004952 P_B=1 P_e=0.009903 n_old=4 n_new=7 P_c=0.00685
+    prior breast 31656 mm2, within R_LOC 1262 mm2; prior traces 100, bodies (sigma > 0) 5, within R_LOC 3: sigma 0.58 mm (diameter 1.16, area 1.05 mm2); sigma 0.36 mm (diameter 0.72, area 0.41 mm2); sigma 0.18 mm (diameter 0.35, area 0.10 mm2)
+    P_B if B holds: 0.001239 (global 0.000107, local 0.001239; sum of areas within R_LOC 1.56 mm2); with radii sigma + RES it would be 0.04224
+    member 0: radius 0.51 mm; nearest prior body: centre at 1.38 mm, sigma 0.18 mm, excess +1.20 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 1: radius 0.25 mm; nearest prior body: centre at 1.37 mm, sigma 0.18 mm, excess +1.19 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 2: radius 0.39 mm; nearest prior body: centre at 0.84 mm, sigma 0.58 mm, excess +0.26 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 4: radius 0.71 mm; nearest prior body: centre at 2.46 mm, sigma 0.58 mm, excess +1.88 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 5: radius 0.23 mm; nearest prior body: centre at 0.21 mm, sigma 0.18 mm, excess +0.03 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 6: radius 0.45 mm; nearest prior body: centre at 1.73 mm, sigma 0.18 mm, excess +1.55 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 7: radius 0.73 mm; nearest prior body: centre at 2.46 mm, sigma 0.58 mm, excess +1.88 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 8: radius 0.00 mm; nearest prior body: centre at 1.51 mm, sigma 0.18 mm, excess +1.33 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w23 group at (34.0,-14.6) mm r=5.60 s=-3.00: k=11 nu=1 P_A=1 P_B=1 P_e=1 n_old=2 n_new=9 P_c=0.0284
+    prior breast 31656 mm2, within R_LOC 1198 mm2; prior traces 100, bodies (sigma > 0) 5, within R_LOC 1: sigma 0.74 mm (diameter 1.49, area 1.74 mm2)
+    P_B if B holds: 0.001452 (global 0.000107, local 0.001452; sum of areas within R_LOC 1.74 mm2); with radii sigma + RES it would be 0.01975
+    member 1: radius 0.88 mm; nearest prior body: centre at 0.63 mm, sigma 0.74 mm, excess -0.12 mm; in extent (B) True; within sigma + RES True; old (matched) True
+    member 4: radius 0.54 mm; nearest prior body: centre at 0.84 mm, sigma 0.74 mm, excess +0.10 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 5: radius 0.27 mm; nearest prior body: centre at 2.37 mm, sigma 0.74 mm, excess +1.63 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 6: radius 0.54 mm; nearest prior body: centre at 0.84 mm, sigma 0.74 mm, excess +0.10 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 7: radius 0.59 mm; nearest prior body: centre at 0.81 mm, sigma 0.74 mm, excess +0.07 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 8: radius 0.00 mm; nearest prior body: centre at 2.48 mm, sigma 0.74 mm, excess +1.74 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w23 group at (0.5,-19.1) mm r=8.00 s=-3.00: k=11 nu=1 P_A=0.6792 P_B=1 P_e=1 n_old=1 n_new=10 P_c=0.000665
+    prior breast 31656 mm2, within R_LOC 1256 mm2; prior traces 100, bodies (sigma > 0) 5, within R_LOC 1: sigma 0.16 mm (diameter 0.33, area 0.08 mm2)
+    P_B if B holds: 0.000107 (global 0.000107, local 6.634e-05; sum of areas within R_LOC 0.08 mm2); with radii sigma + RES it would be 0.0117
+w25 group at (16.2,-75.9) mm r=4.00 s=-1.50: k=16 nu=1 P_A=1 P_B=1 P_e=1 n_old=1 n_new=15 P_c=4.02e-05
+    prior breast 25990 mm2, within R_LOC 1257 mm2; prior traces 104, bodies (sigma > 0) 12, within R_LOC 4: sigma 1.00 mm (diameter 2.00, area 3.16 mm2); sigma 0.12 mm (diameter 0.25, area 0.05 mm2); sigma 0.16 mm (diameter 0.33, area 0.08 mm2); sigma 0.12 mm (diameter 0.25, area 0.05 mm2)
+    P_B if B holds: 0.002655 (global 0.0002281, local 0.002655; sum of areas within R_LOC 3.34 mm2); with radii sigma + RES it would be 0.05679
+    member 1: radius 0.14 mm; nearest prior body: centre at 1.70 mm, sigma 0.12 mm, excess +1.58 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 5: radius 0.09 mm; nearest prior body: centre at 1.43 mm, sigma 0.12 mm, excess +1.30 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w25 group at (43.6,-62.1) mm r=5.60 s=-1.50: k=13 nu=7 P_A=0.1733 P_B=1 P_e=0.3466 n_old=7 n_new=6 P_c=0.0378
+    prior breast 25990 mm2, within R_LOC 1253 mm2; prior traces 104, bodies (sigma > 0) 12, within R_LOC 6: sigma 0.22 mm (diameter 0.44, area 0.15 mm2); sigma 0.26 mm (diameter 0.53, area 0.22 mm2); sigma 0.16 mm (diameter 0.33, area 0.08 mm2); sigma 0.12 mm (diameter 0.25, area 0.05 mm2); sigma 0.14 mm (diameter 0.28, area 0.06 mm2); sigma 0.27 mm (diameter 0.55, area 0.24 mm2)
+    P_B if B holds: 0.0006413 (global 0.0002281, local 0.0006413; sum of areas within R_LOC 0.80 mm2); with radii sigma + RES it would be 0.07273
+    member 0: radius 0.26 mm; nearest prior body: centre at 0.54 mm, sigma 0.22 mm, excess +0.32 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 1: radius 0.09 mm; nearest prior body: centre at 1.83 mm, sigma 0.22 mm, excess +1.61 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 3: radius 0.48 mm; nearest prior body: centre at 1.72 mm, sigma 0.22 mm, excess +1.50 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 4: radius 0.17 mm; nearest prior body: centre at 0.42 mm, sigma 0.27 mm, excess +0.14 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 5: radius 0.00 mm; nearest prior body: centre at 1.14 mm, sigma 0.27 mm, excess +0.87 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 6: radius 0.00 mm; nearest prior body: centre at 1.63 mm, sigma 0.27 mm, excess +1.36 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 10: radius 0.00 mm; nearest prior body: centre at 1.06 mm, sigma 0.22 mm, excess +0.84 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 11: radius 0.00 mm; nearest prior body: centre at 0.46 mm, sigma 0.22 mm, excess +0.24 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w25 group at (28.5,-50.8) mm r=2.80 s=-1.50: k=5 nu=5 P_A=0.0007232 P_B=1 P_e=0.001446 n_old=5 n_new=0 P_c=1
+    prior breast 25990 mm2, within R_LOC 1254 mm2; prior traces 104, bodies (sigma > 0) 12, within R_LOC 4: sigma 0.22 mm (diameter 0.44, area 0.15 mm2); sigma 0.26 mm (diameter 0.53, area 0.22 mm2); sigma 0.12 mm (diameter 0.25, area 0.05 mm2); sigma 0.27 mm (diameter 0.55, area 0.24 mm2)
+    P_B if B holds: 0.0005234 (global 0.0002281, local 0.0005234; sum of areas within R_LOC 0.66 mm2); with radii sigma + RES it would be 0.04944
+    member 0: radius 0.09 mm; nearest prior body: centre at 0.55 mm, sigma 0.26 mm, excess +0.28 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 1: radius 0.14 mm; nearest prior body: centre at 0.29 mm, sigma 0.26 mm, excess +0.03 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 2: radius 0.16 mm; nearest prior body: centre at 0.53 mm, sigma 0.12 mm, excess +0.40 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 3: radius 0.06 mm; nearest prior body: centre at 1.18 mm, sigma 0.26 mm, excess +0.92 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 4: radius 0.00 mm; nearest prior body: centre at 3.60 mm, sigma 0.26 mm, excess +3.34 mm; in extent (B) False; within sigma + RES False; old (matched) True
+w25 group at (0.5,-79.2) mm r=10.41 s=-3.00: k=20 nu=2 P_A=1 P_B=1 P_e=1 n_old=2 n_new=18 P_c=0.0195
+    prior breast 28781 mm2, within R_LOC 1254 mm2; prior traces 87, bodies (sigma > 0) 10, within R_LOC 4: sigma 0.26 mm (diameter 0.53, area 0.22 mm2); sigma 0.22 mm (diameter 0.45, area 0.16 mm2); sigma 0.21 mm (diameter 0.43, area 0.14 mm2); sigma 0.09 mm (diameter 0.18, area 0.02 mm2)
+    P_B if B holds: 0.0004336 (global 0.0001907, local 0.0004336; sum of areas within R_LOC 0.54 mm2); with radii sigma + RES it would be 0.04841
+    member 3: radius 0.16 mm; nearest prior body: centre at 1.57 mm, sigma 0.09 mm, excess +1.49 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w25 group at (22.2,-78.4) mm r=5.60 s=-3.00: k=13 nu=4 P_A=0.1349 P_B=1 P_e=0.2699 n_old=4 n_new=9 P_c=0.0165
+    prior breast 28781 mm2, within R_LOC 1258 mm2; prior traces 87, bodies (sigma > 0) 10, within R_LOC 5: sigma 0.26 mm (diameter 0.53, area 0.22 mm2); sigma 0.22 mm (diameter 0.45, area 0.16 mm2); sigma 0.21 mm (diameter 0.43, area 0.14 mm2); sigma 0.31 mm (diameter 0.62, area 0.30 mm2); sigma 0.09 mm (diameter 0.18, area 0.02 mm2)
+    P_B if B holds: 0.0006738 (global 0.0001907, local 0.0006738; sum of areas within R_LOC 0.85 mm2); with radii sigma + RES it would be 0.0616
+    member 0: radius 0.22 mm; nearest prior body: centre at 1.54 mm, sigma 0.26 mm, excess +1.28 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 1: radius 0.16 mm; nearest prior body: centre at 1.27 mm, sigma 0.26 mm, excess +1.00 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 3: radius 0.16 mm; nearest prior body: centre at 1.62 mm, sigma 0.31 mm, excess +1.31 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 4: radius 0.14 mm; nearest prior body: centre at 1.29 mm, sigma 0.26 mm, excess +1.03 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 6: radius 0.00 mm; nearest prior body: centre at 1.67 mm, sigma 0.26 mm, excess +1.40 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 8: radius 0.00 mm; nearest prior body: centre at 1.79 mm, sigma 0.21 mm, excess +1.58 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 9: radius 0.00 mm; nearest prior body: centre at 1.25 mm, sigma 0.31 mm, excess +0.94 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 11: radius 0.00 mm; nearest prior body: centre at 1.82 mm, sigma 0.31 mm, excess +1.51 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w25 group at (26.6,-63.6) mm r=8.42 s=-3.00: k=14 nu=1 P_A=1 P_B=1 P_e=1 n_old=1 n_new=13 P_c=0.00222
+    prior breast 28781 mm2, within R_LOC 1256 mm2; prior traces 87, bodies (sigma > 0) 10, within R_LOC 5: sigma 0.26 mm (diameter 0.53, area 0.22 mm2); sigma 0.22 mm (diameter 0.45, area 0.16 mm2); sigma 0.21 mm (diameter 0.43, area 0.14 mm2); sigma 0.19 mm (diameter 0.37, area 0.11 mm2); sigma 0.31 mm (diameter 0.62, area 0.30 mm2)
+    P_B if B holds: 0.0007414 (global 0.0001907, local 0.0007414; sum of areas within R_LOC 0.93 mm2); with radii sigma + RES it would be 0.06276
+w25 group at (-63.5,-56.1) mm r=5.96 s=-3.00: k=6 nu=1 P_A=0.3691 P_B=1 P_e=0.7382 n_old=1 n_new=5 P_c=0.109
+    prior breast 28781 mm2, within R_LOC 1252 mm2; prior traces 87, bodies (sigma > 0) 10, within R_LOC 0: 
+    P_B if B holds: 0.0001907 (global 0.0001907, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.005993
+    member 0: radius 0.12 mm; nearest prior body: centre at 58.14 mm, sigma 0.89 mm, excess +57.24 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 1: radius 0.00 mm; nearest prior body: centre at 61.26 mm, sigma 0.89 mm, excess +60.37 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 2: radius 0.00 mm; nearest prior body: centre at 60.20 mm, sigma 0.89 mm, excess +59.31 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 3: radius 0.00 mm; nearest prior body: centre at 58.49 mm, sigma 0.89 mm, excess +57.60 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 4: radius 0.00 mm; nearest prior body: centre at 58.64 mm, sigma 0.89 mm, excess +57.75 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 5: radius 0.00 mm; nearest prior body: centre at 56.95 mm, sigma 0.89 mm, excess +56.06 mm; in extent (B) False; within sigma + RES False; old (matched) True
+w27 group at (-7.3,-24.5) mm r=2.00 s=-3.00: k=5 nu=2 P_A=0.06767 P_B=1 P_e=0.1353 n_old=2 n_new=3 P_c=0.146
+    prior breast 17624 mm2, within R_LOC 1253 mm2; prior traces 98, bodies (sigma > 0) 5, within R_LOC 0: 
+    P_B if B holds: 0.0004746 (global 0.0004746, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.006334
+    member 0: radius 0.12 mm; nearest prior body: centre at 22.92 mm, sigma 0.80 mm, excess +22.12 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 1: radius 0.00 mm; nearest prior body: centre at 23.45 mm, sigma 0.80 mm, excess +22.65 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 2: radius 0.00 mm; nearest prior body: centre at 22.11 mm, sigma 0.80 mm, excess +21.31 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 3: radius 0.00 mm; nearest prior body: centre at 20.44 mm, sigma 0.80 mm, excess +19.64 mm; in extent (B) False; within sigma + RES False; old (matched) True
+    member 4: radius 0.00 mm; nearest prior body: centre at 23.06 mm, sigma 0.80 mm, excess +22.26 mm; in extent (B) False; within sigma + RES False; old (matched) True
+w28 group at (-0.8,-98.6) mm r=4.00 s=-1.50: k=7 nu=1 P_A=0.5122 P_B=1 P_e=1 n_old=1 n_new=6 P_c=0.0058
+    prior breast 22296 mm2, within R_LOC 1259 mm2; prior traces 108, bodies (sigma > 0) 11, within R_LOC 1: sigma 0.21 mm (diameter 0.43, area 0.14 mm2)
+    P_B if B holds: 0.0002367 (global 0.0002367, local 0.0001128; sum of areas within R_LOC 0.14 mm2); with radii sigma + RES it would be 0.01221
+    member 0: radius 0.57 mm; nearest prior body: centre at 0.58 mm, sigma 0.21 mm, excess +0.36 mm; in extent (B) False; within sigma + RES True; old (matched) True
+w28 group at (1.0,-133.8) mm r=8.00 s=-3.00: k=11 nu=3 P_A=0.1089 P_B=1 P_e=0.2178 n_old=3 n_new=8 P_c=0.00293
+    prior breast 22296 mm2, within R_LOC 893 mm2; prior traces 108, bodies (sigma > 0) 11, within R_LOC 0: 
+    P_B if B holds: 0.0002367 (global 0.0002367, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.008424
+w32 group at (25.9,-18.0) mm r=1.40 s=-3.00: k=4 nu=0 P_A=1 P_B=1 P_e=1 n_old=0 n_new=4 P_c=0.0589
+    prior breast 13442 mm2, within R_LOC 785 mm2; prior traces 89, bodies (sigma > 0) 1, within R_LOC 0: 
+    P_B if B holds: 1.823e-06 (global 1.823e-06, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.001019
+    member 0: radius 0.00 mm; nearest prior body: centre at 115.71 mm, sigma 0.09 mm, excess +115.63 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 1: radius 0.00 mm; nearest prior body: centre at 116.42 mm, sigma 0.09 mm, excess +116.33 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 2: radius 0.00 mm; nearest prior body: centre at 116.45 mm, sigma 0.09 mm, excess +116.36 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 3: radius 0.00 mm; nearest prior body: centre at 117.04 mm, sigma 0.09 mm, excess +116.96 mm; in extent (B) False; within sigma + RES False; old (matched) False
+w34 group at (-39.7,-24.8) mm r=2.00 s=1.50: k=4 nu=0 P_A=1 P_B=1 P_e=1 n_old=0 n_new=4 P_c=0.0163
+    prior breast 29938 mm2, within R_LOC 1243 mm2; prior traces 68, bodies (sigma > 0) 11, within R_LOC 1: sigma 0.53 mm (diameter 1.07, area 0.90 mm2)
+    P_B if B holds: 0.0007213 (global 0.0001489, local 0.0007213; sum of areas within R_LOC 0.90 mm2); with radii sigma + RES it would be 0.01623
+    member 0: radius 0.33 mm; nearest prior body: centre at 5.41 mm, sigma 0.53 mm, excess +4.88 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 1: radius 0.31 mm; nearest prior body: centre at 5.15 mm, sigma 0.53 mm, excess +4.61 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 2: radius 0.42 mm; nearest prior body: centre at 3.33 mm, sigma 0.53 mm, excess +2.80 mm; in extent (B) False; within sigma + RES False; old (matched) False
+    member 3: radius 0.12 mm; nearest prior body: centre at 5.39 mm, sigma 0.53 mm, excess +4.86 mm; in extent (B) False; within sigma + RES False; old (matched) False
+w38 group at (-7.9,-59.3) mm r=1.40 s=1.50: k=3 nu=1 P_A=0.5002 P_B=0.00841 P_e=0.01682 n_old=3 n_new=0 P_c=1
+    prior breast 13298 mm2, within R_LOC 1254 mm2; prior traces 96, bodies (sigma > 0) 7, within R_LOC 2: sigma 1.39 mm (diameter 2.78, area 6.07 mm2); sigma 1.19 mm (diameter 2.39, area 4.48 mm2)
+    P_B if B holds: 0.00841 (global 0.002542, local 0.00841; sum of areas within R_LOC 10.55 mm2); with radii sigma + RES it would be 0.05433
+    member 0: radius 0.23 mm; nearest prior body: centre at 0.54 mm, sigma 1.19 mm, excess -0.66 mm; in extent (B) True; within sigma + RES True; old (matched) True
+    member 1: radius 0.68 mm; nearest prior body: centre at 1.01 mm, sigma 1.19 mm, excess -0.18 mm; in extent (B) True; within sigma + RES True; old (matched) True
+    member 2: radius 0.17 mm; nearest prior body: centre at 0.66 mm, sigma 1.19 mm, excess -0.54 mm; in extent (B) True; within sigma + RES True; old (matched) True
+w38 group at (78.1,-70.2) mm r=6.09 s=-3.00: k=9 nu=1 P_A=1 P_B=1 P_e=1 n_old=1 n_new=8 P_c=0.0359
+    prior breast 13298 mm2, within R_LOC 1011 mm2; prior traces 96, bodies (sigma > 0) 7, within R_LOC 0: 
+    P_B if B holds: 0.002542 (global 0.002542, local 0; sum of areas within R_LOC 0.00 mm2); with radii sigma + RES it would be 0.01679
+w38 group at (-2.0,-59.3) mm r=2.00 s=0.00: k=3 nu=1 P_A=0.3872 P_B=1 P_e=0.7745 n_old=3 n_new=0 P_c=1
+    prior breast 19466 mm2, within R_LOC 1252 mm2; prior traces 88, bodies (sigma > 0) 9, within R_LOC 2: sigma 1.31 mm (diameter 2.61, area 5.36 mm2); sigma 1.18 mm (diameter 2.37, area 4.41 mm2)
+    P_B if B holds: 0.007805 (global 0.001996, local 0.007805; sum of areas within R_LOC 9.77 mm2); with radii sigma + RES it would be 0.05289
+    member 0: radius 0.18 mm; nearest prior body: centre at 0.47 mm, sigma 1.18 mm, excess -0.71 mm; in extent (B) True; within sigma + RES True; old (matched) True
+    member 1: radius 0.46 mm; nearest prior body: centre at 1.52 mm, sigma 1.18 mm, excess +0.33 mm; in extent (B) False; within sigma + RES True; old (matched) True
+    member 2: radius 0.09 mm; nearest prior body: centre at 0.92 mm, sigma 1.18 mm, excess -0.27 mm; in extent (B) True; within sigma + RES True; old (matched) True
+
+groups at the rule: 29
+  B holds (every member in an extent, no tolerance): 1: w38 k=3 P_B=0.00841 P_e=0.01682
+  B fails but every member is within sigma + RES of a prior body: 3: w09 k=4 in extent 2, P_B would be 0.001318 (with sigma + RES 0.04137), P_A=0.0001165; w12 k=3 in extent 0, P_B would be 0.0004771 (with sigma + RES 0.02843), P_A=0.1853; w38 k=3 in extent 2, P_B would be 0.007805 (with sigma + RES 0.05289), P_A=0.3872
+  every member old by the count (n_old = k): 4: w09 k=4 P_e=0.000233; w25 k=5 P_e=0.001446; w38 k=3 P_e=0.01682; w38 k=3 P_e=0.7745

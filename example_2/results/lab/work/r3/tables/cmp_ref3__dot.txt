@@ -1,0 +1,4 @@
+ref3: 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54]
+dot: 74 / 69 / 208 (351) [morning 20/47/85  noon 40/3/69  afternoon 14/19/54]
+difference dot - ref3 at the threshold: sum +53 +- 19.4 ; AP -19 +- 8.7, AT +5 +- 5.5, no box +67 +- 19.9 ; by session +24 +- 9.3 / +31 +- 5.4 / -2 +- 15.9
+difference of misses at 138 answers on no box: +27.8 +- 12.1 (share of draws below 0: 0.02)

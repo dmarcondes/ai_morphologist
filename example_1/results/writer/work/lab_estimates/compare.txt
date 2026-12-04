@@ -1,0 +1,80 @@
+== B_PRIOR (writer/operator/particles.py) : 12 cells, 24 numbers
+  B_PRIOR vs re-run stdout section C (printed %.3f): 24 numbers compared, exactly equal 24, equal after rounding to 3 dec. 24, max |diff| 0.000000, missing []
+  B_PRIOR vs re-run k6_prior_b_x1.json (full precision): 24 numbers compared, exactly equal 3, equal after rounding to 3 dec. 24, max |diff| 0.000447, missing []
+  B_PRIOR vs lab r2/k21_front_x1.txt: 24 numbers compared, exactly equal 24, equal after rounding to 3 dec. 24, max |diff| 0.000000, missing []
+  B_PRIOR vs lab r2/k6_prior_b_x1.json: 24 numbers compared, exactly equal 3, equal after rounding to 3 dec. 24, max |diff| 0.000447, missing []
+  B_PRIOR vs lab r2/k21_front_b3.txt: 24 numbers compared, exactly equal 0, equal after rounding to 3 dec. 0, max |diff| 0.146000, missing []
+  B_PRIOR vs lab r2/k6_prior_b_b3.json: 24 numbers compared, exactly equal 0, equal after rounding to 3 dec. 0, max |diff| 0.145590, missing []
+  B_PRIOR vs lab r2/k6_prior_b.json: 24 numbers compared, exactly equal 0, equal after rounding to 3 dec. 0, max |diff| 0.145590, missing []
+  re-run json == lab k6_prior_b_x1.json bytes: True
+  re-run stdout vs lab k21_front_x1.txt: 9 differing lines of 60/60
+    line 52: re-run | -3.00 |  140.60 |  94.17 |  96.17 |  92.84
+    line 52: lab    | -3.00 |  140.60 |  85.57 |  87.61 |  84.79
+    line 53: re-run | -1.50 |   31.37 |  22.03 |  25.12 |  23.90
+    line 53: lab    | -1.50 |   31.37 |  18.93 |  22.31 |  21.13
+    line 54: re-run | 0.00 |    7.00 |   6.63 |   9.05 |   8.94
+    line 54: lab    | 0.00 |    7.00 |   6.00 |   8.10 |   7.97
+    line 55: re-run | 1.00 |    2.58 |   3.30 |   5.15 |   4.98
+    line 55: lab    | 1.00 |    2.58 |   2.87 |   4.83 |   4.57
+    line 56: re-run | 1.95 |    1.00 |   1.97 |   3.54 |   3.19
+    line 56: lab    | 1.95 |    1.00 |   1.60 |   3.32 |   3.02
+    line 57: re-run | 3.00 |    0.35 |   1.20 |   2.44 |   2.11
+    line 57: lab    | 3.00 |    0.35 |   1.13 |   2.36 |   2.02
+    line 58: re-run | 4.00 |    0.13 |   0.90 |   1.76 |   1.41
+    line 58: lab    | 4.00 |    0.13 |   0.87 |   1.66 |   1.30
+    line 59: re-run | 6.00 |    0.02 |   0.40 |   1.00 |   0.75
+    line 59: lab    | 6.00 |    0.02 |   0.33 |   0.93 |   0.71
+    line 60: re-run | 8.00 |    0.00 |   0.20 |   0.69 |   0.57
+    line 60: lab    | 8.00 |    0.00 |   0.20 |   0.64 |   0.49
+== G_SHAPE (writer/operator/particles.py) : 6 cells, 120 entries, lengths [23, 23, 22, 15, 19, 18]
+  G_SHAPE vs re-run stdout literal (printed %.3f): code entries 120, common compared 120, equal exactly 120, max |diff| 0.0000, lengths code/other all equal
+  G_SHAPE vs re-run k21_G_x1.json (4 dec.): code entries 120, common compared 120, equal after rounding to 3 dec. 120, max |diff| 0.0005, lengths code/other all equal
+  G_SHAPE vs re-run k21_G_x1.json (4 dec.): code entries 120, common compared 120, equal exactly 15, max |diff| 0.0005, lengths code/other all equal
+  G_SHAPE vs lab r2/k21_shape_x1.txt: code entries 120, common compared 120, equal exactly 120, max |diff| 0.0000, lengths code/other all equal
+  G_SHAPE vs lab r2/k21_shape_b3.txt: code entries 120, common compared 120, equal exactly 9, max |diff| 0.4480, lengths code/other {(0, 0): (23, 24), (0, 1): (23, 23), (0, 2): (22, 23), (1, 0): (15, 18), (1, 1): (19, 20), (1, 2): (18, 19)}
+  G_SHAPE vs lab r2/k21_G_b3.json: code entries 120, common compared 120, equal after rounding to 3 dec. 9, max |diff| 0.4480, lengths code/other {(0, 0): (23, 24), (0, 1): (23, 23), (0, 2): (22, 23), (1, 0): (15, 18), (1, 1): (19, 20), (1, 2): (18, 19)}
+  G_SHAPE vs lab r2/k21_G.json: code entries 120, common compared 120, equal after rounding to 3 dec. 9, max |diff| 0.4480, lengths code/other {(0, 0): (23, 24), (0, 1): (23, 23), (0, 2): (22, 23), (1, 0): (15, 18), (1, 1): (19, 20), (1, 2): (18, 19)}
+  re-run json == lab k21_G_x1.json bytes: True
+  re-run stdout vs lab k21_shape_x1.txt: 0 differing lines of 14/14
+== Q_NEW (writer/operator/temporal.py): Q_NEW = 1.5/65 = 0.023076923076923078
+  re-run writer/work/lab_estimates/k10_new_b3.txt: line 1: registered pairs: answers with a body, place inside the other breast: 422. 
+    NEW area >= 1 mm2, NFA_reg (0, 0.01]: lines [7, 9] forward outside 0/14+0/18 = 0/32 | forward in regions 1/2+1/2 | reversed 1/15+0/19 = 1/34
+    NEW' area >= 1 mm2, NFA_reg (0, 0.01]: lines [16, 18] forward outside 1/14+1/18 = 2/32 | forward in regions 1/2+2/2 | reversed 1/15+0/19 = 1/34
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 25: w18 MLO recent (2352,1946) area  3.16 S  23.9 bodies 4 paint 1 in target region 0 NFA_reg 5.4e-08 nearest like 14.2 mm, free inf *
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 26: w18 CC  recent (1974,1781) area  2.94 S  11.8 bodies 1 paint 1 in target region 0 NFA_reg 8.4e-04 nearest like 8.2 mm, free 17.9 *
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 28: w10 CC  prior  ( 751,2891) area  2.09 S  19.4 bodies 1 paint 1 in target region 0 NFA_reg 9.8e-05 nearest like 62.5 mm, free inf
+  lab lab/work/r2/k10_new_b3.txt: line 1: registered pairs: answers with a body, place inside the other breast: 453. 
+    NEW area >= 1 mm2, NFA_reg (0, 0.01]: lines [7, 9] forward outside 0/14+0/18 = 0/32 | forward in regions 1/2+1/2 | reversed 1/15+0/19 = 1/34
+    NEW' area >= 1 mm2, NFA_reg (0, 0.01]: lines [16, 18] forward outside 1/14+1/18 = 2/32 | forward in regions 1/2+2/2 | reversed 1/15+0/19 = 1/34
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 25: w18 MLO recent (2352,1946) area  3.16 S  29.6 bodies 4 paint 1 in target region 0 NFA_reg 5.4e-08 nearest like 14.2 mm, free inf *
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 26: w18 CC  recent (1974,1781) area  2.94 S  12.5 bodies 1 paint 1 in target region 0 NFA_reg 8.4e-04 nearest like 8.2 mm, free 17.9 *
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 28: w10 CC  prior  ( 751,2891) area  2.09 S  19.4 bodies 1 paint 1 in target region 0 NFA_reg 9.8e-05 nearest like 62.5 mm, free inf
+  lab x1 lab/work/r2/k10_new_x1.txt: line 1: registered pairs: answers with a body, place inside the other breast: 408. 
+    NEW area >= 1 mm2, NFA_reg (0, 0.01]: lines [7, 9] forward outside 0/17+0/20 = 0/37 | forward in regions 1/2+1/2 | reversed 1/19+0/21 = 1/40
+    NEW' area >= 1 mm2, NFA_reg (0, 0.01]: lines [16, 18] forward outside 1/17+1/20 = 2/37 | forward in regions 1/2+2/2 | reversed 1/19+0/21 = 1/40
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 26: w18 MLO recent (2352,1946) area  3.16 S  24.5 bodies 4 paint 1 in target region 0 NFA_reg 2.2e-08 nearest like 14.2 mm, free inf *
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 29: w18 CC  recent (1974,1781) area  2.94 S  11.8 bodies 1 paint 1 in target region 0 NFA_reg 1.3e-04 nearest like 8.2 mm, free 17.9 *
+    NEW'/GONE' body >= 1 mm2, NFA_reg <= 0.01, outside regions, line 31: w10 CC  prior  ( 751,2891) area  2.09 S  19.4 bodies 1 paint 1 in target region 0 NFA_reg 2.8e-03 nearest like 62.9 mm, free inf
+  re-run vs lab k10_new_b3.txt: table rows differing: 8
+    NEW area from 0.0 NFA (0,..]: re-run line 3 (4, 37, 8, 27, 14, 50) | lab line 3 (8, 42, 10, 31, 16, 53)
+    NEW area from 0.0 NFA (0.01,..]: re-run line 4 (12, 40, 7, 27, 25, 57) | lab line 4 (17, 48, 8, 28, 29, 65)
+    NEW area from 0.3 NFA (0,..]: re-run line 5 (2, 9, 0, 1, 2, 12) | lab line 5 (2, 10, 0, 1, 2, 12)
+    NEW area from 0.3 NFA (0.01,..]: re-run line 6 (7, 18, 2, 5, 7, 20) | lab line 6 (7, 19, 2, 5, 8, 20)
+    NEW' area from 0.0 NFA (0,..]: re-run line 12 (10, 37, 12, 27, 18, 50) | lab line 12 (14, 42, 15, 31, 20, 53)
+    NEW' area from 0.0 NFA (0.01,..]: re-run line 13 (13, 40, 11, 27, 28, 57) | lab line 13 (18, 48, 12, 28, 32, 65)
+    NEW' area from 0.3 NFA (0,..]: re-run line 14 (2, 9, 0, 1, 2, 12) | lab line 14 (2, 10, 0, 1, 2, 12)
+    NEW' area from 0.3 NFA (0.01,..]: re-run line 15 (7, 18, 2, 5, 8, 20) | lab line 15 (7, 19, 2, 5, 9, 20)
+  re-run stdout vs lab: 35 differing lines (line by line) of 64/65
+  Q_NEW from counts: (k + 1/2)/(n + 1) with k = 1 (reversed 1/34; forward 0/30 after dropping the two w18 painted bodies), n = 30 + 34 = 64: 0.023076923076923078; equals 1.5/65: True
+  material: 76 pairs (woman, view) in k10_reg_b3.pkl; NFA_reg <= 1: 32; NFA_reg <= 0.01: 12 pairs of 9 women [('w03', 'MLO'), ('w09', 'CC'), ('w10', 'CC'), ('w12', 'CC'), ('w17', 'CC'), ('w17', 'MLO'), ('w18', 'CC'), ('w18', 'MLO'), ('w25', 'MLO'), ('w30', 'MLO'), ('w38', 'CC'), ('w38', 'MLO')]
+    forward (recent bodies) >= 1 mm2 at NFA_reg <= 0.01: 36 bodies (in target regions 4, on paint 36) from women ['w09', 'w10', 'w17', 'w18', 'w25', 'w38']
+    reversed (prior bodies) >= 1 mm2 at NFA_reg <= 0.01: 34 bodies (in target regions 0, on paint 33) from women ['w10', 'w17', 'w18', 'w25', 'w38']
+  re-run k22_qnew == lab r2/k22_qnew.txt: True | Q_NEW = (1 + 1/2)/(64 + 1) = 0.0231; 90 % Clopper-Pearson 0.0008 - 0.0720; 90 % Jeffreys 0.0028 - 0.0595
+== SD_S (writer/operator/temporal.py) = 3.9
+  re-run line 15: all: pairs 87, 1.4826 MAD 3.91 | rounded to 1 dec. 3.9 == SD_S: True, |diff| 0.01
+  re-run line 16: inside target regions: pairs 58, 1.4826 MAD 3.80
+  re-run line 17: elsewhere: pairs 29, 1.4826 MAD 4.68
+  lab line 15: all: pairs 87, 1.4826 MAD 3.91 | rounded to 1 dec. 3.9 == SD_S: True, |diff| 0.01
+  lab line 16: inside target regions: pairs 58, 1.4826 MAD 3.80
+  lab line 17: elsewhere: pairs 29, 1.4826 MAD 4.68
+  re-run time14.txt == lab work/time14.txt: True

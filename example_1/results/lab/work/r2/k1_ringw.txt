@@ -1,0 +1,44 @@
+w38 CC_recent chains 3874 strokes >= 0.3 mm 7
+   rings 1: g0 3.28 b 0.67 gmin 7.30 | chains with S_G >= 0: 44 (on paint 38, away 6) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 7.3 q50 10.3 q75 16.4
+   rings 2: g0 2.90 b 0.66 gmin 6.86 | chains with S_G >= 0: 43 (on paint 38, away 5) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 6.7 q50 9.2 q75 15.2
+   rings 3: g0 2.85 b 0.71 gmin 7.08 | chains with S_G >= 0: 43 (on paint 38, away 5) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 5.4 q50 7.9 q75 13.1
+   rings 4: g0 2.86 b 0.69 gmin 6.94 | chains with S_G >= 0: 43 (on paint 38, away 5) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 7.2 q50 8.6 q75 13.0
+w38 CC_prior chains 3797 strokes >= 0.3 mm 7
+   rings 1: g0 3.25 b 0.62 gmin 6.91 | chains with S_G >= 0: 44 (on paint 42, away 2) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 8.1 q50 10.5 q75 17.3
+   rings 2: g0 2.83 b 0.70 gmin 6.99 | chains with S_G >= 0: 43 (on paint 42, away 1) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 5.6 q50 6.9 q75 12.9
+   rings 3: g0 2.83 b 0.60 gmin 6.40 | chains with S_G >= 0: 43 (on paint 42, away 1) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 6.6 q50 7.4 q75 14.3
+   rings 4: g0 2.87 b 0.62 gmin 6.54 | chains with S_G >= 0: 43 (on paint 42, away 1) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 5.5 q50 6.4 q75 13.0
+w18 MLO_prior chains 4368 strokes >= 0.3 mm 7
+   rings 1: g0 3.20 b 0.57 gmin 6.67 | chains with S_G >= 0: 66 (on paint 62, away 4) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 15.4 q50 24.1 q75 28.6
+   rings 2: g0 2.85 b 0.54 gmin 6.15 | chains with S_G >= 0: 65 (on paint 62, away 3) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 15.6 q50 24.6 q75 26.8
+   rings 3: g0 2.83 b 0.48 gmin 5.76 | chains with S_G >= 0: 65 (on paint 62, away 3) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 17.8 q50 27.1 q75 30.5
+   rings 4: g0 2.86 b 0.54 gmin 6.17 | chains with S_G >= 0: 65 (on paint 62, away 3) | strokes >= 0.3 mm with a body: 7 of 7; S_G of strokes q25 13.8 q50 23.1 q75 24.5
+w23 MLO_recent chains 12286 strokes >= 0.3 mm 15
+   rings 1: g0 3.14 b 0.55 gmin 7.04 | chains with S_G >= 0: 46 (on paint 43, away 3) | strokes >= 0.3 mm with a body: 12 of 15; S_G of strokes q25 2.9 q50 6.4 q75 12.6
+   rings 2: g0 2.75 b 0.48 gmin 6.16 | chains with S_G >= 0: 48 (on paint 43, away 5) | strokes >= 0.3 mm with a body: 12 of 15; S_G of strokes q25 4.3 q50 6.3 q75 14.1
+   rings 3: g0 2.70 b 0.51 gmin 6.31 | chains with S_G >= 0: 47 (on paint 43, away 4) | strokes >= 0.3 mm with a body: 12 of 15; S_G of strokes q25 2.5 q50 5.2 q75 11.0
+   rings 4: g0 2.74 b 0.47 gmin 6.06 | chains with S_G >= 0: 50 (on paint 44, away 6) | strokes >= 0.3 mm with a body: 13 of 15; S_G of strokes q25 2.7 q50 5.8 q75 12.0
+w04 CC_prior chains 5759 strokes >= 0.3 mm 0
+   rings 1: g0 3.03 b 0.48 gmin 6.07 | chains with S_G >= 0: 2 (on paint 0, away 2) | strokes >= 0.3 mm with a body: 0 of 0; S_G of strokes q25 0.0 q50 0.0 q75 0.0
+   rings 2: g0 2.69 b 0.39 gmin 5.16 | chains with S_G >= 0: 4 (on paint 0, away 4) | strokes >= 0.3 mm with a body: 0 of 0; S_G of strokes q25 0.0 q50 0.0 q75 0.0
+   rings 3: g0 2.67 b 0.39 gmin 5.14 | chains with S_G >= 0: 2 (on paint 0, away 2) | strokes >= 0.3 mm with a body: 0 of 0; S_G of strokes q25 0.0 q50 0.0 q75 0.0
+   rings 4: g0 2.71 b 0.41 gmin 5.32 | chains with S_G >= 0: 4 (on paint 0, away 4) | strokes >= 0.3 mm with a body: 0 of 0; S_G of strokes q25 0.0 q50 0.0 q75 0.0
+w13 MLO_prior chains 4902 strokes >= 0.3 mm 0
+   rings 1: g0 3.17 b 0.47 gmin 6.09 | chains with S_G >= 0: 0 (on paint 0, away 0) | strokes >= 0.3 mm with a body: 0 of 0; S_G of strokes q25 0.0 q50 0.0 q75 0.0
+   rings 2: g0 2.80 b 0.46 gmin 5.62 | chains with S_G >= 0: 0 (on paint 0, away 0) | strokes >= 0.3 mm with a body: 0 of 0; S_G of strokes q25 0.0 q50 0.0 q75 0.0
+   rings 3: g0 2.77 b 0.47 gmin 5.65 | chains with S_G >= 0: 0 (on paint 0, away 0) | strokes >= 0.3 mm with a body: 0 of 0; S_G of strokes q25 0.0 q50 0.0 q75 0.0
+   rings 4: g0 2.80 b 0.43 gmin 5.49 | chains with S_G >= 0: 0 (on paint 0, away 0) | strokes >= 0.3 mm with a body: 0 of 0; S_G of strokes q25 0.0 q50 0.0 q75 0.0
+w27 MLO_prior chains 5071 strokes >= 0.3 mm 4
+   rings 1: g0 3.17 b 0.51 gmin 6.33 | chains with S_G >= 0: 22 (on paint 18, away 4) | strokes >= 0.3 mm with a body: 3 of 4; S_G of strokes q25 16.9 q50 29.5 q75 38.5
+   rings 2: g0 2.77 b 0.51 gmin 5.93 | chains with S_G >= 0: 23 (on paint 18, away 5) | strokes >= 0.3 mm with a body: 3 of 4; S_G of strokes q25 12.8 q50 26.5 q75 35.8
+   rings 3: g0 2.75 b 0.46 gmin 5.63 | chains with S_G >= 0: 22 (on paint 18, away 4) | strokes >= 0.3 mm with a body: 3 of 4; S_G of strokes q25 13.3 q50 27.2 q75 36.4
+   rings 4: g0 2.75 b 0.41 gmin 5.31 | chains with S_G >= 0: 23 (on paint 18, away 5) | strokes >= 0.3 mm with a body: 3 of 4; S_G of strokes q25 13.4 q50 27.1 q75 36.4
+w15 CC_prior chains 6087 strokes >= 0.3 mm 22
+   rings 1: g0 3.24 b 0.54 gmin 6.69 | chains with S_G >= 0: 10 (on paint 5, away 5) | strokes >= 0.3 mm with a body: 3 of 22; S_G of strokes q25 -4.6 q50 -3.5 q75 -2.1
+   rings 2: g0 2.89 b 0.45 gmin 5.77 | chains with S_G >= 0: 10 (on paint 6, away 4) | strokes >= 0.3 mm with a body: 4 of 22; S_G of strokes q25 -3.9 q50 -2.3 q75 -0.7
+   rings 3: g0 2.83 b 0.44 gmin 5.66 | chains with S_G >= 0: 8 (on paint 5, away 3) | strokes >= 0.3 mm with a body: 3 of 22; S_G of strokes q25 -4.4 q50 -2.7 q75 -1.5
+   rings 4: g0 2.85 b 0.44 gmin 5.67 | chains with S_G >= 0: 8 (on paint 6, away 2) | strokes >= 0.3 mm with a body: 4 of 22; S_G of strokes q25 -4.5 q50 -3.4 q75 -0.8
+all: rings 1 strokes with a body 39 of 62
+all: rings 2 strokes with a body 40 of 62
+all: rings 3 strokes with a body 39 of 62
+all: rings 4 strokes with a body 41 of 62

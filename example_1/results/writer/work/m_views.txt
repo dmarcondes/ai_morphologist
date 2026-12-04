@@ -1,0 +1,102 @@
+m_views: runs=/lab_writer/writer/work/runs/final operator=/lab_writer/writer/work/tmp_m_views/op
+constants: TOL_V=20.0 mm, E_SINGLE=0.5, E_PAIR=0.5, single final = score - 0.6021, pair score = views score - 0.3010
+replay check: images whose replayed final scores differ from the saved region_scores: 0 of 76
+
+(a) GEOMETRIC ASSUMPTION: nipple distance of target-region centroids, CC vs MLO (views.geometry / nipple_distance)
+  w01: CC targets 1 dn=73.8 | MLO targets 1 dn=60.2 | paired MLO-CC = -13.6
+  w02: CC targets 1 dn=47.9 | MLO targets 1 dn=43.1 | paired MLO-CC = -4.8
+  w03: CC targets 1 dn=105.6 | MLO targets 1 dn=55.9 | paired MLO-CC = -49.7
+  w07: CC targets 1 dn=74.5 | MLO targets 1 dn=95.6 | paired MLO-CC = +21.1
+  w08: CC targets 1 dn=99.2 | MLO targets 1 dn=103.3 | paired MLO-CC = +4.1
+  w09: CC targets 1 dn=125.6 | MLO targets 1 dn=109.0 | paired MLO-CC = -16.6
+  w11: CC targets 1 dn=44.9 | MLO targets 1 dn=36.4 | paired MLO-CC = -8.5
+  w14: CC targets 1 dn=87.0 | MLO targets 1 dn=82.0 | paired MLO-CC = -5.0
+  w15: CC targets 1 dn=79.1 | MLO targets 1 dn=56.1 | paired MLO-CC = -23.0
+  w17: CC targets 1 dn=21.6 | MLO targets 1 dn=16.2 | paired MLO-CC = -5.4
+  w18: CC targets 1 dn=73.6 | MLO targets 1 dn=71.8 | paired MLO-CC = -1.8
+  w19: CC targets 1 dn=86.2 | MLO targets 1 dn=48.3 | paired MLO-CC = -37.9
+  w21: CC targets 1 dn=115.3 | MLO targets 1 dn=108.0 | paired MLO-CC = -7.3
+  w23: CC targets 1 dn=114.1 | MLO targets 1 dn=114.5 | paired MLO-CC = +0.3
+  w25: CC targets 2 dn=82.4,76.3 | MLO targets 2 dn=78.2,76.0 | paired MLO-CC = -4.2,-0.3 (several per view: paired by min total |diff|)
+  w27: CC targets 1 dn=31.3 | MLO targets 1 dn=27.2 | paired MLO-CC = -4.1
+  w28: CC targets 1 dn=100.3 | MLO targets 1 dn=83.2 | paired MLO-CC = -17.1
+  w31: CC targets 1 dn=60.8 | MLO targets 1 dn=60.4 | paired MLO-CC = -0.4
+  women with targets in both recent views: 18 (1 with several regions in a view); women with targets in one view only: 1 ['w34:MLO_recent(1)']
+  |difference| (mm): 19 pairs, median 5.41, q0.9 25.96, max 49.71; within TOL_V=20 mm: 15/19 = 0.789; signed MLO-CC median -5.00
+  nipple prominence (temporal.nipple full=True), recent images: min 1.12 mm; n=76 q0=1.12 q10=28.6 q25=52.4 q50=76.2 q75=99.4 q100=155
+  images with prominence 0: 0; under 5 mm (incl. 0): 1
+    w19/MLO_recent prom=1.12 (bulge rows 112-112 mm of 0-217)
+
+(b) BAND SHARE f of the candidate pairs (groups alive after the time rules, as answer() submits them to views.pairs)
+  candidate groups: CC 30, MLO 28; women with >= 1 candidate in each view: 17
+  candidate pairs (CC group x MLO group): 39; in the band (|dn diff| <= TOL_V): 21 = 0.538
+  f over all candidate pairs: min 0.050 q25 0.274 median 0.314 q75 0.396 max 0.625; share f>0.45 0.154, f>0.5 0.051
+  f over in-band pairs:       min 0.050 q25 0.274 median 0.312 q75 0.387 max 0.470; share f>0.45 0.143, f>0.5 0.000
+  in-band pairs with f <= 1/2: 21, of them with pair score < 0 (violations of "f <= 1/2 => pair score >= 0"): 0
+  pairs below the bound -log10(2f): 0; smallest pair score among in-band pairs: 0.418 at f=0.387 (-log10(2f)=0.111)
+  in-band pairs with pair score >= 0: 21 of 21
+  pairs answered (accepted one-to-one, pair score >= 0): 14
+    woman | CC group (cy,cx) px, score a, single final | MLO group (cy,cx), score b, single final | dn CC, dn MLO (mm) | f | pair score | CC in target, MLO in target
+    w02 | (1520,625) a=1.16 sf=0.56 | (1956,524) b=5.91 sf=5.31 | 47.6, 42.3 | f=0.468 | 5.87 | 1, 1
+    w12 | (1332,2607) a=0.80 sf=0.19 | (2566,2646) b=0.27 sf=-0.33 | 78.9, 71.3 | f=0.397 | 0.63 | 0, 0
+    w14 | (1964,439) a=11.27 sf=10.67 | (2675,360) b=8.07 sf=7.46 | 86.0, 80.3 | f=0.453 | 17.72 | 1, 1
+    w17 | (1692,1508) a=2.94 sf=2.33 | (2523,1456) b=3.48 sf=2.88 | 23.7, 21.5 | f=0.091 | 5.96 | 1, 1
+    w21 | (1244,514) a=3.14 sf=2.53 | (1936,455) b=6.18 sf=5.58 | 115.4, 107.1 | f=0.425 | 8.03 | 1, 1
+    w23 | (1386,2475) a=7.18 sf=6.58 | (1829,2114) b=9.34 sf=8.73 | 114.2, 111.9 | f=0.285 | 15.17 | 1, 1
+    w23 | (1987,1229) a=0.28 sf=-0.32 | (2616,951) b=0.52 sf=-0.09 | 19.1, 15.8 | f=0.050 | 1.35 | 0, 0
+    w25 | (1925,876) a=13.21 sf=12.61 | (2227,876) b=7.45 sf=6.85 | 77.6, 79.2 | f=0.305 | 19.19 | 1, 1
+    w25 | (2317,1072) a=4.31 sf=3.70 | (2536,887) b=2.00 sf=1.40 | 75.9, 81.5 | f=0.312 | 5.32 | 1, 1
+    w27 | (1804,1790) a=2.52 sf=1.91 | (2187,1477) b=1.48 sf=0.87 | 30.7, 25.6 | f=0.206 | 3.37 | 1, 1
+    w28 | (2159,631) a=4.89 sf=4.29 | (2230,862) b=1.59 sf=0.99 | 98.6, 84.2 | f=0.314 | 5.48 | 1, 1
+    w31 | (1646,2659) a=0.43 sf=-0.17 | (2655,2565) b=0.31 sf=-0.29 | 59.7, 59.7 | f=0.387 | 0.42 | 1, 1
+    w34 | (2069,1566) a=0.59 sf=-0.01 | (2180,1460) b=3.03 sf=2.43 | 28.4, 46.8 | f=0.182 | 3.09 | 0, 1
+    w38 | (1855,2886) a=0.96 sf=0.36 | (2303,2667) b=0.53 sf=-0.08 | 59.8, 59.3 | f=0.470 | 0.86 | 0, 0
+
+(c) WHAT THE PAIR STEP ADDS: final answer regions on the recent images (matched to targets by evaluate.image_errors)
+  single: 30 found a target, 11 found none
+  pair  : 2 found a target, 5 found none
+  new   : 2 found a target, 0 found none
+  targets found only thanks to the pair: 2 ['w31/CC_recent target 1', 'w31/MLO_recent target 1']
+  false regions made only by the pair: 5
+    w12/MLO_recent (2566,2646) final=0.63 no target in the image
+    w23/CC_recent (1987,1229) final=1.35 nearest target 84.9 mm
+    w23/MLO_recent (2616,951) final=1.35 nearest target 88.2 mm
+    w34/CC_recent (2069,1566) final=3.09 no target in the image
+    w38/MLO_recent (2303,2667) final=0.86 no target in the image
+  women whose only recent answers are pair-only: 1 with targets, 0 without targets
+  by woman (answer regions on the recent images):
+  w01 (targets yes): single 1 hit/0 false
+  w02 (targets yes): single 2 hit/1 false
+  w03 (targets yes): single 1 hit/0 false
+  w07 (targets yes): single 2 hit/0 false
+  w08 (targets yes): single 1 hit/0 false
+  w09 (targets yes): single 1 hit/1 false
+  w11 (targets yes): single 1 hit/0 false
+  w12 (targets no): single 0 hit/2 false, pair 0 hit/1 false
+  w13 (targets no): single 0 hit/1 false
+  w14 (targets yes): single 2 hit/1 false
+  w15 (targets yes): single 2 hit/0 false
+  w17 (targets yes): single 2 hit/1 false
+  w18 (targets yes): new 2 hit/0 false
+  w19 (targets yes): single 2 hit/0 false
+  w21 (targets yes): single 2 hit/0 false
+  w23 (targets yes): single 2 hit/1 false, pair 0 hit/2 false
+  w25 (targets yes): single 4 hit/1 false
+  w27 (targets yes): single 2 hit/0 false
+  w28 (targets yes): single 2 hit/1 false
+  w31 (targets yes): pair 2 hit/0 false
+  w34 (targets yes): single 1 hit/0 false, pair 0 hit/1 false
+  w38 (targets no): single 0 hit/1 false, pair 0 hit/1 false
+
+(d) NULL WITH EXCHANGED WOMEN: CC_recent of woman a x MLO_recent of woman b, candidate groups outside targets only
+  candidate groups outside targets: CC 14, MLO 11
+  exchanged (a != b, all ordered pairs): 1406 exams; candidate pairs 147, in band 33 (0.224)
+    pairs answered per exam: mean 0.0185 (s.e. 0.0037, exams not independent) vs allowance E_PAIR = 0.5; share of exams with >= 1 answered pair 0.0178; max 2
+    ... of which pairs where at least one group is not answered on its own image (single final < 0): mean 0.0156, share of exams 0.0156
+    f of in-band pairs: n=33 q0=0.0741 q25=0.158 q50=0.256 q75=0.37 q100=0.537; share f > 0.5 0.061
+    in-band pairs with pair score >= 0: 33 of 33 (before one-to-one); with f <= 1/2 and pair score < 0: 0; smallest pair score 0.588 at f=0.294
+  own exams (a = b): 38 exams; candidate pairs 7, in band 3 (0.429)
+    pairs answered per exam: mean 0.0789 (s.e. 0.0443, exams not independent) vs allowance E_PAIR = 0.5; share of exams with >= 1 answered pair 0.0789; max 1
+    ... of which pairs where at least one group is not answered on its own image (single final < 0): mean 0.0789, share of exams 0.0789
+    f of in-band pairs: n=3 q0=0.0495 q25=0.223 q50=0.397 q75=0.434 q100=0.47; share f > 0.5 0.000
+    in-band pairs with pair score >= 0: 3 of 3 (before one-to-one); with f <= 1/2 and pair score < 0: 0; smallest pair score 0.629 at f=0.397

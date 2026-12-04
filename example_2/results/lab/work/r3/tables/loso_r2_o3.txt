@@ -1,0 +1,12 @@
+held out: morning (75 frames)  prior a: [(np.float64(24.44), np.float64(380.02)), (np.float64(1.58), np.float64(6.41))]  q: [(np.float64(14.78), np.float64(1.03)), (np.float64(2.02), np.float64(2.31))]
+   spacing law: miss {'m': -0.209, 'sigma': 0.239, 'eta': 0.02}  ans {'m': 0.002, 'sigma': 0.144, 'eta': 0.096}
+   mixture alone:  TRIPLE 22 / 90 / 36  (equal-cost 148)
+   with the spacing law:  TRIPLE 21 / 56 / 55  (equal-cost 132)   answers on no box: {'dup_in_box': 1, 'unboxed_mine': 34, 'non_mine': 18, 'unregistered': 2}
+held out: noon (83 frames)  prior a: [(np.float64(13.18), np.float64(144.84)), (np.float64(2.61), np.float64(16.07))]  q: [(np.float64(6.97), np.float64(1.04)), (np.float64(2.03), np.float64(1.35))]
+   spacing law: miss {'m': -0.094, 'sigma': 0.281, 'eta': 0.015}  ans {'m': 0.002, 'sigma': 0.113, 'eta': 0.086}
+   mixture alone:  TRIPLE 72 / 5 / 20  (equal-cost 97)
+   with the spacing law:  TRIPLE 61 / 3 / 13  (equal-cost 77)   answers on no box: {'dup_in_box': 0, 'unboxed_mine': 3, 'non_mine': 9, 'unregistered': 1}
+held out: afternoon (59 frames)  prior a: [(np.float64(8.71), np.float64(107.32)), (np.float64(1.19), np.float64(6.14))]  q: [(np.float64(7.26), np.float64(1.04)), (np.float64(1.82), np.float64(1.46))]
+   spacing law: miss {'m': -0.136, 'sigma': 0.267, 'eta': 0.006}  ans {'m': 0.004, 'sigma': 0.114, 'eta': 0.107}
+   mixture alone:  TRIPLE 28 / 19 / 26  (equal-cost 73)
+   with the spacing law:  TRIPLE 26 / 17 / 48  (equal-cost 91)   answers on no box: {'dup_in_box': 1, 'unboxed_mine': 19, 'non_mine': 24, 'unregistered': 4}

@@ -1,0 +1,1 @@
+sum of candidate posteriors 7824.0 / sum of object posteriors 2768.6 = 2.826

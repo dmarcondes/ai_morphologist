@@ -1,0 +1,4 @@
+final4: 89 / 63 / 146 (298) [morning 19/44/65  noon 50/2/29  afternoon 20/17/52]
+final_r3: 89 / 63 / 146 (298) [morning 19/44/65  noon 50/2/29  afternoon 20/17/52]
+difference final_r3 - final4 at the threshold: sum +0 +- 0.0 ; AP +0 +- 0.0, AT +0 +- 0.0, no box +0 +- 0.0 ; by session +0 +- 0.0 / +0 +- 0.0 / +0 +- 0.0
+difference of misses at 138 answers on no box: +0.0 +- 0.0 (share of draws below 0: 0.00)

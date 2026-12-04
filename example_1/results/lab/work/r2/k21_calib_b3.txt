@@ -1,0 +1,44 @@
+women without target regions on recent images (19): w04 w05 w06 w10 w12 w13 w16 w20 w22 w24 w26 w29 w30 w32 w33 w35 w36 w37 w38
+
+FINE objects (no body), >= 8 px from paint: mean number per image with S >= s
+  recent, women without target regions (38 images)
+    s                              |  -1.50 |   0.00 |   1.00 |   1.95 |   3.00 |   4.00 |   6.00 |   8.00
+    bound 6 exp(-s)                |  26.89 |   6.00 |   2.21 |   0.86 |   0.30 |   0.11 |   0.01 |   0.00
+    exponential, own b             |  20.18 |   5.97 |   3.00 |   1.45 |   0.66 |   0.32 |   0.16 |   0.05
+    exponential, shrunk b (K6)     |  19.11 |   5.55 |   2.79 |   1.29 |   0.53 |   0.32 |   0.13 |   0.03
+    pooled shape, shrunk b (K21)   |  14.68 |   2.89 |   0.76 |   0.29 |   0.13 |   0.05 |   0.00 |   0.00
+      its standard error           |   0.91 |   0.36 |   0.17 |   0.09 |   0.07 |   0.04 |   0.00 |   0.00
+      images with at least one     |     38 |     36 |     17 |      9 |      4 |      2 |      0 |      0
+  recent, women with target regions (38 images)
+    s                              |  -1.50 |   0.00 |   1.00 |   1.95 |   3.00 |   4.00 |   6.00 |   8.00
+    bound 6 exp(-s)                |  26.89 |   6.00 |   2.21 |   0.86 |   0.30 |   0.11 |   0.01 |   0.00
+    exponential, own b             |  21.79 |   7.34 |   3.74 |   2.11 |   1.37 |   0.84 |   0.21 |   0.03
+    exponential, shrunk b (K6)     |  22.79 |   7.37 |   3.97 |   2.47 |   1.53 |   0.92 |   0.32 |   0.03
+    pooled shape, shrunk b (K21)   |  19.53 |   4.45 |   1.76 |   0.82 |   0.21 |   0.11 |   0.03 |   0.00
+      its standard error           |   1.60 |   0.63 |   0.37 |   0.25 |   0.11 |   0.06 |   0.03 |   0.00
+      images with at least one     |     38 |     36 |     28 |     15 |      4 |      3 |      1 |      0
+  priors (the material of the fit) (76 images)
+    s                              |  -1.50 |   0.00 |   1.00 |   1.95 |   3.00 |   4.00 |   6.00 |   8.00
+    bound 6 exp(-s)                |  26.89 |   6.00 |   2.21 |   0.86 |   0.30 |   0.11 |   0.01 |   0.00
+    exponential, own b             |  21.99 |   7.34 |   3.86 |   2.11 |   0.96 |   0.61 |   0.16 |   0.04
+    exponential, shrunk b (K6)     |  21.87 |   7.24 |   3.72 |   2.14 |   0.99 |   0.62 |   0.16 |   0.05
+    pooled shape, shrunk b (K21)   |  17.91 |   3.92 |   1.46 |   0.51 |   0.16 |   0.05 |   0.00 |   0.00
+      its standard error           |   0.93 |   0.42 |   0.23 |   0.11 |   0.07 |   0.03 |   0.00 |   0.00
+      images with at least one     |     76 |     71 |     49 |     29 |      8 |      3 |      0 |      0
+
+objects WITH a body (score max of the body score and of its grains; the body score is not changed), >= 8 px from paint: mean number per image with S >= s
+  recent, women without target regions (38 images)
+    s                              |  -1.50 |   0.00 |   1.00 |   1.95 |   3.00 |   4.00 |   6.00 |   8.00
+    exponential, own b             |   3.53 |   3.53 |   2.84 |   2.45 |   1.87 |   1.53 |   1.08 |   0.66
+    exponential, shrunk b (K6)     |   3.53 |   3.53 |   2.82 |   2.45 |   1.82 |   1.45 |   0.97 |   0.66
+    pooled shape, shrunk b (K21)   |   3.53 |   3.53 |   2.66 |   1.92 |   1.42 |   0.87 |   0.50 |   0.32
+  recent, women with target regions (38 images)
+    s                              |  -1.50 |   0.00 |   1.00 |   1.95 |   3.00 |   4.00 |   6.00 |   8.00
+    exponential, own b             |   4.34 |   4.34 |   3.61 |   3.26 |   2.87 |   2.37 |   1.61 |   1.13
+    exponential, shrunk b (K6)     |   4.34 |   4.34 |   3.61 |   3.26 |   2.84 |   2.29 |   1.68 |   1.16
+    pooled shape, shrunk b (K21)   |   4.34 |   4.34 |   3.47 |   2.63 |   1.95 |   1.42 |   0.87 |   0.55
+  priors (the material of the fit) (76 images)
+    s                              |  -1.50 |   0.00 |   1.00 |   1.95 |   3.00 |   4.00 |   6.00 |   8.00
+    exponential, own b             |   4.00 |   4.00 |   3.32 |   2.88 |   2.43 |   2.04 |   1.49 |   1.11
+    exponential, shrunk b (K6)     |   4.00 |   4.00 |   3.33 |   2.91 |   2.43 |   2.07 |   1.47 |   1.04
+    pooled shape, shrunk b (K21)   |   4.00 |   4.00 |   3.11 |   2.45 |   1.92 |   1.39 |   0.79 |   0.55

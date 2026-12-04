@@ -1,0 +1,4 @@
+ref3: 93 / 64 / 141 (298) [morning 19/48/61  noon 53/2/26  afternoon 21/14/54]
+mR_lo: 91 / 67 / 141 (299) [morning 20/49/52  noon 47/4/34  afternoon 24/14/55]
+difference mR_lo - ref3 at the threshold: sum +1 +- 10.1 ; AP -2 +- 6.3, AT +3 +- 3.5, no box +0 +- 7.8 ; by session -7 +- 6.6 / +4 +- 3.8 / +4 +- 6.7
+difference of misses at 138 answers on no box: +2.4 +- 11.3 (share of draws below 0: 0.47)

@@ -1,0 +1,51 @@
+5 missed / 13 false / 0 women missed [] / 2 false women ['w10', 'w12'] / 32 regions on priors
+  MISS  w01 MLO_recent: 1 of 1 targets
+  FALSE w02 MLO_recent (414,477) score 1.14
+  MISS  w03 MLO_recent: 1 of 1 targets
+  MISS  w08 CC_recent: 1 of 1 targets
+  MISS  w09 CC_recent: 1 of 1 targets
+  FALSE w09 CC_recent (1807,1467) score 0.22
+  FALSE w10 MLO_recent (754,2486) score 0.16
+  MISS  w11 MLO_recent: 1 of 1 targets
+  FALSE w12 CC_recent (3320,2846) score 0.99
+  FALSE w14 MLO_recent (2386,1298) score 0.52
+  FALSE w14 MLO_recent (2759,1058) score 0.47
+  FALSE w17 MLO_recent (3025,1658) score 1.94
+  FALSE w23 CC_recent (2457,1162) score 0.40
+  FALSE w25 MLO_recent (2534,1151) score 0.75
+  FALSE w28 CC_recent (2186,100) score 0.39
+  FALSE w34 CC_recent (2879,1638) score 3.74
+  FALSE w34 CC_recent (1767,1648) score 0.65
+  FALSE w34 CC_recent (2069,1566) score 0.25
+time per woman (s): median 2 max 6
+  + w02 CC_recent (1520,625) 6.83
+  - w02 CC_recent (1523,590) 3.17
+  + w02 MLO_recent (1956,524) 6.83
+  - w02 MLO_recent (1959,530) 3.17
+  + w04 MLO_prior (2884,1902) 0.98
+  - w07 CC_prior (2669,931) 0.31
+  - w08 CC_recent (2806,1210) 2.12
+  + w09 CC_prior (1109,274) 1.56
+  - w09 CC_prior (1091,276) 1.82
+  + w10 MLO_recent (754,2486) 0.16
+  - w12 CC_prior (1157,2567) 0.29
+  - w12 CC_recent (1322,2587) 0.30
+  - w12 MLO_recent (2566,2646) 0.30
+  + w14 MLO_prior (2309,1334) 5.20
+  - w14 MLO_prior (2313,1339) 5.54
+  + w14 MLO_recent (2675,360) 20.33
+  - w14 MLO_recent (2679,389) 17.61
+  - w17 CC_prior (1832,1338) 0.13
+  + w17 CC_recent (1692,1508) 6.02
+  - w17 CC_recent (1703,1501) 5.74
+  + w19 MLO_recent (1352,2948) 2.82
+  - w19 MLO_recent (1357,2960) 3.06
+  + w20 CC_prior (2269,1618) 0.37
+  - w20 CC_prior (2269,1587) 0.09
+  + w23 CC_recent (1386,2475) 15.28
+  - w23 CC_recent (1384,2472) 14.48
+  + w25 MLO_recent (2534,1151) 0.75
+  - w25 MLO_recent (2526,1156) 0.81
+  + w28 MLO_recent (2237,874) 7.95
+  - w28 MLO_recent (2230,864) 7.03
+  - w32 CC_recent (2299,2189) 0.15
