@@ -60,7 +60,7 @@ plans and training curves.
    ```bash
    python3 Code/regions.py test --pred <predictions> --data <data>/prepared/test --out <output folder>
    ```
-   It writes `test_summary.json` and `test_regions.json`. Those of [the paper](https://www.alphaxiv.org/abs/2612.post-learning-era) are in
+   It writes `test_summary.json` and `test_regions.json`. Those of [the paper](https://arxiv.org/abs/2612.05644) are in
    [../../../results/benchmarks/nnunet/](../../../results/benchmarks/nnunet/).
 
 The lab's operators are scored on the same test with the same functions (`regions.froc`, `sens_at`, `auc`), by

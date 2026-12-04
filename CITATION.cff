@@ -10,10 +10,10 @@ authors:
     given-names: Ulisses
     affiliation: Texas A&M University
 repository-code: "https://github.com/dmarcondes/ai_morphologist"
-url: "https://www.alphaxiv.org/abs/2612.post-learning-era"
+url: "https://arxiv.org/abs/2612.05644"
 license: MIT
 preferred-citation:
-  type: unpublished
+  type: article
   title: "The Post-Learning Era Has Arrived: Design of Nonlinear Imaging Operators by Mathematical Reasoning at Scale"
   authors:
     - family-names: Marcondes
@@ -23,4 +23,5 @@ preferred-citation:
       given-names: Ulisses
       affiliation: Texas A&M University
   year: 2026
-  url: "https://www.alphaxiv.org/abs/2612.post-learning-era"
+  journal: "arXiv preprint arXiv:2612.05644"
+  url: "https://arxiv.org/abs/2612.05644"

@@ -1,7 +1,7 @@
 # Benchmarks of Example 1
 
 The scores of the three neural networks on the 60 women of the sealed test (30 with a suspicious region, 30 without;
-64 target regions), from which the network rows of Table 1 of [the paper](https://www.alphaxiv.org/abs/2612.post-learning-era) are computed. The table is reproduced in the
+64 target regions), from which the network rows of Table 1 of [the paper](https://arxiv.org/abs/2612.05644) are computed. The table is reproduced in the
 [README of the example](../../README.md#results-on-the-sealed-test). The code that produced these files is in
 [../../code/networks/](../../code/networks/) and [../../code/scoring/](../../code/scoring/).
 

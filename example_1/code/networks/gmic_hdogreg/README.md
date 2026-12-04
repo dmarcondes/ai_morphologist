@@ -43,7 +43,7 @@ prepared data, `/lab/data` for the training women); replace them with your own.
    python3 ../../scoring/thr_from_training.py gmic
    python3 ../../scoring/thr_from_training.py hdogreg
    ```
-   They write `gmic.json`, `hdogreg.json`, `gmic_trainthr.json` and `hdogreg_trainthr.json`. Those of [the paper](https://www.alphaxiv.org/abs/2612.post-learning-era) are in
+   They write `gmic.json`, `hdogreg.json`, `gmic_trainthr.json` and `hdogreg_trainthr.json`. Those of [the paper](https://arxiv.org/abs/2612.05644) are in
    [../../../results/benchmarks/](../../../results/benchmarks/), with how Table 1 is read from them.
 
 ---

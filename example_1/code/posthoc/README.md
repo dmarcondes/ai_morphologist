@@ -4,7 +4,7 @@ After the sealed test, the authors changed one step of the writer's final operat
 identified on the test ([../../results/writer/tex/80_test.tex](../../results/writer/tex/80_test.tex), "Target regions
 not found"): a second focus of the same lesion is dropped, because the operator does not keep a cluster whose centroid
 lies within 15 mm of a cluster already accepted, and it clears every candidate within 10 mm of an accepted cluster.
-This is the row "Author intervention (post-hoc)" of Table 1 of [the paper](https://www.alphaxiv.org/abs/2612.post-learning-era). The lab, its reviewers and the writer took no
+This is the row "Author intervention (post-hoc)" of Table 1 of [the paper](https://arxiv.org/abs/2612.05644). The lab, its reviewers and the writer took no
 part in it.
 
 <sub>[← back to the code of Example 1](../README.md)</sub>

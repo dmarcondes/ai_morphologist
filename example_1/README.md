@@ -11,14 +11,14 @@
 [Main files](#main-files) &nbsp;·&nbsp;
 [Folders](#folders)
 
-<sub>[← back to the main page](../README.md) &nbsp;·&nbsp; [Read the paper](https://www.alphaxiv.org/abs/2612.post-learning-era)</sub>
+<sub>[← back to the main page](../README.md) &nbsp;·&nbsp; [Read the paper](https://arxiv.org/abs/2612.05644)</sub>
 
 </div>
 
 <p align="center">
   <img src="../figures/fig2_example1_operator.png" width="900" alt="The nine steps of the final operator of Example 1 on one woman of the training set: four mathematical morphology steps that isolate the candidate calcifications, then statistical tests on each speck, on their clustering, on what is new since the prior exam and on the agreement of the two views.">
 </p>
-<p align="center"><em>The final operator applied to one woman of the training set (Figure 2 of <a href="https://www.alphaxiv.org/abs/2612.post-learning-era">the paper</a>).</em></p>
+<p align="center"><em>The final operator applied to one woman of the training set (Figure 2 of <a href="https://arxiv.org/abs/2612.05644">the paper</a>).</em></p>
 
 ---
 
@@ -116,7 +116,7 @@ condensed version of the report is in [condensed_report/CONDENSED_REPORT.pdf](co
   </tbody>
 </table>
 
-<sub>Errors on the sealed test of Example 1 (Table 1 of <a href="https://www.alphaxiv.org/abs/2612.post-learning-era">the paper</a>). AUC: area under the ROC curve of the women's
+<sub>Errors on the sealed test of Example 1 (Table 1 of <a href="https://arxiv.org/abs/2612.05644">the paper</a>). AUC: area under the ROC curve of the women's
 scores (highest region score of each woman). Reasoning: cumulative hours during which at least one agent was
 generating a reply (tool runs and waits excluded). Running: cumulative wall-clock hours of the lab's work. Price:
 estimated list API price up to that round. nnU-Net: training time on one H200 GPU.</sub>

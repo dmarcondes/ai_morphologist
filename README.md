@@ -8,7 +8,7 @@
 
 <sub>The Australian National University &nbsp;·&nbsp; Texas A&M University</sub>
 
-**[Read the paper](https://www.alphaxiv.org/abs/2612.post-learning-era)**
+**[Read the paper](https://arxiv.org/abs/2612.05644)**
 
 [The framework](#the-ai-morphologist) &nbsp;·&nbsp;
 [The two examples](#the-two-examples) &nbsp;·&nbsp;
@@ -163,12 +163,14 @@ The code of this repository is released under the [MIT licence](LICENSE).
 ## Citation
 
 ```bibtex
-@unpublished{marcondes2026postlearning,
-  author = {Marcondes, Diego and Braga-Neto, Ulisses},
-  title  = {The Post-Learning Era Has Arrived: Design of Nonlinear Imaging Operators by Mathematical Reasoning at Scale},
-  year   = {2026},
-  note   = {Manuscript},
-  url    = {https://www.alphaxiv.org/abs/2612.post-learning-era}
+@misc{marcondes2026postlearning,
+  author        = {Marcondes, Diego and Braga-Neto, Ulisses},
+  title         = {The Post-Learning Era Has Arrived: Design of Nonlinear Imaging Operators by Mathematical Reasoning at Scale},
+  year          = {2026},
+  eprint        = {2612.05644},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.05644}
 }
 ```
 

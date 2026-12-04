@@ -11,14 +11,14 @@
 [Main files](#main-files) &nbsp;·&nbsp;
 [Folders](#folders)
 
-<sub>[← back to the main page](../README.md) &nbsp;·&nbsp; [Read the paper](https://www.alphaxiv.org/abs/2612.post-learning-era)</sub>
+<sub>[← back to the main page](../README.md) &nbsp;·&nbsp; [Read the paper](https://arxiv.org/abs/2612.05644)</sub>
 
 </div>
 
 <p align="center">
   <img src="../figures/fig3_example2_operator.png" width="900" alt="The ten steps of the final operator of Example 2 on one frame of the sealed test set: geometry steps on the visible and thermal images, the alignment of the two cameras, then statistical steps that score every peak against the frame's own background and give each object its probability of being a mine.">
 </p>
-<p align="center"><em>The final operator applied to one frame of the sealed test set (Figure 3 of <a href="https://www.alphaxiv.org/abs/2612.post-learning-era">the paper</a>).</em></p>
+<p align="center"><em>The final operator applied to one frame of the sealed test set (Figure 3 of <a href="https://arxiv.org/abs/2612.05644">the paper</a>).</em></p>
 
 ---
 
@@ -126,7 +126,7 @@ condensed version of the report is in [condensed_report/CONDENSED_REPORT.pdf](co
   </tbody>
 </table>
 
-<sub>Errors on the sealed test of Example 2 (Table 2 of <a href="https://www.alphaxiv.org/abs/2612.post-learning-era">the paper</a>). Average precision: area under the precision–recall
+<sub>Errors on the sealed test of Example 2 (Table 2 of <a href="https://arxiv.org/abs/2612.05644">the paper</a>). Average precision: area under the precision–recall
 curve of all scored points returned, whatever the threshold, pooled over the frames. Size: average precision of all
 mines in the frames grouped by the median size of their AT boxes, a proxy of the drone's height. All frames: AP and AT
 mines not found (%), flagged points per frame that matched no mine, and average precision of all mines. RF-DETR and

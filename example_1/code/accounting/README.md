@@ -1,6 +1,6 @@
 # Time and price of the run
 
-`run_accounting.py` computes the **Reasoning** hours and the **Price** column of Table 1 of [the paper](https://www.alphaxiv.org/abs/2612.post-learning-era) from the
+`run_accounting.py` computes the **Reasoning** hours and the **Price** column of Table 1 of [the paper](https://arxiv.org/abs/2612.05644) from the
 transcripts in `../../results/transcripts/`. The **Running** hours are read from `../../results/logs/run.log`: the
 wall-clock time of the lab's sessions, without the waits for the author's decisions.
 

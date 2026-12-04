@@ -1,7 +1,7 @@
 # Benchmarks of Example 2
 
 The scores of the six networks on the 880 May frames of the sealed test (2,241 anti-personnel and 6,474 anti-tank
-mines), and the breakdown by material and by size of Table 2 of [the paper](https://www.alphaxiv.org/abs/2612.post-learning-era), for the operators and the two `rgb`
+mines), and the breakdown by material and by size of Table 2 of [the paper](https://arxiv.org/abs/2612.05644), for the operators and the two `rgb`
 networks. The table is reproduced in the [README of the example](../../README.md). The code that produced these files is
 in [../../code/networks/rfdetr_yolo/](../../code/networks/rfdetr_yolo/) and
 [../../code/scoring/](../../code/scoring/).
